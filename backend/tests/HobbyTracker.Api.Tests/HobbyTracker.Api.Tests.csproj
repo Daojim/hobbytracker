@@ -41,4 +41,10 @@
     <ProjectReference Include="..\..\src\HobbyTracker.Api\HobbyTracker.Api.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- The paste matcher's cases: the workshop's real search answers. Embedded rather than
+         copied beside the build, so no BaseOutputPath can leave them behind. -->
+    <EmbeddedResource Include="Services\PasteMatcherCases.json" />
+  </ItemGroup>
+
 </Project>

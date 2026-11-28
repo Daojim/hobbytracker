@@ -1,0 +1,1987 @@
+{
+ "MGSV": [
+  {
+   "id": 1985,
+   "title": "Metal Gear Solid V: The Phantom Pain",
+   "year": 2015,
+   "otherNames": [
+    "MGSV",
+    "Metal Gear Solid 5",
+    "MGSVTPP",
+    "MGS5TPP",
+    "MGS5",
+    "The Phantom Pain",
+    "Metal Gear Solid V",
+    "MGSV: TPP"
+   ]
+  }
+ ],
+ "Link to the Past": [
+  {
+   "id": 1026,
+   "title": "The Legend of Zelda: A Link to the Past",
+   "year": 1991,
+   "otherNames": [
+    "Zelda no Densetsu: Kamigami no Triforce",
+    "Zelda III",
+    "TLoZ: ALttP",
+    "LTTP",
+    "젤다 신트포",
+    "塞尔达传说 - 众神的三角力量",
+    "Zelda 3",
+    "A lenda de Zelda: um elo com o passado",
+    "The Legend of Zelda: Triforce of the Gods"
+   ]
+  },
+  {
+   "id": 2909,
+   "title": "The Legend of Zelda: A Link Between Worlds",
+   "year": 2013,
+   "otherNames": [
+    "Zeruda no Densetsu: Kamigami no Toraifousu 2",
+    "The Legend of Zelda: Triforce of the Gods 2",
+    "LBW",
+    "LTTP2",
+    "ALBW",
+    "The Legend of Zelda: A Link to the Past 3DS",
+    "젤다 신트포 2"
+   ]
+  },
+  {
+   "id": 229416,
+   "title": "The Legend of Zelda: A Link to the Past",
+   "year": 2002,
+   "otherNames": [
+    "The Legend of Zelda: Triforce of the Gods"
+   ]
+  },
+  {
+   "id": 111858,
+   "title": "Trump Anthology Episode 1: A Link to the Past",
+   "year": null,
+   "otherNames": [
+    "TRUMP ANTHOLOGY EPISODE 1: A LINK TO THE PAST"
+   ]
+  },
+  {
+   "id": 321447,
+   "title": "The Legend of Zelda: Horn of Balance",
+   "year": null,
+   "otherNames": [
+    "ALttP Horn of Balance",
+    "A Link to the Past: Horn of Balance"
+   ]
+  }
+ ],
+ "Celeste": [
+  {
+   "id": 26226,
+   "title": "Celeste",
+   "year": 2018,
+   "otherNames": [
+    "蔚蓝",
+    "Celeste.exe"
+   ]
+  },
+  {
+   "id": 86148,
+   "title": "Celeste Classic",
+   "year": 2015,
+   "otherNames": [
+    "CELESTE Classic",
+    "CELESTE Pico-8"
+   ]
+  },
+  {
+   "id": 122556,
+   "title": "Celeste: Farewell",
+   "year": 2019,
+   "otherNames": []
+  },
+  {
+   "id": 284430,
+   "title": "Celeste 64: Fragments of the Mountain",
+   "year": 2024,
+   "otherNames": []
+  },
+  {
+   "id": 242309,
+   "title": "Celesteia",
+   "year": null,
+   "otherNames": []
+  },
+  {
+   "id": 76427,
+   "title": "Celeste Witch",
+   "year": 2017,
+   "otherNames": []
+  },
+  {
+   "id": 267178,
+   "title": "Celeste Classic",
+   "year": 2023,
+   "otherNames": []
+  },
+  {
+   "id": 364546,
+   "title": "Celeste Advance",
+   "year": 2021,
+   "otherNames": []
+  },
+  {
+   "id": 383293,
+   "title": "Celeste Blue Wizard Luna",
+   "year": 2026,
+   "otherNames": [
+    "蒼藍魔導士露娜　～天才魔導士與傳奇魔導士～",
+    "苍蓝魔导士露娜　～天才魔导士与传奇魔导士～"
+   ]
+  },
+  {
+   "id": 142841,
+   "title": "Celeste Classic 2: Lani's Trek",
+   "year": 2021,
+   "otherNames": [
+    "CELESTE Classic 2",
+    "Celeste 2"
+   ]
+  },
+  {
+   "id": 91484,
+   "title": "Marie Celeste",
+   "year": 1984,
+   "otherNames": []
+  },
+  {
+   "id": 206229,
+   "title": "The Mystery of the Mary Celeste",
+   "year": 2009,
+   "otherNames": [
+    "Il Mistero Mary Celeste",
+    "Das Geheimnis der Mary Celeste",
+    "Objets cachés : La Marie Celeste"
+   ]
+  },
+  {
+   "id": 216397,
+   "title": "Timewell: Trail of Celestes",
+   "year": 2022,
+   "otherNames": []
+  },
+  {
+   "id": 382677,
+   "title": "Trombone Champ: Celeste Song Pack",
+   "year": 2025,
+   "otherNames": []
+  },
+  {
+   "id": 207430,
+   "title": "Timewell: The Trail of Celestes",
+   "year": null,
+   "otherNames": [
+    "Timewell_TheTrailOfCelestes.exe"
+   ]
+  },
+  {
+   "id": 382719,
+   "title": "Trombone Champ: Unflattened - Celeste Song Pack",
+   "year": 2025,
+   "otherNames": []
+  },
+  {
+   "id": 352269,
+   "title": "Rift of the NecroDancer: Celeste - \"Resurrections\"",
+   "year": 2025,
+   "otherNames": []
+  },
+  {
+   "id": 352270,
+   "title": "Rift of the NecroDancer: Celeste - \"Reach for the Summit\"",
+   "year": 2025,
+   "otherNames": []
+  },
+  {
+   "id": 352268,
+   "title": "Rift of the NecroDancer: Celeste - \"Confronting Myself\"",
+   "year": 2025,
+   "otherNames": []
+  },
+  {
+   "id": 352267,
+   "title": "Rift of the NecroDancer: Celeste - \"Scattered and Lost\"",
+   "year": 2025,
+   "otherNames": []
+  }
+ ],
+ "sekiro": [
+  {
+   "id": 76882,
+   "title": "Sekiro: Shadows Die Twice",
+   "year": 2019,
+   "otherNames": [
+    "Shadows Die Twice",
+    "Sekiro: Schatten Sterben Zweimal",
+    " SEKIRO: SHADOWS DIE TWICE",
+    "隻狼",
+    "SEKIRO",
+    "세키로: 그림자는 두 번 죽는다",
+    "隻狼：暗影雙死",
+    "只狼：影逝二度",
+    "Sekiro"
+   ]
+  },
+  {
+   "id": 164664,
+   "title": "Sekiro: Shadows Die Twice - Game of the Year Edition",
+   "year": 2020,
+   "otherNames": []
+  },
+  {
+   "id": 103282,
+   "title": "Sekiro: Shadows Die Twice - Collector's Edition",
+   "year": 2019,
+   "otherNames": []
+  },
+  {
+   "id": 365281,
+   "title": "Sekiro: Shadows Die Twice - Game of the Year Edition",
+   "year": 2020,
+   "otherNames": []
+  }
+ ],
+ "totk": [
+  {
+   "id": 119388,
+   "title": "The Legend of Zelda: Tears of the Kingdom",
+   "year": 2023,
+   "otherNames": [
+    "TotK",
+    "TLoZ TotK",
+    "薩爾達傳說：王國之淚",
+    "塞尔达传说：王国之泪",
+    "젤다 왕눈",
+    "Tears of the Kingdom",
+    "Zelda: Tears of the Kingdom"
+   ]
+  },
+  {
+   "id": 338073,
+   "title": "The Legend of Zelda: Tears of the Kingdom - Nintendo Switch 2 Edition",
+   "year": 2025,
+   "otherNames": [
+    "ToTK",
+    "TLoZ ToTK",
+    "TLoZ ToTK Switch 2 Edition"
+   ]
+  }
+ ],
+ "a link between worlds": [
+  {
+   "id": 2909,
+   "title": "The Legend of Zelda: A Link Between Worlds",
+   "year": 2013,
+   "otherNames": [
+    "Zeruda no Densetsu: Kamigami no Toraifousu 2",
+    "The Legend of Zelda: Triforce of the Gods 2",
+    "LBW",
+    "LTTP2",
+    "ALBW",
+    "The Legend of Zelda: A Link to the Past 3DS",
+    "젤다 신트포 2"
+   ]
+  },
+  {
+   "id": 95047,
+   "title": "Hyrule Warriors: A Link Between Worlds Pack",
+   "year": 2016,
+   "otherNames": []
+  },
+  {
+   "id": 235409,
+   "title": "Linked Worlds",
+   "year": 2023,
+   "otherNames": [
+    "Linked Worlds.exe"
+   ]
+  },
+  {
+   "id": 329321,
+   "title": "Train Sim World 5: Linke Rheinstrecke - Mainz - Koblenz Route Add-On",
+   "year": 2024,
+   "otherNames": []
+  },
+  {
+   "id": 241308,
+   "title": "Train Sim World 3: Linke Rheinstrecke - Mainz: Koblenz Route",
+   "year": 2023,
+   "otherNames": []
+  }
+ ],
+ "DMC4": [
+  {
+   "id": 112,
+   "title": "Devil May Cry 4",
+   "year": 2008,
+   "otherNames": [
+    "DMC4"
+   ]
+  }
+ ],
+ "persona 4": [
+  {
+   "id": 2985,
+   "title": "Persona 4 Golden",
+   "year": 2012,
+   "otherNames": [
+    "Persona 4: The Golden",
+    "P4G"
+   ]
+  },
+  {
+   "id": 9600,
+   "title": "Persona 4",
+   "year": 2008,
+   "otherNames": [
+    "P4",
+    "Shin Megami Tensei: Persona 4"
+   ]
+  },
+  {
+   "id": 348210,
+   "title": "Persona 4 Revival",
+   "year": 2027,
+   "otherNames": [
+    "P4R",
+    "女神异闻录４ Revival",
+    "女神異聞錄４ Revival",
+    "Persona 4 Revival"
+   ]
+  },
+  {
+   "id": 234702,
+   "title": "Persona 4 Golden",
+   "year": 2020,
+   "otherNames": [
+    "女神异闻录4黄金版"
+   ]
+  },
+  {
+   "id": 5650,
+   "title": "Persona 4 Arena",
+   "year": 2012,
+   "otherNames": [
+    "Persona 4: The Ultimate in Mayonaka Arena",
+    "P4U",
+    "P4A"
+   ]
+  },
+  {
+   "id": 11445,
+   "title": "Persona 4 Arena Ultimax",
+   "year": 2013,
+   "otherNames": [
+    "Persona 4: The Ultimax Ultra Suplex Hold",
+    "P4AU",
+    "P4U2.exe",
+    "P4U2"
+   ]
+  },
+  {
+   "id": 11056,
+   "title": "Persona 4: Dancing All Night",
+   "year": 2015,
+   "otherNames": [
+    "P4D"
+   ]
+  },
+  {
+   "id": 308189,
+   "title": "Persona 4 GB",
+   "year": null,
+   "otherNames": [
+    "Persona 4 GB Demake",
+    "Persona 4 GB"
+   ]
+  },
+  {
+   "id": 242935,
+   "title": "Persona 4 Colors",
+   "year": 2011,
+   "otherNames": []
+  },
+  {
+   "id": 58927,
+   "title": "Persona 4: The Card Battle",
+   "year": 2012,
+   "otherNames": []
+  },
+  {
+   "id": 134690,
+   "title": "Persona 4: Racing All Afternoon",
+   "year": 2014,
+   "otherNames": []
+  },
+  {
+   "id": 405121,
+   "title": "Persona 4 Revival: Limited Box",
+   "year": 2027,
+   "otherNames": []
+  },
+  {
+   "id": 256501,
+   "title": "Persona 4 Arena Ultimax: P4A Story",
+   "year": 2014,
+   "otherNames": []
+  },
+  {
+   "id": 99948,
+   "title": "Persona 4 Arena: Ultimate Edition",
+   "year": 2012,
+   "otherNames": []
+  },
+  {
+   "id": 273106,
+   "title": "Persona 4: Golden Grimoire Edition",
+   "year": 2023,
+   "otherNames": []
+  },
+  {
+   "id": 422015,
+   "title": "Persona 4 Revival: Steelbook Edition",
+   "year": null,
+   "otherNames": []
+  },
+  {
+   "id": 405184,
+   "title": "Persona 4 Revival: Digital Deluxe Edition",
+   "year": 2027,
+   "otherNames": []
+  },
+  {
+   "id": 407470,
+   "title": "Persona 4 Revival: Digital Premium Edition",
+   "year": 2027,
+   "otherNames": []
+  },
+  {
+   "id": 349557,
+   "title": "Persona 4: Dancing All Night: Hanate Wotagei! Rise no Dance Battle",
+   "year": 2015,
+   "otherNames": []
+  },
+  {
+   "id": 349556,
+   "title": "Persona 4: Dancing All Night - Nanako to Odoro Issho ni Pose!",
+   "year": 2015,
+   "otherNames": []
+  }
+ ],
+ "origami king": [
+  {
+   "id": 133923,
+   "title": "Paper Mario: The Origami King",
+   "year": 2020,
+   "otherNames": [
+    "Pēpā Mario: Origami Kingu",
+    "Paper Mario: Origami King",
+    "Origami King",
+    "The Origami King",
+    "PMOK",
+    "PMtOK"
+   ]
+  }
+ ],
+ "Resident Evil 4": [
+  {
+   "id": 974,
+   "title": "Resident Evil 4",
+   "year": 2005,
+   "otherNames": [
+    "RE4",
+    "生化危机4",
+    "惡靈古堡4",
+    "Biohazard 4"
+   ]
+  },
+  {
+   "id": 132181,
+   "title": "Resident Evil 4",
+   "year": 2023,
+   "otherNames": [
+    "RE4",
+    "Resident Evil 4 Remake",
+    "re4.exe",
+    "RE4 Remake",
+    "Biohazard 4 Remake",
+    "BIOHAZARD RE:4"
+   ]
+  },
+  {
+   "id": 20065,
+   "title": "Resident Evil 4",
+   "year": 2011,
+   "otherNames": [
+    "Biohazard Revival Selection",
+    "Resident Evil 4 HD",
+    "RE4HD",
+    "RE4",
+    "RE4UHD",
+    "Resident Evil 4 (2005)"
+   ]
+  },
+  {
+   "id": 145191,
+   "title": "Resident Evil 4",
+   "year": 2005,
+   "otherNames": [
+    "RE4",
+    "Biohazard 4",
+    "生化危机4",
+    "惡靈古堡4"
+   ]
+  },
+  {
+   "id": 266717,
+   "title": "Resident Evil 4: Separate Ways",
+   "year": 2023,
+   "otherNames": []
+  },
+  {
+   "id": 24223,
+   "title": "Resident Evil 4: Ultimate HD Edition",
+   "year": 2014,
+   "otherNames": [
+    "RE4 UHD",
+    "RE4 HD",
+    "RE4"
+   ]
+  },
+  {
+   "id": 21533,
+   "title": "Resident Evil 4: Wii Edition",
+   "year": 2007,
+   "otherNames": [
+    "RE4: Wii Edition",
+    "Biohazard 4",
+    "Resident Evil 4",
+    "Biohazard 4: Wii Edition"
+   ]
+  },
+  {
+   "id": 172560,
+   "title": "Resident Evil 4 VR",
+   "year": 2021,
+   "otherNames": [
+    "Biohazard 4 VR"
+   ]
+  },
+  {
+   "id": 242726,
+   "title": "Resident Evil 4: The Mercenaries",
+   "year": 2023,
+   "otherNames": [
+    "BIOHAZARD RE:4: THE MERCENARIES"
+   ]
+  },
+  {
+   "id": 9668,
+   "title": "Resident Evil 4: GameStop Special Edition",
+   "year": 2005,
+   "otherNames": [
+    "Resident Evil 4: Collector's Tin"
+   ]
+  },
+  {
+   "id": 250644,
+   "title": "Resident Evil 4: VR Mode",
+   "year": 2023,
+   "otherNames": []
+  },
+  {
+   "id": 227780,
+   "title": "Resident Evil 4: Zeebo Edition",
+   "year": 2009,
+   "otherNames": []
+  },
+  {
+   "id": 29145,
+   "title": "Resident Evil 4: Otome Edition",
+   "year": 2021,
+   "otherNames": [
+    "RE4: Otome Edition"
+   ]
+  },
+  {
+   "id": 130004,
+   "title": "Resident Evil 4: Mobile Edition",
+   "year": 2005,
+   "otherNames": [
+    "Biohazard 4: Mobile Edition"
+   ]
+  },
+  {
+   "id": 266401,
+   "title": "Resident Evil 4: Extra DLC Pack",
+   "year": 2023,
+   "otherNames": []
+  },
+  {
+   "id": 145054,
+   "title": "Resident Evil 4: Limited Edition",
+   "year": 2005,
+   "otherNames": []
+  },
+  {
+   "id": 41861,
+   "title": "Resident Evil 4: Premium Edition",
+   "year": 2005,
+   "otherNames": []
+  },
+  {
+   "id": 223106,
+   "title": "Resident Evil 4: Lenticular Edition",
+   "year": 2023,
+   "otherNames": []
+  },
+  {
+   "id": 223105,
+   "title": "Resident Evil 4: Steelbook Edition",
+   "year": 2023,
+   "otherNames": []
+  },
+  {
+   "id": 222558,
+   "title": "Resident Evil 4: Collector's Edition",
+   "year": 2023,
+   "otherNames": []
+  }
+ ],
+ "Resident Evil 4 (2005)": [
+  {
+   "id": 974,
+   "title": "Resident Evil 4",
+   "year": 2005,
+   "otherNames": [
+    "RE4",
+    "生化危机4",
+    "惡靈古堡4",
+    "Biohazard 4"
+   ]
+  },
+  {
+   "id": 132181,
+   "title": "Resident Evil 4",
+   "year": 2023,
+   "otherNames": [
+    "RE4",
+    "Resident Evil 4 Remake",
+    "re4.exe",
+    "RE4 Remake",
+    "Biohazard 4 Remake",
+    "BIOHAZARD RE:4"
+   ]
+  },
+  {
+   "id": 20065,
+   "title": "Resident Evil 4",
+   "year": 2011,
+   "otherNames": [
+    "Biohazard Revival Selection",
+    "Resident Evil 4 HD",
+    "RE4HD",
+    "RE4",
+    "RE4UHD",
+    "Resident Evil 4 (2005)"
+   ]
+  },
+  {
+   "id": 145191,
+   "title": "Resident Evil 4",
+   "year": 2005,
+   "otherNames": [
+    "RE4",
+    "Biohazard 4",
+    "生化危机4",
+    "惡靈古堡4"
+   ]
+  },
+  {
+   "id": 266717,
+   "title": "Resident Evil 4: Separate Ways",
+   "year": 2023,
+   "otherNames": []
+  },
+  {
+   "id": 24223,
+   "title": "Resident Evil 4: Ultimate HD Edition",
+   "year": 2014,
+   "otherNames": [
+    "RE4 UHD",
+    "RE4 HD",
+    "RE4"
+   ]
+  },
+  {
+   "id": 21533,
+   "title": "Resident Evil 4: Wii Edition",
+   "year": 2007,
+   "otherNames": [
+    "RE4: Wii Edition",
+    "Biohazard 4",
+    "Resident Evil 4",
+    "Biohazard 4: Wii Edition"
+   ]
+  },
+  {
+   "id": 172560,
+   "title": "Resident Evil 4 VR",
+   "year": 2021,
+   "otherNames": [
+    "Biohazard 4 VR"
+   ]
+  },
+  {
+   "id": 242726,
+   "title": "Resident Evil 4: The Mercenaries",
+   "year": 2023,
+   "otherNames": [
+    "BIOHAZARD RE:4: THE MERCENARIES"
+   ]
+  },
+  {
+   "id": 9668,
+   "title": "Resident Evil 4: GameStop Special Edition",
+   "year": 2005,
+   "otherNames": [
+    "Resident Evil 4: Collector's Tin"
+   ]
+  },
+  {
+   "id": 250644,
+   "title": "Resident Evil 4: VR Mode",
+   "year": 2023,
+   "otherNames": []
+  },
+  {
+   "id": 227780,
+   "title": "Resident Evil 4: Zeebo Edition",
+   "year": 2009,
+   "otherNames": []
+  },
+  {
+   "id": 29145,
+   "title": "Resident Evil 4: Otome Edition",
+   "year": 2021,
+   "otherNames": [
+    "RE4: Otome Edition"
+   ]
+  },
+  {
+   "id": 130004,
+   "title": "Resident Evil 4: Mobile Edition",
+   "year": 2005,
+   "otherNames": [
+    "Biohazard 4: Mobile Edition"
+   ]
+  },
+  {
+   "id": 266401,
+   "title": "Resident Evil 4: Extra DLC Pack",
+   "year": 2023,
+   "otherNames": []
+  },
+  {
+   "id": 145054,
+   "title": "Resident Evil 4: Limited Edition",
+   "year": 2005,
+   "otherNames": []
+  },
+  {
+   "id": 41861,
+   "title": "Resident Evil 4: Premium Edition",
+   "year": 2005,
+   "otherNames": []
+  },
+  {
+   "id": 223106,
+   "title": "Resident Evil 4: Lenticular Edition",
+   "year": 2023,
+   "otherNames": []
+  },
+  {
+   "id": 223105,
+   "title": "Resident Evil 4: Steelbook Edition",
+   "year": 2023,
+   "otherNames": []
+  },
+  {
+   "id": 222558,
+   "title": "Resident Evil 4: Collector's Edition",
+   "year": 2023,
+   "otherNames": []
+  }
+ ],
+ "Final Fantasy VII": [
+  {
+   "id": 427,
+   "title": "Final Fantasy VII",
+   "year": 1997,
+   "otherNames": [
+    "Финальная Фантазия 7",
+    "FFVII",
+    "最終幻想VII",
+    "Final Fantasy 7",
+    "Final Fantasy VII International",
+    "Final Fantasy 7 International",
+    "FF7",
+    "FINAL FANTASY VII"
+   ]
+  },
+  {
+   "id": 11169,
+   "title": "Final Fantasy VII Remake",
+   "year": 2020,
+   "otherNames": [
+    "Final Fantasy 7 Remake",
+    "最终幻想VII 重制版",
+    "FFVII Remake",
+    "FF7 Remake",
+    "FINAL FANTASY VII REMAKE"
+   ]
+  },
+  {
+   "id": 425,
+   "title": "Final Fantasy VIII",
+   "year": 1999,
+   "otherNames": [
+    "Финальная Фантазия 8",
+    "FINAL FANTASY VIII",
+    "Final Fantasy 8",
+    "FFVIII",
+    "FF8",
+    "最终幻想8",
+    "太空戰士 8"
+   ]
+  },
+  {
+   "id": 133236,
+   "title": "Final Fantasy VII Rebirth",
+   "year": 2024,
+   "otherNames": [
+    "Final Fantasy VII Remake Part II",
+    "Final Fantasy VII 重生",
+    "Final Fantasy 7 Rebirth",
+    "FFVII Rebirth",
+    "FF7 Rebirth",
+    "FINAL FANTASY VII REBIRTH"
+   ]
+  },
+  {
+   "id": 2407,
+   "title": "Crisis Core: Final Fantasy VII",
+   "year": 2007,
+   "otherNames": [
+    "FFVII: CC",
+    "CC: FFVII",
+    "FF7: Crisis Core",
+    "Final Fantasy 7: Crisis Core",
+    "CRISIS CORE: FINAL FANTASY VII"
+   ]
+  },
+  {
+   "id": 205201,
+   "title": "Crisis Core: Final Fantasy VII - Reunion",
+   "year": 2022,
+   "otherNames": [
+    "CCFFVII Reunion",
+    "CRISIS CORE: FINAL FANTASY VII - REUNION",
+    "CRISIS CORE: FINAL FANTASY 7 - REUNION",
+    "CRISIS CORE -FINAL FANTASY VII- REUNION",
+    "CCFF7R.exe"
+   ]
+  },
+  {
+   "id": 404721,
+   "title": "Final Fantasy VII Revelation",
+   "year": 2027,
+   "otherNames": [
+    "FF7R3",
+    "Final Fantasy 7 Revelation",
+    "Final Fantasy VII Remake 3: Revelation",
+    "Final Fantasy 7 Remake 3: Revelation",
+    "FINAL FANTASY VII REVELATION"
+   ]
+  },
+  {
+   "id": 18068,
+   "title": "Dirge of Cerberus: Final Fantasy VII",
+   "year": 2006,
+   "otherNames": [
+    "Final Fantasy VII: Dirge of Cerberus",
+    "DoC: FFVII",
+    "Dirge of Cerberus: Final Fantasy 7"
+   ]
+  },
+  {
+   "id": 144037,
+   "title": "Final Fantasy VII Remake: Episode Intermission",
+   "year": 2021,
+   "otherNames": [
+    "Final Fantasy 7 Remake: Episode Yuffie",
+    "FF7R:I DLC",
+    "Final Fantasy VII Remake: Intergrade - Intermission DLC",
+    "Final Fantasy VII Remake: Episode INTERmission"
+   ]
+  },
+  {
+   "id": 119374,
+   "title": "Final Fantasy VIII Remastered",
+   "year": 2019,
+   "otherNames": [
+    "Final Fantasy 8 Remastered",
+    "FINAL FANTASY VIII Remastered",
+    "FFVIII Remastered",
+    "FF8 Remastered",
+    "Final Fantasy VIII",
+    "Final Fantasy 8",
+    "FF8",
+    "FFVIII",
+    "FFVIII_LAUNCHER.exe"
+   ]
+  },
+  {
+   "id": 207026,
+   "title": "Final Fantasy VII",
+   "year": 2015,
+   "otherNames": [
+    "FINAL FANTASY VII",
+    "FF7",
+    "Final Fantasy 7 International",
+    "Final Fantasy VII International",
+    "Final Fantasy 7",
+    "最終幻想VII",
+    "FFVII",
+    "Финальная Фантазия 7",
+    "FF7_Launcher.exe"
+   ]
+  },
+  {
+   "id": 144040,
+   "title": "Final Fantasy VII: Ever Crisis",
+   "year": 2023,
+   "otherNames": [
+    "Final Fantasy VII Ever Crisis",
+    "Final Fantasy 7: Ever Crisis",
+    "FFVIIEC",
+    "Launcher.exe"
+   ]
+  },
+  {
+   "id": 203538,
+   "title": "Final Fantasy VIII",
+   "year": 2013,
+   "otherNames": [
+    "FINAL FANTASY VIII",
+    "最终幻想8",
+    "FF8",
+    "FFVIII",
+    "Final Fantasy 8",
+    "Финальная Фантазия 8"
+   ]
+  },
+  {
+   "id": 207021,
+   "title": "Final Fantasy VII",
+   "year": 1998,
+   "otherNames": [
+    "FFVII",
+    "FINAL FANTASY VII",
+    "FF7",
+    "Final Fantasy 7"
+   ]
+  },
+  {
+   "id": 203524,
+   "title": "Final Fantasy VIII",
+   "year": 2000,
+   "otherNames": [
+    "FINAL FANTASY VIII",
+    "最终幻想8",
+    "FF8",
+    "FFVIII",
+    "Final Fantasy 8",
+    "Финальная Фантазия 8"
+   ]
+  },
+  {
+   "id": 144038,
+   "title": "Final Fantasy VII: The First Soldier",
+   "year": 2021,
+   "otherNames": [
+    "FFVII: The First Soldier",
+    "FF7: The First Soldier",
+    "Final Fantasy VII: Battle Royale",
+    "Final Fantasy VII The First Soldier",
+    "Final Fantasy 7: The First Soldier"
+   ]
+  },
+  {
+   "id": 393025,
+   "title": "Final Fantasy VII",
+   "year": 1997,
+   "otherNames": [
+    "FFVII",
+    "Final Fantasy 7",
+    "FF7",
+    "FINAL FANTASY VII"
+   ]
+  },
+  {
+   "id": 146620,
+   "title": "Final Fantasy VII International",
+   "year": 1997,
+   "otherNames": [
+    "Final Fantasy 7 International",
+    "FF7 International",
+    "FFVII International",
+    "Final Fantasy 7",
+    "Final Fantasy VII",
+    "FF7",
+    "FFVII"
+   ]
+  },
+  {
+   "id": 287973,
+   "title": "Dirge of Cerberus: Final Fantasy VII International",
+   "year": 2008,
+   "otherNames": []
+  },
+  {
+   "id": 7398,
+   "title": "Final Fantasy VII G-Bike",
+   "year": 2014,
+   "otherNames": [
+    "ファイナルファンタジーＶＩＩ Ｇバイク"
+   ]
+  }
+ ],
+ "Hollow Knight": [
+  {
+   "id": 14593,
+   "title": "Hollow Knight",
+   "year": 2017,
+   "otherNames": [
+    "Hollow Knight: Voidheart Edition",
+    "hollow_knight.exe"
+   ]
+  },
+  {
+   "id": 115289,
+   "title": "Hollow Knight: Silksong",
+   "year": 2025,
+   "otherNames": [
+    "Silksong",
+    "Hollow Knight Silksong.exe"
+   ]
+  },
+  {
+   "id": 105420,
+   "title": "Hollow Knight: Godmaster",
+   "year": 2018,
+   "otherNames": [
+    "Hollow Knight: Gods & Glory"
+   ]
+  },
+  {
+   "id": 106818,
+   "title": "Hollow Knight: Hidden Dreams",
+   "year": 2017,
+   "otherNames": []
+  },
+  {
+   "id": 106817,
+   "title": "Hollow Knight: The Grimm Troupe",
+   "year": 2017,
+   "otherNames": []
+  },
+  {
+   "id": 136396,
+   "title": "Hollow Knight: Lifeblood",
+   "year": 2018,
+   "otherNames": []
+  },
+  {
+   "id": 381684,
+   "title": "Hollow Knight: Silksong - Sea of Sorrow",
+   "year": 2026,
+   "otherNames": []
+  },
+  {
+   "id": 372563,
+   "title": "Hollow Knight Silksong",
+   "year": 2021,
+   "otherNames": [
+    "Hollow Knight Silksong Demake"
+   ]
+  },
+  {
+   "id": 231055,
+   "title": "Hollow World: Dark Knight",
+   "year": 2023,
+   "otherNames": []
+  }
+ ],
+ "The Elder Scrolls VI": [
+  {
+   "id": 81249,
+   "title": "The Elder Scrolls VI: Sentinel",
+   "year": null,
+   "otherNames": [
+    "The Elder Scrolls VI",
+    "The Elder Scrolls 6: Sentinel",
+    "Sentinel",
+    "TESVI: Sentinel",
+    "TES6"
+   ]
+  }
+ ],
+ "sekrio": [],
+ "re4 remake": [],
+ "ff7 remake": [
+  {
+   "id": 11169,
+   "title": "Final Fantasy VII Remake",
+   "year": 2020,
+   "otherNames": [
+    "Final Fantasy 7 Remake",
+    "最终幻想VII 重制版",
+    "FFVII Remake",
+    "FF7 Remake",
+    "FINAL FANTASY VII REMAKE"
+   ]
+  }
+ ],
+ "botw": [
+  {
+   "id": 7346,
+   "title": "The Legend of Zelda: Breath of the Wild",
+   "year": 2017,
+   "otherNames": [
+    "TLoZ BotW",
+    "BotW",
+    "Breath of the Wild",
+    "薩爾達傳說：曠野之息",
+    "젤다 야숨",
+    "塞尔达传说 旷野之息"
+   ]
+  },
+  {
+   "id": 315339,
+   "title": "Botworld Odyssey",
+   "year": 2024,
+   "otherNames": [
+    "Botworld.exe"
+   ]
+  },
+  {
+   "id": 166452,
+   "title": "Botworld Adventure",
+   "year": 2021,
+   "otherNames": [
+    "Botworld"
+   ]
+  },
+  {
+   "id": 25129,
+   "title": "RobotWar",
+   "year": 1981,
+   "otherNames": []
+  }
+ ],
+ "mgs3": [
+  {
+   "id": 379,
+   "title": "Metal Gear Solid 3: Snake Eater",
+   "year": 2004,
+   "otherNames": [
+    "MGS3",
+    "MGS3: SE",
+    "メタルギアソリッド3 スネーク イーター"
+   ]
+  },
+  {
+   "id": 479,
+   "title": "Metal Gear Solid 3: Subsistence",
+   "year": 2005,
+   "otherNames": [
+    "MGS3",
+    "MGS3S"
+   ]
+  }
+ ],
+ "pokemon red": [
+  {
+   "id": 1561,
+   "title": "Pokémon Red Version",
+   "year": 1996,
+   "otherNames": [
+    "Pokémon Rouge",
+    "Pokémon Rosso",
+    "Pokémon Rojo",
+    "Pokemon Version Rouge",
+    "Pokemon Red",
+    "Pokémon Edicion Roja",
+    "Pokémon Versione Rossa",
+    "Pokémon Rot",
+    "Pokémon Rote Edition",
+    "Pokémon Versão Vermelha",
+    "Pokémon Red",
+    "Pocket Monsters Red",
+    "Pocket Monster Red",
+    "pokettomonsutaa akai"
+   ]
+  },
+  {
+   "id": 1559,
+   "title": "Pokémon FireRed Version",
+   "year": 2004,
+   "otherNames": [
+    "Pokémon Rosso Fuoco",
+    "Pokémon Rojo Fuego",
+    "Pokémon Rouge Feu",
+    "Pokemon FireRed",
+    "Pokémon Feuerrot",
+    "Pokémon FireRed",
+    "Pocket Monsters FireRed",
+    "Pokémon Fire Red"
+   ]
+  },
+  {
+   "id": 2319,
+   "title": "Pokémon Mystery Dungeon: Red Rescue Team",
+   "year": 2005,
+   "otherNames": [
+    "Pokémon Mystery Dungeon: Squadra Rossa",
+    "Pokémon Mystery Dungeon: Team Rot",
+    "Pokémon Mundo Misterioso: Equipo de Rescate Rojo",
+    "Pokemon Mystery Dungeon: Red Rescue Team",
+    "Pokémon Donjon Mystère : Équipe de Secours Rouge",
+    "Pokémon Fushigi no Dungeon: Aka no Kyoujotai",
+    "Pokemon Mystery Dungeon: Blue/Red Rescue Team"
+   ]
+  },
+  {
+   "id": 165582,
+   "title": "Pokémon Red, White, and Blue",
+   "year": 2013,
+   "otherNames": [
+    "Pokémon Red, White, and Blue: An Unofficial PETA Parody"
+   ]
+  },
+  {
+   "id": 338938,
+   "title": "Name That Pokémon: Red & Blue",
+   "year": 2011,
+   "otherNames": [
+    "Name That Pokémon: R&B"
+   ]
+  }
+ ],
+ "smash bros": [
+  {
+   "id": 1627,
+   "title": "Super Smash Bros. Melee",
+   "year": 2001,
+   "otherNames": [
+    "Melee",
+    "Great Fray Smash Brothers Deluxe",
+    "Dairantou Smash Brothers DX",
+    "SSBM",
+    "Dairantou Smash Brothers Deluxe"
+   ]
+  },
+  {
+   "id": 90101,
+   "title": "Super Smash Bros. Ultimate",
+   "year": 2018,
+   "otherNames": [
+    "Super Smash Bros Switch",
+    "SSBU",
+    "SSB18",
+    "Smash Ultimate",
+    "Smash Bros 2018",
+    "SSB Ultimate",
+    "Dairantou Smash Bros. Special",
+    "大乱闘スマッシュブラザーズ SPECIAL",
+    "Smash 5",
+    "대난투 얼티밋",
+    "대난투 5"
+   ]
+  },
+  {
+   "id": 1628,
+   "title": "Super Smash Bros. Brawl",
+   "year": 2008,
+   "otherNames": [
+    "SSBB",
+    "Project Sora",
+    "Dairantou Smash Brothers X",
+    "Great Melee Smash Brothers X"
+   ]
+  },
+  {
+   "id": 1626,
+   "title": "Super Smash Bros.",
+   "year": 1999,
+   "otherNames": [
+    "SSB",
+    "Super Smash Bros. 64",
+    "Rentiantang Mingxing: Daluan Dou",
+    "Nintendo All-Star! Great Fray Smash Brothers",
+    "Great Fray Smash Brothers ",
+    "Nintendo All-Star! Dairanto Smash Brothers",
+    "任天堂明星大乱斗"
+   ]
+  },
+  {
+   "id": 9602,
+   "title": "Super Smash Bros. for Wii U",
+   "year": 2014,
+   "otherNames": [
+    "SSB Wii U",
+    "Super Smash Bros. 4",
+    "SSB4",
+    "Smash Bros. 4",
+    "Super Smash Bros 4",
+    "Smash 4",
+    "대난투4",
+    "Smash for Wii U"
+   ]
+  },
+  {
+   "id": 9621,
+   "title": "Super Smash Bros. for Nintendo 3DS",
+   "year": 2014,
+   "otherNames": [
+    "Super Smash Brothers 4",
+    "Smash 4",
+    "Sm4sh",
+    "대난투4",
+    "SSB 3DS"
+   ]
+  },
+  {
+   "id": 133839,
+   "title": "Super Smash Bros. Ultimate: Challenger Pack 9",
+   "year": 2021,
+   "otherNames": [
+    "Challenger Pack 9: Pyra / Mythra",
+    "Super Smash Bros. Ultimate: Challenger Pack 9 - Pyra / Mythra",
+    "SSBU: Challenger Pack 9",
+    "Super Smash Bros. Ultimate: Pyra & Mythra (Xenoblade Chronicles 2) DLC"
+   ]
+  },
+  {
+   "id": 210677,
+   "title": "Smash Bros. Rumble",
+   "year": 2008,
+   "otherNames": [
+    "Smash Bros Rumble",
+    "Smash Bros Rumble V0_7",
+    "Yoyogames Smash Bros"
+   ]
+  },
+  {
+   "id": 133835,
+   "title": "Super Smash Bros. Ultimate: Challenger Pack 6",
+   "year": 2020,
+   "otherNames": [
+    "Super Smash Bros. Ultimate: Min Min (ARMS) DLC",
+    "SSBU: Challenger Pack 6",
+    "Challenger Pack 6: Min Min",
+    "Super Smash Bros. Ultimate: Challenger Pack 6 - Min Min"
+   ]
+  },
+  {
+   "id": 133841,
+   "title": "Super Smash Bros. Ultimate: Challenger Pack 11",
+   "year": 2021,
+   "otherNames": [
+    "Super Smash Bros. Ultimate: Challenger Pack 11 - Sora",
+    "Challenger Pack 11: Sora",
+    "Super Smash Bros. Ultimate: Sora (Kingdom Hearts) DLC",
+    "SSBU: Challenger Pack 11"
+   ]
+  },
+  {
+   "id": 133837,
+   "title": "Super Smash Bros. Ultimate: Challenger Pack 7",
+   "year": 2020,
+   "otherNames": [
+    "Challenger Pack 7: Steve & Alex",
+    "SSBU: Challenger Pack 7",
+    "Super Smash Bros. Ultimate: Steve & Alex (Minecraft) DLC",
+    "Super Smash Bros. Ultimate: Challenger Pack 7 - Steve & Alex"
+   ]
+  },
+  {
+   "id": 129491,
+   "title": "Super Smash Bros. Ultimate: Challenger Pack 2",
+   "year": 2019,
+   "otherNames": [
+    "SSBU: Challenger Pack 2",
+    "Challenger Pack 2: Hero",
+    "Super Smash Bros. Ultimate: Hero (Dragon Quest) DLC",
+    "Super Smash Bros. Ultimate: Challenger Pack 2 - Hero"
+   ]
+  },
+  {
+   "id": 133838,
+   "title": "Super Smash Bros. Ultimate: Challenger Pack 8",
+   "year": 2020,
+   "otherNames": [
+    "Challenger Pack 8: Sephiroth",
+    "SSBU: Challenger Pack 8",
+    "Super Smash Bros. Ultimate: Sephiroth (Final Fantasy VII) DLC",
+    "Super Smash Bros. Ultimate: Challenger Pack 8 - Sephiroth"
+   ]
+  },
+  {
+   "id": 129492,
+   "title": "Super Smash Bros. Ultimate: Challenger Pack 5",
+   "year": 2020,
+   "otherNames": [
+    "SSBU: Challenger Pack 5",
+    "Super Smash Bros. Ultimate: Byleth (Fire Emblem: Three Houses) DLC",
+    "Challenger Pack 5: Byleth",
+    "Super Smash Bros. Ultimate: Challenger Pack 5 - Byleth"
+   ]
+  },
+  {
+   "id": 122260,
+   "title": "Super Smash Bros. Ultimate: Challenger Pack 3",
+   "year": 2019,
+   "otherNames": [
+    "SSBU: Challenger Pack 3",
+    "Super Smash Bros. Ultimate: Banjo & Kazooie (Banjo-Kazooie) DLC",
+    "Challenger Pack 3: Banjo & Kazooie",
+    "Super Smash Bros. Ultimate: Challenger Pack 3 - Banjo & Kazooie"
+   ]
+  },
+  {
+   "id": 122261,
+   "title": "Super Smash Bros. Ultimate: Challenger Pack 4",
+   "year": 2019,
+   "otherNames": [
+    "Challenger Pack 4: Terry Bogard",
+    "Super Smash Bros. Ultimate: Challenger Pack 4 - Terry Bogard",
+    "SSBU: Challenger Pack 4",
+    "Super Smash Bros. Ultimate: Terry Bogard (The King of Fighters) DLC"
+   ]
+  },
+  {
+   "id": 178315,
+   "title": "Super Smash Bros. for Wii U: Ryu",
+   "year": 2015,
+   "otherNames": [
+    "Super Smash Bros. for Wii U: Ryu DLC Pack"
+   ]
+  },
+  {
+   "id": 178313,
+   "title": "Super Smash Bros. for Wii U: Roy",
+   "year": 2015,
+   "otherNames": [
+    "Super Smash Bros. for Wii U: Roy DLC Pack"
+   ]
+  },
+  {
+   "id": 178311,
+   "title": "Super Smash Bros. for Wii U: Lucas",
+   "year": 2015,
+   "otherNames": [
+    "Super Smash Bros. for Wii U: Lucas DLC Pack"
+   ]
+  },
+  {
+   "id": 178322,
+   "title": "Super Smash Bros. for Wii U: Cloud",
+   "year": 2015,
+   "otherNames": [
+    "Super Smash Bros. for Wii U: Cloud DLC Pack"
+   ]
+  }
+ ],
+ "zelda": [
+  {
+   "id": 7346,
+   "title": "The Legend of Zelda: Breath of the Wild",
+   "year": 2017,
+   "otherNames": [
+    "TLoZ BotW",
+    "BotW",
+    "Breath of the Wild",
+    "薩爾達傳說：曠野之息",
+    "젤다 야숨",
+    "塞尔达传说 旷野之息"
+   ]
+  },
+  {
+   "id": 1029,
+   "title": "The Legend of Zelda: Ocarina of Time",
+   "year": 1998,
+   "otherNames": [
+    "TLoZ: OoT",
+    "Zelda Chuanshuo Shiguang Zhi Di",
+    "OoT",
+    "Ocarina of Time",
+    "Toki no Ocarina",
+    "塞尔达传说: 时之笛",
+    "Zelda no Densetsu: Toki no Ocarina",
+    "TLoZ: Ocarina of Time",
+    "塞尔达传说 时光之笛",
+    "塞尔达传说-时光之笛-",
+    "젤다 시오",
+    "Zelda 64"
+   ]
+  },
+  {
+   "id": 1026,
+   "title": "The Legend of Zelda: A Link to the Past",
+   "year": 1991,
+   "otherNames": [
+    "Zelda no Densetsu: Kamigami no Triforce",
+    "Zelda III",
+    "TLoZ: ALttP",
+    "LTTP",
+    "젤다 신트포",
+    "塞尔达传说 - 众神的三角力量",
+    "Zelda 3",
+    "A lenda de Zelda: um elo com o passado",
+    "The Legend of Zelda: Triforce of the Gods"
+   ]
+  },
+  {
+   "id": 1033,
+   "title": "The Legend of Zelda: The Wind Waker",
+   "year": 2002,
+   "otherNames": [
+    "Zelda no Densetsu: Kaze no Takuto",
+    "Wind Waker",
+    "塞尔达传说：风之杖",
+    "TWW",
+    "萨尔达传说：风之律动",
+    "TLoZ: TWW"
+   ]
+  },
+  {
+   "id": 119388,
+   "title": "The Legend of Zelda: Tears of the Kingdom",
+   "year": 2023,
+   "otherNames": [
+    "TotK",
+    "TLoZ TotK",
+    "薩爾達傳說：王國之淚",
+    "塞尔达传说：王国之泪",
+    "젤다 왕눈",
+    "Tears of the Kingdom",
+    "Zelda: Tears of the Kingdom"
+   ]
+  },
+  {
+   "id": 1030,
+   "title": "The Legend of Zelda: Majora's Mask",
+   "year": 2000,
+   "otherNames": [
+    "Zelda no Densetsu: Majora no Kamen",
+    "Majora's Mask",
+    "TLoZ: MM",
+    "LoZ: MM",
+    "Zelda Gaiden",
+    "ゼルダの伝説 外伝",
+    "塞尔达传说-魔力面具"
+   ]
+  },
+  {
+   "id": 2909,
+   "title": "The Legend of Zelda: A Link Between Worlds",
+   "year": 2013,
+   "otherNames": [
+    "Zeruda no Densetsu: Kamigami no Toraifousu 2",
+    "The Legend of Zelda: Triforce of the Gods 2",
+    "LBW",
+    "LTTP2",
+    "ALBW",
+    "The Legend of Zelda: A Link to the Past 3DS",
+    "젤다 신트포 2"
+   ]
+  },
+  {
+   "id": 1022,
+   "title": "The Legend of Zelda",
+   "year": 1986,
+   "otherNames": [
+    "The Hyrule Fantasy: Legend of Zelda",
+    "Zelda no Densetsu: The Hyrule Fantasy",
+    "Легендата за Зелда",
+    "LoZ",
+    "TLoZ",
+    "Zelda no Densetsu 1: The Hyrule Fantasy",
+    "Zelda no Densetsu",
+    "A lenda de Zelda"
+   ]
+  },
+  {
+   "id": 1036,
+   "title": "The Legend of Zelda: Twilight Princess",
+   "year": 2006,
+   "otherNames": [
+    "Zelda no Densetsu: Twilight Princess",
+    "LoZ: TP",
+    "塞尔达传说: 黄昏公主",
+    "The Legend of Zelda: The Wind Waker 2",
+    "젤다 황공"
+   ]
+  },
+  {
+   "id": 1039,
+   "title": "The Legend of Zelda: Ocarina of Time 3D",
+   "year": 2011,
+   "otherNames": [
+    "Zelda no Densetsu: Toki no Ocarina 3D",
+    "Ocarina of Time 3D",
+    "TLoZ: OoT 3D",
+    "젤다 시오 3D",
+    "塞尔达传说 时光之笛 3D",
+    "Sàiěrdá Chuánshuō: Shíguāng zhī Dí 3D"
+   ]
+  },
+  {
+   "id": 1035,
+   "title": "The Legend of Zelda: The Minish Cap",
+   "year": 2004,
+   "otherNames": [
+    "Zelda no Densetsu: Fushigi no Bōshi",
+    "塞尔达传说 神奇小帽",
+    "Zelda no Densetsu: Fushigi no Boushi"
+   ]
+  },
+  {
+   "id": 534,
+   "title": "The Legend of Zelda: Skyward Sword",
+   "year": 2011,
+   "otherNames": [
+    "塞尔达传说：天空之剑",
+    "Zelda no Densetsu: Skyward Sword ",
+    "젤다 스소"
+   ]
+  },
+  {
+   "id": 2276,
+   "title": "The Legend of Zelda: The Wind Waker HD",
+   "year": 2013,
+   "otherNames": [
+    "Wind Waker HD",
+    "WWHD  ",
+    "The Wind Waker HD ",
+    "TLoZ: TWW HD"
+   ]
+  },
+  {
+   "id": 115284,
+   "title": "The Legend of Zelda: Link's Awakening",
+   "year": 2019,
+   "otherNames": [
+    "Link's Awakening",
+    "Zelda no Densetsu: Yume wo Miru Shima",
+    "Link's Awakening 2019",
+    "The Legend of Zelda: Link's Awakening 2019"
+   ]
+  },
+  {
+   "id": 1025,
+   "title": "Zelda II: The Adventure of Link",
+   "year": 1987,
+   "otherNames": [
+    "Зелда II: Приключението на Линк",
+    "Zelda II",
+    "Zelda 2: The Adventure of Link",
+    "The Legend of Zelda 2: Link no Bouken",
+    "The Legend of Zelda 2:",
+    "Зелда II - Приключението на Линк",
+    "Зелда II Приключението на Линк",
+    "Zelda II: A Aventura de Link",
+    "젤다2"
+   ]
+  },
+  {
+   "id": 1037,
+   "title": "The Legend of Zelda: Phantom Hourglass",
+   "year": 2007,
+   "otherNames": [
+    "Zelda ui Chonsol: Monghwan ui Moraesigye",
+    "塞尔达传说: 幻影沙漏",
+    "Zelda no Densetsu: Mugen no Sunadokei"
+   ]
+  },
+  {
+   "id": 1028,
+   "title": "The Legend of Zelda: Link's Awakening",
+   "year": 1993,
+   "otherNames": [
+    "Zelda no Densetsu: Yume wo Miru Shima"
+   ]
+  },
+  {
+   "id": 1032,
+   "title": "The Legend of Zelda: Oracle of Seasons",
+   "year": 2001,
+   "otherNames": [
+    "The Legend of Zelda: The Mysterious Nuts - Chapter of Earth",
+    "TLOZ Oracle of Seasons",
+    "Zelda Oracle of Seasons",
+    "Zelda no Densetsu: Fushigi no Kinomi - Daichi no Shou",
+    "Zelda no Densetsu: Fushigi no Kinomi - Chikara no Shou",
+    "The Legend of Zelda: Mystical Seed of Power"
+   ]
+  },
+  {
+   "id": 1038,
+   "title": "The Legend of Zelda: Spirit Tracks",
+   "year": 2009,
+   "otherNames": [
+    "Zelda no Densetsu: Taiyou no Kiteki",
+    "塞尔达传说 - 灵魂轨迹",
+    "塞尔达传说 - 大地的汽笛"
+   ]
+  },
+  {
+   "id": 8593,
+   "title": "The Legend of Zelda: Majora's Mask 3D",
+   "year": 2015,
+   "otherNames": [
+    "Majora's Mask 3D",
+    "Zelda no Densetsu: Majora no Kamen 3D",
+    "TLoZ: MM3D",
+    "LoZ: MM3D"
+   ]
+  }
+ ],
+ "witcher 3": [
+  {
+   "id": 1942,
+   "title": "The Witcher 3: Wild Hunt",
+   "year": 2015,
+   "otherNames": [
+    "Witcher III",
+    "Ведьмак 3: Дикая охота",
+    "Wiedźmin 3: Dziki Gon",
+    "巫师3：狂猎",
+    "The Witcher III: Wild Hunt",
+    "Witcher 3",
+    "TW3",
+    "巫師3：狂獵",
+    "redprelauncher.exe",
+    "Zaklínač 3: Divoký hon",
+    "Вещерът 3 - Дивият лов",
+    "ウィッチャー３　ワイルドハント",
+    "Вещерът 3: Дивият лов"
+   ]
+  },
+  {
+   "id": 12503,
+   "title": "The Witcher 3: Wild Hunt - Hearts of Stone",
+   "year": 2015,
+   "otherNames": [
+    "Ведьмак 3: Дикая Охота - Каменные сердца",
+    "Wiedźmin 3: Dziki Gon - Serca z kamienia"
+   ]
+  },
+  {
+   "id": 13166,
+   "title": "The Witcher 3: Wild Hunt - Blood and Wine",
+   "year": 2016,
+   "otherNames": [
+    "Ведьмак 3: Дикая Охота - Кровь и Вино",
+    "Wiedźmin 3: Dziki Gon - Krew i wino"
+   ]
+  },
+  {
+   "id": 415005,
+   "title": "The Witcher 3: Wild Hunt Remastered",
+   "year": 2026,
+   "otherNames": [
+    "The Witcher 3 Remastered"
+   ]
+  },
+  {
+   "id": 403150,
+   "title": "The Witcher 3: Wild Hunt - Songs of the Past",
+   "year": 2027,
+   "otherNames": [
+    "Wiedźmin 3: Dziki Gon - Pieśni przeszłości",
+    "Ведьмак 3: Дикая Охота — Баллады прошлого"
+   ]
+  },
+  {
+   "id": 230102,
+   "title": "The Witcher 3: Wild Hunt - Free Next-Gen Update",
+   "year": 2022,
+   "otherNames": []
+  },
+  {
+   "id": 170449,
+   "title": "The Witcher 3: Wild Hunt - New Quest 'Where the Cat and Wolf Play...'",
+   "year": 2015,
+   "otherNames": []
+  },
+  {
+   "id": 157580,
+   "title": "The Witcher 3: Wild Hunt - New Quest 'Contract: Skellige's Most Wanted'",
+   "year": 2015,
+   "otherNames": []
+  },
+  {
+   "id": 170450,
+   "title": "The Witcher 3: Wild Hunt - New Quest 'Fool's Gold'",
+   "year": 2015,
+   "otherNames": []
+  },
+  {
+   "id": 170451,
+   "title": "The Witcher 3: Wild Hunt - New Quest 'Contract: Missing Miners'",
+   "year": 2015,
+   "otherNames": []
+  },
+  {
+   "id": 226413,
+   "title": "The Witcher 3: Wild Hunt - New Quest: Scavenger Hunt: Wolf School Gear",
+   "year": 2015,
+   "otherNames": []
+  },
+  {
+   "id": 44549,
+   "title": "The Witcher 3: Wild Hunt - Collector's Edition",
+   "year": 2015,
+   "otherNames": []
+  },
+  {
+   "id": 372654,
+   "title": "The Witcher 3: Wild Hunt - Complete Edition: 10th Anniversary Edition",
+   "year": 2025,
+   "otherNames": []
+  }
+ ],
+ "p5r": [
+  {
+   "id": 114283,
+   "title": "Persona 5 Royal",
+   "year": 2019,
+   "otherNames": [
+    "P5R",
+    "Persona 5 The Royal",
+    "女神异闻录5 皇家版",
+    "女神異聞錄5 皇家版",
+    "P5R.exe"
+   ]
+  }
+ ],
+ "ac unity": [],
+ "Aria of Sorrow": [
+  {
+   "id": 1134,
+   "title": "Castlevania: Aria of Sorrow",
+   "year": 2003,
+   "otherNames": [
+    "Castlevania: Minuet of Dawn",
+    "Castlevania: Akatsuki no Menuett",
+    "恶魔城 晓月圆舞曲",
+    "Castlevania: Akatsuki no Enbukyoku",
+    "キャッスルヴァニア ～暁月の円舞曲～"
+   ]
+  },
+  {
+   "id": 222412,
+   "title": "Castlevania: Aria of Sorrow",
+   "year": 2021,
+   "otherNames": []
+  },
+  {
+   "id": 398836,
+   "title": "Castlevania: Aria of Sorrow",
+   "year": 2008,
+   "otherNames": []
+  },
+  {
+   "id": 345887,
+   "title": "Castlevania: Aria of Sorrow",
+   "year": 2008,
+   "otherNames": []
+  }
+ ],
+ "Castlevania: Circle of the Moon": [
+  {
+   "id": 1132,
+   "title": "Castlevania: Circle of the Moon",
+   "year": 2001,
+   "otherNames": [
+    "Circle of the Moon",
+    "Akumajou Dracula: Circle of the Moon",
+    "Devil's Castle Dracula: Circle of the Moon"
+   ]
+  },
+  {
+   "id": 222410,
+   "title": "Castlevania: Circle of the Moon",
+   "year": 2021,
+   "otherNames": []
+  },
+  {
+   "id": 215764,
+   "title": "Castlevania: Circle of the Moon GBC",
+   "year": 2022,
+   "otherNames": []
+  }
+ ],
+ "Dawn of Sorrow": [
+  {
+   "id": 1134,
+   "title": "Castlevania: Aria of Sorrow",
+   "year": 2003,
+   "otherNames": [
+    "Castlevania: Minuet of Dawn",
+    "Castlevania: Akatsuki no Menuett",
+    "恶魔城 晓月圆舞曲",
+    "Castlevania: Akatsuki no Enbukyoku",
+    "キャッスルヴァニア ～暁月の円舞曲～"
+   ]
+  },
+  {
+   "id": 1136,
+   "title": "Castlevania: Dawn of Sorrow",
+   "year": 2005,
+   "otherNames": [
+    "Akumajou Dracula: Sougetsu no Juujika",
+    "Demon Castle Dracula: Cross of the Blue Moon"
+   ]
+  },
+  {
+   "id": 315314,
+   "title": "Castlevania: Dawn of Sorrow",
+   "year": 2024,
+   "otherNames": []
+  },
+  {
+   "id": 398837,
+   "title": "Castlevania: Dawn of Sorrow",
+   "year": 2009,
+   "otherNames": []
+  },
+  {
+   "id": 336029,
+   "title": "Castlevania: Dawn of Sorrow",
+   "year": 2009,
+   "otherNames": []
+  }
+ ]
+}
