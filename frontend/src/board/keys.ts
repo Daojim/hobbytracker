@@ -182,6 +182,15 @@ export const discoverKey = (hobby: string, list: string) => ['discover', hobby, 
 export const hiddenKey = (hobby: string) => ['hidden', hobby] as const;
 
 /**
+ * A board's queue (#32): the titles waiting to go on it, in the order they went in. Outside
+ * `'library'`, as Discover's hides are, because nothing on the board changes it — a title added
+ * from a tile stays queued until its add from the queue answers that it is on the board already —
+ * and a search's tile reads it to say *In your queue*. What the queue's adds change on the board
+ * they settle under `['library', hobby]`, as a tile's add does.
+ */
+export const queueKey = (hobby: string) => ['queue', hobby] as const;
+
+/**
  * A year of one hobby on the Stats page, `undefined` for every year.
  *
  * **Not under `['library', ...]`, and every write that can change a finish settles it by name**,

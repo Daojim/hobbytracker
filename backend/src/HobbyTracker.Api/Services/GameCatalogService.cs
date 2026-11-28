@@ -804,6 +804,21 @@ public sealed class GameCatalogService(
                 .Order(StringComparer.OrdinalIgnoreCase)
         ];
 
+        // The same platforms as IGDB shortens them, PS3 for PlayStation 3, which is how the
+        // queue's lines and rows name them (#32). In IGDB's order rather than sorted, the order
+        // the picked renders drew, and a platform IGDB never shortened keeps its full name, so
+        // the line is never a platform short.
+        target.PlatformShortNames =
+        [
+            .. (source.Platforms ?? [])
+                .Select(platform => string.IsNullOrWhiteSpace(platform.Abbreviation)
+                    ? platform.Name
+                    : platform.Abbreviation)
+                .Where(name => !string.IsNullOrWhiteSpace(name))
+                .Select(name => name!)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+        ];
+
         target.Developers =
         [
             .. (source.InvolvedCompanies ?? [])

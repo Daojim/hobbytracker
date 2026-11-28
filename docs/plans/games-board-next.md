@@ -7098,9 +7098,9 @@ surgery in `shoot-followups.mjs`.
    `docs/auth.md`, `docs/api.md`, `docs/design.md`, `docs/history.md`, and CLAUDE.md's rows.
 
 **Where it stands.** Being built on branch `queue-for-adding-many`, made fresh from `main` at
-`cda619c` on 28 November 2026 after #35 shipped, a commit per step: **steps 1 to 3 are built**,
-and step 4, the page, is next, after a round of renders of what the workshop did not draw. See
-**Built** below. The workshop database `hobbytracker_queue` is still on the local
+`cda619c` on 28 November 2026 after #35 shipped, a commit per step: **steps 1 to 4 are built**,
+and step 5, the tile's quarter, the way in and Discover's link, is next: its tests are written,
+in `AddControl.test.tsx`, `BoardSearch.test.tsx` and `DiscoverPage.test.tsx`. See **Built** below. The workshop database `hobbytracker_queue` is still on the local
 Postgres, and the workshop's files are in the gitignored
 `frontend/workshop.local/queue-for-adding-many/`.
 
@@ -7133,7 +7133,9 @@ commit per step.
 |---|---|---|
 | 1. The matcher | `1a031ee` | `Services/PasteMatcher`, pure, and `HltbMatcher`'s checks lifted into `Services/TitleComparison` for both |
 | 2. The paste's question | `06a6728` | `GET /api/games/match`, a search with IGDB's other names behind `IgdbPasteThrottle` |
-| 3. The queue's table and routes | this commit | `queued_titles`, `QueueService`, and `GET`, `PUT` and `DELETE` on `/api/games/queue` |
+| 3. The queue's table and routes | `f31fcb1` | `queued_titles`, `QueueService`, and `GET`, `PUT` and `DELETE` on `/api/games/queue` |
+| The build's five picks | `63e7aba` | **Asked at the build**, above |
+| 4. The page | this commit | `frontend/src/queue/`, `/board/:hobby/queue`, and IGDB's short names for platforms, kept on `games.platform_short_names` |
 
 Each step's record, as it was written at its commit:
 
@@ -7233,6 +7235,61 @@ Each step's record, as it was written at its commit:
 | Any title queued, a game or not | *queuing a title that is not a game is not found* |
 | The queue open to anybody | *the queue needs a session*, a 500 from `ICurrentUser` |
 | No cascade from `users` (the migration's) | *deleting an account takes its queue and nobody else's* |
+
+- **Step 4 is built.** The page at `/board/:hobby/queue`, `QueuePage`, as `QueueProto.tsx` drew
+  it with the build's five picks: the paste box (`PasteBox`, its lines' logic `usePaste`), the queue
+  (`QueueList`, read and written through `useQueue`), and the bar (`QueueBar`). A board's queue is
+  `HobbyDefinition.queue`, its words and its four calls; games set it, the other three say null,
+  and their address goes to the board. **The platforms' short names came first**, the first pick:
+  `platforms.abbreviation` asked in `SearchFields`, so a search, a Discover list and a refresh all
+  ask; kept in IGDB's order on `games.platform_short_names` (migration `AddPlatformShortNames`, `'{}'`
+  for the rows there), a platform IGDB never shortened keeping its full name; and sent as
+  `GameDto.PlatformShortNames`. A line and a row show the year and the first three, `asQueued` in
+  `hobbies/games.ts`, or the full names on a game kept before the short ones were. **The box asks
+  one line at a time**, the first still looking and the next only once it has answered, and asks
+  nothing until the board's titles and the queue are read, since what a found line does depends on
+  both. **A selection is added one game at a time, last first**, through `POST /api/library/{id}`
+  as a tile's add is, each taken out of the queue as it lands; a 409 is taken out too and kept on
+  its row until the page is left, and any other failure stops the run with the API's words in the
+  bar, the rest still selected. Tests: 36 in `QueuePage.test.tsx`, against `test/queue.ts`'s
+  server, which behaves as the API does and records the most requests of a kind ever in flight at
+  once. 33 were written first and red against a page that drew nothing; three were added after,
+  each shown red by its fault below: waiting for the board, a game's full names, and a line asked
+  once while the box changes under its question, written when that fault turned nothing red. Three
+  backend cases for the short names, two red first; the third, reading the field, passed once it
+  existed. Vitest 1,757 green, and the backend 1,229.
+- **Decided at the build, by what the app does:** the bar opens on Completed, as drawn, or the
+  first column a board offers; a year it cannot take says #24's words in red under its controls;
+  the line once added says *N added to Backlog.*, *, today* after a finish today, *, in 2019* after a
+  year, and nothing after *I don't remember*; *1 line* rather than *1 lines*; a title reported on its
+  row names its column from the board's titles, read again after the adds, or none until they
+  are; *Select all* goes while the queue is empty; and while the adds go, the rows' boxes and ×s
+  are held, and the bar keeps the batch's size, *3 selected · Adding 2 of 3…*, as the render had it.
+
+| Fault put back | What goes red |
+|---|---|
+| The adds sent at once, the plan's | *adds a selection one game at a time, last first, so the column reads as the queue did*, and *stops at an add that fails …* |
+| The adds sent first first | those two, and *reports a title the board had already on its row* |
+| A line asked again while it is being asked | **nothing, at first**: no case changed the box under a question. *Asks about a line once while the box changes under its question* was written for it, and is red with the guard out |
+| A line pasted twice asked twice | *asks about each line once, one after another, in the order pasted* |
+| Lines asked before the board is read | *asks about nothing until it knows what is on your board* |
+| A title on the board queued anyway | *says a title on your board is there*, *asks about nothing until …*, and *counts every state* |
+| A title not out queued anyway | *says a title not out yet is not queued*, and *counts every state* |
+| A title queued already queued again | *says a match already in your queue is there, and queues it once*, and *counts every state* |
+| *Not this one* leaving it in the queue | *takes a game back out on Not this one* |
+| *Paste more* dropping the lines to settle | *puts the lines still to settle back in the box as text* |
+| The count naming found and to settle alone | *counts every state a line is in* |
+| An add that fails carried past | *stops at an add that fails …* |
+| A title the board had left in the queue | *reports a title the board had already on its row …* |
+| Shift ignored | *selects with a box on every row, a run with Shift, and Select all* |
+| The year box empty whatever was added last, or the year added not kept | *starts the year at the year added last, and keeps the year it adds in*, each |
+| The bar pinned on a desktop too | *keeps the bar under the heading on a desktop* |
+| The bar never pinned | *pins the bar to the foot of the screen* |
+| Every platform, not the first three | *lists what is queued … the first three platforms IGDB shortens*, and *puts a line that finds its game …* |
+| The full names where IGDB's short ones are | five cases that print a line's platforms |
+| The short names alone, none on a game with none | *names the platforms in full for a game kept before IGDB's short names were* |
+| IGDB never asked for short names (backend) | the client's *asks for each platform's short name wherever it asks for its name* |
+| The short names sorted, or a platform with none dropped (backend) | *keeps each platform's short name in IGDB's order*, each |
 
 ---
 

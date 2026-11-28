@@ -55,6 +55,7 @@ public class GameConfiguration : IEntityTypeConfiguration<Game>
         // Native Postgres arrays. Npgsql maps List<string> to text[] with no converter and
         // no join table, and supplies the value comparer EF needs to detect edits.
         builder.Property(g => g.Platforms).HasColumnType("text[]");
+        builder.Property(g => g.PlatformShortNames).HasColumnType("text[]");
         builder.Property(g => g.Developers).HasColumnType("text[]");
         builder.Property(g => g.Genres).HasColumnType("text[]");
 

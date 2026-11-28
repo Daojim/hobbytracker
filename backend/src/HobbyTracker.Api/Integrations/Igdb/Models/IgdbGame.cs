@@ -222,6 +222,12 @@ public sealed class IgdbPlatform
 {
     public int Id { get; set; }
     public string? Name { get; set; }
+
+    /// <summary>
+    /// IGDB's short name for the platform, <i>PS3</i> for <i>PlayStation 3</i>, and absent for one it
+    /// has never shortened. What the queue's lines and rows show (#32).
+    /// </summary>
+    public string? Abbreviation { get; set; }
 }
 
 /// <summary>

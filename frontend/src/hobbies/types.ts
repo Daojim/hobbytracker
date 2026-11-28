@@ -5,6 +5,7 @@ import type {
   LogEntry,
   LogStatus,
   OpenCriticVerdict,
+  PasteOutcome,
   ReleasePrecision,
   SteamVerdict,
 } from '../api/types';
@@ -149,6 +150,17 @@ export interface HobbyDefinition {
     /** The badge a card wears for a title that came out in the last few weeks. */
     newBadge: string;
   } | null;
+
+  /**
+   * Your queue (#32): titles waiting to go on the board, put there from a tile or found from a
+   * pasted list, and added a selection at a time. Null for a hobby with no queue yet: no page, no
+   * part on a tile and no line under the search box.
+   *
+   * **Only games sets it**, the rule that a feature reaches the games board first. A pasted line
+   * is matched through the hobby's own provider on the server, so films would follow with TMDB's
+   * by filling this in.
+   */
+  queue: QueueDefinition | null;
 
   /**
    * The Discover page: lists of what the provider would show somebody who has not typed
@@ -716,4 +728,45 @@ export interface SearchHit {
     day: string | null;
     precision: ReleasePrecision | null;
   } | null;
+}
+
+/** A board's queue (#32): its words, and where it is read, written and matched. */
+export interface QueueDefinition {
+  /** The line under the page's heading. */
+  lead: string;
+
+  /** The paste box's name, and the example in it while it is empty. */
+  paste: { label: string; placeholder: string };
+
+  /** The line under an empty search box, and the words of the link inside it. */
+  invitation: { prompt: string; link: string };
+
+  /** The queue's titles, in the order they went in. */
+  list(): Promise<QueueTitle[]>;
+  put(mediaId: number): Promise<void>;
+  takeOut(mediaId: number): Promise<void>;
+
+  /** What one pasted line matches, through the hobby's own search on the server. */
+  match(line: string): Promise<PastedLine>;
+}
+
+/** A title as the queue's lines and rows draw it. */
+export interface QueueTitle {
+  /** The media id, which a put, a take-out and an add all send. */
+  id: number;
+  title: string;
+  coverUrl: string | null;
+
+  /** The line under its name, the hobby's to write: `2015 · PS3, PS4, PC`. */
+  facts: string;
+
+  /** The server's answer to whether it is out. A title not out is never queued. */
+  released: boolean;
+}
+
+/** What a pasted line came to, in the queue's own titles: the API's `PastedLineDto`, drawn. */
+export interface PastedLine {
+  outcome: PasteOutcome;
+  found: QueueTitle | null;
+  choices: readonly QueueTitle[];
 }

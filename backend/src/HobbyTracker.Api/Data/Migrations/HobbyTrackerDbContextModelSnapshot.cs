@@ -808,6 +808,11 @@ namespace HobbyTracker.Api.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("opencritic_looked_for_at");
 
+                    b.PrimitiveCollection<List<string>>("PlatformShortNames")
+                        .IsRequired()
+                        .HasColumnType("text[]")
+                        .HasColumnName("platform_short_names");
+
                     b.PrimitiveCollection<List<string>>("Platforms")
                         .IsRequired()
                         .HasColumnType("text[]")

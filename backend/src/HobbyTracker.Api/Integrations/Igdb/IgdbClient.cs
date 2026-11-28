@@ -106,7 +106,7 @@ public sealed class IgdbClient(HttpClient httpClient, ILogger<IgdbClient> logger
     //     to cost: a 500-id batch grows from 549 KB to 967 KB, which is the price of not making
     //     a second request per game.
     private const string SearchFields =
-        "fields id, name, first_release_date, cover.image_id, platforms.name, genres.name, " +
+        "fields id, name, first_release_date, cover.image_id, platforms.name, platforms.abbreviation, genres.name, " +
         "total_rating_count, hypes, " +
         "release_dates.date, release_dates.date_format.format, game_status.status, " +
         "involved_companies.developer, involved_companies.company.name;";

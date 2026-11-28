@@ -303,7 +303,8 @@ public sealed class FakeIgdbClient : IIgdbClient
         int[]? similarGames = null,
         IgdbGame? parentGame = null,
         int? ratings = null,
-        string[]? otherNames = null) => new()
+        string[]? otherNames = null,
+        string?[]? platformShortNames = null) => new()
         {
             Id = id,
             Name = name,
@@ -332,7 +333,11 @@ public sealed class FakeIgdbClient : IIgdbClient
                 ],
             GameStatus = gameStatus is null ? null : new IgdbGameStatus { Status = gameStatus },
             Cover = coverImageId is null ? null : new IgdbCover { ImageId = coverImageId },
-            Platforms = [.. (platforms ?? []).Select(p => new IgdbPlatform { Name = p })],
+            Platforms =
+            [
+                .. (platforms ?? []).Select((p, at) =>
+                    new IgdbPlatform { Name = p, Abbreviation = platformShortNames?[at] }),
+            ],
             Genres = [.. (genres ?? []).Select(g => new IgdbGenre { Name = g })],
             InvolvedCompanies =
             [

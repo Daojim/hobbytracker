@@ -38,6 +38,7 @@ export function game(overrides: Partial<Game> = {}): Game {
     title: 'Hollow Knight',
     coverUrl: null,
     platforms: ['PC', 'Switch'],
+    platformShortNames: ['PC', 'Switch'],
     developers: ['Team Cherry'],
     genres: [],
     primaryGenre: null,

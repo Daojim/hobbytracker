@@ -278,6 +278,36 @@ public sealed class IgdbClientTests
     }
 
     [Fact]
+    public async Task Asks_for_each_platforms_short_name_wherever_it_asks_for_its_name()
+    {
+        // What the queue's lines and rows show (#32): PS3, PS4, PC. Asked by every question that
+        // asks for a platform's name, so a search, a Discover list and a refresh all keep them.
+        var stub = StubHttpMessageHandler.Always(HttpStatusCode.OK);
+        var client = CreateClient(stub);
+
+        await client.SearchGamesAsync("halo", 5, Ct);
+        await client.GetGamesAsync([740], Ct);
+
+        stub.Requests.Count.ShouldBe(3);
+        stub.Requests.ShouldAllBe(request => request.Body!.Contains("platforms.abbreviation"));
+    }
+
+    [Fact]
+    public async Task Reads_a_platforms_short_name()
+    {
+        const string body = """
+            [ { "id": 1985, "name": "Metal Gear Solid V: The Phantom Pain",
+                "platforms": [ { "id": 9, "name": "PlayStation 3", "abbreviation": "PS3" }, { "id": 116, "name": "Satellaview" } ] } ]
+            """;
+
+        var games = await CreateClient(StubHttpMessageHandler.Always(HttpStatusCode.OK, body))
+            .SearchGamesAsync("mgsv", 10, Ct);
+
+        games.ShouldHaveSingleItem().Platforms.ShouldNotBeNull()
+            .Select(platform => platform.Abbreviation).ShouldBe(["PS3", null]);
+    }
+
+    [Fact]
     public async Task Reads_a_games_other_names()
     {
         const string body = """

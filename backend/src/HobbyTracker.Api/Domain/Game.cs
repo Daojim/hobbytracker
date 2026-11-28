@@ -13,6 +13,14 @@ public class Game : Media
     /// </summary>
     public List<string> Platforms { get; set; } = [];
 
+    /// <summary>
+    /// The same platforms as IGDB shortens them, in IGDB's order: PS3, PS4, PC. What the queue's
+    /// lines and rows name a game's platforms with (#32), where the full names run long enough to
+    /// cut. A platform IGDB never shortened keeps its full name. Empty on a game kept before the
+    /// column was, until it is next searched, seen on Discover or refreshed.
+    /// </summary>
+    public List<string> PlatformShortNames { get; set; } = [];
+
     /// <summary>Developer studios. An array for the same reason as <see cref="Platforms"/>.</summary>
     public List<string> Developers { get; set; } = [];
 
