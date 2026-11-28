@@ -7104,6 +7104,26 @@ and step 4, the page, is next, after a round of renders of what the workshop did
 Postgres, and the workshop's files are in the gitignored
 `frontend/workshop.local/queue-for-adding-many/`.
 
+### Asked at the build, 28 November 2026
+
+After step 3 and before the page's code, five things round two did not draw were rendered from its
+own prototype, `QueueProto.tsx` behind switches defaulting to what it drew (`?plat=`, `?adding=`,
+`?done=`, `?failed=1`, `?paste=more`), on the same data, and shot by `shoot-build.mjs` into
+`shots-build/` with `measures-build.json`, in the gitignored workshop folder:
+https://claude.ai/artifact/APatNRHvn4HZSgnJRnwqWA. **Every pick was the recommendation.**
+
+| Choice | Picked | Against |
+|---|---|---|
+| A title's platforms | **IGDB's short names, as drawn**, the first three IGDB lists: *2015 · PS3, PS4, PC*. The app never asked IGDB for them, so they cost a column on `games` that every search, Discover view and refresh writes, and a field on a search's answer. No line is cut at 1440 or 390 | the app's own names, sorted by name, which cut 6 of 18 year lines at 1440 and 11 at 390 and open the 1991 *Link to the Past* with *New Nintendo 3DS*; the year alone |
+| The bar while a selection is added | ***Adding 2 of 3…*** in place of the controls, nothing to press until it is done: 46px at 1440, and on a phone one row, 53px where it is 113 | the controls dimmed, nothing said |
+| Once added | **A line under the heading**, *2 added to Completed, in 2019.*, until the next selection, **and a title the board had already kept on its row**, *Already on your board · Playing*, with no box and no ×, until the page is left | the row alone; one line saying both, the row gone |
+| An add that fails partway | **Stop there**: the API's words in red over the bar's controls, what was not added still selected, and *Add* again the retry, carrying on in the queue's order. The bar grows to 74px at 1440 and 161 at 390; red on its card is at least 5.05:1 in every theme | carry on past it, each failure on its row, a retry landing out of the queue's order |
+| The box's lines it was not drawn saying | **Each as drawn**: a question IGDB failed in the API's words in red, *Search again* and *Drop it*, the box carrying on with the next line; *Not this one* with nothing else found, *Nothing else found* over Not found's box; *Edit the line* putting the line in a box with *Search again* and *Cancel*, the choices still there; *Already in your queue* with no *Not this one*; and the count naming every state, *8 lines: 0 found, 4 to settle, 1 on your board, 1 not out yet, 1 already in your queue, 1 not looked up.* Red on the box is at least 5.64:1 | fewer states, each failure reading as *Not found* |
+
+**Decided by what the app already does, and said on the page:** the box asks about the lines after
+a failed one; *Paste more* puts the lines still to settle back in the box as text; *Search again*
+asks about the edited line as any other, one at a time.
+
 ### Built, 28 November 2026
 
 Tests first in every step, each shown red before it went green and each fault put back after, a
