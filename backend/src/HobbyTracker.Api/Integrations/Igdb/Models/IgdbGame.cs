@@ -116,6 +116,15 @@ public sealed class IgdbGame
     /// </summary>
     public List<IgdbExternalGame>? ExternalGames { get; set; }
 
+    /// <summary>
+    /// The game's other names: translations, earlier titles, and the shorthand people write —
+    /// <i>MGSV</i>, <i>TotK</i>, <i>DMC4</i>, <i>Origami King</i>, all measured there on 27
+    /// November 2026. What a line pasted into the queue's box is matched against, so asked for
+    /// by <see cref="IgdbClient.SearchGamesWithOtherNamesAsync"/> alone, and never stored: a
+    /// search tile is never sent them.
+    /// </summary>
+    public List<IgdbAlternativeName>? AlternativeNames { get; set; }
+
     public IgdbCover? Cover { get; set; }
     public List<IgdbPlatform>? Platforms { get; set; }
     public List<IgdbGenre>? Genres { get; set; }
@@ -195,6 +204,12 @@ public sealed class IgdbExternalGame
 {
     public string? Uid { get; set; }
     public int? ExternalGameSource { get; set; }
+}
+
+/// <summary>One of a game's other names, from <c>alternative_names</c>.</summary>
+public sealed class IgdbAlternativeName
+{
+    public string? Name { get; set; }
 }
 
 public sealed class IgdbCover

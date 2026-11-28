@@ -254,6 +254,50 @@ public sealed class IgdbClientTests
     }
 
     [Fact]
+    public async Task Asks_both_questions_for_other_names_for_a_pasted_line_and_only_then()
+    {
+        // A pasted line is matched against IGDB's other names, where people's shorthand lives:
+        // MGSV, TotK, DMC4. Both questions ask, because either can find the game. A search tile
+        // is never sent them, so a search does not ask.
+        var pasted = StubHttpMessageHandler.Always(HttpStatusCode.OK);
+        await CreateClient(pasted).SearchGamesWithOtherNamesAsync("hollow k", 10, Ct);
+
+        pasted.Requests.Count.ShouldBe(2);
+        SearchQuery(pasted).Body.ShouldNotBeNull().ShouldContain("search \"hollow k\";");
+        SearchQuery(pasted).Body.ShouldNotBeNull().ShouldContain("alternative_names.name");
+        SlugQuery(pasted).Body.ShouldNotBeNull().ShouldContain("alternative_names.name");
+
+        // The rest of a search's question, unchanged: what the upsert writes.
+        SearchQuery(pasted).Body.ShouldNotBeNull().ShouldContain("cover.image_id");
+        SlugQuery(pasted).Body.ShouldNotBeNull().ShouldContain("& game_type != (3,5)");
+
+        var searched = StubHttpMessageHandler.Always(HttpStatusCode.OK);
+        await CreateClient(searched).SearchGamesAsync("hollow k", 10, Ct);
+
+        searched.Requests.ShouldAllBe(request => !request.Body!.Contains("alternative_names"));
+    }
+
+    [Fact]
+    public async Task Reads_a_games_other_names()
+    {
+        const string body = """
+            [
+              {
+                "id": 112,
+                "name": "Devil May Cry 4",
+                "alternative_names": [ { "id": 26623, "name": "DMC4" }, { "id": 1, "name": "Devil May Cry IV" } ]
+              }
+            ]
+            """;
+
+        var games = await CreateClient(StubHttpMessageHandler.Always(HttpStatusCode.OK, body))
+            .SearchGamesWithOtherNamesAsync("dmc4", 10, Ct);
+
+        games.ShouldHaveSingleItem().AlternativeNames.ShouldNotBeNull()
+            .Select(other => other.Name).ShouldBe(["DMC4", "Devil May Cry IV"]);
+    }
+
+    [Fact]
     public async Task Does_not_ask_about_slugs_when_there_is_almost_nothing_to_match_on()
     {
         var stub = StubHttpMessageHandler.Always(HttpStatusCode.OK);

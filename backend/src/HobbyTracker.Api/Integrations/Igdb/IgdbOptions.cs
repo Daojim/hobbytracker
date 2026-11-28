@@ -50,4 +50,14 @@ public class IgdbOptions
     /// </summary>
     [Range(1, 24)]
     public int DiscoverCacheHours { get; set; } = 6;
+
+    /// <summary>
+    /// The floor between one line pasted into the queue's box being asked about and the next, in
+    /// milliseconds. A line is a search, and a search is two requests at once, so 700 keeps a
+    /// paste under three a second, inside IGDB's four with room for somebody searching meanwhile:
+    /// the pace #32's workshop asked the live API at, 28 lines with no 429. Nought stands aside,
+    /// for the test suites.
+    /// </summary>
+    [Range(0, 10_000)]
+    public int MinMillisecondsBetweenPasteLines { get; set; } = 700;
 }

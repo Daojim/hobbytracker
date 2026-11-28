@@ -44,6 +44,39 @@ public class GamesController(
     }
 
     /// <summary>
+    /// What a line pasted into the queue's box matches (#32): its words searched as the strip
+    /// searches them, with every answer's other names, where people's shorthand lives; what comes
+    /// back stored as a search stores it; and the line held against it. A title found, a tie to
+    /// choose from, the search's best three when nothing is close, or nothing at all.
+    ///
+    /// <para>
+    /// <b>One line a request</b>, and the box sends them one after another. The server spaces them
+    /// as well, inside IGDB's four requests a second, so a long list waits rather than fails.
+    /// </para>
+    /// </summary>
+    /// <param name="line">
+    /// One line as it was pasted. A year in brackets at its end, <c>Resident Evil 4 (2005)</c>, is
+    /// never searched for: it breaks a tie between the answers.
+    /// </param>
+    [HttpGet("match")]
+    [ProducesResponseType<PastedLineDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status502BadGateway)]
+    public async Task<ActionResult<PastedLineDto>> Match(
+        [FromQuery] string? line, CancellationToken cancellationToken)
+    {
+        // The search's guard and its reason: an empty term is answered with an unrelated slice of
+        // the catalogue, which would be stored as though somebody had asked for it.
+        if (string.IsNullOrWhiteSpace(line))
+        {
+            ModelState.AddModelError(nameof(line), "A non-empty line is required.");
+            return ValidationProblem(ModelState);
+        }
+
+        return Ok(await catalog.MatchAsync(line.Trim(), cancellationToken));
+    }
+
+    /// <summary>
     /// A page of one of the Discover page's lists: what IGDB would show somebody who has not typed
     /// anything, in the list's order. Stored exactly as search results are, so every title carries
     /// a media id a log entry can point at — and IGDB's answer is kept for hours rather than asked

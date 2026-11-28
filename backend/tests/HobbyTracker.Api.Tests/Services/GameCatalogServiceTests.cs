@@ -445,7 +445,9 @@ public sealed class GameCatalogServiceTests(PostgresFixture postgres) : Database
         NullLogger<GameCatalogService>.Instance,
         new FakeCurrentUser(UserId),
         new JournalClock(Clock, Options.Create(new JournalOptions())),
-        new MemoryCache(new MemoryCacheOptions()));
+        new MemoryCache(new MemoryCacheOptions()),
+        new IgdbPasteThrottle(
+            Options.Create(new IgdbOptions { MinMillisecondsBetweenPasteLines = 0 }), Clock));
 
     private Task<int> CountMediaAsync() => WithDbAsync(db => db.Media.CountAsync(Ct));
 }

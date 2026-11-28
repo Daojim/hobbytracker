@@ -18,6 +18,14 @@ public interface IGameCatalogService
         string search, int? limit, CancellationToken cancellationToken);
 
     /// <summary>
+    /// What a line pasted into the queue's box matches: its words searched as the strip searches
+    /// them, with every answer's other names, kept as a search keeps what it finds, and the line
+    /// held against them by <see cref="PasteMatcher"/>. One line at a time, no faster than
+    /// <see cref="IgdbOptions.MinMillisecondsBetweenPasteLines"/> allows.
+    /// </summary>
+    Task<PastedLineDto> MatchAsync(string line, CancellationToken cancellationToken);
+
+    /// <summary>
     /// One page of a Discover list, in the list's order, starting at a place in it. Upserted
     /// exactly as a search is, so every title carries a media id a log entry can point at.
     /// From your ratings is made from the signed-in person's board, and says why each title is on it.
@@ -75,7 +83,8 @@ public sealed class GameCatalogService(
     ILogger<GameCatalogService> logger,
     ICurrentUser user,
     IJournalClock clock,
-    IMemoryCache cache) : IGameCatalogService
+    IMemoryCache cache,
+    IgdbPasteThrottle pasteThrottle) : IGameCatalogService
 {
     public async Task<IReadOnlyList<GameDto>> SearchAsync(
         string search, int? limit, CancellationToken cancellationToken)
@@ -110,6 +119,67 @@ public sealed class GameCatalogService(
                 .Where(game => game is not null)
                 .Select(game => GameDto.From(game!, clock.Today))
         ];
+    }
+
+    public async Task<PastedLineDto> MatchAsync(string line, CancellationToken cancellationToken)
+    {
+        // The words alone: a year in brackets breaks a tie among the answers, and in the question
+        // it would only narrow IGDB's full-text search to games with that number in their names.
+        var (words, _) = PasteMatcher.Read(line);
+
+        // The strip's own default, which the workshop measured every line with: a line's choices
+        // are the search a person typing those words would have seen.
+        var wanted = options.Value.DefaultSearchLimit;
+
+        await pasteThrottle.WaitAsync(cancellationToken);
+        var found = await igdb.SearchGamesWithOtherNamesAsync(words, wanted, cancellationToken);
+
+        // Ranked and cut exactly as a search is, and kept the same way: a lookup is a search, so a
+        // paste grows the catalogue as typing those names would, and every title it can offer has
+        // a media id the queue can keep.
+        List<IgdbGame> results = [.. IgdbRelevance.Rank(words, found).Take(wanted)];
+        var stored = await UpsertAsync(results, cancellationToken);
+
+        var ranked = results
+            .Select(result => (Result: result, Game: stored.GetValueOrDefault(ExternalIdOf(result))))
+            .Where(pair => pair.Game is not null)
+            .Select(pair => (pair.Result, Game: pair.Game!))
+            .ToList();
+
+        // The year is the stored one, read from IGDB's first release date in UTC, which is the year
+        // the workshop held the lines against. Other names are IGDB's answer and never stored.
+        var match = PasteMatcher.Match(line,
+        [
+            .. ranked.Select(pair => new PasteCandidate(
+                pair.Game.Id,
+                pair.Game.Title,
+                [.. (pair.Result.AlternativeNames ?? [])
+                    .Select(other => other.Name)
+                    .Where(name => !string.IsNullOrWhiteSpace(name))
+                    .Select(name => name!)],
+                pair.Game.ReleaseYear)),
+        ]);
+
+        var dtos = ranked.ToDictionary(pair => pair.Game.Id, pair => GameDto.From(pair.Game, clock.Today));
+
+        if (match.Outcome != PasteOutcome.Found)
+        {
+            return new PastedLineDto(match.Outcome, null, [.. match.Ids.Select(id => dtos[id])]);
+        }
+
+        // Beside a title found, the search's next best: what Not this one offers, in the search's
+        // order, as a line with nothing close offers its best three.
+        var foundId = match.Ids[0];
+
+        return new PastedLineDto(
+            PasteOutcome.Found,
+            dtos[foundId],
+            [
+                .. ranked
+                    .Where(pair => pair.Game.Id != foundId)
+                    .Take(PasteMatcher.MostChoices)
+                    .Select(pair => dtos[pair.Game.Id]),
+            ]);
     }
 
     /// <summary>How far back the Discover page's New releases reaches.</summary>

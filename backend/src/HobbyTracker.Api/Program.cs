@@ -82,6 +82,10 @@ builder.Services.AddHttpClient<IIgdbClient, IgdbClient>((serviceProvider, client
     // Auth is a pipeline concern, so the client itself never mentions tokens.
     .AddHttpMessageHandler<IgdbAuthHandler>();
 
+// A pasted list's lines are asked about one after another, and this keeps them inside IGDB's four
+// requests a second: a singleton, because the limit is the app's and not any one request's.
+builder.Services.AddSingleton<IgdbPasteThrottle>();
+
 // The Discover page's lists, which change daily, are the first thing here asked of a provider
 // often enough to be worth keeping. What is kept is IGDB's answer and never a row; see
 // GameCatalogService.DiscoverAsync.
