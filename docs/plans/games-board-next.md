@@ -64,7 +64,7 @@ named symbol if a line has moved. Lines were read at `162db83` unless a section 
 | 29 | Collapsing a column | S | **Planned 14 November 2026**, at the user's request: an arrow beside every column's heading, side by side, that collapses its cards and keeps its heading, hours and drop target, as Dropped already does. Remembered per board, recommended. **Workshopped 22 November 2026 in two rounds, all eleven picks the recommendation**: every column, Backlog too, remembered per board and per browser with Dropped collapsed until opened, *Collapse Completed* / *Expand Completed*, side by side only, nothing in Settings, a share folding every column for the visit; Dropped's shape, the journal's chevron before the heading, and the calendar's *Hide* turned into the same arrow. At 1440 the page with Completed collapsed goes from 4,940px to 2,400. **Built the same day, tests first**, a commit per step: the full e2e suite went 278 green, the 275 before and 3 new, Vitest 1,692, every fault put back turned its cases red, the drops and the keyboard held in Firefox, and the built board differs from the picked prototype by no pixel in 16 states. **Shipped and deployed 22 November 2026** (PR #109): frontend and docs only, Caddy alone recreated, and the stylesheet the local build's byte for byte. See its section |
 | 30 | The README, refreshed | S–M | **Planned 20 November 2026**, at the user's request, **after #25 to #29**: shots that open bigger on GitHub, which none does today because each is a `<picture>`, a wheel larger than its 360px GIF shown at 300, and whatever else the workshop finds behind. **Workshopped 22 November 2026 in two rounds**, measured on GitHub's own repo page: the wheel rendered 88px wide on a desktop and 25 on a phone, its cell's doing, and the user's *etc.* was that the pictures were not appealing beside well-made repos. So every shot became a close crop framed on a soft backdrop of Shelf's own colours, the hero the board with a phone over its corner, each still a light and dark pair GitHub picks between by fragment so a press opens the reader's own theme, and the wheel a 656px GIF in its own column. The share link and Settings join the tour, the user's picks over a theme of your own. Every pick but that one was the recommendation. **Shipped 22 November 2026** (PR #111), built the same day, test first: `src/readme.test.ts` holds the pairs and the one picture, and nine faults put back each turned it red. On the pushed branch's own page, in Chrome and Firefox, light and dark, every still opened its own file in the reader's theme, and a reader downloads 5.0 MB against 3.0 today. No deploy: the README is GitHub's. See its section |
 | 31 | The installed app's bottom bar ignores the theme | S | **Planned 25 November 2026**, at the user's request: a bug, measured that day on the user's Android phone. With Dusk chosen and the app closed and reopened, the status bar at the top is Dusk's ground and the navigation bar at the bottom is the manifest's `theme_color`, Shelf Light's, which a stored setting cannot change. First whether anything newer changes that, then a manifest that follows the theme, one fixed colour, or leaving it and saying why. `docs/design.md` gains the measurement whichever is picked. **Checked 27 November 2026 in Chromium's source**: Chrome 153 is what paints the bar from the manifest, from the installed app's own copy, and nothing newer lets the page reach it. **(a) picked, every pick the recommendation**: a manifest per theme, System keeping today's and a theme of your own its base's. **Built the same day, tests first**: the full e2e suite went 279 green, the 278 before and 1 new, Vitest 1,706, every fault put back turned its cases red, and the pre-paint script held in Firefox. **Shipped and deployed 27 November 2026** (PR #113): frontend and docs only, api and caddy both recreated because `aspnet:10.0` had moved, the stylesheet the local build's byte for byte, and every manifest served as one and the commit's bytes. **On the user's phone the same evening, a fresh install wore the theme at the bottom**; an installed app's update to a new theme is yet to be seen. See its section |
-| 32 | A queue for adding many games at once | L | **Planned 25 November 2026**, at the user's request, a workshop first: a list kept apart from the board, filled from search or from a pasted list of names matched against IGDB and never guessed, then a selection added to one column in one go, Completed with #24's year or *I don't remember*. The app's first multi-select, and where the queue lives is the workshop's to propose. A rating, hours and anything done in bulk to titles already on the board come later. **Workshopped 27 November 2026, every pick the recommendation**, 26 of them: round one in words, then the user's own pasted list run live through the app's search, which picked the rule (a name or one of IGDB's alternative names, then the part after the colon, a tie asked: seven of the nine matched, none wrong), then round two in renders and four follow-ups. A page of its own at `/board/:hobby/queue`, found lines into the queue at once, a box on every row with Shift-click, the bar under the heading and at a phone's foot, a fourth quarter on every tile, *Open your queue* under the search box. **Load more on a column first, as #35, so this build waits for it.** **Being built from 28 November 2026**, on `queue-for-adding-many` fresh from `main` after #35 shipped, tests first, a commit per step: steps 1 and 2, the matcher and the paste's question, are built. See its section |
+| 32 | A queue for adding many games at once | L | **Planned 25 November 2026**, at the user's request, a workshop first: a list kept apart from the board, filled from search or from a pasted list of names matched against IGDB and never guessed, then a selection added to one column in one go, Completed with #24's year or *I don't remember*. The app's first multi-select, and where the queue lives is the workshop's to propose. A rating, hours and anything done in bulk to titles already on the board come later. **Workshopped 27 November 2026, every pick the recommendation**, 26 of them: round one in words, then the user's own pasted list run live through the app's search, which picked the rule (a name or one of IGDB's alternative names, then the part after the colon, a tie asked: seven of the nine matched, none wrong), then round two in renders and four follow-ups. A page of its own at `/board/:hobby/queue`, found lines into the queue at once, a box on every row with Shift-click, the bar under the heading and at a phone's foot, a fourth quarter on every tile, *Open your queue* under the search box. **Load more on a column first, as #35, so this build waits for it.** **Being built from 28 November 2026**, on `queue-for-adding-many` fresh from `main` after #35 shipped, tests first, a commit per step: steps 1 to 3, the matcher, the paste's question and the queue's table and routes, are built. See its section |
 | 35 | A column's Load more | S–M | **Planned 27 November 2026, at #32's workshop**, the user's pick: a *Load more* under a column past 100 titles, on Discover's shape, built as its own PR **before #32**. Completed holds 75 under All years. What a drag does in a column partly loaded is its main question. **Workshopped 28 November 2026** on branch `column-load-more`, all seven picks the recommendation. Round one in words: the server numbers what a drag did not send after what it did, which also ends the interleave a year's drags left under All years, found in the production copy; the next 100 a press; the same button on a share; nothing while folded, its pages kept. Round two in renders, with a column staged past 100 from the production copy: today's *Showing 100 of N* over Discover's *Load more*, at its own width on a phone, and nothing once every page is in. **Built 28 November 2026, tests first**, a commit per step, with one more pick asked at the build, a share's keyboard on the first new card's name, the recommendation: the backend suite went 1,151 green, Vitest 1,721, every fault put back turned its cases red but one jsdom cannot see, which the e2e suite holds in Chromium; the full e2e suite went 283 green, the 279 before and 5 new, with #24's known flake the one red; the desktop cases pass in Firefox; and every shot of the picked states is the prototype's byte for byte. **Shipped and deployed 28 November 2026** (PR #116): both halves, no migration, no variable and no new route; api and caddy both recreated, api first, no layer downloaded, 15 seconds; the stylesheet the local build's byte for byte. See its section |
 | 33 | Month and week views of the release calendar | M | **Planned 25 November 2026**, at the user's request: a month view, and perhaps a week view, as a choice beside the *Coming soon* agenda, with a place for the titles no day fits. A week view only if the user's real calendar has enough exact days, and a phone considered from the start. See its section |
 | 34 | A better sign-in page | S–M | **Planned 25 November 2026**, at the user's request, a workshop first, in renders: the sign-in page saying what the app is before asking anyone to sign in, from the README's shots, and a sentence that no longer says *a game*. The neutral buttons, the full-bleed ground and *Account deleted* stay. See its section |
@@ -7098,8 +7098,9 @@ surgery in `shoot-followups.mjs`.
    `docs/auth.md`, `docs/api.md`, `docs/design.md`, `docs/history.md`, and CLAUDE.md's rows.
 
 **Where it stands.** Being built on branch `queue-for-adding-many`, made fresh from `main` at
-`cda619c` on 28 November 2026 after #35 shipped, a commit per step: **steps 1 and 2 are built**,
-and step 3 is next. See **Built** below. The workshop database `hobbytracker_queue` is still on the local
+`cda619c` on 28 November 2026 after #35 shipped, a commit per step: **steps 1 to 3 are built**,
+and step 4, the page, is next, after a round of renders of what the workshop did not draw. See
+**Built** below. The workshop database `hobbytracker_queue` is still on the local
 Postgres, and the workshop's files are in the gitignored
 `frontend/workshop.local/queue-for-adding-many/`.
 
@@ -7111,7 +7112,8 @@ commit per step.
 | Step | Commit | What it holds |
 |---|---|---|
 | 1. The matcher | `1a031ee` | `Services/PasteMatcher`, pure, and `HltbMatcher`'s checks lifted into `Services/TitleComparison` for both |
-| 2. The paste's question | this commit | `GET /api/games/match`, a search with IGDB's other names behind `IgdbPasteThrottle` |
+| 2. The paste's question | `06a6728` | `GET /api/games/match`, a search with IGDB's other names behind `IgdbPasteThrottle` |
+| 3. The queue's table and routes | this commit | `queued_titles`, `QueueService`, and `GET`, `PUT` and `DELETE` on `/api/games/queue` |
 
 Each step's record, as it was written at its commit:
 
@@ -7175,6 +7177,42 @@ Each step's record, as it was written at its commit:
 | A title found offered alone | *offers the search's next best beside a game found* |
 | The title found among its own choices | that, and *finds the game a line names by another name*, whose choices should be none |
 | No guard against a blank line | the three blank-line cases |
+
+- **Step 3 is built.** `queued_titles` (migration `AddQueuedTitles`): a row per person per title,
+  keyed on `(user_id, media_id)`, with its `position`, cascading from `users` and from `media`,
+  `discover_hides`' shape. `QueueService` behind three routes on the games controller:
+  `GET /api/games/queue`, the games in your queue in the order they went in, each a `GameDto` as a
+  search answers it; `PUT /api/games/queue/{mediaId}`, at the bottom, **204** whether or not it was
+  queued already, which keeps its place, and **404** for a title that is not a game; and
+  `DELETE /api/games/queue/{mediaId}`, **204** either way. **Every query names the user**: the
+  list, *queued already*, the place a game goes, and taking one out. Fifteen cases in
+  `QueueEndpointTests`, 14 red first. The fifteenth, *queuing a title that is not a game is not
+  found*, was green against no route at all, which answers 404 as well; its fault below is what
+  shows it bites. The backend suite 1,226 green.
+- **Decided at the build:** **the queue's routes are the games board's**, under `/api/games`, as
+  Discover's and its hides are, and answer each game as a search does, so the page draws a queued
+  game as it draws a pasted line's; a films queue would be routes of its own, as a films Discover
+  would. **The server holds no rule about the board or a release**: the tile and the box offer
+  neither a title on your board nor one not out, as the add route leaves to the client which
+  columns a tile offers, and a title that reaches the board while queued is the add's 409, which
+  the page reports. A place is counted over the person's whole queue, every board's, as a column's
+  over every hobby's. And **the fault runs were read again**: the first run of steps 2 and 3 took a
+  test slower than a second, printed `(1s 177ms)`, for no red at all, against a pattern that wanted
+  milliseconds alone, so *taking out by the user alone* first read as red nowhere. Both were run
+  again with the pattern fixed; step 2's table was whole, and this is step 3's.
+
+| Fault put back | What goes red |
+|---|---|
+| The queue read for everybody | *your queue holds your games alone*, *somebody else's queue never keeps a game out of yours*, and *taking a game out leaves somebody else's queue holding it* |
+| *Queued already* asked of everybody | *somebody else's queue never keeps a game out of yours*, *taking a game out leaves …*, and *deleting an account takes its queue and nobody else's*, where the second person's put found the first's |
+| The place counted over everybody | *numbers your queue after your own games alone* |
+| Taking out by the title alone | *taking a game out leaves somebody else's queue holding it* |
+| Taking out by the user alone | *takes a game out and puts the next one in at the bottom* |
+| A new game put at the top | that, *reads in the order the games went in*, and *leaves a game queued again where it was* |
+| A game queued again moved to the bottom | *leaves a game queued again where it was* |
+| Any title queued, a game or not | *queuing a title that is not a game is not found* |
+| The queue open to anybody | *the queue needs a session*, a 500 from `ICurrentUser` |
+| No cascade from `users` (the migration's) | *deleting an account takes its queue and nobody else's* |
 
 ---
 

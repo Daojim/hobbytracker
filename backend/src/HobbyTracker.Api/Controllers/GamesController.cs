@@ -13,7 +13,8 @@ public class GamesController(
     IGameCatalogService catalog,
     IHltbService hltb,
     IGameReviewService reviews,
-    IDiscoverHideService hides) : ControllerBase
+    IDiscoverHideService hides,
+    IQueueService queue) : ControllerBase
 {
     /// <summary>
     /// Searches IGDB by title, stores what comes back in media + games, and returns the
@@ -152,6 +153,40 @@ public class GamesController(
     public async Task<IActionResult> ShowAgain(int mediaId, CancellationToken cancellationToken)
     {
         await hides.ShowAgainAsync(mediaId, cancellationToken);
+        return NoContent();
+    }
+
+    /// <summary>
+    /// The games in your queue (#32), waiting to go on your board, in the order they went in: each
+    /// as a search answers it, so the queue's page draws a queued game as it draws a pasted line's.
+    /// </summary>
+    [HttpGet("queue")]
+    [ProducesResponseType<IReadOnlyList<GameDto>>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<IReadOnlyList<GameDto>>> Queue(CancellationToken cancellationToken) =>
+        Ok(await queue.GamesAsync(cancellationToken));
+
+    /// <summary>
+    /// Puts a game at the bottom of your queue, and not on your board: a tile's quarter, or a line
+    /// of a pasted list that found its game. <b>204</b> whether or not it was queued already,
+    /// because a second put is the first and keeps its place. <b>404</b> for a media id that is
+    /// not a game.
+    /// </summary>
+    [HttpPut("queue/{mediaId:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> PutInQueue(int mediaId, CancellationToken cancellationToken) =>
+        await queue.PutGameAsync(mediaId, cancellationToken) ? NoContent() : NotFound();
+
+    /// <summary>
+    /// Takes a game out of your queue: its ×, the bar's <i>Take out of the queue</i>, a line's
+    /// <i>Not this one</i>, and every game the bar has added. <b>204</b> whether or not it was in
+    /// the queue, because what was asked for is so either way.
+    /// </summary>
+    [HttpDelete("queue/{mediaId:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> TakeOutOfQueue(int mediaId, CancellationToken cancellationToken)
+    {
+        await queue.TakeOutAsync(mediaId, cancellationToken);
         return NoContent();
     }
 
