@@ -6,7 +6,8 @@ import { noteSearchKey } from '../board/keys';
 import { hobbyDefinition } from '../hobbies';
 import { wordsOf } from '../lib/match';
 import { useDebounced } from '../lib/useDebounced';
-import { discoverPath } from '../shell/hobbies';
+import { discoverPath, queuePath } from '../shell/hobbies';
+import { useQueued } from '../queue/useQueued';
 import { NoteResults } from './NoteResults';
 import { SearchResult } from './SearchResult';
 import { useAddToBoard } from './useAddToBoard';
@@ -113,6 +114,7 @@ export function BoardSearch({ hobby, onOpen, onOpenNote }: BoardSearchProps) {
   // shared with the Discover page's wall, so a title cannot read as on the board in one place and
   // addable in the other.
   const board = useAddToBoard(hobby);
+  const queue = useQueued(definition.slug);
 
   // Pressing the button unmounts it — there is nothing left to clear — so it has to say where
   // the keyboard goes next, or focus falls to the document body. Escape deliberately does not do
@@ -275,6 +277,19 @@ export function BoardSearch({ hobby, onOpen, onOpenNote }: BoardSearchProps) {
         </p>
       )}
 
+      {/* The queue's way in (#32): a line of its own under Discover's while the box is empty, the
+          same words always and no count, the workshop's picks. The words are the follow-up's, since
+          a title queued from a tile would never be looked for behind "Paste a list". It costs the
+          board 24px. Not in Notes, for Discover's reason. */}
+      {term === '' && !inNotes && definition.queue !== null && (
+        <p className="mt-1 text-sm text-muted">
+          {definition.queue.invitation.prompt}{' '}
+          <Link to={queuePath(definition.slug)} className="font-medium text-accent hover:underline">
+            {definition.queue.invitation.link}
+          </Link>
+        </p>
+      )}
+
       {showStrip && (
         // Labelled rather than headed. A heading here would be a second h2 on the board, and the
         // board's column headings are asserted as an exhaustive list — an aria-label gives
@@ -339,8 +354,10 @@ export function BoardSearch({ hobby, onOpen, onOpenNote }: BoardSearchProps) {
                       key={hit.id}
                       hit={hit}
                       onBoard={board.statusOf(hit.id)}
-                      adding={board.isAdding(hit.id)}
+                      adding={board.isAdding(hit.id) || (queue?.isPutting(hit.id) ?? false)}
                       onAdd={board.add}
+                      queued={queue === null ? null : queue.isQueued(hit.id)}
+                      onQueue={() => queue?.put(hit)}
                       onOpen={onOpen}
                       columns={board.columns}
                       definition={definition}

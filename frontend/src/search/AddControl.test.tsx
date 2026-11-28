@@ -29,6 +29,8 @@ function renderControl(definition: HobbyDefinition = GAMES, title = 'Hollow Knig
         columns={addColumns(columnsFor(definition.slug))}
         adding={false}
         onAdd={onAdd}
+        queued={definition.queue === null ? null : false}
+        onQueue={vi.fn()}
       />
     </div>,
   );
@@ -444,6 +446,68 @@ describe('the year the ✓ remembers', () => {
     await answer('Add');
 
     expect(localStorage.length).toBe(0);
+  });
+});
+
+describe('the queue’s part on a tile (#32)', () => {
+  /** A tile's add with the queue's part, on a board that has a queue unless said otherwise. */
+  function renderWithQueue({
+    definition = GAMES,
+    queued = false,
+    release = null,
+  }: { definition?: HobbyDefinition; queued?: boolean | null; release?: SearchHit['release'] } = {}) {
+    const onQueue = vi.fn();
+    const onAdd = vi.fn();
+    render(
+      <AddControl
+        hit={hit({ release })}
+        definition={definition}
+        columns={addColumns(columnsFor(definition.slug))}
+        adding={false}
+        onAdd={onAdd}
+        queued={queued}
+        onQueue={onQueue}
+      />,
+    );
+    return { onQueue, onAdd };
+  }
+
+  it('is a fourth quarter of the one control, named for the title, putting it in the queue', async () => {
+    // Round two's pick over a button of its own beside the control: still one control, in
+    // quarters for thirds.
+    const { onQueue, onAdd } = renderWithQueue();
+
+    const part = screen.getByRole('button', { name: 'Put Hollow Knight in your queue' });
+    expect(part).toHaveAttribute('title', 'Put in your queue');
+    expect(part.parentElement?.querySelectorAll('button')).toHaveLength(4);
+
+    await userEvent.click(part);
+
+    expect(onQueue).toHaveBeenCalledWith(3003);
+    expect(onAdd).not.toHaveBeenCalled();
+  });
+
+  it('says In your queue in the control’s place once the title is queued', () => {
+    // As a title on your board says its column: the workshop's pick over the part pressed in.
+    renderWithQueue({ queued: true });
+
+    expect(screen.getByText('In your queue')).toBeInTheDocument();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('is not there on a board with no queue', () => {
+    renderWithQueue({ definition: MOVIES, queued: null });
+
+    expect(screen.getAllByRole('button')).toHaveLength(3);
+    expect(screen.queryByRole('button', { name: /in your queue/ })).not.toBeInTheDocument();
+  });
+
+  it('is not there for a title not out, which offers the calendar alone', () => {
+    // Round one's pick: a history is of games that are out.
+    renderWithQueue({ release: { released: false, day: '2027-03-01', precision: 'Day' } });
+
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(screen.queryByRole('button', { name: /in your queue/ })).not.toBeInTheDocument();
   });
 });
 

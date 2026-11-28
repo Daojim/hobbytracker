@@ -265,6 +265,7 @@ describe('DiscoverPage', () => {
       'Add Blue Prince to backlog',
       'Add Blue Prince to playing',
       'Add Blue Prince to completed',
+      'Put Blue Prince in your queue',
     ]);
   });
 
@@ -319,6 +320,31 @@ describe('DiscoverPage', () => {
       'href',
       '/board/games',
     );
+  });
+
+  it('leads to your queue beside the way back, with no count (#32)', async () => {
+    // Drawn as the way back is, with the queue's mark before it as the hidden count has its eye:
+    // the follow-up's pick, since Most played is the list a board is filled backwards from.
+    searchServer({ queue: [game({ id: 9, title: 'Queued' })] });
+    discoverServer();
+
+    renderDiscover();
+
+    const link = await screen.findByRole('link', { name: 'Your queue' });
+    expect(link).toHaveAttribute('href', '/board/games/queue');
+    expect(link).toHaveTextContent(/^Your queue$/);
+  });
+
+  it('puts a tile in the queue and not on the board, and the tile says so (#32)', async () => {
+    const search = searchServer();
+    discoverServer({ 'new-releases': [game({ id: 7, title: 'Seven' })] });
+
+    renderDiscover();
+    await userEvent.click(within(await tile('Seven')).getByRole('button', { name: 'Put Seven in your queue' }));
+
+    expect(await within(await tile('Seven')).findByText('In your queue')).toBeInTheDocument();
+    expect(search.queued).toEqual([7]);
+    expect(search.added).toEqual([]);
   });
 });
 

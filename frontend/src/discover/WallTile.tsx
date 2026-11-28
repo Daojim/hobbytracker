@@ -25,6 +25,10 @@ export interface WallTileProps {
    * while the title is not on your board, as it does the add.
    */
   onHide?: () => void;
+
+  /** Whether the title is in your queue (#32), or null on a board with no queue. See `AddControl`. */
+  queued: boolean | null;
+  onQueue: (mediaId: number) => void;
 }
 
 /**
@@ -54,6 +58,8 @@ export function WallTile({
   definition,
   because = null,
   onHide,
+  queued,
+  onQueue,
 }: WallTileProps) {
   const upcoming = awaitsRelease(hit, definition);
   const [reason, ...others] = because ?? [];
@@ -164,6 +170,8 @@ export function WallTile({
           columns={columns}
           adding={adding}
           onAdd={onAdd}
+          queued={queued}
+          onQueue={onQueue}
           className="mt-auto w-full bg-surface"
         />
       )}

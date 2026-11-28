@@ -176,6 +176,10 @@ export function boardServer(
     // None, unless a test says otherwise with hiddenServer from test/games.ts.
     http.get('/api/games/discover/hidden', () => HttpResponse.json([])),
 
+    // The queue (#32), which the search bar's tiles read to say *In your queue*. Empty, unless a
+    // test says otherwise with queueServer from test/queue.ts or searchServer's `queue`.
+    http.get('/api/games/queue', () => HttpResponse.json([])),
+
     // Before the bare /api/library handler, because MSW matches in order and that one would
     // otherwise swallow this path and answer a paged envelope where the calendar expects a list.
     http.get('/api/library/upcoming', ({ request }) => {

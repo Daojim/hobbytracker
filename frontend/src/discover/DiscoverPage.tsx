@@ -5,7 +5,9 @@ import { AppHeader } from '../shell/AppHeader';
 import { hobbyDefinition, type DiscoverList, type HobbyDefinition, type SearchHit } from '../hobbies';
 import { discoverKey, hiddenKey } from '../board/keys';
 import { useAddToBoard } from '../search/useAddToBoard';
-import { DEFAULT_HOBBY, boardPath, discoverPath, isReadyHobby } from '../shell/hobbies';
+import { DEFAULT_HOBBY, boardPath, discoverPath, isReadyHobby, queuePath } from '../shell/hobbies';
+import { QueueSymbol } from '../queue/QueueSymbol';
+import { useQueued } from '../queue/useQueued';
 import type { Hobby } from '../shell/hobbies';
 import type { HiddenTitle, RatedTitle } from '../api/types';
 import { EyeOff } from './EyeOff';
@@ -110,6 +112,7 @@ function Discover({ hobby, heading, lists, list, hidden }: DiscoverProps) {
   // columns this board will take a title into, so one title cannot read as addable here and on
   // the board there.
   const board = useAddToBoard(hobby);
+  const queue = useQueued(hobby);
 
   // A page at a time. Where the next one starts is the server's to say — two of the lists drop
   // titles after the provider has answered, so page two does not begin a page's worth of places
@@ -316,6 +319,15 @@ function Discover({ hobby, heading, lists, list, hidden }: DiscoverProps) {
                 {hiddenTitles.data?.length} hidden
               </button>
             )}
+            {/* The way to your queue (#32), drawn as the way back is, with the queue's mark before it
+                as the hidden count has its eye, and no count: the follow-up's pick, since Most
+                played is the list a board is filled backwards from. */}
+            {definition.queue !== null && (
+              <Link to={queuePath(hobby)} className="inline-flex items-baseline gap-1.5 text-sm text-muted hover:text-fg">
+                <QueueSymbol className="size-3.5 self-center" />
+                Your queue
+              </Link>
+            )}
             <Link ref={back} to={boardPath(hobby)} className="text-sm text-muted hover:text-fg">
               <span aria-hidden="true">← </span>
               Back to your board
@@ -412,8 +424,10 @@ function Discover({ hobby, heading, lists, list, hidden }: DiscoverProps) {
                   key={hit.id}
                   hit={hit}
                   onBoard={board.statusOf(hit.id)}
-                  adding={board.isAdding(hit.id)}
+                  adding={board.isAdding(hit.id) || (queue?.isPutting(hit.id) ?? false)}
                   onAdd={board.add}
+                  queued={queue === null ? null : queue.isQueued(hit.id)}
+                  onQueue={() => queue?.put(hit)}
                   columns={board.columns}
                   definition={definition}
                   because={reasons.get(hit.id) ?? null}

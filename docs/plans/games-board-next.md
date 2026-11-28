@@ -7098,9 +7098,8 @@ surgery in `shoot-followups.mjs`.
    `docs/auth.md`, `docs/api.md`, `docs/design.md`, `docs/history.md`, and CLAUDE.md's rows.
 
 **Where it stands.** Being built on branch `queue-for-adding-many`, made fresh from `main` at
-`cda619c` on 28 November 2026 after #35 shipped, a commit per step: **steps 1 to 4 are built**,
-and step 5, the tile's quarter, the way in and Discover's link, is next: its tests are written,
-in `AddControl.test.tsx`, `BoardSearch.test.tsx` and `DiscoverPage.test.tsx`. See **Built** below. The workshop database `hobbytracker_queue` is still on the local
+`cda619c` on 28 November 2026 after #35 shipped, a commit per step: **steps 1 to 5 are built**,
+and step 6, the e2e suite's cases, is next. See **Built** below. The workshop database `hobbytracker_queue` is still on the local
 Postgres, and the workshop's files are in the gitignored
 `frontend/workshop.local/queue-for-adding-many/`.
 
@@ -7135,7 +7134,8 @@ commit per step.
 | 2. The paste's question | `06a6728` | `GET /api/games/match`, a search with IGDB's other names behind `IgdbPasteThrottle` |
 | 3. The queue's table and routes | `f31fcb1` | `queued_titles`, `QueueService`, and `GET`, `PUT` and `DELETE` on `/api/games/queue` |
 | The build's five picks | `63e7aba` | **Asked at the build**, above |
-| 4. The page | this commit | `frontend/src/queue/`, `/board/:hobby/queue`, and IGDB's short names for platforms, kept on `games.platform_short_names` |
+| 4. The page | `56b0173` | `frontend/src/queue/`, `/board/:hobby/queue`, and IGDB's short names for platforms, kept on `games.platform_short_names` |
+| 5. The tile's quarter, the way in and Discover's link | this commit | `AddControl`'s fourth quarter and *In your queue*, `queue/useQueued`, the line under the search box, and *Your queue* in Discover's header |
 
 Each step's record, as it was written at its commit:
 
@@ -7290,6 +7290,33 @@ Each step's record, as it was written at its commit:
 | The short names alone, none on a game with none | *names the platforms in full for a game kept before IGDB's short names were* |
 | IGDB never asked for short names (backend) | the client's *asks for each platform's short name wherever it asks for its name* |
 | The short names sorted, or a platform with none dropped (backend) | *keeps each platform's short name in IGDB's order*, each |
+
+- **Step 5 is built.** On a board with a queue, **every search result and Discover tile has a
+  fourth quarter**, the queue's mark (`queue/QueueSymbol`), after + ▶ ✓: *Put Hollow Knight in your
+  queue* aloud, *Put in your queue* under a resting pointer, putting the title in your queue and
+  not on the board. **A title queued says *In your queue* in the control's place**, with the mark,
+  as a title on your board says its column. A title not out offers the calendar alone, and a board
+  with no queue keeps its thirds. The strip and the wall share `queue/useQueued`, which reads the
+  queue under the page's own `queueKey`, writes a put into it at once and asks again, and asks
+  nothing on a board with no queue. **The way in** is a line of its own under Discover's while the
+  box is empty and searching titles, *Adding a lot at once? Open your queue*, the same words always;
+  and **Discover's header** has *Your queue* with the mark before it, before *Back to your board*,
+  drawn as that is, with no count. The board's fixture answers the queue now, since the search bar
+  reads it. In CLAUDE.md, **Settled**, *Adding from a tile* has quarters and *Scope* the address.
+  Ten cases: four in `AddControl.test.tsx`, four in `BoardSearch.test.tsx` and two in
+  `DiscoverPage.test.tsx`, seven red first; the three green said a part or a link was absent, which
+  the old code already was. Three existing cases counted a tile's thirds and now count quarters.
+  Vitest 1,767 green.
+
+| Fault put back | What goes red |
+|---|---|
+| No fourth part on a board with a queue | *is a fourth quarter of the one control …*, the strip's and the wall's *puts … in the queue and not on the board*, and the two cases that list a tile's parts |
+| The control kept, not *In your queue*, once queued | *says In your queue in the control's place once the title is queued*, and the strip's and the wall's queue cases |
+| The quarter on a title not out | *is not there for a title not out*, and four calendar cases, the control breaking with no columns to draw |
+| The quarter putting the title on the board | *is a fourth quarter …*, and the strip's and the wall's queue cases |
+| No way in under the box | *offers the queue under the empty box …*, and *offers no queue while the box searches your notes* |
+| The way in while searching notes | *offers no queue while the box searches your notes* |
+| No link to the queue on Discover | *leads to your queue beside the way back, with no count* |
 
 ---
 
