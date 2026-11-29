@@ -7752,6 +7752,36 @@ with `npx vite --config workshop.local/release-calendar-views/vite.config.mjs --
 not running. Step 8's comparison runs the built app on the same stage with the swap taken out,
 against the prototype behind `?view=month&today=tint`.
 
+### The build, 29 November 2026
+
+Begun on `release-calendar-views` the same day, at the user's word, with the workshop record
+committed first. Tests first in each step, each shown red, each step's faults put back one at a
+time by a scratchpad script that runs the cases named and restores the file byte for byte, reading
+the red cases from each runner's JSON report.
+
+**Found at the build:**
+
+- **The plan's two names are one file on this checkout.** Step 1's `board/calendarMonth.ts` and
+  step 4's `board/CalendarMonth.tsx` differ only in case, and the filesystem here does not: Vite 8,
+  bundling a scratch pair of exactly those names, resolved `./CalendarMonth` to `calendarMonth.ts`,
+  since it tries `.ts` before `.tsx`, so the component's import would have loaded the arithmetic.
+  No two files in `src/` shared a name that way. So the arithmetic keeps step 1's name and the
+  component is **`board/ComingSoonMonth.tsx`**, the month of the section it draws in.
+- **The agenda's `upcomingItem` and `windowAround` moved to `src/test/upcoming.ts`**, with the
+  user's 13 titles as `usersCalendar()`, so the agenda's cases and the month's build windows the
+  same way. The agenda's 23 cases stayed green on the move before anything else was written.
+- **`partsOf` in `lib/release.ts` is exported**, so the month files a day by the same reading of
+  the string the agenda's labels use, rather than a second one.
+
+**Where it stands:** step 1 done.
+
+| Step | Fault put back | What went red |
+|---|---|---|
+| 1 | A window drawn on its first day, the plan's | 7 of the 13 cases in `calendarMonth.test.ts`, *never puts a title on a square unless it was announced to the day* among them |
+| 1 | The month opens on this month | *runs from this month to the last holding a day, and opens on the first holding a title*, and *counts a month window … at either end* |
+| 1 | The arrows run on to the last window's end | the same two, *opens on this month when a title is on one of its days*, and *is this month alone …* |
+| 1 | Monday first | the three weeks cases |
+
 ---
 
 ## 34. A better sign-in page · planned

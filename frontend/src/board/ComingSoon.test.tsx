@@ -2,11 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ComingSoon, upcomingQuery } from './ComingSoon';
-import { boardServer, libraryItem } from '../test/library';
+import { boardServer } from '../test/library';
 import { TOKEN, sharedServer } from '../test/share';
+import { upcomingItem } from '../test/upcoming';
 import { sharedUpcomingQuery } from '../share/queries';
 import { renderWithProviders } from '../test/render';
-import type { LibraryItem, ReleasePrecision } from '../api/types';
+import type { LibraryItem } from '../api/types';
 
 /**
  * The release calendar under the board.
@@ -17,49 +18,8 @@ import type { LibraryItem, ReleasePrecision } from '../api/types';
  */
 const TODAY = new Date('2026-09-15T16:00:00Z');
 
-/**
- * A title on the calendar, its window shaped the way the API sends one.
- *
- * Dated to the day unless `releasePrecision` says otherwise, since an undated one is the
- * interesting exception. A vaguer window is built as `ReleaseWindow.For` builds it on the
- * server: `releaseDate` is the first day of the month, quarter or year that `day` falls in, and
- * `releaseEnd` the last.
- *
- * It used to send `day` as both ends, which the API never does, and that is how a window read
- * from its first day stayed green: no case here ever handed the calendar a first day already
- * gone. A quarter written as 31 March went on measuring from 31 March.
- */
-function upcomingItem(
-  title: string,
-  day: string | null,
-  overrides: Partial<LibraryItem> = {},
-): LibraryItem {
-  const precision = overrides.releasePrecision ?? (day === null ? 'Unknown' : 'Day');
-  const [releaseDate, releaseEnd] = day === null ? [null, null] : windowAround(day, precision);
-
-  return libraryItem({ title, releaseDate, releaseEnd, releasePrecision: precision, ...overrides });
-}
-
-/** The first and last day of the unit `day` falls in, at the precision it was announced at. */
-function windowAround(day: string, precision: ReleasePrecision): [string, string] {
-  const [year, month] = day.split('-').map(Number) as [number, number];
-  const first = (m: number) => `${year}-${String(m).padStart(2, '0')}-01`;
-  const last = (m: number) =>
-    `${year}-${String(m).padStart(2, '0')}-${new Date(Date.UTC(year, m, 0)).getUTCDate()}`;
-
-  switch (precision) {
-    case 'Month':
-      return [first(month), last(month)];
-    case 'Quarter': {
-      const opens = Math.floor((month - 1) / 3) * 3 + 1;
-      return [first(opens), last(opens + 2)];
-    }
-    case 'Year':
-      return [first(1), last(12)];
-    default:
-      return [day, day];
-  }
-}
+// Each title's window is built as the API sends one, by `upcomingItem` in `test/upcoming.ts`,
+// which the month's tests share.
 
 /** A row on the calendar, by the title it names. */
 function rowOf(title: string): HTMLElement {
