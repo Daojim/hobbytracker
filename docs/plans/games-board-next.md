@@ -7791,7 +7791,12 @@ the red cases from each runner's JSON report.
   it on the page when the button it is on goes dim, as #35 measured. Only when the press had the
   keyboard. Its fault, the keyboard left on the dimmed arrow, is put back with the plan's.
 
-**Where it stands:** steps 1 to 4 done. Until step 6 a share's cover is a button that opens
+- **A phone's day says itself through `monthAndDay`**, so *Fri Jan 15* is *Fri 15 Jan* with dates
+  day first (#27), as the covers' dates already turn round through `formatRelease`. The prototype
+  wrote the month first always. **And a day holding titles says whether it is open**, with
+  `aria-expanded`, since its name stays the same either way; neither changes a pixel.
+
+**Where it stands:** steps 1 to 5 done. Until step 6 a share's cover is a button that opens
 nothing, which is step 6's red.
 
 | Step | Fault put back | What went red |
@@ -7810,6 +7815,7 @@ nothing, which is step 6's red.
 | 4 | *Cancelled* in colour alone, a red ring | *says a cancelled title is cancelled, under its cover and in its name, not in colour alone* |
 | 4 | A release day read through the journal zone | five cases, the month's *opens on January with each title … on its square* among them: Ananta on the 14th, and the 21st's cancelled title on the 20th |
 | 4 | The keyboard left on a dimmed arrow, the build's own | *keeps the keyboard on the arrows when one goes dim at an end* |
+| 5 | A press that opens nothing | the phone's three press cases: the list and its second press, one day at a time, and a row's journal |
 
 ---
 

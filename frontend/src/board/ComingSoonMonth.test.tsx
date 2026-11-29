@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { ComingSoon, upcomingQuery } from './ComingSoon';
 import { calendarViewKey } from './calendarView';
 import { boardServer } from '../test/library';
+import { windowOfWidth } from '../test/media';
 import { renderWithProviders } from '../test/render';
 import { upcomingItem, usersCalendar } from '../test/upcoming';
 import type { LibraryItem } from '../api/types';
@@ -264,5 +265,89 @@ describe('ComingSoonMonth', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Ananta, Jan 15, 2027' }));
 
     expect(onOpen).toHaveBeenCalledExactlyOnceWith(calendar[1]!.mediaId);
+  });
+});
+
+/**
+ * The month on a phone, below `md`: a day is 46px wide at 390, and a cover there would be 19px,
+ * hard to tell apart and to press. So a day holds a mark per title, and a press on a day with
+ * titles lists them under the grid as the agenda's rows: round two's pick.
+ */
+describe('ComingSoonMonth on a phone', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(NOON_ON_THE_29TH);
+    localStorage.clear();
+    windowOfWidth(390);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('makes a day holding titles a button named for its day and how many, with no covers', async () => {
+    renderMonth(usersCalendar());
+
+    expect(await screen.findByRole('heading', { level: 3, name: 'January 2027' })).toBeInTheDocument();
+
+    expect(screen.getByRole('button', { name: 'Thu Jan 14: 1 title' })).toBe(square('2027-01-14'));
+    expect(screen.getByRole('button', { name: 'Fri Jan 15: 2 titles' })).toBe(square('2027-01-15'));
+    expect(screen.queryByRole('button', { name: /, Jan 1[45], 2027$/ })).not.toBeInTheDocument();
+
+    // A day with nothing on it is not a button.
+    expect(within(square('2027-01-16')).queryByRole('button')).not.toBeInTheDocument();
+    expect(square('2027-01-16').tagName).not.toBe('BUTTON');
+
+    // Nothing is open until a day is pressed.
+    expect(screen.queryByRole('button', { name: 'Ananta' })).not.toBeInTheDocument();
+  });
+
+  it('lists a pressed day’s titles under the grid as the agenda’s rows, and closes them on a second press', async () => {
+    renderMonth(usersCalendar());
+
+    const fifteenth = await screen.findByRole('button', { name: 'Fri Jan 15: 2 titles' });
+    expect(fifteenth).toHaveAttribute('aria-expanded', 'false');
+
+    await userEvent.click(fifteenth);
+
+    expect(fifteenth).toHaveAttribute('aria-expanded', 'true');
+    const ananta = screen.getByRole('button', { name: 'Ananta' });
+    expect(ananta.closest('li')).toHaveTextContent('Jan 15, 2027');
+    expect(screen.getByRole('button', { name: 'Stranger Than Heaven' })).toBeInTheDocument();
+    expect(screen.getByText('Fri Jan 15')).toBeInTheDocument();
+    expect(
+      square('2027-01-31').compareDocumentPosition(ananta) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    await userEvent.click(fifteenth);
+
+    expect(fifteenth).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: 'Ananta' })).not.toBeInTheDocument();
+  });
+
+  it('lists one day at a time', async () => {
+    renderMonth(usersCalendar());
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Fri Jan 15: 2 titles' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Thu Jan 14: 1 title' }));
+
+    expect(screen.getByRole('button', { name: 'Danganronpa 2x2' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Ananta' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Fri Jan 15: 2 titles' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+  });
+
+  it('opens a title’s journal from a pressed day’s row', async () => {
+    const onOpen = vi.fn();
+    const calendar = usersCalendar();
+    renderMonth(calendar, onOpen);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Fri Jan 15: 2 titles' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Stranger Than Heaven' }));
+
+    expect(onOpen).toHaveBeenCalledExactlyOnceWith(calendar[2]!.mediaId);
   });
 });

@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type Ref } from 'react';
 import { Chevron } from '../lib/Chevron';
-import { formatRelease, releaseNote, type Day } from '../lib/release';
+import { formatRelease, partsOf, releaseNote, type Day } from '../lib/release';
+import { monthAndDay } from '../lib/time';
+import { useMediaQuery } from '../lib/useMediaQuery';
 import { UpcomingGroups, UpcomingRow, calendarTitleId } from './UpcomingRows';
+import { SIDE_BY_SIDE } from './grid';
 import {
   compareMonths,
   dayOf,
@@ -10,6 +13,8 @@ import {
   nextMonth,
   placeTitles,
   previousMonth,
+  shortMonthName,
+  weekdayOf,
   weeksOf,
   type CalendarMonth,
 } from './calendarMonth';
@@ -49,6 +54,15 @@ export function ComingSoonMonth({
   // The month shown is page state: a reload opens on the first month holding a title again,
   // while the switch's choice of the month itself is kept.
   const [month, setMonth] = useState(placed.opens);
+
+  // Side by side, covers on their days; on a phone, a mark per title, and the day pressed open
+  // listed under the grid. Nothing is open until a day is pressed.
+  const sideBySide = useMediaQuery(SIDE_BY_SIDE, true);
+  const [openDay, setOpenDay] = useState<Day | null>(null);
+  const opened =
+    !sideBySide && openDay !== null && openDay.startsWith(monthKey(month))
+      ? (placed.days.get(openDay) ?? [])
+      : [];
 
   const atFirst = compareMonths(month, placed.first) <= 0;
   const atLast = compareMonths(month, placed.last) >= 0;
@@ -114,7 +128,30 @@ export function ComingSoonMonth({
         </ul>
       )}
 
-      <MonthGrid month={month} days={placed.days} today={today} onOpen={onOpen} />
+      <MonthGrid
+        month={month}
+        days={placed.days}
+        today={today}
+        onOpen={onOpen}
+        marks={!sideBySide}
+        openDay={openDay}
+        onDay={(day) => setOpenDay((was) => (was === day ? null : day))}
+      />
+
+      {/* A phone's day pressed open: its titles as the agenda's rows under the grid, under the
+          day in words. A second press on the day closes them. */}
+      {opened.length > 0 && openDay !== null && (
+        <div className="mt-3">
+          <p className="mb-2 text-xs font-medium tracking-wide text-muted uppercase">
+            {dayWords(openDay)}
+          </p>
+          <ul className="flex flex-col gap-2">
+            {opened.map((item) => (
+              <UpcomingRow key={item.mediaId} item={item} hobby={hobby} today={today} onOpen={onOpen} />
+            ))}
+          </ul>
+        </div>
+      )}
 
       {/* Every title wider than a month, under every month's grid, as the agenda's tail with its
           headings: round one's pick, so all of the calendar is on every month's page. */}
@@ -166,24 +203,52 @@ function MonthArrow({
   );
 }
 
-/** The week's days over the grid, Sunday first, in three letters. Decoration: a cover says its day. */
+/**
+ * The week's days over the grid, Sunday first, in three letters and one on a phone. Decoration:
+ * a cover, or a phone's day, says its day in its name.
+ */
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+/**
+ * A phone's day in words, its weekday first: *Fri Jan 15*, or *Fri 15 Jan* with dates day first,
+ * as the covers' dates turn round with the order chosen in Settings (#27).
+ */
+function dayWords(day: Day): string {
+  const parts = partsOf(day)!;
+  return `${WEEKDAYS[weekdayOf(day)]!} ${monthAndDay(shortMonthName(parts), parts.date)}`;
+}
 
 /**
  * The month's grid: seven across, as many weeks as the month needs, with 1px lines between the
  * days drawn by the gap over the line colour. A day of another month is the well's ground, empty.
+ *
+ * Side by side a day holds its covers. **On a phone it holds a mark per title**, the accent's, or
+ * the agenda's red for a cancelled one, and a day holding titles is a button named for the day
+ * and how many, *Fri Jan 15: 2 titles*, that lists them under the grid: a day is 46px wide at 390,
+ * where a cover would be 19 and hard to tell apart and to press. The pressed day is ringed in the
+ * accent, the ring a focused cover wears.
  */
 function MonthGrid({
   month,
   days,
   today,
   onOpen,
+  marks,
+  openDay,
+  onDay,
 }: {
   month: CalendarMonth;
   days: ReadonlyMap<Day, readonly LibraryItem[]>;
   today: Day;
   onOpen: ((mediaId: number) => void) | undefined;
+  /** A phone's form: a mark per title, and a day's titles listed under the grid when pressed. */
+  marks: boolean;
+  openDay: Day | null;
+  onDay: (day: Day) => void;
 }) {
+  // Whole class names, for Tailwind to find: a day 72px tall side by side and 44 on a phone.
+  const cell = marks ? 'min-h-11 p-0.5' : 'min-h-[4.5rem] p-1';
+
   return (
     <div>
       <div
@@ -191,7 +256,7 @@ function MonthGrid({
         className="mb-1 grid grid-cols-7 text-center text-[0.6875rem] tracking-wide text-muted uppercase"
       >
         {WEEKDAYS.map((name) => (
-          <span key={name}>{name}</span>
+          <span key={name}>{marks ? name.charAt(0) : name}</span>
         ))}
       </div>
 
@@ -200,33 +265,82 @@ function MonthGrid({
           .flat()
           .map((date, index) => {
             if (date === null) {
-              return <div key={`empty-${index}`} className="min-h-[4.5rem] bg-well p-1" />;
+              return <div key={`empty-${index}`} className={`bg-well ${cell}`} />;
             }
 
             const day = dayOf(month, date);
             const titles = days.get(day) ?? [];
             const isToday = day === today;
 
+            // Today wears the accent at 25% behind its number, the mark a word a notes search
+            // found wears (#6), picked over the number in the accent and a ring round the square.
+            const number = (
+              <span
+                className={`inline-block text-[0.6875rem] leading-4 ${
+                  isToday ? 'rounded-sm bg-accent/25 px-0.5 font-semibold text-fg' : 'text-muted'
+                }`}
+              >
+                {date}
+              </span>
+            );
+
+            if (marks) {
+              const face = (
+                <>
+                  {number}
+                  {titles.length > 0 && (
+                    <span aria-hidden="true" className="mt-1 flex flex-wrap justify-center gap-0.5">
+                      {titles.map((item) => (
+                        <span
+                          key={item.mediaId}
+                          className={`size-1.5 rounded-full ${
+                            releaseNote(item.releaseStatus) === null ? 'bg-accent' : 'bg-danger'
+                          }`}
+                        />
+                      ))}
+                    </span>
+                  )}
+                </>
+              );
+
+              return titles.length > 0 ? (
+                <button
+                  key={day}
+                  type="button"
+                  data-day={day}
+                  aria-current={isToday ? 'date' : undefined}
+                  aria-label={`${dayWords(day)}: ${titles.length} ${titles.length === 1 ? 'title' : 'titles'}`}
+                  aria-expanded={openDay === day}
+                  onClick={() => onDay(day)}
+                  className={`flex flex-col items-center bg-surface text-center ${cell} ${
+                    openDay === day ? 'ring-2 ring-accent ring-inset' : ''
+                  }`}
+                >
+                  {face}
+                </button>
+              ) : (
+                <div
+                  key={day}
+                  data-day={day}
+                  aria-current={isToday ? 'date' : undefined}
+                  className={`flex flex-col items-center bg-surface ${cell}`}
+                >
+                  {face}
+                </div>
+              );
+            }
+
             return (
               <div
                 key={day}
                 data-day={day}
                 aria-current={isToday ? 'date' : undefined}
-                className="min-h-[4.5rem] bg-surface p-1"
+                className={`bg-surface ${cell}`}
               >
                 {/* A flex row, so the number's line is its own 16px and not the page's 24: as an
                     inline block alone it took the page's line box, and a day holding a cover
-                    stood 5px taller than an empty one. Today wears the accent at 25% behind its
-                    number, the mark a word a notes search found wears (#6). */}
-                <div className="flex">
-                  <span
-                    className={`inline-block text-[0.6875rem] leading-4 ${
-                      isToday ? 'rounded-sm bg-accent/25 px-0.5 font-semibold text-fg' : 'text-muted'
-                    }`}
-                  >
-                    {date}
-                  </span>
-                </div>
+                    stood 5px taller than an empty one. */}
+                <div className="flex">{number}</div>
 
                 {/* Two across, and a third wraps to a line of its own, every cover the size of
                     the rest: the week's row grows to take it. */}

@@ -71,6 +71,11 @@ export function monthName({ year, month }: CalendarMonth): string {
   return `${MONTH_NAMES[month - 1]!} ${year}`;
 }
 
+/** The month in three letters, as a phone's day says it: `Jan`. */
+export function shortMonthName({ month }: CalendarMonth): string {
+  return MONTH_NAMES[month - 1]!.slice(0, 3);
+}
+
 /** The day of the week a day falls on, Sunday nought, with no zone anywhere near it. */
 export function weekdayOf(day: Day): number {
   const parts = partsOf(day);
