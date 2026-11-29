@@ -219,7 +219,8 @@ Each check reads what `main` has gained since the commit the server is on:
   user runs it from the browser's console while signed in, as CLAUDE.md's **Start here** shows.
   **#32's routes prove themselves anonymously**: `GET /api/games/queue` and `GET
   /api/games/match` answer an empty 404 before the deploy, since `{id:int}` matches neither word,
-  and 401 after.
+  and 401 after. **#32 was deployed on 28 November 2026**, and the refresh went to the user once
+  the deploy was proved and both timers had run, so it would not ask IGDB beside the release sweep.
 - **A migration.** Run `git diff --stat <deployed>..main -- backend/src/HobbyTracker.Api/Data/Migrations`.
   It applies itself when the new API starts, and nothing runs it backwards on the server, so the
   last nightly backup is the undo. Know when that ran before deploying one that drops or renames

@@ -860,7 +860,7 @@ shuffled.
         column in one go, #24's year and all, landing in the queue's order. The app's first
         multi-select. Workshopped on 27 November 2026 with the user's own list asked live, built
         tests first on the 28th once the Load more below had shipped, and every one of thirty-one
-        picks the recommendation (PR #119, not yet merged)
+        picks the recommendation (PR #119, deployed)
       - [x] a column's Load more — the next 100 under a column past its first, under today's
         *Showing 100 of N*, on your board and on a share, the keyboard to the first title it
         brought. The server numbers what a drag did not send after what it did, which also ended
