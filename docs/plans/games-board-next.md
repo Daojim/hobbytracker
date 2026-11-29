@@ -7098,8 +7098,61 @@ surgery in `shoot-followups.mjs`.
    `docs/auth.md`, `docs/api.md`, `docs/design.md`, `docs/history.md`, and CLAUDE.md's rows.
 
 **Where it stands.** Being built on branch `queue-for-adding-many`, made fresh from `main` at
-`cda619c` on 28 November 2026 after #35 shipped, a commit per step: **steps 1 to 5 are built**,
-and step 6, the e2e suite's cases, is next. See **Built** below. The workshop database `hobbytracker_queue` is still on the local
+`cda619c` on 28 November 2026 after #35 shipped, a commit per step: **steps 1 to 5 are built and
+committed**, the last at `182cd20`. See **Built** below. **The session ran out of context in step 6,
+and handed over here.**
+
+**Step 6, the e2e cases, is written and uncommitted.** In the working tree:
+`frontend/e2e/queue.spec.ts` (new, six cases: a paste with *MGSV* found by another name and the two
+*Resident Evil 4*s asking; a year in brackets settling them; a search result's quarter and *Open
+your queue*; a selection added in 2019 landing on the board in the queue's order; the keyboard,
+Space and Shift+Space for a run and Enter in the year box; and at 390 the bar pinned to the foot);
+`e2e/support/igdb-stub.mjs` (other names, answered only when asked for and matched by its search
+as IGDB's search matches them; platforms' short names when asked for, from `PLATFORM_SHORT`; and
+three games, 3301 to 3303, with no ratings or hype so they are on no Discover list);
+`e2e/support/database.ts` (`queued_titles` named in the truncation); and
+`frontend/src/queue/QueueList.tsx`, **a fix the Firefox run found**: Shift+Space on a box selected
+that box alone in Firefox, red before the fix, because Firefox's click from a key carries no
+Shift where Chromium's does, so the box's `onKeyDown` notes Shift for the change that follows.
+Green: the spec 6 of 6 in Chromium, and 5 with the phone case skipped in Firefox
+(`--browser=firefox`); `QueuePage.test.tsx` 36 of 36 after the fix.
+
+**What is left of step 6:** put its faults back, each alone, and run the spec (the backend ones
+need the API rebuilt, which Playwright's webServer does): IGDB's first result in `PasteMatcher`
+(the paste case should go red); `SearchGamesAsync` for `SearchGamesWithOtherNamesAsync` in
+`GameCatalogService.MatchAsync` (MGSV is not found); the adds sent first first, `const order =
+[...chosen]` in `QueueList.tsx` (the board-order case); Shift read from the click alone, the
+`spaceWithShift` line taken out, run with `--browser=firefox` (the keyboard case); and the bar never
+pinned (the phone case). Then the step's record and table here, and its commit. The runners are
+in the gitignored `frontend/workshop.local/queue-for-adding-many/build-scripts/`: `faults.mjs`
+(backend, a module of `classes` and `faults`), `faults-vitest.mjs` (a module of `file` and
+`faults`), `crlf.mjs`, and each step's fault module and results. **Neither runner drives
+Playwright yet**: copy `faults-vitest.mjs` and run `npx playwright test e2e/queue.spec.ts` in it,
+reading `✘` lines.
+
+**Step 7, the docs, is then all that is left before the suites**: this section's **Built** and
+**What the plan got wrong, or left out**; `docs/data-model.md` (`queued_titles`, and
+`games.platform_short_names` in IGDB's order with `'{}'` for the rows there and the full names
+shown until a game is next searched or refreshed); `docs/auth.md` (the queue's four scoping sites
+and step 3's table; deleting an account takes the queue and the warning does not count it);
+`docs/games-igdb.md` (the paste's question, its other names and its 700ms floor; the matcher's
+rule, the year only among the tied; the tile's quarter in **Adding straight to a column**; the
+stub's other names and short names); `docs/games-hltb.md` (its checks now `TitleComparison`, shared
+with `PasteMatcher`); `docs/board.md` (the queue's adds, last first, through the add route, a 409
+reported and any other failure stopping; `queueKey`); `docs/design.md` (the page as the prototype
+drew it, the five picks at the build, the bar's 46 and 113px, the quarter); `docs/api.md` (`GET
+/api/games/match`, `GET`, `PUT` and `DELETE /api/games/queue`, `GameDto.platformShortNames`);
+`docs/history.md`; and CLAUDE.md: **What exists** gains the queue, **What is next** checks #32
+with its PR, **Schema** gains `queued_titles` and `games.platform_short_names`, **Settled** perhaps
+a row of its own (its *Scope* and *Adding from a tile* rows were done in step 5), and **What fails
+silently** perhaps Firefox's Shift. **Two migrations**, `AddQueuedTitles` and
+`AddPlatformShortNames`: after the deploy, `POST /api/games/refresh` gives the titles already
+kept their short names, CLAUDE.md's rule for a column a provider owns.
+
+**Then**, as asked: the backend and frontend suites, the full e2e suite twice (`docker compose up
+-d db` first), the keyboard cases in Firefox, push, one PR, and stop: no merge, and no deploy until
+asked, by `docs/deploy.md`. Counts so far: the backend 1,229, Vitest 1,767. The workshop database
+`hobbytracker_queue` is still on the local Postgres; no workshop server is running. The workshop database `hobbytracker_queue` is still on the local
 Postgres, and the workshop's files are in the gitignored
 `frontend/workshop.local/queue-for-adding-many/`.
 
