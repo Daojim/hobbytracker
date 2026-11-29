@@ -7772,8 +7772,13 @@ the red cases from each runner's JSON report.
   same way. The agenda's 23 cases stayed green on the move before anything else was written.
 - **`partsOf` in `lib/release.ts` is exported**, so the month files a day by the same reading of
   the string the agenda's labels use, rather than a second one.
+- **The view's store is on `lib/preferenceStore.ts`, as #29's collapsed columns are**, under
+  `hobbytracker.coming-soon-view.<hobby>`, and not read once into state as the fold is: `Board` is
+  not remounted from one hobby to the next, so a view read once would carry one board's into
+  another's. A share's is page state. A third fault was put back beside the plan's two, a share
+  starting from what this browser keeps, since the share's case claims that too.
 
-**Where it stands:** step 1 done.
+**Where it stands:** steps 1 and 2 done.
 
 | Step | Fault put back | What went red |
 |---|---|---|
@@ -7781,6 +7786,9 @@ the red cases from each runner's JSON report.
 | 1 | The month opens on this month | *runs from this month to the last holding a day, and opens on the first holding a title*, and *counts a month window … at either end* |
 | 1 | The arrows run on to the last window's end | the same two, *opens on this month when a title is on one of its days*, and *is this month alone …* |
 | 1 | Monday first | the three weeks cases |
+| 2 | One key for every board | *keeps the month across a remount, for that board and no other* |
+| 2 | A share writing it down | *on a share, opens on the agenda whatever this browser keeps, and writes nothing down* |
+| 2 | A share starting from what this browser keeps | the same case |
 
 ---
 
