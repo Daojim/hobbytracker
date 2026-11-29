@@ -13,7 +13,8 @@ public class GamesController(
     IGameCatalogService catalog,
     IHltbService hltb,
     IGameReviewService reviews,
-    IDiscoverHideService hides) : ControllerBase
+    IDiscoverHideService hides,
+    IQueueService queue) : ControllerBase
 {
     /// <summary>
     /// Searches IGDB by title, stores what comes back in media + games, and returns the
@@ -41,6 +42,39 @@ public class GamesController(
 
         var games = await catalog.SearchAsync(search.Trim(), limit, cancellationToken);
         return Ok(games);
+    }
+
+    /// <summary>
+    /// What a line pasted into the queue's box matches (#32): its words searched as the strip
+    /// searches them, with every answer's other names, where people's shorthand lives; what comes
+    /// back stored as a search stores it; and the line held against it. A title found, a tie to
+    /// choose from, the search's best three when nothing is close, or nothing at all.
+    ///
+    /// <para>
+    /// <b>One line a request</b>, and the box sends them one after another. The server spaces them
+    /// as well, inside IGDB's four requests a second, so a long list waits rather than fails.
+    /// </para>
+    /// </summary>
+    /// <param name="line">
+    /// One line as it was pasted. A year in brackets at its end, <c>Resident Evil 4 (2005)</c>, is
+    /// never searched for: it breaks a tie between the answers.
+    /// </param>
+    [HttpGet("match")]
+    [ProducesResponseType<PastedLineDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status502BadGateway)]
+    public async Task<ActionResult<PastedLineDto>> Match(
+        [FromQuery] string? line, CancellationToken cancellationToken)
+    {
+        // The search's guard and its reason: an empty term is answered with an unrelated slice of
+        // the catalogue, which would be stored as though somebody had asked for it.
+        if (string.IsNullOrWhiteSpace(line))
+        {
+            ModelState.AddModelError(nameof(line), "A non-empty line is required.");
+            return ValidationProblem(ModelState);
+        }
+
+        return Ok(await catalog.MatchAsync(line.Trim(), cancellationToken));
     }
 
     /// <summary>
@@ -119,6 +153,40 @@ public class GamesController(
     public async Task<IActionResult> ShowAgain(int mediaId, CancellationToken cancellationToken)
     {
         await hides.ShowAgainAsync(mediaId, cancellationToken);
+        return NoContent();
+    }
+
+    /// <summary>
+    /// The games in your queue (#32), waiting to go on your board, in the order they went in: each
+    /// as a search answers it, so the queue's page draws a queued game as it draws a pasted line's.
+    /// </summary>
+    [HttpGet("queue")]
+    [ProducesResponseType<IReadOnlyList<GameDto>>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<IReadOnlyList<GameDto>>> Queue(CancellationToken cancellationToken) =>
+        Ok(await queue.GamesAsync(cancellationToken));
+
+    /// <summary>
+    /// Puts a game at the bottom of your queue, and not on your board: a tile's quarter, or a line
+    /// of a pasted list that found its game. <b>204</b> whether or not it was queued already,
+    /// because a second put is the first and keeps its place. <b>404</b> for a media id that is
+    /// not a game.
+    /// </summary>
+    [HttpPut("queue/{mediaId:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> PutInQueue(int mediaId, CancellationToken cancellationToken) =>
+        await queue.PutGameAsync(mediaId, cancellationToken) ? NoContent() : NotFound();
+
+    /// <summary>
+    /// Takes a game out of your queue: its ×, the bar's <i>Take out of the queue</i>, a line's
+    /// <i>Not this one</i>, and every game the bar has added. <b>204</b> whether or not it was in
+    /// the queue, because what was asked for is so either way.
+    /// </summary>
+    [HttpDelete("queue/{mediaId:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> TakeOutOfQueue(int mediaId, CancellationToken cancellationToken)
+    {
+        await queue.TakeOutAsync(mediaId, cancellationToken);
         return NoContent();
     }
 

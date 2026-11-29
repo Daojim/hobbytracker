@@ -19,6 +19,7 @@ const celeste: Game = {
   title: 'Celeste',
   coverUrl: 'https://images.igdb.com/x.jpg',
   platforms: ['PC', 'Switch'],
+  platformShortNames: ['PC', 'Switch'],
   developers: ['Extremely OK Games'],
   externalId: '7793',
   source: 'igdb',

@@ -44,6 +44,10 @@ export interface SearchResultProps {
    * above would put a hobby's vocabulary somewhere that is not `src/hobbies/`.
    */
   definition: HobbyDefinition;
+
+  /** Whether the title is in your queue (#32), or null on a board with no queue. See `AddControl`. */
+  queued: boolean | null;
+  onQueue: (mediaId: number) => void;
 }
 
 /**
@@ -65,6 +69,8 @@ export function SearchResult({
   onOpen,
   columns,
   definition,
+  queued,
+  onQueue,
 }: SearchResultProps) {
   // Whether the title is waiting on the calendar — decided in one place for this tile and the
   // Discover page's, so the two cannot disagree about the same title. See addWords.
@@ -163,6 +169,8 @@ export function SearchResult({
           columns={columns}
           adding={adding}
           onAdd={onAdd}
+          queued={queued}
+          onQueue={onQueue}
         />
       )}
     </li>

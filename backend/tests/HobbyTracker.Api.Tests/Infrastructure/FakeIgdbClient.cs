@@ -12,10 +12,13 @@ namespace HobbyTracker.Api.Tests.Infrastructure;
 /// </summary>
 public sealed class FakeIgdbClient : IIgdbClient
 {
-    private readonly List<(string Search, int Limit)> _calls = [];
+    private readonly List<(string Search, int Limit, bool OtherNames)> _calls = [];
 
-    /// <summary>Every search this client was asked for, in order.</summary>
-    public IReadOnlyList<(string Search, int Limit)> Calls => _calls;
+    /// <summary>
+    /// Every search this client was asked for, in order, and whether it asked for other names too,
+    /// as a pasted line's question does.
+    /// </summary>
+    public IReadOnlyList<(string Search, int Limit, bool OtherNames)> Calls => _calls;
 
     /// <summary>Canned results per search term. Falls back to <see cref="DefaultResults"/>.</summary>
     public Dictionary<string, List<IgdbGame>> Results { get; } = new(StringComparer.OrdinalIgnoreCase);
@@ -26,9 +29,20 @@ public sealed class FakeIgdbClient : IIgdbClient
     public Exception? ThrowOnNextCall { get; set; }
 
     public Task<IReadOnlyList<IgdbGame>> SearchGamesAsync(
-        string search, int limit, CancellationToken cancellationToken)
+        string search, int limit, CancellationToken cancellationToken) =>
+        SearchAsync(search, limit, otherNames: false);
+
+    /// <summary>
+    /// The same answers as <see cref="SearchGamesAsync"/>. Whatever other names a test gave a game
+    /// are on it either way, as they would be on IGDB; only the real client's question differs.
+    /// </summary>
+    public Task<IReadOnlyList<IgdbGame>> SearchGamesWithOtherNamesAsync(
+        string search, int limit, CancellationToken cancellationToken) =>
+        SearchAsync(search, limit, otherNames: true);
+
+    private Task<IReadOnlyList<IgdbGame>> SearchAsync(string search, int limit, bool otherNames)
     {
-        _calls.Add((search, limit));
+        _calls.Add((search, limit, otherNames));
 
         if (ThrowOnNextCall is { } exception)
         {
@@ -288,10 +302,15 @@ public sealed class FakeIgdbClient : IIgdbClient
         string? gameStatus = null,
         int[]? similarGames = null,
         IgdbGame? parentGame = null,
-        int? ratings = null) => new()
+        int? ratings = null,
+        string[]? otherNames = null,
+        string?[]? platformShortNames = null) => new()
         {
             Id = id,
             Name = name,
+            AlternativeNames = otherNames is null
+                ? null
+                : [.. otherNames.Select(other => new IgdbAlternativeName { Name = other })],
             SimilarGames = similarGames is null ? null : [.. similarGames],
             ParentGame = parentGame,
             TotalRatingCount = ratings,
@@ -314,7 +333,11 @@ public sealed class FakeIgdbClient : IIgdbClient
                 ],
             GameStatus = gameStatus is null ? null : new IgdbGameStatus { Status = gameStatus },
             Cover = coverImageId is null ? null : new IgdbCover { ImageId = coverImageId },
-            Platforms = [.. (platforms ?? []).Select(p => new IgdbPlatform { Name = p })],
+            Platforms =
+            [
+                .. (platforms ?? []).Select((p, at) =>
+                    new IgdbPlatform { Name = p, Abbreviation = platformShortNames?[at] }),
+            ],
             Genres = [.. (genres ?? []).Select(g => new IgdbGenre { Name = g })],
             InvolvedCompanies =
             [

@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { addOffer } from './addWords';
 import { WhenFinished } from './WhenFinished';
+import { QueueSymbol } from '../queue/QueueSymbol';
 import type { AddColumn, AddStatus, HobbyDefinition, SearchHit } from '../hobbies';
 import type { AddedFinish } from '../api/library';
 import type { LogStatus } from '../api/types';
@@ -68,6 +69,13 @@ export interface AddControlProps {
    */
   onAdd: (mediaId: number, status: LogStatus, finish?: AddedFinish) => void;
   /**
+   * Whether the title is in your queue (#32), or null on a board with no queue. One queued says so
+   * in the control's place; one not, on a board with a queue, has a fourth part that puts it there.
+   */
+  queued: boolean | null;
+  /** Puts the title in your queue, and not on your board. */
+  onQueue: (mediaId: number) => void;
+  /**
    * What the Discover wall adds: its own ground under the control, and the stretch that sits
    * every control on its row's bottom edge. The strip's tile is a surface already.
    */
@@ -91,6 +99,13 @@ export interface AddControlProps {
  * bars to see. The end thirds round their own inner corners instead, at the border's 4px less
  * its 1px width.
  *
+ * **Since #32, a board with a queue has a fourth part**, the queue's mark, in quarters for thirds:
+ * round two's pick at that workshop over a button of its own beside the control, so it is still one
+ * control. *Put Persona 4 Golden in your queue* aloud, *Put in your queue* under a resting pointer.
+ * A title queued says *In your queue* in the control's place, as a title on your board says its
+ * column, and comes back out on the queue's page. A title not out offers the calendar alone, as
+ * round one picked: a history is of games that are out.
+ *
  * **The ✓ asks before it adds** (#24): *When did you finish it?*, in a panel over the tile — see
  * `WhenFinished`. It says so with `aria-expanded`, and holds its hover fill while the panel is
  * open, so the panel is seen to belong to it. + and ▶ add at a press, as they always did: a
@@ -102,6 +117,8 @@ export function AddControl({
   columns,
   adding,
   onAdd,
+  queued,
+  onQueue,
   className = '',
 }: AddControlProps) {
   const offer = addOffer(hit, definition, columns);
@@ -128,6 +145,15 @@ export function AddControl({
       >
         {offer.text}
       </button>
+    );
+  }
+
+  if (queued === true) {
+    return (
+      <span className={`flex h-7 items-center justify-center gap-1 text-center text-xs text-muted ${className}`}>
+        <QueueSymbol />
+        In your queue
+      </span>
     );
   }
 
@@ -158,6 +184,18 @@ export function AddControl({
             </button>
           );
         })}
+        {queued === false && (
+          <button
+            type="button"
+            disabled={adding}
+            aria-label={`Put ${hit.title} in your queue`}
+            title="Put in your queue"
+            onClick={() => onQueue(hit.id)}
+            className="flex min-w-0 flex-1 items-center justify-center text-muted first:rounded-l-[3px] last:rounded-r-[3px] hover:bg-hover hover:text-accent disabled:opacity-50"
+          >
+            <QueueSymbol />
+          </button>
+        )}
       </div>
 
       {asking && (

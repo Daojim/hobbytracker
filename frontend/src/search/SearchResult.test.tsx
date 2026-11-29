@@ -32,6 +32,8 @@ function renderResult(props: Partial<Parameters<typeof SearchResult>[0]> = {}) {
         onOpen={onOpen}
         columns={GAME_COLUMNS}
         definition={GAMES}
+        queued={(props.definition ?? GAMES).queue === null ? null : false}
+        onQueue={vi.fn()}
         {...props}
       />
     </ul>,
@@ -89,7 +91,7 @@ describe('SearchResult', () => {
   it('draws a symbol on each rather than a word, and names the column under the cursor', () => {
     // Picked from rendered comparisons on 24 September 2026: +, ▶ and ✓ in equal thirds, with
     // no word in the row at all. What each does is its accessible name, and its title for a
-    // mouse resting on it.
+    // mouse resting on it. Quarters since #32, on a board with a queue: the queue's mark last.
     renderResult({ hit: hit({ title: 'Hollow Knight' }) });
 
     const buttons = screen.getAllByRole('button');
@@ -97,6 +99,7 @@ describe('SearchResult', () => {
       'Add to Backlog',
       'Add to Playing',
       'Add to Completed',
+      'Put in your queue',
     ]);
 
     for (const button of buttons) {

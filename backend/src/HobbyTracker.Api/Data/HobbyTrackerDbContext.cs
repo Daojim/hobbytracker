@@ -71,6 +71,12 @@ public class HobbyTrackerDbContext(DbContextOptions<HobbyTrackerDbContext> optio
     /// </summary>
     public DbSet<DiscoverHide> DiscoverHides => Set<DiscoverHide>();
 
+    /// <summary>
+    /// The titles each person has queued to go on their board. Child of users and of media,
+    /// cascade deleted from both, and keyed on the two together.
+    /// </summary>
+    public DbSet<QueuedTitle> QueuedTitles => Set<QueuedTitle>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // Mapping lives in one IEntityTypeConfiguration<T> per entity under

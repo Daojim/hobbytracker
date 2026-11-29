@@ -38,6 +38,7 @@ export function game(overrides: Partial<Game> = {}): Game {
     title: 'Hollow Knight',
     coverUrl: null,
     platforms: ['PC', 'Switch'],
+    platformShortNames: ['PC', 'Switch'],
     developers: ['Team Cherry'],
     genres: [],
     primaryGenre: null,
@@ -63,6 +64,8 @@ export interface SearchFixture {
   library?: OnBoard[];
   /** Answers the search with this status instead, for the unhappy paths. */
   searchStatus?: number;
+  /** The games in your queue (#32), which a put from a tile joins. */
+  queue?: Game[];
 }
 
 /**
@@ -73,8 +76,11 @@ export interface SearchFixture {
  * which is a bug the real board does not have; and a second add of the same title is refused
  * with the API's 409 rather than recorded twice.
  */
-export function searchServer({ results = [], library = [], searchStatus }: SearchFixture = {}) {
+export function searchServer({ results = [], library = [], searchStatus, queue = [] }: SearchFixture = {}) {
   const searches: string[] = [];
+  /** Every media id a tile put in the queue, in order (#32). */
+  const queued: number[] = [];
+  const inQueue = [...queue];
   const added: OnBoard[] = [];
   /** Every add's body as it was sent, for what a ✓'s answer names beside the column (#24). */
   const sent: Record<string, unknown>[] = [];
@@ -102,6 +108,17 @@ export function searchServer({ results = [], library = [], searchStatus }: Searc
       ),
     ),
 
+    http.get('/api/games/queue', () => HttpResponse.json(inQueue)),
+
+    http.put('/api/games/queue/:mediaId', ({ params }) => {
+      const mediaId = Number(params['mediaId']);
+      queued.push(mediaId);
+      if (!inQueue.some((title) => title.id === mediaId)) {
+        inQueue.push(results.find((title) => title.id === mediaId) ?? game({ id: mediaId }));
+      }
+      return new HttpResponse(null, { status: 204 });
+    }),
+
     http.post('/api/library/:mediaId', async ({ params, request }) => {
       const mediaId = Number(params['mediaId']);
       const body = (await request.json()) as { status: LogStatus } & Record<string, unknown>;
@@ -126,7 +143,7 @@ export function searchServer({ results = [], library = [], searchStatus }: Searc
     }),
   );
 
-  return { searches, added, sent };
+  return { searches, added, sent, queued };
 }
 
 export function gameDetail(overrides: Partial<GameDetail> = {}): GameDetail {

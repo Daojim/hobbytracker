@@ -454,9 +454,9 @@ test('the eye shows under the pointer and with the keyboard in its tile, and is 
 
   // The keyboard arriving from the tile before lands on it, though nothing in its tile had the
   // keyboard to bring it out — a mark made invisible rather than faded would be passed by — and it
-  // shows once it has.
+  // shows once it has. The tile before ends on the queue's quarter since #32, after its ✓.
   await tile(page, 'Hollow Knight: Silksong')
-    .getByRole('button', { name: 'Add Hollow Knight: Silksong to completed' })
+    .getByRole('button', { name: 'Put Hollow Knight: Silksong in your queue' })
     .focus();
   await page.keyboard.press('Tab');
   await expect(mark).toBeFocused();

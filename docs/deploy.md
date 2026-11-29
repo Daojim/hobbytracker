@@ -211,6 +211,15 @@ Each check reads what `main` has gained since the commit the server is on:
   for a while costs nothing: 1 GB is over ten thousand of the user's pictures. **A session cannot
   run it for them**: the one that deployed #18 tried, and Claude Code's auto mode refused it as a
   permission grant.
+- **`POST /api/games/refresh`, once, after the deploy that carries #32.** It carries two
+  migrations, `AddQueuedTitles` and `AddPlatformShortNames`, and the second gives every game kept
+  before it `'{}'` for `platform_short_names`, so the queue names those games' platforms in full
+  until each is next searched or seen on Discover. The refresh asks IGDB about every title on a
+  board at once, CLAUDE.md's rule for a column a provider owns. It is behind a session, so the
+  user runs it from the browser's console while signed in, as CLAUDE.md's **Start here** shows.
+  **#32's routes prove themselves anonymously**: `GET /api/games/queue` and `GET
+  /api/games/match` answer an empty 404 before the deploy, since `{id:int}` matches neither word,
+  and 401 after.
 - **A migration.** Run `git diff --stat <deployed>..main -- backend/src/HobbyTracker.Api/Data/Migrations`.
   It applies itself when the new API starts, and nothing runs it backwards on the server, so the
   last nightly backup is the undo. Know when that ran before deploying one that drops or renames

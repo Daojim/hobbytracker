@@ -490,6 +490,29 @@ namespace HobbyTracker.Api.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("HobbyTracker.Api.Domain.QueuedTitle", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
+                    b.Property<int>("MediaId")
+                        .HasColumnType("integer")
+                        .HasColumnName("media_id");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer")
+                        .HasColumnName("position");
+
+                    b.HasKey("UserId", "MediaId")
+                        .HasName("pk_queued_titles");
+
+                    b.HasIndex("MediaId")
+                        .HasDatabaseName("ix_queued_titles_media_id");
+
+                    b.ToTable("queued_titles", (string)null);
+                });
+
             modelBuilder.Entity("HobbyTracker.Api.Domain.Source", b =>
                 {
                     b.Property<int>("Id")
@@ -785,6 +808,11 @@ namespace HobbyTracker.Api.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("opencritic_looked_for_at");
 
+                    b.PrimitiveCollection<List<string>>("PlatformShortNames")
+                        .IsRequired()
+                        .HasColumnType("text[]")
+                        .HasColumnName("platform_short_names");
+
                     b.PrimitiveCollection<List<string>>("Platforms")
                         .IsRequired()
                         .HasColumnType("text[]")
@@ -1053,6 +1081,27 @@ namespace HobbyTracker.Api.Data.Migrations
                         .HasConstraintName("fk_note_picture_bytes_note_pictures_picture_id");
 
                     b.Navigation("Picture");
+                });
+
+            modelBuilder.Entity("HobbyTracker.Api.Domain.QueuedTitle", b =>
+                {
+                    b.HasOne("HobbyTracker.Api.Domain.Media", "Media")
+                        .WithMany()
+                        .HasForeignKey("MediaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_queued_titles_media_media_id");
+
+                    b.HasOne("HobbyTracker.Api.Domain.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_queued_titles_users_user_id");
+
+                    b.Navigation("Media");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("HobbyTracker.Api.Domain.StatusChange", b =>

@@ -222,6 +222,18 @@ const CATALOGUE = [
     name: 'Lanternfall: Ballad of the Ninefold Drowned Archive', platforms: ['PC'],
     developer: 'Nobody In Particular', genres: ['Adventure'] },
 
+  // A list pasted into the queue (#32). Metal Gear Solid V is found by the shorthand IGDB keeps
+  // among its other names, as the user's MGSV was; Resident Evil 4 is two games of one name, the
+  // 2005 original and the 2023 remake, which a paste asks about rather than guessing between, and
+  // a year in brackets settles. No hype and no ratings, so none is on a Discover list.
+  { id: 3301, released: '2015-09-01', precision: 'YYYYMMDD', gameType: 0,
+    name: 'Metal Gear Solid V: The Phantom Pain', platforms: ['PlayStation 4', 'PC', 'Xbox One'],
+    developer: 'Kojima Productions', genres: ['Shooter'], aliases: ['MGSV', 'The Phantom Pain'] },
+  { id: 3302, released: '2005-01-11', precision: 'YYYYMMDD', gameType: 0, name: 'Resident Evil 4',
+    platforms: ['GameCube', 'PlayStation 2'], developer: 'Capcom', genres: ['Shooter'] },
+  { id: 3303, released: '2023-03-24', precision: 'YYYYMMDD', gameType: 8, name: 'Resident Evil 4',
+    platforms: ['PlayStation 5', 'PC'], developer: 'Capcom', genres: ['Shooter'] },
+
   // A column past a page (#35): 140 games under one word no spec searches for, so one search
   // puts them all in the catalogue and a search for one finds it alone. Long out, with no hype
   // and no ratings, so they are on no Discover list; numbered to three places, so no name is
@@ -247,6 +259,21 @@ const PLAYING = [3017, 3002, 3006, 3001, 3003];
 
 /** Midnight UTC of a `YYYY-MM-DD` day, in unix seconds, which is how IGDB sends a date. */
 const unixDay = (day) => Date.parse(`${day}T00:00:00Z`) / 1000;
+
+/**
+ * IGDB's short name for a platform, as `platforms.abbreviation` answers it (#32). A platform not
+ * here has none, as some of IGDB's have none, so the fallback to its full name is exercised too.
+ */
+const PLATFORM_SHORT = {
+  PC: 'PC',
+  Switch: 'Switch',
+  Xbox: 'XBOX',
+  'Xbox One': 'XONE',
+  'PlayStation 2': 'PS2',
+  'PlayStation 4': 'PS4',
+  'PlayStation 5': 'PS5',
+  GameCube: 'NGC',
+};
 
 /** The fields a question names: `fields similar_games, parent_game, parent_game.similar_games;`. */
 const fieldsOf = (query) =>
@@ -342,7 +369,19 @@ const asIgdbGame = (game, query = '') => {
     ...(game.hypes === undefined ? {} : { hypes: game.hypes }),
     // A list, because IGDB returns one — a single-platform stub cannot show that the drawer's
     // choices come from the game rather than from somewhere else.
-    platforms: game.platforms.map((name, index) => ({ id: 6 + index, name })),
+    platforms: game.platforms.map((name, index) => ({
+      id: 6 + index,
+      name,
+      // Only when asked for, as IGDB answers only the fields named, and absent where it has none.
+      ...(fields.includes('platforms.abbreviation') && PLATFORM_SHORT[name] !== undefined
+        ? { abbreviation: PLATFORM_SHORT[name] }
+        : {}),
+    })),
+    // A game's other names (#32), only for a question that names them: a pasted line's, never a
+    // search tile's.
+    ...(fields.includes('alternative_names.name') && game.aliases
+      ? { alternative_names: game.aliases.map((name, index) => ({ id: game.id * 100 + index, name })) }
+      : {}),
     genres: game.genres.map((name, index) => ({ id: 30 + index, name })),
     involved_companies: [
       { developer: true, publisher: false, company: { id: game.id + 9000, name: game.developer } },
@@ -378,10 +417,14 @@ const matchesTerm = (term) => {
     return [];
   }
 
-  return CATALOGUE.filter((game) => {
-    const words = flatten(game.name).split(' ');
-    return wanted.every((token) => words.includes(token));
-  });
+  // A game's other names as well as its name, as IGDB's search reads them: MGSV finds Metal Gear
+  // Solid V (#32).
+  return CATALOGUE.filter((game) =>
+    [game.name, ...(game.aliases ?? [])].some((name) => {
+      const words = flatten(name).split(' ');
+      return wanted.every((token) => words.includes(token));
+    }),
+  );
 };
 
 /**

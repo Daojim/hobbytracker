@@ -49,6 +49,28 @@ public sealed class GameCatalogServiceTests(PostgresFixture postgres) : Database
     }
 
     [Fact]
+    public async Task Keeps_each_platforms_short_name_in_igdbs_order()
+    {
+        // The queue's lines and rows name a game's platforms as IGDB shortens them, the first three
+        // it lists (#32, the user's pick at the build): 2015 · PS3, PS4, PC. In IGDB's order, not
+        // sorted as the full names are, because that is the order the picked renders drew. A
+        // platform IGDB gives no short name keeps its full one, rather than going missing.
+        Igdb.SetResults("mgsv",
+            FakeIgdbClient.Game(1985, "Metal Gear Solid V: The Phantom Pain",
+                platforms: ["PlayStation 3", "PlayStation 4", "PC (Microsoft Windows)", "Satellaview"],
+                platformShortNames: ["PS3", "PS4", "PC", null]));
+
+        var found = (await SearchAsync("mgsv")).ShouldHaveSingleItem();
+
+        found.PlatformShortNames.ShouldBe(["PS3", "PS4", "PC", "Satellaview"]);
+        (await WithDbAsync(db => db.Games.SingleAsync(Ct))).PlatformShortNames
+            .ShouldBe(["PS3", "PS4", "PC", "Satellaview"]);
+
+        // The full names are as they were: sorted, and what the journal offers a pass.
+        found.Platforms.ShouldBe(["PC (Microsoft Windows)", "PlayStation 3", "PlayStation 4", "Satellaview"]);
+    }
+
+    [Fact]
     public async Task Keeps_only_companies_flagged_as_developer()
     {
         Igdb.SetResults("halo", new Api.Integrations.Igdb.Models.IgdbGame
@@ -445,7 +467,9 @@ public sealed class GameCatalogServiceTests(PostgresFixture postgres) : Database
         NullLogger<GameCatalogService>.Instance,
         new FakeCurrentUser(UserId),
         new JournalClock(Clock, Options.Create(new JournalOptions())),
-        new MemoryCache(new MemoryCacheOptions()));
+        new MemoryCache(new MemoryCacheOptions()),
+        new IgdbPasteThrottle(
+            Options.Create(new IgdbOptions { MinMillisecondsBetweenPasteLines = 0 }), Clock));
 
     private Task<int> CountMediaAsync() => WithDbAsync(db => db.Media.CountAsync(Ct));
 }

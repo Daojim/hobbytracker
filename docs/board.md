@@ -598,6 +598,26 @@ held to the year boxes' rule, *A year from 1900 to 2026.*, ending at this year h
 `AddingToBoardTests` holds all of it. The tile's half, the panel that asks, is in
 `docs/games-igdb.md`.
 
+**The queue adds a selection through this route, one game after another, last first** (#32, 28
+November 2026). Its page sends `POST /api/library/{mediaId}` once a game, in turn and never at
+once, with the bar's column and, for Completed, a year, *Today* or *I don't remember*: every rule
+above holds as it is, and a 409 is one game's answer rather than the whole add's, round one's pick
+over one route for the lot, one transaction and a second set of rules. **Last first**, because each
+add lands on the top of its column through `TopOfColumnAsync`, which reads the top and then writes
+under it. Sent in the queue's order the column would read in reverse, and sent at once two adds
+could read the same top. So the column reads top to bottom as the queue did, the first selected on
+top. Each title leaves the queue as it lands. **A 409, a title that reached the board some other
+way meanwhile, is taken out of the queue too**, and kept on its row, *Already on your board ·
+Playing*, until the page is left; **any other failure stops the run there**, with the API's words in
+the bar and what was not added still selected, so *Add* again is the retry and carries on in the
+queue's order. What changed on the board is settled as a tile's add settles it, under
+`['library', hobby]` and through `settleStats`. Sent at once or first first, *adds a selection one
+game at a time, last first, so the column reads as the queue did* goes red in `QueuePage.test.tsx`,
+against a server that records the most requests of a kind ever in flight at once; first first,
+*a selection goes on the board finished in a year, in the queue's order* goes red in
+`e2e/queue.spec.ts`. The page is `docs/design.md`'s, and a pasted line's matching
+`docs/games-igdb.md`'s.
+
 ### The board is one year at a time
 
 One `Year` control above the board, **opening on the latest year there is** rather than on all of
@@ -1350,6 +1370,12 @@ What a caller has to know:
   cache itself, and was written when planting the fault turned nothing red. **Your own link, in
   Settings, is `['share', hobby]`**, outside `'library'` too, because nothing on the board changes
   it and it changes nothing there.
+- **`queueKey(hobby)` is `['queue', hobby]`, outside `'library'` too** (#32), as Discover's
+  `hiddenKey` is: nothing on the board changes the queue, since a title that reaches the board some
+  other way stays queued until its add from the queue answers 409. The queue's page and
+  `queue/useQueued`, which the strip and the wall read to say *In your queue*, share it, and a put
+  from a tile is written into it at once and asked again. What the queue's adds change on the board
+  they settle under `['library', hobby]`, as a tile's add does.
 
 **Manual ranking** lives in `log_entries.position`, ordered `position ASC, id DESC`. New entries take
 `min(position) - 1` for their column (`BoardPositions.TopOfColumnAsync`) so a title just added appears

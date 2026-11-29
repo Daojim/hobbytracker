@@ -169,7 +169,7 @@ test('the search strip offers the calendar for a game that is not out', async ({
   expect(items.map((entry) => entry.status)).toEqual(['Backlog']);
 });
 
-test('the search strip still offers the three columns for a game that is out', async ({ page }) => {
+test('the search strip still offers the three columns and the queue for a game that is out', async ({ page }) => {
   // Outer Wilds rather than Celeste, and the reason is worth writing down: the stub's undated
   // fixture is called "Celeste 64", so a search for "Celeste" answers with two tiles and one of
   // them is unreleased. `hasText` is a substring match, so the tile this wants has to be named
@@ -183,10 +183,13 @@ test('the search strip still offers the three columns for a game that is out', a
     .getByRole('listitem')
     .filter({ has: page.getByRole('heading', { name: 'Outer Wilds', exact: true }) });
 
-  await expect(tile.getByRole('button')).toHaveCount(3);
+  // Quarters since #32: the games board has a queue, and its part is the fourth, which a title
+  // not out never has.
+  await expect(tile.getByRole('button')).toHaveCount(4);
   await expect(tile.getByRole('button', { name: /to backlog$/ })).toBeVisible();
   await expect(tile.getByRole('button', { name: /to playing$/ })).toBeVisible();
   await expect(tile.getByRole('button', { name: /to completed$/ })).toBeVisible();
+  await expect(tile.getByRole('button', { name: /in your queue$/ })).toBeVisible();
 });
 
 test('an unreleased title still counts as being on your board', async ({ page }) => {

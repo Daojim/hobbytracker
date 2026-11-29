@@ -82,6 +82,10 @@ builder.Services.AddHttpClient<IIgdbClient, IgdbClient>((serviceProvider, client
     // Auth is a pipeline concern, so the client itself never mentions tokens.
     .AddHttpMessageHandler<IgdbAuthHandler>();
 
+// A pasted list's lines are asked about one after another, and this keeps them inside IGDB's four
+// requests a second: a singleton, because the limit is the app's and not any one request's.
+builder.Services.AddSingleton<IgdbPasteThrottle>();
+
 // The Discover page's lists, which change daily, are the first thing here asked of a provider
 // often enough to be worth keeping. What is kept is IGDB's answer and never a row; see
 // GameCatalogService.DiscoverAsync.
@@ -280,6 +284,7 @@ builder.Services.AddScoped<IAccountService, AccountService>();
 // The games each person has hidden from Discover. The lists leave them out in GameCatalogService,
 // which reads them itself, beside what else a list leaves out.
 builder.Services.AddScoped<IDiscoverHideService, DiscoverHideService>();
+builder.Services.AddScoped<IQueueService, QueueService>();
 
 // A share link, which two kinds of request reach. The owner's routes take IShareService and act
 // as whoever is signed in. The anonymous controller takes the three interfaces after it and

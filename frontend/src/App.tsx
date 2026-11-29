@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router';
 import { BoardPage } from './board/BoardPage';
 import { DiscoverPage } from './discover/DiscoverPage';
+import { QueuePage } from './queue/QueuePage';
 import { StatsPage } from './stats/StatsPage';
 import { RequireSession } from './shell/RequireSession';
 import { SignInPage } from './shell/SignInPage';
@@ -59,6 +60,15 @@ export function App() {
         element={
           <RequireSession>
             <DiscoverPage />
+          </RequireSession>
+        }
+      />
+      {/* A board's queue (#32): a page of its own beside Discover and Stats. */}
+      <Route
+        path="/board/:hobby/queue"
+        element={
+          <RequireSession>
+            <QueuePage />
           </RequireSession>
         }
       />

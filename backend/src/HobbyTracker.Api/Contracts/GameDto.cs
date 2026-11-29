@@ -17,6 +17,12 @@ public sealed record GameDto(
     string Title,
     string? CoverUrl,
     IReadOnlyList<string> Platforms,
+
+    /// <summary>
+    /// The same platforms as IGDB shortens them, in IGDB's order: what the queue's lines and rows
+    /// show (#32). Empty on a game kept before they were, until it is next searched or refreshed.
+    /// </summary>
+    IReadOnlyList<string> PlatformShortNames,
     IReadOnlyList<string> Developers,
     IReadOnlyList<string> Genres,
 
@@ -57,6 +63,7 @@ public sealed record GameDto(
         game.Title,
         game.CoverUrl,
         game.Platforms,
+        game.PlatformShortNames,
         game.Developers,
         game.Genres,
         game.PrimaryGenre,

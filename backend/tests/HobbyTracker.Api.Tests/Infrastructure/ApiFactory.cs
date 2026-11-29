@@ -64,6 +64,11 @@ public sealed class ApiFactory(
                 ["Igdb:ClientId"] = "test-client-id",
                 ["Igdb:ClientSecret"] = "test-client-secret",
 
+                // The floor between two pasted lines stands aside, as HowLongToBeat's does in the
+                // e2e suite: the fake answers at once, and only PastingTests' own case for the
+                // floor sets one.
+                ["Igdb:MinMillisecondsBetweenPasteLines"] = "0",
+
                 // TmdbOptions is validated at startup for the same reason, so the host will not
                 // boot without this. It is never used for anything: FakeTmdbClient replaces the
                 // only component that would read it.

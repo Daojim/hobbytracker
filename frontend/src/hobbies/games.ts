@@ -4,16 +4,20 @@ import {
   getGameReviews,
   hiddenFromDiscover,
   hideFromDiscover,
+  matchGameLine,
+  putInQueue,
+  queuedGames,
   refreshGameHltb,
   searchGames,
   setGameGenre,
   setGameHltbId,
   setGameOpenCriticId,
   showOnDiscover,
+  takeOutOfQueue,
 } from '../api/games';
 import { formatHours, totalHours } from '../lib/hours';
 import type { Game } from '../api/types';
-import type { DiscoverList, HobbyDefinition, SearchHit } from './types';
+import type { DiscoverList, HobbyDefinition, QueueTitle, SearchHit } from './types';
 
 /**
  * A game as a tile reads it, however it was found — typed into the search box, or on the
@@ -36,6 +40,25 @@ const asHit = (game: Game): SearchHit => ({
     precision: game.releasePrecision,
   },
 });
+
+/**
+ * A game as the queue's lines and rows draw it (#32): its year and the first three platforms as
+ * IGDB shortens them, *2015 · PS3, PS4, PC*, the user's pick at the build. A game kept before the
+ * short names were has none until it is next searched or refreshed, and shows its full names.
+ */
+const asQueued = (game: Game): QueueTitle => {
+  const platforms = game.platformShortNames.length > 0 ? game.platformShortNames : game.platforms;
+
+  return {
+    id: game.id,
+    title: game.title,
+    coverUrl: game.coverUrl,
+    facts: [game.releaseDate?.slice(0, 4) ?? 'No date', platforms.slice(0, 3).join(', ')]
+      .filter((part) => part !== '')
+      .join(' · '),
+    released: game.released,
+  };
+};
 
 /**
  * One Discover list, asked for by the slug that is also its address. A list made from your board
@@ -267,6 +290,28 @@ export const GAMES: HobbyDefinition = {
       shared: 'Nothing on this board is waiting to come out.',
     },
     newBadge: 'New',
+  },
+
+  // Workshopped on 27 November 2026, every pick the recommendation, and asked again at the build
+  // for what round two did not draw. See #32 in docs/plans/games-board-next.md.
+  queue: {
+    lead: 'Games waiting to go on your board, a few or a whole history at once. Nothing here is on it yet.',
+    paste: {
+      label: 'Paste a list of games',
+      placeholder: 'One game a line, as you would write it:\nMGSV\nLink to the Past\nResident Evil 4 (2005)',
+    },
+    invitation: { prompt: 'Adding a lot at once?', link: 'Open your queue' },
+    list: async () => (await queuedGames()).map(asQueued),
+    put: putInQueue,
+    takeOut: takeOutOfQueue,
+    match: async (line) => {
+      const answer = await matchGameLine(line);
+      return {
+        outcome: answer.outcome,
+        found: answer.found === null ? null : asQueued(answer.found),
+        choices: answer.choices.map(asQueued),
+      };
+    },
   },
 
   // The one hobby with a Discover page, and only because IGDB is the only provider asked for

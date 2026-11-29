@@ -64,7 +64,7 @@ named symbol if a line has moved. Lines were read at `162db83` unless a section 
 | 29 | Collapsing a column | S | **Planned 14 November 2026**, at the user's request: an arrow beside every column's heading, side by side, that collapses its cards and keeps its heading, hours and drop target, as Dropped already does. Remembered per board, recommended. **Workshopped 22 November 2026 in two rounds, all eleven picks the recommendation**: every column, Backlog too, remembered per board and per browser with Dropped collapsed until opened, *Collapse Completed* / *Expand Completed*, side by side only, nothing in Settings, a share folding every column for the visit; Dropped's shape, the journal's chevron before the heading, and the calendar's *Hide* turned into the same arrow. At 1440 the page with Completed collapsed goes from 4,940px to 2,400. **Built the same day, tests first**, a commit per step: the full e2e suite went 278 green, the 275 before and 3 new, Vitest 1,692, every fault put back turned its cases red, the drops and the keyboard held in Firefox, and the built board differs from the picked prototype by no pixel in 16 states. **Shipped and deployed 22 November 2026** (PR #109): frontend and docs only, Caddy alone recreated, and the stylesheet the local build's byte for byte. See its section |
 | 30 | The README, refreshed | S–M | **Planned 20 November 2026**, at the user's request, **after #25 to #29**: shots that open bigger on GitHub, which none does today because each is a `<picture>`, a wheel larger than its 360px GIF shown at 300, and whatever else the workshop finds behind. **Workshopped 22 November 2026 in two rounds**, measured on GitHub's own repo page: the wheel rendered 88px wide on a desktop and 25 on a phone, its cell's doing, and the user's *etc.* was that the pictures were not appealing beside well-made repos. So every shot became a close crop framed on a soft backdrop of Shelf's own colours, the hero the board with a phone over its corner, each still a light and dark pair GitHub picks between by fragment so a press opens the reader's own theme, and the wheel a 656px GIF in its own column. The share link and Settings join the tour, the user's picks over a theme of your own. Every pick but that one was the recommendation. **Shipped 22 November 2026** (PR #111), built the same day, test first: `src/readme.test.ts` holds the pairs and the one picture, and nine faults put back each turned it red. On the pushed branch's own page, in Chrome and Firefox, light and dark, every still opened its own file in the reader's theme, and a reader downloads 5.0 MB against 3.0 today. No deploy: the README is GitHub's. See its section |
 | 31 | The installed app's bottom bar ignores the theme | S | **Planned 25 November 2026**, at the user's request: a bug, measured that day on the user's Android phone. With Dusk chosen and the app closed and reopened, the status bar at the top is Dusk's ground and the navigation bar at the bottom is the manifest's `theme_color`, Shelf Light's, which a stored setting cannot change. First whether anything newer changes that, then a manifest that follows the theme, one fixed colour, or leaving it and saying why. `docs/design.md` gains the measurement whichever is picked. **Checked 27 November 2026 in Chromium's source**: Chrome 153 is what paints the bar from the manifest, from the installed app's own copy, and nothing newer lets the page reach it. **(a) picked, every pick the recommendation**: a manifest per theme, System keeping today's and a theme of your own its base's. **Built the same day, tests first**: the full e2e suite went 279 green, the 278 before and 1 new, Vitest 1,706, every fault put back turned its cases red, and the pre-paint script held in Firefox. **Shipped and deployed 27 November 2026** (PR #113): frontend and docs only, api and caddy both recreated because `aspnet:10.0` had moved, the stylesheet the local build's byte for byte, and every manifest served as one and the commit's bytes. **On the user's phone the same evening, a fresh install wore the theme at the bottom**; an installed app's update to a new theme is yet to be seen. See its section |
-| 32 | A queue for adding many games at once | L | **Planned 25 November 2026**, at the user's request, a workshop first: a list kept apart from the board, filled from search or from a pasted list of names matched against IGDB and never guessed, then a selection added to one column in one go, Completed with #24's year or *I don't remember*. The app's first multi-select, and where the queue lives is the workshop's to propose. A rating, hours and anything done in bulk to titles already on the board come later. **Workshopped 27 November 2026, every pick the recommendation**, 26 of them: round one in words, then the user's own pasted list run live through the app's search, which picked the rule (a name or one of IGDB's alternative names, then the part after the colon, a tie asked: seven of the nine matched, none wrong), then round two in renders and four follow-ups. A page of its own at `/board/:hobby/queue`, found lines into the queue at once, a box on every row with Shift-click, the bar under the heading and at a phone's foot, a fourth quarter on every tile, *Open your queue* under the search box. **Load more on a column first, as #35, so this build waits for it.** See its section |
+| 32 | A queue for adding many games at once | L | **Planned 25 November 2026**, at the user's request, a workshop first: a list kept apart from the board, filled from search or from a pasted list of names matched against IGDB and never guessed, then a selection added to one column in one go, Completed with #24's year or *I don't remember*. The app's first multi-select, and where the queue lives is the workshop's to propose. A rating, hours and anything done in bulk to titles already on the board come later. **Workshopped 27 November 2026, every pick the recommendation**, 26 of them: round one in words, then the user's own pasted list run live through the app's search, which picked the rule (a name or one of IGDB's alternative names, then the part after the colon, a tie asked: seven of the nine matched, none wrong), then round two in renders and four follow-ups. A page of its own at `/board/:hobby/queue`, found lines into the queue at once, a box on every row with Shift-click, the bar under the heading and at a phone's foot, a fourth quarter on every tile, *Open your queue* under the search box. **Load more on a column first, as #35, so this build waits for it.** **Built 28 November 2026, tests first**, on `queue-for-adding-many` fresh from `main` after #35 shipped, a commit per step: the matcher, pure, with `HltbMatcher`'s checks lifted into `TitleComparison` for both; the paste's question, a line a request with IGDB's other names, no faster than 700ms; the queue's table and routes, every query naming the user; the page; the tile's quarter and the ways in; and the e2e cases, where the keyboard in Firefox found a bug, Shift+Space selecting one box because Firefox's click from a key carries no Shift. Five more picks were asked at the build, every one the recommendation, the first IGDB's short names for a title's platforms, which cost a column and a second migration. Every fault put back turned its cases red, in the backend suite, Vitest and the e2e suite: one only once a case was written for it, and Firefox's Shift in Firefox alone. The backend suite went 1,229 green, Vitest 1,767, the type check clean; the first full e2e run found two cases still counting a tile's thirds, both moved to quarters, and two full runs then went 290 green each, the 284 before and 6 new; the queue's, the search strip's and Discover's specs pass in Firefox, every keyboard case among them. **PR #119**, not yet merged or deployed: **two migrations**, and `POST /api/games/refresh` once after the deploy. See its section |
 | 35 | A column's Load more | S–M | **Planned 27 November 2026, at #32's workshop**, the user's pick: a *Load more* under a column past 100 titles, on Discover's shape, built as its own PR **before #32**. Completed holds 75 under All years. What a drag does in a column partly loaded is its main question. **Workshopped 28 November 2026** on branch `column-load-more`, all seven picks the recommendation. Round one in words: the server numbers what a drag did not send after what it did, which also ends the interleave a year's drags left under All years, found in the production copy; the next 100 a press; the same button on a share; nothing while folded, its pages kept. Round two in renders, with a column staged past 100 from the production copy: today's *Showing 100 of N* over Discover's *Load more*, at its own width on a phone, and nothing once every page is in. **Built 28 November 2026, tests first**, a commit per step, with one more pick asked at the build, a share's keyboard on the first new card's name, the recommendation: the backend suite went 1,151 green, Vitest 1,721, every fault put back turned its cases red but one jsdom cannot see, which the e2e suite holds in Chromium; the full e2e suite went 283 green, the 279 before and 5 new, with #24's known flake the one red; the desktop cases pass in Firefox; and every shot of the picked states is the prototype's byte for byte. **Shipped and deployed 28 November 2026** (PR #116): both halves, no migration, no variable and no new route; api and caddy both recreated, api first, no layer downloaded, 15 seconds; the stylesheet the local build's byte for byte. See its section |
 | 33 | Month and week views of the release calendar | M | **Planned 25 November 2026**, at the user's request: a month view, and perhaps a week view, as a choice beside the *Coming soon* agenda, with a place for the titles no day fits. A week view only if the user's real calendar has enough exact days, and a phone considered from the start. See its section |
 | 34 | A better sign-in page | S–M | **Planned 25 November 2026**, at the user's request, a workshop first, in renders: the sign-in page saying what the app is before asking anyone to sign in, from the README's shots, and a sentence that no longer says *a game*. The neutral buttons, the full-bleed ground and *Account deleted* stay. See its section |
@@ -94,7 +94,8 @@ Production runs `c4f4c4b`'s code, which was `main` on 28 November 2026. Deployin
   of three. **Checked, picked and built on 27 November 2026: (a).**
 - **#32 is the biggest, and a workshop before anything.** Where the queue lives, how a selection
   works on a phone, and what the paste box says about a name it cannot settle are all for renders.
-  **Its build waits for #35**, the user's pick at its workshop on 27 November 2026.
+  **Its build waits for #35**, the user's pick at its workshop on 27 November 2026. **Built 28
+  November 2026**, once #35 had shipped.
 - **#35 before #32's build**: a history entered through the queue takes Completed past 100 under
   All years. **Built 28 November 2026**, on `column-load-more` from `queue-for-adding-many`, so
   #32's build can start from it.
@@ -6792,7 +6793,7 @@ charger and Wi-Fi, once a day has passed since its last check.
 
 ---
 
-## 32. A queue for adding many games at once · planned
+## 32. A queue for adding many games at once · built
 
 **Planned 25 November 2026**, at the user's request, a workshop first. The biggest of the four.
 Lines were read at `762161f`.
@@ -7097,9 +7098,351 @@ surgery in `shoot-followups.mjs`.
 7. **Docs**: this section, `docs/board.md`, `docs/games-igdb.md`, `docs/data-model.md`,
    `docs/auth.md`, `docs/api.md`, `docs/design.md`, `docs/history.md`, and CLAUDE.md's rows.
 
-**Where it stands.** Branch `queue-for-adding-many` from `2bd6022` holds this section, #35's, their
-status rows and CLAUDE.md's lines, **uncommitted**. The workshop database `hobbytracker_queue` is
-on the local Postgres; the workshop servers are stopped.
+**Where it stands.** Built on branch `queue-for-adding-many`, made fresh from `main` at `cda619c`
+on 28 November 2026 after #35 shipped, a commit per step: **all seven steps are built and
+committed**. See **Built** below. A session ran out of context in step 6 and handed over here at
+`871f626`; the next finished it, faults and all. The runners are in the gitignored
+`frontend/workshop.local/queue-for-adding-many/build-scripts/`: `faults.mjs` (the backend's, a
+module of `classes` and `faults`), `faults-vitest.mjs` (a module of `file` and `faults`),
+`faults-playwright.mjs` (a module of `spec` and `faults`, each fault with its own arguments, such
+as `--browser=firefox`), `reds-of.mjs`, `crlf.mjs`, and each step's fault module and results.
+
+**Then, as asked**, the suites, green: see **The suites** under **Built**. The branch is pushed
+and is **PR #119**, not merged and not deployed; the deploy goes by `docs/deploy.md` when the user
+asks. **Two migrations**, `AddQueuedTitles` and `AddPlatformShortNames`, and after the deploy
+`POST /api/games/refresh` once, which gives the titles already kept their short names;
+`docs/deploy.md` says so, under **Before running it**. The workshop database `hobbytracker_queue`
+is still on the local Postgres, no workshop server is running, and the workshop's files are in the
+gitignored `frontend/workshop.local/queue-for-adding-many/`.
+
+### Asked at the build, 28 November 2026
+
+After step 3 and before the page's code, five things round two did not draw were rendered from its
+own prototype, `QueueProto.tsx` behind switches defaulting to what it drew (`?plat=`, `?adding=`,
+`?done=`, `?failed=1`, `?paste=more`), on the same data, and shot by `shoot-build.mjs` into
+`shots-build/` with `measures-build.json`, in the gitignored workshop folder:
+https://claude.ai/artifact/APatNRHvn4HZSgnJRnwqWA. **Every pick was the recommendation.**
+
+| Choice | Picked | Against |
+|---|---|---|
+| A title's platforms | **IGDB's short names, as drawn**, the first three IGDB lists: *2015 · PS3, PS4, PC*. The app never asked IGDB for them, so they cost a column on `games` that every search, Discover view and refresh writes, and a field on a search's answer. No line is cut at 1440 or 390 | the app's own names, sorted by name, which cut 6 of 18 year lines at 1440 and 11 at 390 and open the 1991 *Link to the Past* with *New Nintendo 3DS*; the year alone |
+| The bar while a selection is added | ***Adding 2 of 3…*** in place of the controls, nothing to press until it is done: 46px at 1440, and on a phone one row, 53px where it is 113 | the controls dimmed, nothing said |
+| Once added | **A line under the heading**, *2 added to Completed, in 2019.*, until the next selection, **and a title the board had already kept on its row**, *Already on your board · Playing*, with no box and no ×, until the page is left | the row alone; one line saying both, the row gone |
+| An add that fails partway | **Stop there**: the API's words in red over the bar's controls, what was not added still selected, and *Add* again the retry, carrying on in the queue's order. The bar grows to 74px at 1440 and 161 at 390; red on its card is at least 5.05:1 in every theme | carry on past it, each failure on its row, a retry landing out of the queue's order |
+| The box's lines it was not drawn saying | **Each as drawn**: a question IGDB failed in the API's words in red, *Search again* and *Drop it*, the box carrying on with the next line; *Not this one* with nothing else found, *Nothing else found* over Not found's box; *Edit the line* putting the line in a box with *Search again* and *Cancel*, the choices still there; *Already in your queue* with no *Not this one*; and the count naming every state, *8 lines: 0 found, 4 to settle, 1 on your board, 1 not out yet, 1 already in your queue, 1 not looked up.* Red on the box is at least 5.64:1 | fewer states, each failure reading as *Not found* |
+
+**Decided by what the app already does, and said on the page:** the box asks about the lines after
+a failed one; *Paste more* puts the lines still to settle back in the box as text; *Search again*
+asks about the edited line as any other, one at a time.
+
+### Built, 28 November 2026
+
+Tests first in every step, each shown red before it went green and each fault put back after, a
+commit per step.
+
+| Step | Commit | What it holds |
+|---|---|---|
+| 1. The matcher | `1a031ee` | `Services/PasteMatcher`, pure, and `HltbMatcher`'s checks lifted into `Services/TitleComparison` for both |
+| 2. The paste's question | `06a6728` | `GET /api/games/match`, a search with IGDB's other names behind `IgdbPasteThrottle` |
+| 3. The queue's table and routes | `f31fcb1` | `queued_titles`, `QueueService`, and `GET`, `PUT` and `DELETE` on `/api/games/queue` |
+| The build's five picks | `63e7aba` | **Asked at the build**, above |
+| 4. The page | `56b0173` | `frontend/src/queue/`, `/board/:hobby/queue`, and IGDB's short names for platforms, kept on `games.platform_short_names` |
+| 5. The tile's quarter, the way in and Discover's link | `182cd20` | `AddControl`'s fourth quarter and *In your queue*, `queue/useQueued`, the line under the search box, and *Your queue* in Discover's header |
+| The state, handed over | `871f626` | **Where it stands**, above, written when a session ran out of context in step 6 |
+| 6. End to end | `24de210` | `e2e/queue.spec.ts`, the IGDB stub's other names, short names and two *Resident Evil 4*s, and Firefox's Shift fixed in `QueueList` |
+| 7. Docs | `b0d1035` | this section, nine `docs/` files and CLAUDE.md |
+| Two cases count a quarter | `0bd31b5` | `coming-soon.spec.ts` and `discover.spec.ts`, found by the first full e2e run |
+| The suites | this commit | **The suites**, below |
+
+Each step's record, as it was written at its commit:
+
+- **Step 1 is built.** `PasteMatcher.Match` takes a line and the search's answers to its words, in
+  the search's order, each with IGDB's other names and its release year, and answers `Found`,
+  `Tie`, `NothingClose` with the search's best three, or `NotFound`: three choices at most, as the
+  box draws. **The cases are the workshop's own.** `PasteMatcherCases.json`, embedded in the test
+  project, holds the search's answers to all 28 lines cut to what the matcher reads, and a theory
+  holds each line to what the workshop's picked rule said of it (`expectations.mjs` printed them
+  from `searched.json` and `facts.json`), with twelve named cases besides. Against a stub
+  answering *Not found* to everything, 35 of the 40 were red. The five green were the three lines
+  the search found nothing for, the case that says so, and *never matches the next numbered game*,
+  which an empty answer cannot fail. One of the 35 was red on its own bug: it looked up *Crisis
+  Core* with `Single`, and IGDB has two. `HltbMatcher`'s normalising, numerals, likeness and year
+  penalty moved unchanged into `TitleComparison`, which both matchers call, and `HltbMatcherTests`'
+  14 stayed green.
+- **Decided at the build: a year in brackets speaks only among the tied.** The workshop's port
+  penalised every candidate by it, as `HltbMatcher` does with IGDB's year. That answers every line
+  the workshop measured the same, and would have refused the one game called Celeste over
+  *Celeste (2010)*, where round one's pick says a year "only breaks a tie between titles that
+  match equally, never refusing a lone match". A year that rules out the whole tie leaves it as it
+  was. **And the outcome is a contract**, `Contracts/PastedLine.cs`, since step 2's route says it.
+
+| Fault put back | What goes red |
+|---|---|
+| IGDB's first result, the plan's | *Resident Evil 4*, and 18 more: every tie, both lines with nothing close, *persona 4* (Golden), and the cases for a version, the numerals, the year and the three choices |
+| Names alone, no other names | 11 lines, *MGSV*, *DMC4*, *p5r*, *sekiro* and *botw* among them, and *takes shorthand that IGDB keeps as another name* |
+| Names and the part after a colon in one pass | *Final Fantasy VII*, and *leaves the part after a colon alone while a name is close* |
+| No margin, the best always winning | all 9 ties, and the cases for a version, a narrowed tie and the three choices |
+| The year on every candidate, the workshop port's | *never lets a year refuse the one game that matches*, alone |
+| No numerals check | *never matches the next numbered game* |
+| A year in brackets never read | *Resident Evil 4 (2005)*, and the cases that settle and narrow a tie by year |
+| Every tied title offered, not three | the four ties of more than three, and *shows three choices at most* |
+| Nothing close said as *Not found* | *smash bros*, *zelda*, and *offers the search's best three when nothing is close* |
+
+- **Step 2 is built.** `GET /api/games/match?line=` asks IGDB about the line's words, never a
+  year in brackets, with the strip's own question and limit of 20 and every answer's other names
+  (`IgdbClient.SearchGamesWithOtherNamesAsync`, `alternative_names.name` in both halves); ranks
+  and keeps what comes back exactly as a search does; and answers `PastedLineDto`: the outcome,
+  the title found, and the choices, three at most. **Beside a title found, the choices are the
+  search's next best**, which is what *Not this one* offers, so the page needs no second question
+  to offer them. Other names are never stored and a search tile is never sent them. **One line a
+  request, no faster than `IgdbOptions.MinMillisecondsBetweenPasteLines`**, 700 by default: a
+  line is two requests, so that is under three a second against IGDB's four, the pace the
+  workshop asked the live API at, 28 lines with no 429. `IgdbPasteThrottle` is
+  `HltbThrottle`'s shape, a singleton for every caller, since the limit is the app's; nought in
+  both test suites. Twenty new cases: 14 in `PastingTests`, four in `IgdbPasteThrottleTests` and
+  two in `IgdbClientTests`; 18 red first, the two green being the throttle's first line going
+  straight through and its nought standing aside, which a throttle that never waits also does.
+  The backend suite 1,211 green.
+
+| Fault put back | What goes red |
+|---|---|
+| The throttle never asked | *asks IGDB about one line at a time, no faster than the floor* |
+| The throttle never waiting | that, and the throttle's *second line waits* and *spaces every line after the first* |
+| The year in brackets sent to IGDB | *asks IGDB once about the line's words … never its year*, and *lets a year in brackets settle a tie* |
+| A search's question, no other names asked | *asks IGDB once about the line's words with other names* |
+| The client asking for no other names | the client's *asks both questions for other names for a pasted line* |
+| The other names IGDB sent left off the candidates | *finds the game a line names by another name* (MGSV) |
+| IGDB's order, not a search's ranking | *asks which one … the most played first* |
+| A title found offered alone | *offers the search's next best beside a game found* |
+| The title found among its own choices | that, and *finds the game a line names by another name*, whose choices should be none |
+| No guard against a blank line | the three blank-line cases |
+
+- **Step 3 is built.** `queued_titles` (migration `AddQueuedTitles`): a row per person per title,
+  keyed on `(user_id, media_id)`, with its `position`, cascading from `users` and from `media`,
+  `discover_hides`' shape. `QueueService` behind three routes on the games controller:
+  `GET /api/games/queue`, the games in your queue in the order they went in, each a `GameDto` as a
+  search answers it; `PUT /api/games/queue/{mediaId}`, at the bottom, **204** whether or not it was
+  queued already, which keeps its place, and **404** for a title that is not a game; and
+  `DELETE /api/games/queue/{mediaId}`, **204** either way. **Every query names the user**: the
+  list, *queued already*, the place a game goes, and taking one out. Fifteen cases in
+  `QueueEndpointTests`, 14 red first. The fifteenth, *queuing a title that is not a game is not
+  found*, was green against no route at all, which answers 404 as well; its fault below is what
+  shows it bites. The backend suite 1,226 green.
+- **Decided at the build:** **the queue's routes are the games board's**, under `/api/games`, as
+  Discover's and its hides are, and answer each game as a search does, so the page draws a queued
+  game as it draws a pasted line's; a films queue would be routes of its own, as a films Discover
+  would. **The server holds no rule about the board or a release**: the tile and the box offer
+  neither a title on your board nor one not out, as the add route leaves to the client which
+  columns a tile offers, and a title that reaches the board while queued is the add's 409, which
+  the page reports. A place is counted over the person's whole queue, every board's, as a column's
+  over every hobby's. And **the fault runs were read again**: the first run of steps 2 and 3 took a
+  test slower than a second, printed `(1s 177ms)`, for no red at all, against a pattern that wanted
+  milliseconds alone, so *taking out by the user alone* first read as red nowhere. Both were run
+  again with the pattern fixed; step 2's table was whole, and this is step 3's.
+
+| Fault put back | What goes red |
+|---|---|
+| The queue read for everybody | *your queue holds your games alone*, *somebody else's queue never keeps a game out of yours*, and *taking a game out leaves somebody else's queue holding it* |
+| *Queued already* asked of everybody | *somebody else's queue never keeps a game out of yours*, *taking a game out leaves …*, and *deleting an account takes its queue and nobody else's*, where the second person's put found the first's |
+| The place counted over everybody | *numbers your queue after your own games alone* |
+| Taking out by the title alone | *taking a game out leaves somebody else's queue holding it* |
+| Taking out by the user alone | *takes a game out and puts the next one in at the bottom* |
+| A new game put at the top | that, *reads in the order the games went in*, and *leaves a game queued again where it was* |
+| A game queued again moved to the bottom | *leaves a game queued again where it was* |
+| Any title queued, a game or not | *queuing a title that is not a game is not found* |
+| The queue open to anybody | *the queue needs a session*, a 500 from `ICurrentUser` |
+| No cascade from `users` (the migration's) | *deleting an account takes its queue and nobody else's* |
+
+- **Step 4 is built.** The page at `/board/:hobby/queue`, `QueuePage`, as `QueueProto.tsx` drew
+  it with the build's five picks: the paste box (`PasteBox`, its lines' logic `usePaste`), the queue
+  (`QueueList`, read and written through `useQueue`), and the bar (`QueueBar`). A board's queue is
+  `HobbyDefinition.queue`, its words and its four calls; games set it, the other three say null,
+  and their address goes to the board. **The platforms' short names came first**, the first pick:
+  `platforms.abbreviation` asked in `SearchFields`, so a search, a Discover list and a refresh all
+  ask; kept in IGDB's order on `games.platform_short_names` (migration `AddPlatformShortNames`, `'{}'`
+  for the rows there), a platform IGDB never shortened keeping its full name; and sent as
+  `GameDto.PlatformShortNames`. A line and a row show the year and the first three, `asQueued` in
+  `hobbies/games.ts`, or the full names on a game kept before the short ones were. **The box asks
+  one line at a time**, the first still looking and the next only once it has answered, and asks
+  nothing until the board's titles and the queue are read, since what a found line does depends on
+  both. **A selection is added one game at a time, last first**, through `POST /api/library/{id}`
+  as a tile's add is, each taken out of the queue as it lands; a 409 is taken out too and kept on
+  its row until the page is left, and any other failure stops the run with the API's words in the
+  bar, the rest still selected. Tests: 36 in `QueuePage.test.tsx`, against `test/queue.ts`'s
+  server, which behaves as the API does and records the most requests of a kind ever in flight at
+  once. 33 were written first and red against a page that drew nothing; three were added after,
+  each shown red by its fault below: waiting for the board, a game's full names, and a line asked
+  once while the box changes under its question, written when that fault turned nothing red. Three
+  backend cases for the short names, two red first; the third, reading the field, passed once it
+  existed. Vitest 1,757 green, and the backend 1,229.
+- **Decided at the build, by what the app does:** the bar opens on Completed, as drawn, or the
+  first column a board offers; a year it cannot take says #24's words in red under its controls;
+  the line once added says *N added to Backlog.*, *, today* after a finish today, *, in 2019* after a
+  year, and nothing after *I don't remember*; *1 line* rather than *1 lines*; a title reported on its
+  row names its column from the board's titles, read again after the adds, or none until they
+  are; *Select all* goes while the queue is empty; and while the adds go, the rows' boxes and ×s
+  are held, and the bar keeps the batch's size, *3 selected · Adding 2 of 3…*, as the render had it.
+
+| Fault put back | What goes red |
+|---|---|
+| The adds sent at once, the plan's | *adds a selection one game at a time, last first, so the column reads as the queue did*, and *stops at an add that fails …* |
+| The adds sent first first | those two, and *reports a title the board had already on its row* |
+| A line asked again while it is being asked | **nothing, at first**: no case changed the box under a question. *Asks about a line once while the box changes under its question* was written for it, and is red with the guard out |
+| A line pasted twice asked twice | *asks about each line once, one after another, in the order pasted* |
+| Lines asked before the board is read | *asks about nothing until it knows what is on your board* |
+| A title on the board queued anyway | *says a title on your board is there*, *asks about nothing until …*, and *counts every state* |
+| A title not out queued anyway | *says a title not out yet is not queued*, and *counts every state* |
+| A title queued already queued again | *says a match already in your queue is there, and queues it once*, and *counts every state* |
+| *Not this one* leaving it in the queue | *takes a game back out on Not this one* |
+| *Paste more* dropping the lines to settle | *puts the lines still to settle back in the box as text* |
+| The count naming found and to settle alone | *counts every state a line is in* |
+| An add that fails carried past | *stops at an add that fails …* |
+| A title the board had left in the queue | *reports a title the board had already on its row …* |
+| Shift ignored | *selects with a box on every row, a run with Shift, and Select all* |
+| The year box empty whatever was added last, or the year added not kept | *starts the year at the year added last, and keeps the year it adds in*, each |
+| The bar pinned on a desktop too | *keeps the bar under the heading on a desktop* |
+| The bar never pinned | *pins the bar to the foot of the screen* |
+| Every platform, not the first three | *lists what is queued … the first three platforms IGDB shortens*, and *puts a line that finds its game …* |
+| The full names where IGDB's short ones are | five cases that print a line's platforms |
+| The short names alone, none on a game with none | *names the platforms in full for a game kept before IGDB's short names were* |
+| IGDB never asked for short names (backend) | the client's *asks for each platform's short name wherever it asks for its name* |
+| The short names sorted, or a platform with none dropped (backend) | *keeps each platform's short name in IGDB's order*, each |
+
+- **Step 5 is built.** On a board with a queue, **every search result and Discover tile has a
+  fourth quarter**, the queue's mark (`queue/QueueSymbol`), after + ▶ ✓: *Put Hollow Knight in your
+  queue* aloud, *Put in your queue* under a resting pointer, putting the title in your queue and
+  not on the board. **A title queued says *In your queue* in the control's place**, with the mark,
+  as a title on your board says its column. A title not out offers the calendar alone, and a board
+  with no queue keeps its thirds. The strip and the wall share `queue/useQueued`, which reads the
+  queue under the page's own `queueKey`, writes a put into it at once and asks again, and asks
+  nothing on a board with no queue. **The way in** is a line of its own under Discover's while the
+  box is empty and searching titles, *Adding a lot at once? Open your queue*, the same words always;
+  and **Discover's header** has *Your queue* with the mark before it, before *Back to your board*,
+  drawn as that is, with no count. The board's fixture answers the queue now, since the search bar
+  reads it. In CLAUDE.md, **Settled**, *Adding from a tile* has quarters and *Scope* the address.
+  Ten cases: four in `AddControl.test.tsx`, four in `BoardSearch.test.tsx` and two in
+  `DiscoverPage.test.tsx`, seven red first; the three green said a part or a link was absent, which
+  the old code already was. Three existing cases counted a tile's thirds and now count quarters.
+  Vitest 1,767 green.
+
+| Fault put back | What goes red |
+|---|---|
+| No fourth part on a board with a queue | *is a fourth quarter of the one control …*, the strip's and the wall's *puts … in the queue and not on the board*, and the two cases that list a tile's parts |
+| The control kept, not *In your queue*, once queued | *says In your queue in the control's place once the title is queued*, and the strip's and the wall's queue cases |
+| The quarter on a title not out | *is not there for a title not out*, and four calendar cases, the control breaking with no columns to draw |
+| The quarter putting the title on the board | *is a fourth quarter …*, and the strip's and the wall's queue cases |
+| No way in under the box | *offers the queue under the empty box …*, and *offers no queue while the box searches your notes* |
+| The way in while searching notes | *offers no queue while the box searches your notes* |
+| No link to the queue on Discover | *leads to your queue beside the way back, with no count* |
+
+- **Step 6 is built.** `e2e/queue.spec.ts`, six cases against the real API and Postgres with IGDB
+  stubbed: a paste in which *MGSV* is found by one of its other names and goes in at once,
+  *Resident Evil 4* asks which of two, *sekrio* is *Not found*, and the count says so; a year in
+  brackets settling that tie; a search result's quarter, *In your queue* in the control's place,
+  and *Open your queue* under the emptied box; three games selected with *Select all* and added to
+  Completed in 2019, which the board's column then reads in the queue's order; the keyboard, Space
+  and Shift+Space for a run and Enter in the year box; and at 390 in the phone's shape, the bar
+  pinned to the foot at the screen's width, and *Today*. **The stub** (`e2e/support/igdb-stub.mjs`)
+  gained other names, served only to a question that names `alternative_names.name` and read by its
+  search as IGDB's search reads them; platforms' short names when asked for, from `PLATFORM_SHORT`,
+  absent for a platform not in it so the fallback to a full name runs; and three games, 3301 to
+  3303, *Metal Gear Solid V* and the two *Resident Evil 4*s, with no ratings and no hype so they are
+  on no Discover list. `queued_titles` is named in the truncation between specs.
+- **The keyboard in Firefox found a bug.** Shift+Space on a box selected that box alone in Firefox,
+  red before the fix, because Firefox's click from a key carries no Shift where Chromium's carries
+  it. The box's `onKeyDown` now notes Shift for the change that follows, `spaceWithShift` in
+  `QueueList`, and a mouse's Shift-click is read from the click as before. The spec went 6 of 6 in
+  Chromium, and 5 with the phone case skipped in Firefox, which has no phone to emulate;
+  `QueuePage.test.tsx` 36 of 36 after the fix.
+- **The faults were put back by a third runner**, `faults-playwright.mjs` beside the other two,
+  which runs the spec under Playwright's own servers, so a backend fault is built into the run that
+  tests it and out again in the next: eleven runs, eight and a half minutes. **Its first reading
+  missed every red but Firefox's**, because Playwright names the project, `[firefox]`, only when
+  `--browser` names one, and the pattern wanted it. The logs were read again with the pattern fixed
+  (`reds-of.mjs`), and this is the whole table.
+
+| Fault put back | What goes red |
+|---|---|
+| None, the spec as it is | nothing, 6 of 6 |
+| IGDB's first result, the plan's | *a pasted list: … a tie asks which one*, where *Resident Evil 4* is found rather than asked, and *a year in brackets settles a tie …*, where *(2023)* queues the 2005 game |
+| A search's question for a pasted line, no other names asked | *a pasted list …*: *MGSV* never goes in |
+| The year in brackets sent to IGDB | *a year in brackets settles a tie …*: the line never goes in, the stub finding no game with *2023* among its words |
+| A year in brackets never read | the same case: the tie stays a tie |
+| The quarter putting the title on the board | *a search result goes into the queue from its quarter, and the queue has it* |
+| The adds sent first first, the plan's | *a selection goes on the board finished in a year, in the queue's order*: Completed reads *Hollow Knight, Hades, Celeste* |
+| Shift read from the click alone, in Firefox | *the keyboard selects a run with Shift …*: two selected where Shift makes three |
+| Shift read from the click alone, in Chromium | **nothing**, as measured at the build: Chromium's click from a key carries Shift, so only a run in Firefox can see this fault |
+| Enter in the year box doing nothing | *the keyboard selects a run …*: nothing added |
+| The bar never pinned | *a selection is added from the bar pinned to the foot of the screen*: no pinned sheet to measure |
+
+- **Step 7 is written.** `docs/games-igdb.md` gains **A pasted list, matched**, the paste's
+  question, the rule, the year among the tied, the 700ms floor, the workshop's measurements and the
+  stub, and the tile's quarter in **Adding straight to a column**; `docs/board.md` the queue's adds,
+  last first through the add route, and `queueKey`; `docs/design.md` **Your queue**, the picks of
+  both rounds and the build's with the bar's measurements and the classes, and Firefox's Shift;
+  `docs/data-model.md` `queued_titles` and `games.platform_short_names`; `docs/auth.md` the queue's
+  four scoping sites with step 3's table, and the cascade; `docs/games-hltb.md` `TitleComparison`;
+  `docs/api.md` the four routes and `platformShortNames`; `docs/history.md` its entry; and
+  `docs/deploy.md`, which the plan did not name, the refresh once after the deploy and how the new
+  routes prove themselves. In CLAUDE.md the map gains `frontend/src/queue/`, `PasteMatcher`,
+  `QueueService` and `TitleComparison`, the layout `queue/`, **What exists** and **Settled** a row
+  each, **Schema** `queued_titles` and `platform_short_names`, **What fails silently** Firefox's
+  Shift, and **What is next** checks #32.
+- **The suites.** The backend 1,229 green, from 1,151 on `main`; Vitest 1,767, from 1,721; the
+  type check clean. **The first full e2e run went 288 green and 2 red, both step 5's**: two cases
+  still held a tile to its thirds, `coming-soon.spec.ts` counting a released game's parts, now
+  four, and `discover.spec.ts` tabbing into Dead Cells' eye from the tile before's ✓, where the
+  tile before now ends on its queue's quarter. Step 5 had moved the three Vitest cases that counted
+  thirds, and no full e2e run had been made since. Both moved to quarters at `0bd31b5`, green as
+  they are and red with step 5's fault put back, no fourth part. **Then two full runs on the final
+  code went 290 green each**, the 284 on `main` and 6 new, in 8.9 and 8.7 minutes. **In
+  Playwright's Firefox**, `queue.spec.ts`, `search.spec.ts` and `discover.spec.ts` went 44 green,
+  every keyboard case among them, with the 4 phone cases skipped, since Firefox has no phone to
+  emulate.
+
+### What the plan got wrong, or left out
+
+- **The plan's rule matched six of the user's nine.** `HltbMatcher` over a game's names was the
+  plan's, and the workshop ran it and five others over the user's own list. IGDB keeps people's
+  shorthand among a game's other names, which a search tile is never sent, so the paste needed a
+  question of its own; and the part after a colon, tried only when no name is close, took it to
+  seven, none wrong. Mixed into one pass, the colon would have had *Final Fantasy VII* answer to
+  *Crisis Core*.
+- **A year "as IGDB's year breaks one for HowLongToBeat's matcher" would refuse a lone match.**
+  `HltbMatcher` penalises every candidate by the year wherever there is more than one, which on a
+  pasted line's twenty answers is always, and would refuse the one game called Celeste over
+  *Celeste (2010)*. The build kept the year among the tied, and a year that rules out the whole tie
+  leaves it as it was.
+- **A title's platforms were not in the plan, and cost a column and a migration.** The app's names,
+  sorted, cut 6 of 18 lines at 1440, so the build asked, and IGDB's short names in IGDB's order were
+  picked: `games.platform_short_names`, `AddPlatformShortNames`, and a refresh once after the
+  deploy, which `docs/deploy.md` now says. Five states round two had not drawn were asked at the
+  build in all.
+- **The order rule needed a direction.** The plan said to decide the order a selection lands in
+  and send the adds one after another, since each reads the top of its column and writes under it;
+  the queue's order, sent last first, so the column reads as the queue did. Sent at once or first
+  first, the order cases go red in Vitest and in the e2e suite.
+- **Firefox's click from a key carries no Shift.** The plan's step 6 said *the keyboard in Firefox
+  too*, and that run found it; the e2e suite runs Chromium alone, so nothing else would have.
+  It is in CLAUDE.md's **What fails silently** now, since any run of boxes anywhere in the app
+  would meet it.
+- **The full e2e suite was first run at the end, and found what step 5 had left.** A tile's
+  quarter changed two cases nobody had opened, a count of a tile's parts and a walk by Tab across
+  the wall, and the spec of the step's own feature passes without either. A step that changes a
+  control every tile shares wants the full suite before its commit, not only its own cases.
+- **A runner's pattern was wrong twice, and each time it said so by finding nothing.** Steps 2 and
+  3's first runs read a test slower than a second as no red, and step 6's read a run without
+  `--browser` as no red at all. A fault that turns nothing red is the claim the table exists to
+  test, so each table above was read again before it was written.
+- **Where the keyboard goes once a selection is added is not decided.** The bar's controls give
+  way to *Adding 2 of 3…*, so the button or year box pressed leaves the page and the keyboard is
+  left on nothing, as #35 found a disabled *Load more* leaves it. No case covers it, and none was
+  asked; it is the first thing to ask about the page.
+- **Not measured against the prototype pixel for pixel**, as #24's, #27's and #35's builds were.
+  The page drew the prototype's classes, and the cases hold what each state says.
+- **Left for later, as the plan said**: a rating and hours in bulk, anything done to titles already
+  on the board, and the other hobbies' queues, which are their `HobbyDefinition.queue` and routes
+  of their own.
 
 ---
 

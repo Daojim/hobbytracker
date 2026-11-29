@@ -1215,6 +1215,76 @@ under **The ✓ asks when it was finished**, and the switch's is `docs/journal.m
   year group at 1440 and 390 and in Shelf Dark, a year with no days at 1440 and 390, and All years
   at 1440, 1024 and 390. Where the keyboard was and what the year box had selected agreed in each.
 
+### Your queue
+
+**A page of its own, the paste box and the queue side by side at 1440 and stacked on a phone, a box
+on every row, the bar under the queue's heading or pinned to a phone's foot, and a fourth quarter on
+every tile.** Picked at #32's workshop on 27 November 2026, in a round of words and a round of
+renders of the shipped app with prototypes swapped in, on the user's games board read from
+production that day and their own pasted list asked live through the app's search:
+https://claude.ai/artifact/DvZcqSu5Tg2HnAVLtojRYt. Five things round two did not draw were asked at
+the build on the 28th, rendered from the same prototype:
+https://claude.ai/artifact/APatNRHvn4HZSgnJRnwqWA. **Every pick was the recommendation.** What a
+line matches and the tile's quarter are `docs/games-igdb.md`'s, under **A pasted list, matched**
+and **Adding straight to a column**; the adds are `docs/board.md`'s.
+
+| Choice | Picked | Rendered against |
+|---|---|---|
+| Where the queue lives | **A page of its own, `/board/games/queue`**: at 1440 the paste box and the queue side by side, the queue's first row 280px down; on a phone they stack | a panel over the board, 2,011px tall with nine lines pasted and the queue 1,275px down, below a 900px window; a strip under the search box, which while the queue held anything started the board 386px lower on every visit |
+| The way in | ***Adding a lot at once? Open your queue***, a line of its own under Discover's while the box is empty and searching titles, the same words always: 24px off the board | *Your queue · 9* while anything is queued; round two's *Paste a list*, which named only the paste, so a title queued from a tile would never be looked for behind it |
+| From Discover | ***Your queue* in the header**, before *Back to your board* and drawn as that is, the queue's mark before it as the hidden count has its eye, and no count | nothing new, the board's line the only way |
+| The tile's part | **A fourth quarter of the one control**, the queue's mark: 31px on the strip where a third is 42, and 40 on the wall at 1440 | a button of its own beside the control, the thirds 29px and the button 32 |
+| A tile once queued | ***In your queue* where the control was**, with the mark, as a title on the board says its column | the part pressed in the accent, + ▶ ✓ still there and a second press taking it out |
+| A line found | **Into the queue at once**, *In your queue* with *Not this one* beside it, which takes it back out and offers the choices | waiting for a press, *Change* beside each and *Queue the 7 found* |
+| What a line says | **The line as typed above every answer**, so a wrong match is read against what was written; the title with its cover, year and platforms; *Which one?* with the choices side by side, and *Nothing is an exact match* after it for nothing close; *Not found* with the line in a box to edit; *On your board · Completed*; *Not out yet, so not queued*; and *Looking…* | the typed line above *Which one?* and *Not found* alone |
+| Found lines after a paste | **Every line stays in the box** until *Paste more* or the page is left: found lines are listed twice, which side by side costs nothing and on a phone puts the queue 1,513px down after nine | folded into *7 found, now in your queue* with *Show them*, the queue 847px down on a phone |
+| Selecting | **A box on every row, always, with *Select all*, and Shift for a run on a desktop** | boxes and no Shift; no boxes until a long press or a click, then boxes and *Done* |
+| The bar | **Under the queue's heading on a desktop, 46px, staying at the top of the window as a long queue scrolls; pinned to a phone's foot**, 113px in three rows at 390 | at the window's foot on a desktop too |
+| The queue's order | **The order the titles went in, the first on top**, so a pasted list reads as written and lands on the board that way | newest on top |
+| A title's platforms, at the build | **IGDB's short names, the first three in IGDB's order**, *2015 · PS3, PS4, PC*, which cut no line at 1440 or 390 | the app's own names, sorted, which cut 6 of 18 lines at 1440 and 11 at 390 and open the 1991 *Link to the Past* with *New Nintendo 3DS*; the year alone |
+| While a selection goes in, at the build | ***Adding 2 of 3…* in place of the controls**, nothing to press until it is done: 46px at 1440, and on a phone one row, 53px where it is 113 | the controls dimmed, nothing said |
+| Once added, at the build | **A line under the heading**, *2 added to Completed, in 2019.*, until the next selection, **and a title the board had already kept on its row**, *Already on your board · Playing*, with no box and no ×, until the page is left | the row alone; one line saying both, the row gone |
+| An add that fails, at the build | **Stop there**: the API's words in red over the bar's controls, what was not added still selected, and *Add* again the retry. The bar grows to 74px at 1440 and 161 at 390; red on its card is at least 5.05:1 in every theme | carry on past it, each failure on its row, a retry landing out of the queue's order |
+| The box's other lines, at the build | **Each as drawn**: a question IGDB failed, in its words in red, with *Search again* and *Drop it*; *Nothing else found* after *Not this one* finds nothing; *Edit the line*, the choices still there; *Already in your queue*; and a count naming every state, *8 lines: 0 found, 4 to settle, 1 on your board, 1 not out yet, 1 already in your queue, 1 not looked up.* Red on the box is at least 5.64:1 | fewer states, each failure reading as *Not found* |
+
+- **The page is Discover's frame**: `bg-sunken` and `max-w-board` under the header, *Your queue*
+  in `text-lg font-semibold` with *← Back to your board* beside it, and the hobby's lead under it in
+  `text-sm text-muted`. The halves are `lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)]`, the paste box
+  448px at 1440 and the queue the rest, one column below `lg`. **The bar pins below `md`
+  (`SIDE_BY_SIDE`), not below `lg`**, so from 768 to 1023 the halves stack and the bar stays under
+  the heading.
+- **The paste box is a well**, `rounded-xl border border-line-soft bg-well p-3`, the textarea seven
+  rows of `rounded-lg border-line bg-surface` with an example list for a placeholder, *A year in
+  brackets picks between two of one name.* under it in `text-xs text-muted`, and *Find them* in the
+  accent as an `h-8` bordered button. **A line** is the typed words in curly quotes in `text-xs
+  text-muted`, then the answer: a `h-12 w-[34px]` cover, the name in `text-sm font-medium` and the
+  facts in `text-xs text-muted`, and a choice a `w-44` bordered card of the same three, two lines of
+  name at most, its border the accent under the pointer. Lines are divided by `divide-line-soft`.
+- **A row in the queue is a card**, `rounded-lg border-card-line bg-surface p-2 shadow-card`, the
+  border the accent while selected: a `size-4` box in the accent, a `h-14 w-10` cover, the name and
+  facts, and a `size-7` × named *Take Celeste out of the queue*. A title the board had already is a
+  `bg-well` row with no box and no ×.
+- **The bar on a desktop is `rounded-lg border-line bg-surface px-3 py-2 shadow-card`, `sticky
+  top-2`**; on a phone it is inside a `fixed inset-x-0 bottom-0` sheet, `border-t border-line
+  bg-surface px-4 py-3 shadow-xl`, and the queue gains `pb-24` so its last row clears it. It reads
+  *3 selected*, *Add to* and a select of the board's columns, opening on Completed, then for
+  Completed *In* and a `w-[4.5rem]` year box, *Add* in the accent, *or*, *Today* and *I don't
+  remember*, #24's panel's own buttons (`queue/parts.tsx`), and *Take out of the queue* in words at
+  its right end. A refused year is #24's words under the controls in `text-xs text-danger`.
+- **The quarter is the thirds' button at a quarter's width**, `QueueSymbol` drawn as + ▶ ✓ are, and
+  *In your queue* in the control's place is `text-xs text-muted` with the mark before it.
+- **Shift with Space on a box is read from the key as well as the click**, `spaceWithShift` in
+  `QueueList`, because **a click from a key carries Shift in Chromium and none in Firefox**:
+  measured in both at the build, Shift+Space on a box fires a click whose `shiftKey` is true in
+  Chromium and false in Firefox. Read from the click alone, a run selected one box in the user's
+  browser and the whole run in the e2e suite's, which is Chromium alone, so every case was green
+  over it. Step 6's run in Firefox found it. With the key's note taken out, *the keyboard selects a
+  run with Shift …* in `e2e/queue.spec.ts` goes red under `--browser=firefox` and stays green in
+  Chromium. A mouse's Shift-click carries Shift in both.
+- **Not measured against the prototype pixel for pixel**, as #24's and #35's builds were. The build
+  drew the prototype's classes, and `QueuePage.test.tsx` and `e2e/queue.spec.ts` hold what each
+  state says and where the bar sits, the phone's pinned to the foot at the screen's width.
+
 ### Settings and the palette
 
 **The themes in a palette of their own in the header, and Settings a dialog behind a gear beside

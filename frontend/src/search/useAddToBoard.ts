@@ -68,6 +68,12 @@ export function useAddToBoard(hobby: string) {
     columns,
     /** The column a title is in, or null when it is not on this board. */
     statusOf: (mediaId: number): LogStatus | null => onBoard.get(mediaId) ?? null,
+    /**
+     * Whether the board's titles have been read: until then `statusOf` says null of every title.
+     * The queue's paste box waits on it, since a line that finds a title on the board must say so
+     * rather than queue it (#32).
+     */
+    loaded: library.isSuccess,
     add: (mediaId: number, status: LogStatus, finish?: AddedFinish) =>
       add.mutate({ mediaId, status, finish }),
     isAdding: (mediaId: number) => add.isPending && add.variables?.mediaId === mediaId,

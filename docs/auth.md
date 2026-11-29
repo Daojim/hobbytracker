@@ -190,6 +190,30 @@ and the title together: without the user, taking your hide back would take their
 question or the key, so the four lists still ask IGDB once a day for everybody. See **Hiding a
 game** in `docs/games-igdb.md`.
 
+**Your queue is yours on titles that are everybody's, as a hide is, and its four queries each name
+the user** (#32, 28 November 2026). `QueueService` reads the list, asks whether a game is *queued
+already*, finds the place a game goes, and takes one out, each by `user.Id` where it asks. Without
+the user on the list, somebody else's queue would be in yours. On *queued already*, the first
+person to queue a game would stop the next, who would be told it was queued and find nothing
+there. On the place, somebody else's queue would decide where yours ends. On taking out, taking a
+game out of yours would take it out of theirs. `QueueEndpointTests` has a case for each, and each
+went red alone with its predicate taken out, in this table:
+
+| Fault put back | What goes red |
+|---|---|
+| The queue read for everybody | *your queue holds your games alone*, *somebody else's queue never keeps a game out of yours*, and *taking a game out leaves somebody else's queue holding it* |
+| *Queued already* asked of everybody | *somebody else's queue never keeps a game out of yours*, *taking a game out leaves …*, and *deleting an account takes its queue and nobody else's* |
+| The place counted over everybody | *numbers your queue after your own games alone* |
+| Taking out by the title alone | *taking a game out leaves somebody else's queue holding it* |
+| The queue open to anybody | *the queue needs a session*, a 500 from `ICurrentUser` |
+| No cascade from `users` | *deleting an account takes its queue and nobody else's* |
+
+**The paste's question needs no user**: `GET /api/games/match` is a search, writes only the shared
+catalogue, and answers what it found. What a found line does about your board and your queue is
+the page's, from your board's titles and your queue, each read through the session. **The queue is
+never on a share**, which has no route to it. **Deleting an account takes the queue** by the
+cascade on `queued_titles.user_id`, and the warning does not count it; see `docs/data-model.md`.
+
 **Left unscoped deliberately:** `GameCatalogService.RefreshLibraryAsync` and
 `HltbService.BackfillAsync` — both select on "any user has logged this" and write only shared
 columns. Both carry a comment, because they read like missed sites. **404 rather than 403**
@@ -223,7 +247,8 @@ a delete there would reach `ICurrentUser` with nobody signed in: a 500 where it 
 **One statement, and the database takes the rest.** `AccountService.DeleteAsync` is an
 `ExecuteDelete` on the `users` row, and the cascades do everything else: `users` to
 `auth_identities` and `log_entries`, `log_entries` to `notes` and `status_changes`, and since #18
-`notes` to `note_pictures` and those to `note_picture_bytes`. Nothing is loaded into memory, and
+`notes` to `note_pictures` and those to `note_picture_bytes`; `users` to `discover_hides` since #23
+and to `queued_titles` since #32, neither counted by the warning. Nothing is loaded into memory, and
 no list kept in the service can miss a table: the pictures needed no line in it, and
 `SchemaTests.Deleting_an_account_takes_its_pictures_and_nobody_elses` holds the chain. The catalogue stays, a
 HowLongToBeat id somebody pinned included, because it is everybody's. `ExecuteDelete` passes the

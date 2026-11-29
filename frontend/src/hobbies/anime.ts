@@ -178,6 +178,7 @@ export const ANIME: HobbyDefinition = {
 
   // No Discover page, for the same kind of reason: MAL has rankings of its own, and nothing asks
   // it for them yet. See HobbyDefinition.discover.
+  queue: null,
   discover: null,
 
   // No hours in the column headers yet, by choice rather than for want of data: the board was

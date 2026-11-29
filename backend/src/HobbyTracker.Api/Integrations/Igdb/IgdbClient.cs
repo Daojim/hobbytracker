@@ -13,6 +13,13 @@ public interface IIgdbClient
         string search, int limit, CancellationToken cancellationToken);
 
     /// <summary>
+    /// The same two questions as <see cref="SearchGamesAsync"/>, each asking for every game's other
+    /// names as well: what a line pasted into the queue's box is matched against.
+    /// </summary>
+    Task<IReadOnlyList<IgdbGame>> SearchGamesWithOtherNamesAsync(
+        string search, int limit, CancellationToken cancellationToken);
+
+    /// <summary>
     /// Known games by IGDB id, for the backfill. Empty in, empty out — without asking IGDB.
     /// </summary>
     Task<IReadOnlyList<IgdbGame>> GetGamesAsync(
@@ -99,10 +106,14 @@ public sealed class IgdbClient(HttpClient httpClient, ILogger<IgdbClient> logger
     //     to cost: a 500-id batch grows from 549 KB to 967 KB, which is the price of not making
     //     a second request per game.
     private const string SearchFields =
-        "fields id, name, first_release_date, cover.image_id, platforms.name, genres.name, " +
+        "fields id, name, first_release_date, cover.image_id, platforms.name, platforms.abbreviation, genres.name, " +
         "total_rating_count, hypes, " +
         "release_dates.date, release_dates.date_format.format, game_status.status, " +
         "involved_companies.developer, involved_companies.company.name;";
+
+    /// <summary>A search's fields, and every game's other names: a pasted line's question.</summary>
+    private static readonly string SearchFieldsWithOtherNames =
+        SearchFields.TrimEnd(';') + ", alternative_names.name;";
 
     // IGDB game_type ids, read off /v4/game_types rather than assumed from the deprecated
     // `category` enum they used to share numbering with — most recently on 24 September 2026.
@@ -216,8 +227,22 @@ public sealed class IgdbClient(HttpClient httpClient, ILogger<IgdbClient> logger
     /// Answers with up to twice <paramref name="limit"/>, because it asked twice. Ordering the
     /// merged set is the caller's job and so is cutting it back down.
     /// </summary>
-    public async Task<IReadOnlyList<IgdbGame>> SearchGamesAsync(
-        string search, int limit, CancellationToken cancellationToken)
+    public Task<IReadOnlyList<IgdbGame>> SearchGamesAsync(
+        string search, int limit, CancellationToken cancellationToken) =>
+        SearchAsync(search, limit, SearchFields, cancellationToken);
+
+    /// <summary>
+    /// The same two questions, each asking for every game's other names as well. Measured on
+    /// 27 November 2026, IGDB keeps people's shorthand there — <i>MGSV</i>, <i>TotK</i>,
+    /// <i>DMC4</i>, <i>SEKIRO</i>, <i>Origami King</i> — which is what a line pasted into the
+    /// queue's box is written in. A search tile is never sent them, so a search does not ask.
+    /// </summary>
+    public Task<IReadOnlyList<IgdbGame>> SearchGamesWithOtherNamesAsync(
+        string search, int limit, CancellationToken cancellationToken) =>
+        SearchAsync(search, limit, SearchFieldsWithOtherNames, cancellationToken);
+
+    private async Task<IReadOnlyList<IgdbGame>> SearchAsync(
+        string search, int limit, string fields, CancellationToken cancellationToken)
     {
         // The type filter goes in the query rather than over the results, because IGDB applies
         // where before limit: filtering afterwards would ask for ten and hand back six.
@@ -225,7 +250,7 @@ public sealed class IgdbClient(HttpClient httpClient, ILogger<IgdbClient> logger
             GamesEndpoint,
             $"""
             search "{SanitizeSearchTerm(search)}";
-            {SearchFields}
+            {fields}
             where {NotABundleOrMod};
             limit {limit};
             """,
@@ -241,7 +266,7 @@ public sealed class IgdbClient(HttpClient httpClient, ILogger<IgdbClient> logger
             : QueryAsync<IgdbGame>(
                 GamesEndpoint,
                 $"""
-                {SearchFields}
+                {fields}
                 where slug ~ *"{pattern}"* & {NotABundleOrMod};
                 sort total_rating_count desc;
                 limit {limit};

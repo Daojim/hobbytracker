@@ -1,5 +1,5 @@
 import { apiJson, apiVoid } from './client';
-import type { DiscoverListPage, Game, GameDetail, GameReviews, HiddenTitle } from './types';
+import type { DiscoverListPage, Game, GameDetail, GameReviews, HiddenTitle, PastedLineDto } from './types';
 
 /**
  * Searching hits IGDB on every call by design — the debounce lives here, in the client, not in a
@@ -45,6 +45,35 @@ export function hideFromDiscover(mediaId: number): Promise<void> {
 /** Takes a hide back: a hidden tile's *Undo*, and *Show again* in the list. */
 export function showOnDiscover(mediaId: number): Promise<void> {
   return apiVoid(`/api/games/discover/hidden/${mediaId}`, { method: 'DELETE' });
+}
+
+/**
+ * The games in your queue (#32), in the order they went in, each as a search answers it.
+ */
+export function queuedGames(): Promise<Game[]> {
+  return apiJson<Game[]>('/api/games/queue');
+}
+
+/**
+ * Puts a game at the bottom of your queue, and not on your board. A second put is the first and
+ * keeps its place, so this answers the same whether or not it was queued already.
+ */
+export function putInQueue(mediaId: number): Promise<void> {
+  return apiVoid(`/api/games/queue/${mediaId}`, { method: 'PUT' });
+}
+
+/** Takes a game out of your queue, whether or not it was in it. */
+export function takeOutOfQueue(mediaId: number): Promise<void> {
+  return apiVoid(`/api/games/queue/${mediaId}`, { method: 'DELETE' });
+}
+
+/**
+ * What a line pasted into the queue's box matches: its words searched as the strip searches them,
+ * with IGDB's other names, the answers kept as a search keeps them, and the line held against them
+ * on the server. One line a request; the box sends them one after another.
+ */
+export function matchGameLine(line: string): Promise<PastedLineDto<Game>> {
+  return apiJson<PastedLineDto<Game>>('/api/games/match', { query: { line } });
 }
 
 /** One stored game plus everything logged against it, in a single request. */

@@ -171,6 +171,23 @@ export interface LeftOutTitle {
  * server says where it stopped, and that is all this side ever sends back. See
  * `Contracts/DiscoverListPage.cs`.
  */
+/**
+ * What a line pasted into the queue's box came to (#32): one title, a tie to choose from, the
+ * search's best three when nothing is close, or nothing. `Contracts/PastedLine.cs`.
+ */
+export type PasteOutcome = 'Found' | 'Tie' | 'NothingClose' | 'NotFound';
+
+/**
+ * A pasted line's answer, from `GET /api/games/match`: the outcome, the title found, and the
+ * choices, three at most — beside a title found, the search's next best, which *Not this one*
+ * offers.
+ */
+export interface PastedLineDto<T> {
+  outcome: PasteOutcome;
+  found: T | null;
+  choices: T[];
+}
+
 export interface DiscoverListPage<T> {
   titles: T[];
   /** The place the next page starts at, sent back as `from`; null when the list has run out. */
@@ -354,6 +371,11 @@ export interface Game {
   title: string;
   coverUrl: string | null;
   platforms: string[];
+  /**
+   * The same platforms as IGDB shortens them, in IGDB's order: PS3, PS4, PC. What the queue's
+   * lines and rows name a game's platforms with (#32). Empty on a game kept before they were.
+   */
+  platformShortNames: string[];
   developers: string[];
   genres: string[];
   /** The chosen genre, or null to use the automatic pick. See src/hobbies/. */

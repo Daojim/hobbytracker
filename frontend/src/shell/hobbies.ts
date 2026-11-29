@@ -57,6 +57,12 @@ export const discoverPath = (slug: Hobby, list?: string): string =>
 export const statsPath = (slug: Hobby, year?: number | 'all'): string =>
   year === undefined ? `${boardPath(slug)}/stats` : `${boardPath(slug)}/stats/${year}`;
 
+/**
+ * Where a hobby's queue lives (#32): a page of its own under the board's address, beside Discover
+ * and Stats, the workshop's pick over a panel over the board and a strip under the search box.
+ */
+export const queuePath = (slug: Hobby): string => `${boardPath(slug)}/queue`;
+
 /** Where an unknown or unbuilt slug is sent. Games is the board that exists. */
 export const DEFAULT_HOBBY: Hobby = 'games';
 

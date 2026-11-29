@@ -372,6 +372,58 @@ describe('BoardSearch', () => {
     expect(screen.queryByRole('link', { name: /^Browse popular/ })).not.toBeInTheDocument();
   });
 
+  it('offers the queue under the empty box, on a line of its own under Discover’s (#32)', async () => {
+    // The same words always, with no count: the workshop's pick, and the words of the follow-up,
+    // since a title queued from a tile would never be found behind "Paste a list".
+    searchServer();
+
+    renderWithProviders(<BoardSearch hobby="games" onOpen={vi.fn()} onOpenNote={vi.fn()} />);
+
+    const offer = await screen.findByRole('link', { name: 'Open your queue' });
+    expect(offer).toHaveAttribute('href', '/board/games/queue');
+    expect(offer.closest('p')?.textContent).toBe('Adding a lot at once? Open your queue');
+    expect(box()).toHaveAccessibleName('Search games');
+
+    await userEvent.type(box(), 'hollow');
+    expect(screen.queryByRole('link', { name: 'Open your queue' })).not.toBeInTheDocument();
+  });
+
+  it('offers no queue while the box searches your notes', async () => {
+    searchServer();
+    noteSearchServer();
+
+    renderWithProviders(<BoardSearch hobby="games" onOpen={vi.fn()} onOpenNote={vi.fn()} />);
+    await screen.findByRole('link', { name: 'Open your queue' });
+
+    await choose('Notes');
+
+    expect(screen.queryByRole('link', { name: 'Open your queue' })).not.toBeInTheDocument();
+  });
+
+  it('offers no queue on a board whose hobby has none', async () => {
+    searchServer();
+
+    renderWithProviders(<BoardSearch hobby="movies" onOpen={vi.fn()} onOpenNote={vi.fn()} />, { route: '/board/movies' });
+    await waitFor(() =>
+      expect(screen.getByRole('searchbox', { name: 'Search movies' })).toBeInTheDocument(),
+    );
+
+    expect(screen.queryByRole('link', { name: 'Open your queue' })).not.toBeInTheDocument();
+  });
+
+  it('puts a result in the queue and not on the board, and its tile says so (#32)', async () => {
+    const search = searchServer({ results: [game({ title: 'Hollow Knight' })] });
+
+    renderWithProviders(<BoardSearch hobby="games" onOpen={vi.fn()} onOpenNote={vi.fn()} />);
+    await userEvent.type(box(), 'hollow');
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Put Hollow Knight in your queue' }));
+
+    expect(await within(strip()!).findByText('In your queue')).toBeInTheDocument();
+    expect(search.queued).toEqual([3003]);
+    expect(search.added).toEqual([]);
+  });
+
   it('takes the results away on Escape without leaving the board', async () => {
     // Escape is handled on the search itself rather than on the document: the journal drawer
     // already owns a document-level Escape, and two listeners for one key is how they start
