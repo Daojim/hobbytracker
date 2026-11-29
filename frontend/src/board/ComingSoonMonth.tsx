@@ -386,9 +386,12 @@ function MonthCover({
     .filter((part) => part !== null)
     .join(', ');
 
+  // `relative`, though nothing in it is placed: a positioned box is painted after the boxes in
+  // flow, so a cover's shadow lies over the next week's days, as the picked prototype drew it,
+  // rather than under their ground. Measured at the build, against the prototype, pixel for pixel.
   const face = (
     <>
-      <span className="block">
+      <span className="relative block">
         {item.coverUrl === null ? (
           <span className="flex aspect-[5/7] w-full items-center justify-center rounded bg-sunken text-xs font-semibold text-muted">
             {item.title.charAt(0)}

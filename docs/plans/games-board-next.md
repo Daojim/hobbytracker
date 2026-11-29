@@ -7802,7 +7802,24 @@ the red cases from each runner's JSON report.
   never takes the keyboard off a button that goes dim, and both engines do. Its fault and a cover
   without its id were put back in each engine, and each went red in both.
 
-**Where it stands:** steps 1 to 7 done, and the whole Vitest suite 1,813 green, the 1,767 before
+- **Step 8 found one difference, and it was the build's.** `compare-built.mjs`, #29's shape, runs
+  the prototype's Vite on 5197 behind `?view=month&today=tint` beside the app's own on 5198 with no
+  swap, both answered from the workshop's stage with the clock at noon Eastern on the 29th, the
+  build's month kept in storage and its other months and its pressed day reached by a press. The
+  first state, January at five columns in Shelf Light, differed by 3,259 pixels in the week of the
+  14th and 15th: the covers' shadows at their foot. The prototype wrapped each cover in a
+  `relative` span, and the build had dropped it as doing nothing, since nothing in it is placed.
+  But a positioned box is painted after the boxes in flow, so the prototype's shadows lay over the
+  next week's days and the build's under their ground. `relative` went back, with a comment, and
+  **no pixel differs in any of the 19 states**: January with five columns and four, the heading on
+  the agenda and folded, the staged January, November with today, February, and a phone's marks
+  before and after a press, each in both themes, and the whole page once. A look at the built
+  November and the pressed phone confirmed each showed the state it was named for.
+- **The first full e2e run went 296 green and 1 red**, the 290 before and 7 new: `tv.spec.ts`'s
+  *choosing a season re-sizes the episode list to that season*, its Episode list empty for 10
+  seconds. The TV board draws no calendar, and the case passed 3 of 3 alone and its spec 13 of 13.
+
+**Where it stands:** steps 1 to 8 done, and the whole Vitest suite 1,813 green, the 1,767 before
 and 46 new.
 
 | Step | Fault put back | What went red |
