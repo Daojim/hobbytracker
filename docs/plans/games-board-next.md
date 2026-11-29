@@ -7477,7 +7477,12 @@ downloaded, `dotnet publish` and `npm run build` run afresh, and the script took
 - **`POST /api/games/refresh` went to the user** once the timers had run, so it would not ask IGDB
   beside the release sweep: from the browser's console at the origin, signed in. It is behind a
   session, and the games on a board are the only ones kept before `platform_short_names` that a
-  queue can show, since anything queued later arrives through a search that writes them.
+  queue can show, since anything queued later arrives through a search that writes them. **It
+  answered `{ refreshed: 172 }`** at 23:00 Eastern, one question to IGDB, answered 200. The log
+  had 157 updates of `games`, each naming `platform_short_names`; the other 15 were the titles not
+  yet out, which the release sweep had refreshed three minutes before, 14 of its 15 updates
+  naming the column. A read-only count then found 172 IGDB games on a board and one without short
+  names, which has no platforms at all.
 
 ---
 

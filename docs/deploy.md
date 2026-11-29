@@ -221,6 +221,8 @@ Each check reads what `main` has gained since the commit the server is on:
   /api/games/match` answer an empty 404 before the deploy, since `{id:int}` matches neither word,
   and 401 after. **#32 was deployed on 28 November 2026**, and the refresh went to the user once
   the deploy was proved and both timers had run, so it would not ask IGDB beside the release sweep.
+  It answered `{ refreshed: 172 }`, and every game on a board then had short names but the one
+  IGDB lists with no platforms.
 - **A migration.** Run `git diff --stat <deployed>..main -- backend/src/HobbyTracker.Api/Data/Migrations`.
   It applies itself when the new API starts, and nothing runs it backwards on the server, so the
   last nightly backup is the undo. Know when that ran before deploying one that drops or renames
