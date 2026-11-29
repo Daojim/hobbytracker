@@ -412,8 +412,9 @@ measurements and every fault table.
 - **The paste's own question asks for other names.** `IgdbClient.SearchGamesWithOtherNamesAsync` is
   the strip's two questions with `alternative_names.name` in both halves' fields, and the strip's
   limit of 20, so a line's choices are the search somebody typing those words would have seen.
-  **IGDB keeps people's shorthand there**, measured on the user's own list: `MGSV`, `TotK`, `DMC4`,
-  `SEKIRO`, `Origami King`, `P5R` and `BotW`. A search tile is never sent them, so a search does not
+  **IGDB keeps people's shorthand there**, measured on the user's own list and the lines the
+  workshop added to it: `MGSV`, `TotK`, `DMC4`, `SEKIRO` and `Origami King` from the nine, and `P5R`
+  and `BotW` from the added lines. A search tile is never sent them, so a search does not
   ask, and they are never stored.
 - **A year in brackets at a line's end is never searched for**, `PasteMatcher.Read`: *Resident
   Evil 4 (2005)* asks about *Resident Evil 4*, since in IGDB's full text the year would only narrow
