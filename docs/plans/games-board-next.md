@@ -66,7 +66,7 @@ named symbol if a line has moved. Lines were read at `162db83` unless a section 
 | 31 | The installed app's bottom bar ignores the theme | S | **Planned 25 November 2026**, at the user's request: a bug, measured that day on the user's Android phone. With Dusk chosen and the app closed and reopened, the status bar at the top is Dusk's ground and the navigation bar at the bottom is the manifest's `theme_color`, Shelf Light's, which a stored setting cannot change. First whether anything newer changes that, then a manifest that follows the theme, one fixed colour, or leaving it and saying why. `docs/design.md` gains the measurement whichever is picked. **Checked 27 November 2026 in Chromium's source**: Chrome 153 is what paints the bar from the manifest, from the installed app's own copy, and nothing newer lets the page reach it. **(a) picked, every pick the recommendation**: a manifest per theme, System keeping today's and a theme of your own its base's. **Built the same day, tests first**: the full e2e suite went 279 green, the 278 before and 1 new, Vitest 1,706, every fault put back turned its cases red, and the pre-paint script held in Firefox. **Shipped and deployed 27 November 2026** (PR #113): frontend and docs only, api and caddy both recreated because `aspnet:10.0` had moved, the stylesheet the local build's byte for byte, and every manifest served as one and the commit's bytes. **On the user's phone the same evening, a fresh install wore the theme at the bottom**; an installed app's update to a new theme is yet to be seen. See its section |
 | 32 | A queue for adding many games at once | L | **Planned 25 November 2026**, at the user's request, a workshop first: a list kept apart from the board, filled from search or from a pasted list of names matched against IGDB and never guessed, then a selection added to one column in one go, Completed with #24's year or *I don't remember*. The app's first multi-select, and where the queue lives is the workshop's to propose. A rating, hours and anything done in bulk to titles already on the board come later. **Workshopped 27 November 2026, every pick the recommendation**, 26 of them: round one in words, then the user's own pasted list run live through the app's search, which picked the rule (a name or one of IGDB's alternative names, then the part after the colon, a tie asked: seven of the nine matched, none wrong), then round two in renders and four follow-ups. A page of its own at `/board/:hobby/queue`, found lines into the queue at once, a box on every row with Shift-click, the bar under the heading and at a phone's foot, a fourth quarter on every tile, *Open your queue* under the search box. **Load more on a column first, as #35, so this build waits for it.** **Built 28 November 2026, tests first**, on `queue-for-adding-many` fresh from `main` after #35 shipped, a commit per step: the matcher, pure, with `HltbMatcher`'s checks lifted into `TitleComparison` for both; the paste's question, a line a request with IGDB's other names, no faster than 700ms; the queue's table and routes, every query naming the user; the page; the tile's quarter and the ways in; and the e2e cases, where the keyboard in Firefox found a bug, Shift+Space selecting one box because Firefox's click from a key carries no Shift. Five more picks were asked at the build, every one the recommendation, the first IGDB's short names for a title's platforms, which cost a column and a second migration. Every fault put back turned its cases red, in the backend suite, Vitest and the e2e suite: one only once a case was written for it, and Firefox's Shift in Firefox alone. The backend suite went 1,229 green, Vitest 1,767, the type check clean; the first full e2e run found two cases still counting a tile's thirds, both moved to quarters, and two full runs then went 290 green each, the 284 before and 6 new; the queue's, the search strip's and Discover's specs pass in Firefox, every keyboard case among them. **Shipped and deployed 28 November 2026** (PR #119), at about 22:51 Eastern: both halves and **two migrations**, `AddQueuedTitles` and `AddPlatformShortNames`, each named in the API's log as it applied, with no variable; api and caddy both recreated, api first, 15 seconds; the stylesheet the local build's byte for byte, and the four new routes an empty 404 to a 401 signed out. `POST /api/games/refresh`, the one step after it, went to the user to run from a signed-in browser. See its section |
 | 35 | A column's Load more | S–M | **Planned 27 November 2026, at #32's workshop**, the user's pick: a *Load more* under a column past 100 titles, on Discover's shape, built as its own PR **before #32**. Completed holds 75 under All years. What a drag does in a column partly loaded is its main question. **Workshopped 28 November 2026** on branch `column-load-more`, all seven picks the recommendation. Round one in words: the server numbers what a drag did not send after what it did, which also ends the interleave a year's drags left under All years, found in the production copy; the next 100 a press; the same button on a share; nothing while folded, its pages kept. Round two in renders, with a column staged past 100 from the production copy: today's *Showing 100 of N* over Discover's *Load more*, at its own width on a phone, and nothing once every page is in. **Built 28 November 2026, tests first**, a commit per step, with one more pick asked at the build, a share's keyboard on the first new card's name, the recommendation: the backend suite went 1,151 green, Vitest 1,721, every fault put back turned its cases red but one jsdom cannot see, which the e2e suite holds in Chromium; the full e2e suite went 283 green, the 279 before and 5 new, with #24's known flake the one red; the desktop cases pass in Firefox; and every shot of the picked states is the prototype's byte for byte. **Shipped and deployed 28 November 2026** (PR #116): both halves, no migration, no variable and no new route; api and caddy both recreated, api first, no layer downloaded, 15 seconds; the stylesheet the local build's byte for byte. See its section |
-| 33 | Month and week views of the release calendar | M | **Planned 25 November 2026**, at the user's request: a month view, and perhaps a week view, as a choice beside the *Coming soon* agenda, with a place for the titles no day fits. A week view only if the user's real calendar has enough exact days, and a phone considered from the start. See its section |
+| 33 | Month and week views of the release calendar | M | **Planned 25 November 2026**, at the user's request: a month view, and perhaps a week view, as a choice beside the *Coming soon* agenda, with a place for the titles no day fits. A week view only if the user's real calendar has enough exact days, and a phone considered from the start. **Workshopped 29 November 2026 in two rounds, all sixteen picks the recommendation**, after the user's calendar was read from production: 13 titles, 5 with a day, all in January and February 2027, and 10 of the 13 weeks to the last of them empty, so **no week view**. A switch, *Agenda · Month*, at the heading's end in the journal's *Day \| Year* form, kept per board; the month two tracks wide with covers alone, a month window in its strip and every wider window and the undated listed under the grid; arrows from this month to the last holding a day, opening on the first holding a title; Sunday first; on a phone a mark per title, a pressed day listing them. No server change. The build is written and waits for the user's word. See its section |
 | 34 | A better sign-in page | S–M | **Planned 25 November 2026**, at the user's request, a workshop first, in renders: the sign-in page saying what the app is before asking anyone to sign in, from the README's shots, and a sentence that no longer says *a game*. The neutral buttons, the full-bleed ground and *Account deleted* stay. See its section |
 
 Production runs `b2bffe5`'s code, which was `main` on 28 November 2026. Deploying is the runbook in
@@ -100,7 +100,8 @@ Production runs `b2bffe5`'s code, which was `main` on 28 November 2026. Deployin
   All years. **Built 28 November 2026**, on `column-load-more` from `queue-for-adding-many`, so
   #32's build can start from it.
 - **#33 and #34 are independent**, of each other and of #32. #33 begins by reading the user's real
-  calendar, which decides whether a week view is drawn at all.
+  calendar, which decides whether a week view is drawn at all. **Read and workshopped 29 November
+  2026: no week view**, and the build waits for the user's word.
 
 ## Rules every plan below follows
 
@@ -7486,7 +7487,7 @@ downloaded, `dotnet publish` and `npm run build` run afresh, and the script took
 
 ---
 
-## 33. Month and week views of the release calendar · planned
+## 33. Month and week views of the release calendar · workshopped
 
 **Planned 25 November 2026**, at the user's request. Lines were read at `762161f`.
 
@@ -7553,6 +7554,203 @@ is `Day`, `Month`, `Quarter`, `Year` or `Unknown`, and a window carries its firs
 - The view survives a reload, per board; a share's is forgotten.
 - At 390, the month fits the screen.
 - **Put the fault back:** draw a window on its first day, and the never-a-day test goes red.
+
+### The workshop, 29 November 2026
+
+On branch `release-calendar-views` from `5e599c1`. Measured first, as the plan asks; round one in
+words; then round two in renders from the same data. Everything the workshop made is in the
+gitignored `frontend/workshop.local/release-calendar-views/`.
+
+**Measured before round one**, read from production on 29 November 2026 with the user's leave:
+`read-calendar.sql`, one SELECT in a `begin read only … rollback` through `docs/deploy.md`'s psql
+command, answering the games board and the calendar exactly as `GET /api/library/upcoming` would,
+`NotOutOn` and `ByLastPossibleDay` restated in SQL. Counted by `measure.mjs` into `measures.json`.
+
+- **The calendar holds 13 titles, and 5 have a day.** By precision: Day 5, Month 0, Quarter 1,
+  Year 3, undated 4; none cancelled. The days are *Danganronpa 2x2* on 14 January 2027, *Ananta*
+  and *Stranger Than Heaven* on the 15th, *Persona 4 Revival* on 18 February and *Fable* on the
+  23rd: four days, the busiest holding two, and the first 46 days away. The quarter is *Kingdom
+  Hearts IV*, Q4 2027. The years are *Monster Hunter Wilds: Ascendance* and *The Witcher 3: Wild
+  Hunt - Songs of the Past*, 2027, and *The Witcher IV*, 2028. Undated: *Black Myth: Zhong Kui*,
+  *Persona 6*, *Stellar Blade: Blood Rain* and *Tides of Annihilation*.
+- **Weeks.** From this week to Fable's, 13 weeks starting on Sunday: **10 empty**, 2 holding one
+  title, and 1 holding three, 10 to 16 January. Starting on Monday, 14 weeks and 11 empty; the
+  busiest is the same three, since the 14th and 15th are a Thursday and a Friday.
+- **Months.** November holds nothing after today, the 29th, with two days left counting today, and
+  December nothing. January holds three on two days, February two. After February nothing has a
+  day; the quarter and both 2027 years close in December 2027, and *The Witcher IV* in December
+  2028.
+- **Months before this one, on the board.** Titles that came out with a day ran 3 in September
+  2026, 3 in October and 1 in November, so a calendar of one to three releases a month is the
+  board's usual, not a lull.
+- **The board above it has grown**: 193 titles, Completed 166 (75 on 27 November, before #32's
+  queue), Backlog 18 of which 13 are on the calendar, On Hold 6, Playing 2, Dropped 1.
+- **The widths, by the grid's arithmetic**, inside the well's 12px padding and its border: at 1440
+  two tracks are 547px with five columns and 688 with four, **74px and 95px a day**; the whole
+  board is 1,392px, 195px a day; at 390 the column is 358px, **47px a day**. Measured in round
+  two, once the grid's 1px lines are paid for: 73, 93, 194 and 46.
+
+**Found by reading, before round one:**
+
+- **Today's square never holds a title.** `NotOutOn` keeps a title on the calendar while its last
+  day is *after* today, so on its release day it is in Backlog. Today and every earlier day of
+  this month are always empty on the grid, a cancelled title aside.
+- **The month needs no new route.** `GET /api/library/upcoming` answers the whole calendar,
+  unpaged, each title with both ends of its window, its precision and its status.
+- **The agenda folds after 20 titles** (`SHOWN_AT_FIRST`), and folds nothing today.
+
+**Round one, 29 November 2026**, asked in two calls with an ASCII preview on every option, each
+drawn from the read by `previews.mjs`. **Every pick was the recommendation**, eight of them. The
+plan's *a week as seven rows* went with the week view, so the phone's question offered the month's
+other two forms in its place.
+
+| Choice | Picked | Against |
+|---|---|---|
+| A week view at all | **None**: the switch is *Agenda · Month*. 10 of the 13 weeks from this one to Fable's are empty, and the board's titles out on a day ran 3, 3 and 1 a month from September | a week view too, *Agenda · Month · Week*, whose page this week and in 9 of the 12 after it would show no title |
+| Where the titles with no day go | **A month window in its month's strip over the grid; quarters, years and the undated in a list under the grid**, the same under every month, as the agenda's tail with its headings. All 13 are on every month's page; today the list holds 8 | the plan's recommendation, a quarter in the strip of the month it closes on and years and the undated on the agenda alone, which shows 6 of 13 and puts *Kingdom Hearts IV* in December 2027's strip, 13 months on; days alone on the grid, 5 of 13 |
+| How far it goes | **A month at a time with arrows, from this month to the last month holding a day or a month window, opening on the first of them holding a title**: November 2026 to February 2027 today, opening on January | opening on this month, the plan's, two empty grids before January's three; opening on this month with the arrows on to December 2028, where *The Witcher IV*'s year closes, 26 months and 24 with no day on their grid |
+| A cancelled title | **On its square, marked *Cancelled***, when its month is shown; with no day, or a day before this month, in the list under the grid, as the agenda says it | always in the list, never on a square |
+| Choosing the view | **A switch in the heading, *Agenda · Month*, the agenda the default**; remembered per board and per browser, as its fold is; on a share for the visit alone, as #29's collapse is | the switch never kept, every visit opening on the agenda; a row in Settings' board half and no switch, a share showing the agenda |
+| Which day a week starts on | **Sunday**, the US week. January 2027 takes six rows, February five, November five | Monday: January five, February four, November six |
+| The width at 1440 | **Two tracks, covers only**, each cover named in its tooltip and its label as the Stats page's are, **to be confirmed from round two's renders** | the whole board, 1,392px and 195px a day, a cover and a name a square, changing **Settled**, *Coming soon*; a month as a list of its weeks |
+| On a phone | **A mark per title, a press on a day listing its titles under the grid** as the agenda's rows, **to be confirmed from round two's renders** | small covers on the grid, two 20px covers to a 47px day; the agenda alone, no switch below 768px; a list of weeks |
+
+**Decided without asking, for the user to object to:** round two draws today's read with the
+clock at 29 November, and stages on real games what the calendar has none of, each labelled
+where it is shown: a month window, a cancelled title on a day, and a third title on 15 January.
+
+**Round two, in renders, 29 November 2026**, from https://claude.ai/artifact/6hYof7mMjaB8NwkGFHBJdx.
+The shipped app on Vite with one swap, `./ComingSoon` from `BoardPage` to `ComingSoonProto.tsx`,
+a copy whose month follows `?view=&place=&width=&phone=&sw=&swform=&today=&full=&cancel=&rows=&month=&day=`,
+read once at load; every `/api/` request answered by `stage.mjs` from the read, the calendar as
+production answered it rather than re-derived, and the browser's clock at noon Eastern on the
+29th. Completed and Dropped collapsed in every shot; four columns is On Hold taken off. Staged
+where a section says so: *Exodus* as a January 2027 window, *Metro 2039* a third title on 15
+January, and *The Last Night* cancelled on the 21st, real games from IGDB's Most anticipated and
+none on the board. Shot at 1440 in Shelf Light and Shelf Dark and at 390, 64 shots on the page,
+every caption's number from `measures-r2.json`. **Every pick was the recommendation**, eight of
+them, three confirming round one: its two leans, the width and the phone, and its placement of
+the titles with no day.
+
+| Choice | Picked | Against |
+|---|---|---|
+| The month at 1440 | **Two tracks, covers only**: 547px at five columns, a day 73 × 72 and a cover 31 × 43; 688px at four, a day 93 wide and a cover 41 × 57. Each cover named in its tooltip and its label, *Ananta, Jan 15, 2027*, opening its journal. January's grid 460px for six weeks; the calendar 1,204px with the list under it, where the agenda is 1,106 | the whole board, 1,392px, a day 194 wide with a 28 × 39 cover and its name, changing **Settled** and the section's width with the switch; a list of the month's weeks, 275px for January, a list rather than a calendar |
+| Where the titles with no day go | **A list under every month**, the agenda's rows and headings, 638px under January's grid, as round one picked | the plan's, *7 more are on the agenda.* under every month and *Kingdom Hearts IV* in December 2027's strip, after nine empty months from March (the question said ten, counting December); days only, *8 more are on the agenda.* |
+| On a phone | **A mark per title, a press on a day listing its titles under the grid** as the agenda's rows, a second press closing them: a day 46 × 44, the grid 292px, the 15th's two titles 158px | small covers, 19 × 27 in a 46 × 52 day, hard to tell apart and to press; the agenda alone, no switch below 768px; a list of weeks, 443px for January |
+| The switch | **The journal's *Day \| Year* form at the heading row's end**, 99 × 20, so the row stays 20px, where *Hide* was before #29 and over the month's own arrows | the same right after *Coming soon 13*; the search's *Titles \| Notes*, 152 × 30, the row 30px, at the end or after the count |
+| A day with more covers than a line holds | **The third wraps**, every cover 31 × 43, that week's row 72px to 116 | all three shrunk to one line, a third of the day each, the row kept at 72 |
+| A cancelled title on its square | **The word *Cancelled* in the agenda's red under the cover**, and in its name; that week's row 72px to 83 | the cover at 45% under a red ×, the word in its name alone |
+| Today's square | **The accent at 25% behind its number**, #6's mark. Seen on November, where the back arrow stops; today never holds a title | the number in the accent, the faintest, hardest to find in Shelf Light; the square ringed in the accent, which is the ring a phone puts round a day pressed |
+| The grid's rows | **As many as the month needs**: February 387px, January 460, so the list under the grid rises 73px from January to February | six always, February with an empty sixth week and nothing below moving |
+
+**Found while rendering:**
+
+- **A phone's column switcher floats over an element shot taken while scrolled**, since it is
+  pinned to the top of the window. A fault in the shot rather than the app: unpinned for those
+  shots, and kept in the shot in place, which is what a phone shows.
+- **A day's number took the page's 24px line rather than its own 16px** unless it is a flex item,
+  so the first shots had days holding a cover at 77px beside empty ones at 72. Fixed in the
+  prototype before anything was shown, and the build's number is a flex item for that reason.
+- **Today's square is seen only from the back arrow**, since the month opens on January; the
+  November shots are the arrow's.
+
+**Shown with the picks, decided by round one or by what the app already does, for the user to
+object to:**
+
+- **The month's name at the left of the well's top row and its arrows at the right**, the app's
+  one chevron turned in a 24px button, named *Show December 2026* and *Show February 2027*,
+  dimmed at the ends of the range: back on November 2026, next on February 2027.
+- **Sunday to Saturday in three letters over the grid, one on a phone**; the days of other months
+  drawn as the well's ground and left empty; a day's number at 11px in the muted ink.
+- **A strip's title and the list's are the agenda's own rows**, countdown and bar included, so
+  nothing in the month says a date the agenda would not.
+- **The heading's count stays the whole calendar's**, 13; the switch goes with the well when the
+  calendar is folded; the month shown is page state, so a reload opens on January again while the
+  switch's choice is kept.
+- **Nothing is open on a phone until a day is pressed**, the pressed day ringed in the accent.
+- **On a share the covers name themselves and open nothing**, as a share's calendar rows do, and
+  the switch is for the visit.
+
+### The build, in order
+
+Tests first in each step, each shown red, each fault put back afterwards, a commit per step, on
+`release-calendar-views`. **No server change**: no route, no migration, no variable. The picked
+look is `ComingSoonProto.tsx` in `frontend/workshop.local/release-calendar-views/` behind
+`?view=month&today=tint`, every other switch at its default, the reference for values; `stage.mjs`
+and `harness.mjs` beside it are the stage the comparison runs on. The month reads the calendar's
+one request, `upcomingQuery`, and today is `todayHere()`, one of the four places
+`docs/data-model.md` counts, so there is no fifth.
+
+1. **The month's arithmetic, pure**, in `board/calendarMonth.ts`: where every title goes, the
+   months the arrows run over and the one the month opens on, and the weeks of a month, Sunday
+   first, as many as it needs. Days from their string's parts and `Date.UTC`, never a `Date` of a
+   day string, as `lib/release.ts` does. Tests in `calendarMonth.test.ts`, the user's 13 as
+   fixtures built by the test's `windowAround`: every precision placed, a day in its square, a
+   month in its strip, a quarter, a year and an undated title in the list and **never in a
+   square**; a cancelled day on its square, and before this month in the list; November 2026 to
+   February 2027, opening on January, and with nothing on a day this month alone; January 2027
+   six weeks, February five, November 2026 five, each a Sunday first. Faults: **draw a window on
+   its first day**, the plan's, and the never-a-square case goes red; open on this month; run the
+   arrows to the last window's end; Monday first.
+2. **The view's store**, per board and per browser, beside the fold's
+   `hobbytracker.coming-soon.<hobby>`, nothing stored the agenda, anything unrecognised the
+   agenda. Tests: the month kept across a remount, games' choice not films'; a share
+   (`remembers={false}`) reading and writing nothing. Faults: one key for every board; a share
+   writing it down.
+3. **The switch**: the journal's *Day | Year* pair lifted out of `journal/DateField.tsx` into
+   `lib/`, as #29 lifted the chevron, the journal drawing it unchanged (its tests stay green
+   first, as a guard) and the calendar's heading drawing it at the row's end, named
+   *Coming soon as*, *Agenda* pressed. Tests: the switch in the heading; *Month* shows the month;
+   folded, no switch. Fault: the switch drawn while folded.
+4. **The month at two tracks**, `board/CalendarMonth.tsx`, `UpcomingRow` and the grouping moved
+   out of `ComingSoon.tsx` for both to draw: the month's name and arrows; the strip; the grid,
+   each day's covers two across and wrapping, each a button named *Ananta, Jan 15, 2027* with the
+   title in its tooltip, wearing `calendarTitleId` and the Stats page's outline; a cancelled
+   cover's *Cancelled* under it and in its name; today's square `aria-current="date"` with the
+   accent at 25% behind its number; the list under the grid with the agenda's headings. Tests: the
+   five days on their squares; the arrows and their names, dimmed at the range's ends; a cover
+   opens its journal and **closing it hands the keyboard back to the cover** (`BoardPage`);
+   **with the clock at 11pm Eastern on 30 November, already 1 December in UTC, today's square is
+   the 30th**, the plan's case; February's grid five weeks; a full day's covers two across; a
+   cancelled cover's word. Faults: today read as the UTC day; six weeks always; a cover without
+   its id; *Cancelled* in colour alone; a release day read through the journal zone, which puts
+   Ananta on the 14th.
+5. **On a phone**: below `md` a mark per title, a day with titles a button named *Fri Jan 15: 2
+   titles*, a press listing them under the grid as the agenda's rows and a second press closing
+   them, the pressed day ringed. Tests with `windowOfWidth(390)`. Fault: a press that opens
+   nothing.
+6. **A share**: the same month for the visit, its covers named images that open nothing, nothing
+   stored. Tests in `SharedBoardPage.test.tsx`, its whole-page read for words addressed to the
+   owner included. Fault: a share's cover a button.
+7. **e2e**: `coming-soon.spec.ts`, against the IGDB stub as it is: *Silksong II*'s cover on its
+   day in the month it opens on, *Hades III* and the two undated under the grid, the view kept
+   across a reload, and a cover opening its journal with Escape handing the keyboard back to it.
+   `layout.spec.ts`: the month's right edge on Playing's line at five columns and with On Hold
+   taken off; at 390 the page no wider than the screen and a pressed day listing its titles. The
+   keyboard cases in Firefox too. Faults: a grid with a minimum width wider than a phone; a
+   section spanning the board's every track.
+8. **The built calendar against the picked prototype**, pixel for pixel, by a
+   `compare-built.mjs` on the workshop's stage, #29's shape: January at 1440 with five columns and
+   four in both themes; the heading on the agenda and folded; the staged January, its strip, its
+   full day and its cancelled title; November with today; February; and the phone's marks before
+   and after a press. Then the full e2e suite.
+9. **Docs**: this section and its status row; `docs/games-igdb.md`, **The release calendar**,
+   for the month; `docs/design.md`, the month's look and its row in the table; `docs/board.md`,
+   the view's store beside the fold and a share's month; `docs/history.md`; and CLAUDE.md's
+   **What exists** and **Settled**, *Coming soon*, which stays two tracks wide and gains its
+   month. `docs/api.md` is unchanged, with no route added.
+
+**Where it stands, 29 November 2026.** Workshopped and not built: no app code has changed. Branch
+`release-calendar-views`, made from `origin/main` at `5e599c1` with no upstream, holds this
+section's workshop record **uncommitted**, the only change in the tree; the build commits it first,
+as the workshop record, as #29 and #35 did. The workshop is in the gitignored
+`frontend/workshop.local/release-calendar-views/`: `read-calendar.sql` and its answer
+`calendar.json` (the read of the 29th), `measures.json` (step 1's counts), the prototype
+`ComingSoonProto.tsx`, `stage.mjs`, `harness.mjs` (the clock at noon Eastern on the 29th),
+`shoot.mjs`, `measures-r2.json`, `build-page.mjs` and the shots. Its Vite is run from `frontend/`
+with `npx vite --config workshop.local/release-calendar-views/vite.config.mjs --port 5197`, and is
+not running. Step 8's comparison runs the built app on the same stage with the swap taken out,
+against the prototype behind `?view=month&today=tint`.
 
 ---
 
