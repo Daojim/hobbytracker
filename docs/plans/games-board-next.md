@@ -7796,7 +7796,13 @@ the red cases from each runner's JSON report.
   wrote the month first always. **And a day holding titles says whether it is open**, with
   `aria-expanded`, since its name stays the same either way; neither changes a pixel.
 
-**Where it stands:** steps 1 to 6 done, and the whole Vitest suite 1,813 green, the 1,767 before
+- **Step 7's seven e2e cases pass in Chromium and in Firefox**, `--browser=firefox`, the keyboard's
+  among them; the phone's case takes no `isMobile`, so it runs in both. Beside the plan's three in
+  `coming-soon.spec.ts`, a fourth: **the arrows keeping the keyboard at an end**, because jsdom
+  never takes the keyboard off a button that goes dim, and both engines do. Its fault and a cover
+  without its id were put back in each engine, and each went red in both.
+
+**Where it stands:** steps 1 to 7 done, and the whole Vitest suite 1,813 green, the 1,767 before
 and 46 new.
 
 | Step | Fault put back | What went red |
@@ -7817,6 +7823,10 @@ and 46 new.
 | 4 | The keyboard left on a dimmed arrow, the build's own | *keeps the keyboard on the arrows when one goes dim at an end* |
 | 5 | A press that opens nothing | the phone's three press cases: the list and its second press, one day at a time, and a row's journal |
 | 6 | A share's cover a button | `SharedBoardPage`'s *names each cover as a picture that opens nothing, and keeps none of it*, and *addresses nobody on the month either*, which waits on a picture |
+| 7 | A grid with a minimum width wider than a phone, 480px | `layout.spec.ts`'s *keeps the calendar's month to the screen …*: *the page is wider than the screen* |
+| 7 | A section spanning the board's every track on the month | both of `layout.spec.ts`'s month cases at 1440, five columns and four: *ends on the Playing column* |
+| 7 | The keyboard left on a dimmed arrow | `coming-soon.spec.ts`'s *keeps the keyboard on its arrows when one goes dim at an end*, in Chromium and in Firefox |
+| 7 | A cover without its id | *opens a cover's journal from the keyboard, and Escape hands the keyboard back to it*, in Chromium and in Firefox |
 
 ---
 

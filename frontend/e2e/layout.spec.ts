@@ -280,6 +280,49 @@ test.describe('the release calendar, at 1440px', () => {
     );
   });
 
+  /** The calendar a month at a time (#33), by its switch, as a person turns it. */
+  async function showTheMonth(page: Page) {
+    await calendar(page)
+      .getByRole('group', { name: 'Coming soon as' })
+      .getByRole('button', { name: 'Month' })
+      .click();
+    await expect(calendar(page).getByRole('heading', { level: 3 })).toBeVisible();
+  }
+
+  test('keeps the month two board columns wide, ending on the Playing column', async ({ page }) => {
+    // The same two tracks as the agenda, picked from renders over the whole board's width: the
+    // switch changes what the section draws and never how wide it is.
+    await showTheMonth(page);
+
+    const section = await boxOf(calendar(page), 'the Coming soon section');
+    const playing = await boxOf(column(page, 'InProgress'), 'the Playing column');
+    const lastDay = await boxOf(calendar(page).locator('[data-day]').last(), 'the last day');
+
+    expect(section.x + section.width, 'ends on the Playing column').toBeCloseTo(
+      playing.x + playing.width,
+      0,
+    );
+    expect(lastDay.x + lastDay.width, 'the grid stays inside the section').toBeLessThan(
+      section.x + section.width,
+    );
+  });
+
+  test('keeps the month on a column edge when a column is taken off', async ({ page }) => {
+    await page.getByRole('button', { name: 'Settings' }).click();
+    await page.getByRole('checkbox', { name: 'On Hold' }).uncheck();
+    await page.keyboard.press('Escape');
+    await expect(column(page, 'OnHold')).toHaveCount(0);
+    await showTheMonth(page);
+
+    const section = await boxOf(calendar(page), 'the Coming soon section');
+    const playing = await boxOf(column(page, 'InProgress'), 'the Playing column');
+
+    expect(section.x + section.width, 'ends on the Playing column').toBeCloseTo(
+      playing.x + playing.width,
+      0,
+    );
+  });
+
   test('leaves more air above a month heading than between two rows', async ({ page }) => {
     // It left none. `first:mt-0` was on the heading rather than on the group it heads, and a
     // heading is always the first child of its own group — so the class meant to clear the
@@ -379,6 +422,44 @@ test.describe('on a phone, at 390px', () => {
       window.innerWidth,
     ]);
     expect(page_, 'the page is wider than the screen').toBeLessThanOrEqual(screen);
+  });
+
+  test('keeps the calendar’s month to the screen, and lists a pressed day’s titles under its grid', async ({
+    page,
+  }) => {
+    // A day is 46px wide here, so a phone's day holds a mark per title rather than a cover, and a
+    // press lists them under the grid (#33). The long title is on the list under the grid, where
+    // a row keeps it to one line, as the agenda's does.
+    await seed(page.request, 'Silksong II', 'Backlog');
+    await seed(page.request, 'Lanternfall: Ballad of the Ninefold Drowned Archive', 'Backlog');
+    await page.goto('/board');
+
+    const calendar = page.getByRole('region', { name: /^Coming soon/ });
+    await calendar
+      .getByRole('group', { name: 'Coming soon as' })
+      .getByRole('button', { name: 'Month' })
+      .click();
+    const day = calendar.getByRole('button', { name: /: 1 title$/ });
+    await expect(day).toBeVisible();
+
+    const [page_, screen] = await page.evaluate(() => [
+      document.documentElement.scrollWidth,
+      window.innerWidth,
+    ]);
+    expect(page_, 'the page is wider than the screen').toBeLessThanOrEqual(screen);
+
+    const lastDay = await boxOf(calendar.locator('[data-day]').last(), 'the last day');
+    expect(lastDay.x + lastDay.width, 'the grid runs off the screen').toBeLessThanOrEqual(390);
+
+    await day.click();
+
+    const row = calendar
+      .getByRole('listitem')
+      .filter({ has: page.getByRole('button', { name: 'Silksong II', exact: true }) });
+    await expect(row).toBeVisible();
+    expect((await boxOf(row, 'the pressed day’s row')).y, 'under the grid').toBeGreaterThan(
+      lastDay.y + lastDay.height,
+    );
   });
 
   for (const view of ['modal', 'drawer'] as const) {
