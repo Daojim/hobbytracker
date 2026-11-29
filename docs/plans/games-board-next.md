@@ -7796,8 +7796,8 @@ the red cases from each runner's JSON report.
   wrote the month first always. **And a day holding titles says whether it is open**, with
   `aria-expanded`, since its name stays the same either way; neither changes a pixel.
 
-**Where it stands:** steps 1 to 5 done. Until step 6 a share's cover is a button that opens
-nothing, which is step 6's red.
+**Where it stands:** steps 1 to 6 done, and the whole Vitest suite 1,813 green, the 1,767 before
+and 46 new.
 
 | Step | Fault put back | What went red |
 |---|---|---|
@@ -7816,6 +7816,7 @@ nothing, which is step 6's red.
 | 4 | A release day read through the journal zone | five cases, the month's *opens on January with each title … on its square* among them: Ananta on the 14th, and the 21st's cancelled title on the 20th |
 | 4 | The keyboard left on a dimmed arrow, the build's own | *keeps the keyboard on the arrows when one goes dim at an end* |
 | 5 | A press that opens nothing | the phone's three press cases: the list and its second press, one day at a time, and a row's journal |
+| 6 | A share's cover a button | `SharedBoardPage`'s *names each cover as a picture that opens nothing, and keeps none of it*, and *addresses nobody on the month either*, which waits on a picture |
 
 ---
 

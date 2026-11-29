@@ -386,15 +386,8 @@ function MonthCover({
     .filter((part) => part !== null)
     .join(', ');
 
-  return (
-    <button
-      type="button"
-      id={calendarTitleId(item.mediaId)}
-      aria-label={name}
-      title={item.title}
-      onClick={() => onOpen?.(item.mediaId)}
-      className={OPENS}
-    >
+  const face = (
+    <>
       <span className="block">
         {item.coverUrl === null ? (
           <span className="flex aspect-[5/7] w-full items-center justify-center rounded bg-sunken text-xs font-semibold text-muted">
@@ -416,6 +409,25 @@ function MonthCover({
           {note}
         </span>
       )}
+    </>
+  );
+
+  // A share has no journal, so there a cover names itself and opens nothing, as a share's row
+  // names its title as text rather than a button that leads nowhere.
+  return onOpen === undefined ? (
+    <span role="img" aria-label={name} title={item.title} className="block">
+      {face}
+    </span>
+  ) : (
+    <button
+      type="button"
+      id={calendarTitleId(item.mediaId)}
+      aria-label={name}
+      title={item.title}
+      onClick={() => onOpen(item.mediaId)}
+      className={OPENS}
+    >
+      {face}
     </button>
   );
 }
