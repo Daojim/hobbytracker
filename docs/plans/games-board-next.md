@@ -64,12 +64,12 @@ named symbol if a line has moved. Lines were read at `162db83` unless a section 
 | 29 | Collapsing a column | S | **Planned 14 November 2026**, at the user's request: an arrow beside every column's heading, side by side, that collapses its cards and keeps its heading, hours and drop target, as Dropped already does. Remembered per board, recommended. **Workshopped 22 November 2026 in two rounds, all eleven picks the recommendation**: every column, Backlog too, remembered per board and per browser with Dropped collapsed until opened, *Collapse Completed* / *Expand Completed*, side by side only, nothing in Settings, a share folding every column for the visit; Dropped's shape, the journal's chevron before the heading, and the calendar's *Hide* turned into the same arrow. At 1440 the page with Completed collapsed goes from 4,940px to 2,400. **Built the same day, tests first**, a commit per step: the full e2e suite went 278 green, the 275 before and 3 new, Vitest 1,692, every fault put back turned its cases red, the drops and the keyboard held in Firefox, and the built board differs from the picked prototype by no pixel in 16 states. **Shipped and deployed 22 November 2026** (PR #109): frontend and docs only, Caddy alone recreated, and the stylesheet the local build's byte for byte. See its section |
 | 30 | The README, refreshed | S–M | **Planned 20 November 2026**, at the user's request, **after #25 to #29**: shots that open bigger on GitHub, which none does today because each is a `<picture>`, a wheel larger than its 360px GIF shown at 300, and whatever else the workshop finds behind. **Workshopped 22 November 2026 in two rounds**, measured on GitHub's own repo page: the wheel rendered 88px wide on a desktop and 25 on a phone, its cell's doing, and the user's *etc.* was that the pictures were not appealing beside well-made repos. So every shot became a close crop framed on a soft backdrop of Shelf's own colours, the hero the board with a phone over its corner, each still a light and dark pair GitHub picks between by fragment so a press opens the reader's own theme, and the wheel a 656px GIF in its own column. The share link and Settings join the tour, the user's picks over a theme of your own. Every pick but that one was the recommendation. **Shipped 22 November 2026** (PR #111), built the same day, test first: `src/readme.test.ts` holds the pairs and the one picture, and nine faults put back each turned it red. On the pushed branch's own page, in Chrome and Firefox, light and dark, every still opened its own file in the reader's theme, and a reader downloads 5.0 MB against 3.0 today. No deploy: the README is GitHub's. See its section |
 | 31 | The installed app's bottom bar ignores the theme | S | **Planned 25 November 2026**, at the user's request: a bug, measured that day on the user's Android phone. With Dusk chosen and the app closed and reopened, the status bar at the top is Dusk's ground and the navigation bar at the bottom is the manifest's `theme_color`, Shelf Light's, which a stored setting cannot change. First whether anything newer changes that, then a manifest that follows the theme, one fixed colour, or leaving it and saying why. `docs/design.md` gains the measurement whichever is picked. **Checked 27 November 2026 in Chromium's source**: Chrome 153 is what paints the bar from the manifest, from the installed app's own copy, and nothing newer lets the page reach it. **(a) picked, every pick the recommendation**: a manifest per theme, System keeping today's and a theme of your own its base's. **Built the same day, tests first**: the full e2e suite went 279 green, the 278 before and 1 new, Vitest 1,706, every fault put back turned its cases red, and the pre-paint script held in Firefox. **Shipped and deployed 27 November 2026** (PR #113): frontend and docs only, api and caddy both recreated because `aspnet:10.0` had moved, the stylesheet the local build's byte for byte, and every manifest served as one and the commit's bytes. **On the user's phone the same evening, a fresh install wore the theme at the bottom**; an installed app's update to a new theme is yet to be seen. See its section |
-| 32 | A queue for adding many games at once | L | **Planned 25 November 2026**, at the user's request, a workshop first: a list kept apart from the board, filled from search or from a pasted list of names matched against IGDB and never guessed, then a selection added to one column in one go, Completed with #24's year or *I don't remember*. The app's first multi-select, and where the queue lives is the workshop's to propose. A rating, hours and anything done in bulk to titles already on the board come later. **Workshopped 27 November 2026, every pick the recommendation**, 26 of them: round one in words, then the user's own pasted list run live through the app's search, which picked the rule (a name or one of IGDB's alternative names, then the part after the colon, a tie asked: seven of the nine matched, none wrong), then round two in renders and four follow-ups. A page of its own at `/board/:hobby/queue`, found lines into the queue at once, a box on every row with Shift-click, the bar under the heading and at a phone's foot, a fourth quarter on every tile, *Open your queue* under the search box. **Load more on a column first, as #35, so this build waits for it.** **Built 28 November 2026, tests first**, on `queue-for-adding-many` fresh from `main` after #35 shipped, a commit per step: the matcher, pure, with `HltbMatcher`'s checks lifted into `TitleComparison` for both; the paste's question, a line a request with IGDB's other names, no faster than 700ms; the queue's table and routes, every query naming the user; the page; the tile's quarter and the ways in; and the e2e cases, where the keyboard in Firefox found a bug, Shift+Space selecting one box because Firefox's click from a key carries no Shift. Five more picks were asked at the build, every one the recommendation, the first IGDB's short names for a title's platforms, which cost a column and a second migration. Every fault put back turned its cases red, in the backend suite, Vitest and the e2e suite: one only once a case was written for it, and Firefox's Shift in Firefox alone. The backend suite went 1,229 green, Vitest 1,767, the type check clean; the first full e2e run found two cases still counting a tile's thirds, both moved to quarters, and two full runs then went 290 green each, the 284 before and 6 new; the queue's, the search strip's and Discover's specs pass in Firefox, every keyboard case among them. **PR #119**, not yet merged or deployed: **two migrations**, and `POST /api/games/refresh` once after the deploy. See its section |
+| 32 | A queue for adding many games at once | L | **Planned 25 November 2026**, at the user's request, a workshop first: a list kept apart from the board, filled from search or from a pasted list of names matched against IGDB and never guessed, then a selection added to one column in one go, Completed with #24's year or *I don't remember*. The app's first multi-select, and where the queue lives is the workshop's to propose. A rating, hours and anything done in bulk to titles already on the board come later. **Workshopped 27 November 2026, every pick the recommendation**, 26 of them: round one in words, then the user's own pasted list run live through the app's search, which picked the rule (a name or one of IGDB's alternative names, then the part after the colon, a tie asked: seven of the nine matched, none wrong), then round two in renders and four follow-ups. A page of its own at `/board/:hobby/queue`, found lines into the queue at once, a box on every row with Shift-click, the bar under the heading and at a phone's foot, a fourth quarter on every tile, *Open your queue* under the search box. **Load more on a column first, as #35, so this build waits for it.** **Built 28 November 2026, tests first**, on `queue-for-adding-many` fresh from `main` after #35 shipped, a commit per step: the matcher, pure, with `HltbMatcher`'s checks lifted into `TitleComparison` for both; the paste's question, a line a request with IGDB's other names, no faster than 700ms; the queue's table and routes, every query naming the user; the page; the tile's quarter and the ways in; and the e2e cases, where the keyboard in Firefox found a bug, Shift+Space selecting one box because Firefox's click from a key carries no Shift. Five more picks were asked at the build, every one the recommendation, the first IGDB's short names for a title's platforms, which cost a column and a second migration. Every fault put back turned its cases red, in the backend suite, Vitest and the e2e suite: one only once a case was written for it, and Firefox's Shift in Firefox alone. The backend suite went 1,229 green, Vitest 1,767, the type check clean; the first full e2e run found two cases still counting a tile's thirds, both moved to quarters, and two full runs then went 290 green each, the 284 before and 6 new; the queue's, the search strip's and Discover's specs pass in Firefox, every keyboard case among them. **Shipped and deployed 28 November 2026** (PR #119), at about 22:51 Eastern: both halves and **two migrations**, `AddQueuedTitles` and `AddPlatformShortNames`, each named in the API's log as it applied, with no variable; api and caddy both recreated, api first, 15 seconds; the stylesheet the local build's byte for byte, and the four new routes an empty 404 to a 401 signed out. `POST /api/games/refresh`, the one step after it, went to the user to run from a signed-in browser. See its section |
 | 35 | A column's Load more | S–M | **Planned 27 November 2026, at #32's workshop**, the user's pick: a *Load more* under a column past 100 titles, on Discover's shape, built as its own PR **before #32**. Completed holds 75 under All years. What a drag does in a column partly loaded is its main question. **Workshopped 28 November 2026** on branch `column-load-more`, all seven picks the recommendation. Round one in words: the server numbers what a drag did not send after what it did, which also ends the interleave a year's drags left under All years, found in the production copy; the next 100 a press; the same button on a share; nothing while folded, its pages kept. Round two in renders, with a column staged past 100 from the production copy: today's *Showing 100 of N* over Discover's *Load more*, at its own width on a phone, and nothing once every page is in. **Built 28 November 2026, tests first**, a commit per step, with one more pick asked at the build, a share's keyboard on the first new card's name, the recommendation: the backend suite went 1,151 green, Vitest 1,721, every fault put back turned its cases red but one jsdom cannot see, which the e2e suite holds in Chromium; the full e2e suite went 283 green, the 279 before and 5 new, with #24's known flake the one red; the desktop cases pass in Firefox; and every shot of the picked states is the prototype's byte for byte. **Shipped and deployed 28 November 2026** (PR #116): both halves, no migration, no variable and no new route; api and caddy both recreated, api first, no layer downloaded, 15 seconds; the stylesheet the local build's byte for byte. See its section |
 | 33 | Month and week views of the release calendar | M | **Planned 25 November 2026**, at the user's request: a month view, and perhaps a week view, as a choice beside the *Coming soon* agenda, with a place for the titles no day fits. A week view only if the user's real calendar has enough exact days, and a phone considered from the start. See its section |
 | 34 | A better sign-in page | S–M | **Planned 25 November 2026**, at the user's request, a workshop first, in renders: the sign-in page saying what the app is before asking anyone to sign in, from the README's shots, and a sentence that no longer says *a game*. The neutral buttons, the full-bleed ground and *Account deleted* stay. See its section |
 
-Production runs `c4f4c4b`'s code, which was `main` on 28 November 2026. Deploying is the runbook in
+Production runs `b2bffe5`'s code, which was `main` on 28 November 2026. Deploying is the runbook in
 `docs/deploy.md`.
 
 ## Suggested order (any order works)
@@ -6793,7 +6793,7 @@ charger and Wi-Fi, once a day has passed since its last check.
 
 ---
 
-## 32. A queue for adding many games at once · built
+## 32. A queue for adding many games at once · shipped
 
 **Planned 25 November 2026**, at the user's request, a workshop first. The biggest of the four.
 Lines were read at `762161f`.
@@ -7098,22 +7098,19 @@ surgery in `shoot-followups.mjs`.
 7. **Docs**: this section, `docs/board.md`, `docs/games-igdb.md`, `docs/data-model.md`,
    `docs/auth.md`, `docs/api.md`, `docs/design.md`, `docs/history.md`, and CLAUDE.md's rows.
 
-**Where it stands.** Built on branch `queue-for-adding-many`, made fresh from `main` at `cda619c`
-on 28 November 2026 after #35 shipped, a commit per step: **all seven steps are built and
-committed**. See **Built** below. A session ran out of context in step 6 and handed over here at
-`871f626`; the next finished it, faults and all. The runners are in the gitignored
+**Where it stands.** Shipped: built on branch `queue-for-adding-many`, made fresh from `main` at
+`cda619c` on 28 November 2026 after #35 shipped, a commit per step, then merged as PR #119 and
+deployed the same night. See **Built** and **Deployed** below. A session ran out of context in
+step 6 and handed over here at `871f626`; the next finished it, faults and all. The runners are in
+the gitignored
 `frontend/workshop.local/queue-for-adding-many/build-scripts/`: `faults.mjs` (the backend's, a
 module of `classes` and `faults`), `faults-vitest.mjs` (a module of `file` and `faults`),
 `faults-playwright.mjs` (a module of `spec` and `faults`, each fault with its own arguments, such
 as `--browser=firefox`), `reds-of.mjs`, `crlf.mjs`, and each step's fault module and results.
 
-**Then, as asked**, the suites, green: see **The suites** under **Built**. The branch is pushed
-and is **PR #119**, not merged and not deployed; the deploy goes by `docs/deploy.md` when the user
-asks. **Two migrations**, `AddQueuedTitles` and `AddPlatformShortNames`, and after the deploy
-`POST /api/games/refresh` once, which gives the titles already kept their short names;
-`docs/deploy.md` says so, under **Before running it**. The workshop database `hobbytracker_queue`
-is still on the local Postgres, no workshop server is running, and the workshop's files are in the
-gitignored `frontend/workshop.local/queue-for-adding-many/`.
+The workshop database `hobbytracker_queue` is still on the local Postgres, no workshop server is
+running, and the workshop's files are in the gitignored
+`frontend/workshop.local/queue-for-adding-many/`.
 
 ### Asked at the build, 28 November 2026
 
@@ -7152,7 +7149,8 @@ commit per step.
 | 6. End to end | `24de210` | `e2e/queue.spec.ts`, the IGDB stub's other names, short names and two *Resident Evil 4*s, and Firefox's Shift fixed in `QueueList` |
 | 7. Docs | `b0d1035` | this section, nine `docs/` files and CLAUDE.md |
 | Two cases count a quarter | `0bd31b5` | `coming-soon.spec.ts` and `discover.spec.ts`, found by the first full e2e run |
-| The suites | this commit | **The suites**, below |
+| The suites | `0489c6e` | **The suites**, below |
+| Merged | `b2bffe5` | PR #119, deployed: **Deployed**, below |
 
 Each step's record, as it was written at its commit:
 
@@ -7443,6 +7441,48 @@ Each step's record, as it was written at its commit:
 - **Left for later, as the plan said**: a rating and hours in bulk, anything done to titles already
   on the board, and the other hobbies' queues, which are their `HobbyDefinition.queue` and routes
   of their own.
+
+### Deployed
+
+**At about 22:51 Eastern on 28 November 2026**, merged as PR #119 at `b2bffe5` and deployed by the
+runbook in `docs/deploy.md`, `c4f4c4b` to `b2bffe5`, carrying #117's docs and #118's e2e case
+with it. Both halves
+and **two migrations**, with no variable: **api and caddy both recreated, api first**, no layer
+downloaded, `dotnet publish` and `npm run build` run afresh, and the script took 15 seconds.
+
+- **The migrations**: production's newest was `20261114165152_AddPassYears`, and is now
+  `20261128225240_AddPlatformShortNames` with `20261128222343_AddQueuedTitles` before it; the API's
+  log names each as it applied. Both only add, a table and a column with a default. The newest dump
+  before them was `hobbytracker-2026-11-28_043002.sql.gz`, about 23 hours earlier.
+- **The bundle** went `index-M2ZCZ3Ps.js` to `index-DErkGH1z.js`, a local build having said
+  `index-DYGIk_JD.js`, and is served as JavaScript. Counted with `grep -F`, eleven strings the
+  change adds went 0 to the local build's count: `/api/games/queue` 0 then 3, and 0 then 1 each
+  for `Open your queue`, `Adding a lot at once?`, `Put in your queue`, `/api/games/match`, `Paste a
+  list of games`, `Find them`, `Nothing is an exact match`, `Take out of the queue`, `Not out yet,
+  so not queued` and the box's sentence about a year in brackets.
+- **The stylesheet** went `index-D-tObBIA.css` to `index-C8uflmfS.css`, **the local build's name
+  and its file byte for byte**. The selector diff found 18 rules new and none gone; four counted 0
+  then 1, `.min-h-\[46px\]{`, the page's grid, `.w-\[34px\]{` and `.pb-24{`.
+- **The four new routes**, `GET /api/games/queue`, `GET /api/games/match`, `PUT` and `DELETE
+  /api/games/queue/1`, went an empty 404 to an empty 401 signed out, since `{id:int}` matched
+  neither word before. `/api/auth/me` answered `null` (200) before and after.
+- **The running DLL**: `QueueService`, `IgdbPasteThrottle` and `QueuedTitle` 0 then 2, and
+  `PasteMatcher`, `TitleComparison`, `get_PlatformShortNames`, `SearchGamesWithOtherNamesAsync` and
+  `PastedLineDto` 0 then 1; its hash `ff2425b9…` to `4eec715a…`.
+- **The API's log**, read by its levels: 39 `info` lines and no warn, fail or crit. **Both timers
+  ran five minutes on**, `Queued 1 titles for HowLongToBeat.`, whose one lookup answered 200, and
+  `Release refresh brought 15 not-yet-released titles up to date.`, waited for with a background
+  until-loop over `ssh … docker compose logs api --since 20m`. A `grep` for `Queued` there finds
+  the migration's own name too, `AddQueuedTitles`.
+- **`POST /api/games/refresh` went to the user** once the timers had run, so it would not ask IGDB
+  beside the release sweep: from the browser's console at the origin, signed in. It is behind a
+  session, and the games on a board are the only ones kept before `platform_short_names` that a
+  queue can show, since anything queued later arrives through a search that writes them. **It
+  answered `{ refreshed: 172 }`** at 23:00 Eastern, one question to IGDB, answered 200. The log
+  had 157 updates of `games`, each naming `platform_short_names`; the other 15 were the titles not
+  yet out, which the release sweep had refreshed three minutes before, 14 of its 15 updates
+  naming the column. A read-only count then found 172 IGDB games on a board and one without short
+  names, which has no platforms at all.
 
 ---
 
