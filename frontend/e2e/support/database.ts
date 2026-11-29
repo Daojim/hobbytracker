@@ -53,8 +53,9 @@ export function resetDatabase(): void {
   // from one spec to the next.
   //
   // And discover_hides, which CASCADE reaches from users and from media both. Named so a run
-  // plainly starts with nothing hidden from Discover.
+  // plainly starts with nothing hidden from Discover. queued_titles likewise (#32): a run starts
+  // with nothing queued.
   psql(
-    'TRUNCATE note_picture_bytes, note_pictures, notes, status_changes, log_entries, discover_hides, games, movies, tv_seasons, tv_shows, anime, media, board_shares, auth_identities, users RESTART IDENTITY CASCADE;',
+    'TRUNCATE note_picture_bytes, note_pictures, notes, status_changes, log_entries, discover_hides, queued_titles, games, movies, tv_seasons, tv_shows, anime, media, board_shares, auth_identities, users RESTART IDENTITY CASCADE;',
   );
 }

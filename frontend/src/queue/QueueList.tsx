@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from 'react';
+import { useRef, useState, type ChangeEvent } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Check, Cover } from './parts';
 import { QueueBar, type Adding } from './QueueBar';
@@ -46,6 +46,11 @@ export function QueueList({ hobby, definition, titles, columns, statusOf, takeOu
   const queryClient = useQueryClient();
   const [selected, setSelected] = useState<ReadonlySet<number>>(new Set());
   const [anchor, setAnchor] = useState<number | null>(null);
+
+  // Whether the Space that is about to press a box was pressed with Shift. Chromium's click from a
+  // key carries the Shift key and Firefox's carries none, measured in both at the build, so the
+  // key itself says so, and the change that follows reads it once.
+  const spaceWithShift = useRef(false);
   const [adding, setAdding] = useState<Adding | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
   const [added, setAdded] = useState<string | null>(null);
@@ -70,7 +75,8 @@ export function QueueList({ hobby, definition, titles, columns, statusOf, takeOu
     const on = !selected.has(title.id);
     const next = new Set(selected);
     const from = anchor === null ? -1 : titles.findIndex((queued) => queued.id === anchor);
-    const shift = (event.nativeEvent as MouseEvent).shiftKey === true;
+    const shift = (event.nativeEvent as MouseEvent).shiftKey === true || spaceWithShift.current;
+    spaceWithShift.current = false;
     const run = shift && from >= 0 ? titles.slice(Math.min(from, index), Math.max(from, index) + 1) : [title];
 
     for (const each of run) {
@@ -218,6 +224,9 @@ export function QueueList({ hobby, definition, titles, columns, statusOf, takeOu
                   type="checkbox"
                   checked={on}
                   disabled={busy}
+                  onKeyDown={(event) => {
+                    if (event.key === ' ') spaceWithShift.current = event.shiftKey;
+                  }}
                   onChange={(event) => toggle(index, event)}
                   aria-label={`Select ${title.title}`}
                   className="ml-1 size-4 shrink-0 accent-accent"

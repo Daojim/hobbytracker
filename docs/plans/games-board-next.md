@@ -7098,39 +7098,15 @@ surgery in `shoot-followups.mjs`.
    `docs/auth.md`, `docs/api.md`, `docs/design.md`, `docs/history.md`, and CLAUDE.md's rows.
 
 **Where it stands.** Being built on branch `queue-for-adding-many`, made fresh from `main` at
-`cda619c` on 28 November 2026 after #35 shipped, a commit per step: **steps 1 to 5 are built and
-committed**, the last at `182cd20`. See **Built** below. **The session ran out of context in step 6,
-and handed over here.**
+`cda619c` on 28 November 2026 after #35 shipped, a commit per step: **steps 1 to 6 are built and
+committed**. See **Built** below. A session ran out of context in step 6 and handed over here at
+`871f626`; the next finished it, faults and all. The runners are in the gitignored
+`frontend/workshop.local/queue-for-adding-many/build-scripts/`: `faults.mjs` (the backend's, a
+module of `classes` and `faults`), `faults-vitest.mjs` (a module of `file` and `faults`),
+`faults-playwright.mjs` (a module of `spec` and `faults`, each fault with its own arguments, such
+as `--browser=firefox`), `reds-of.mjs`, `crlf.mjs`, and each step's fault module and results.
 
-**Step 6, the e2e cases, is written and uncommitted.** In the working tree:
-`frontend/e2e/queue.spec.ts` (new, six cases: a paste with *MGSV* found by another name and the two
-*Resident Evil 4*s asking; a year in brackets settling them; a search result's quarter and *Open
-your queue*; a selection added in 2019 landing on the board in the queue's order; the keyboard,
-Space and Shift+Space for a run and Enter in the year box; and at 390 the bar pinned to the foot);
-`e2e/support/igdb-stub.mjs` (other names, answered only when asked for and matched by its search
-as IGDB's search matches them; platforms' short names when asked for, from `PLATFORM_SHORT`; and
-three games, 3301 to 3303, with no ratings or hype so they are on no Discover list);
-`e2e/support/database.ts` (`queued_titles` named in the truncation); and
-`frontend/src/queue/QueueList.tsx`, **a fix the Firefox run found**: Shift+Space on a box selected
-that box alone in Firefox, red before the fix, because Firefox's click from a key carries no
-Shift where Chromium's does, so the box's `onKeyDown` notes Shift for the change that follows.
-Green: the spec 6 of 6 in Chromium, and 5 with the phone case skipped in Firefox
-(`--browser=firefox`); `QueuePage.test.tsx` 36 of 36 after the fix.
-
-**What is left of step 6:** put its faults back, each alone, and run the spec (the backend ones
-need the API rebuilt, which Playwright's webServer does): IGDB's first result in `PasteMatcher`
-(the paste case should go red); `SearchGamesAsync` for `SearchGamesWithOtherNamesAsync` in
-`GameCatalogService.MatchAsync` (MGSV is not found); the adds sent first first, `const order =
-[...chosen]` in `QueueList.tsx` (the board-order case); Shift read from the click alone, the
-`spaceWithShift` line taken out, run with `--browser=firefox` (the keyboard case); and the bar never
-pinned (the phone case). Then the step's record and table here, and its commit. The runners are
-in the gitignored `frontend/workshop.local/queue-for-adding-many/build-scripts/`: `faults.mjs`
-(backend, a module of `classes` and `faults`), `faults-vitest.mjs` (a module of `file` and
-`faults`), `crlf.mjs`, and each step's fault module and results. **Neither runner drives
-Playwright yet**: copy `faults-vitest.mjs` and run `npx playwright test e2e/queue.spec.ts` in it,
-reading `✘` lines.
-
-**Step 7, the docs, is then all that is left before the suites**: this section's **Built** and
+**Step 7, the docs, is all that is left before the suites**: this section's **Built** and
 **What the plan got wrong, or left out**; `docs/data-model.md` (`queued_titles`, and
 `games.platform_short_names` in IGDB's order with `'{}'` for the rows there and the full names
 shown until a game is next searched or refreshed); `docs/auth.md` (the queue's four scoping sites
@@ -7152,9 +7128,8 @@ kept their short names, CLAUDE.md's rule for a column a provider owns.
 **Then**, as asked: the backend and frontend suites, the full e2e suite twice (`docker compose up
 -d db` first), the keyboard cases in Firefox, push, one PR, and stop: no merge, and no deploy until
 asked, by `docs/deploy.md`. Counts so far: the backend 1,229, Vitest 1,767. The workshop database
-`hobbytracker_queue` is still on the local Postgres; no workshop server is running. The workshop database `hobbytracker_queue` is still on the local
-Postgres, and the workshop's files are in the gitignored
-`frontend/workshop.local/queue-for-adding-many/`.
+`hobbytracker_queue` is still on the local Postgres, no workshop server is running, and the
+workshop's files are in the gitignored `frontend/workshop.local/queue-for-adding-many/`.
 
 ### Asked at the build, 28 November 2026
 
@@ -7188,7 +7163,9 @@ commit per step.
 | 3. The queue's table and routes | `f31fcb1` | `queued_titles`, `QueueService`, and `GET`, `PUT` and `DELETE` on `/api/games/queue` |
 | The build's five picks | `63e7aba` | **Asked at the build**, above |
 | 4. The page | `56b0173` | `frontend/src/queue/`, `/board/:hobby/queue`, and IGDB's short names for platforms, kept on `games.platform_short_names` |
-| 5. The tile's quarter, the way in and Discover's link | this commit | `AddControl`'s fourth quarter and *In your queue*, `queue/useQueued`, the line under the search box, and *Your queue* in Discover's header |
+| 5. The tile's quarter, the way in and Discover's link | `182cd20` | `AddControl`'s fourth quarter and *In your queue*, `queue/useQueued`, the line under the search box, and *Your queue* in Discover's header |
+| The state, handed over | `871f626` | **Where it stands**, above, written when a session ran out of context in step 6 |
+| 6. End to end | this commit | `e2e/queue.spec.ts`, the IGDB stub's other names, short names and two *Resident Evil 4*s, and Firefox's Shift fixed in `QueueList` |
 
 Each step's record, as it was written at its commit:
 
@@ -7370,6 +7347,46 @@ Each step's record, as it was written at its commit:
 | No way in under the box | *offers the queue under the empty box …*, and *offers no queue while the box searches your notes* |
 | The way in while searching notes | *offers no queue while the box searches your notes* |
 | No link to the queue on Discover | *leads to your queue beside the way back, with no count* |
+
+- **Step 6 is built.** `e2e/queue.spec.ts`, six cases against the real API and Postgres with IGDB
+  stubbed: a paste in which *MGSV* is found by one of its other names and goes in at once,
+  *Resident Evil 4* asks which of two, *sekrio* is *Not found*, and the count says so; a year in
+  brackets settling that tie; a search result's quarter, *In your queue* in the control's place,
+  and *Open your queue* under the emptied box; three games selected with *Select all* and added to
+  Completed in 2019, which the board's column then reads in the queue's order; the keyboard, Space
+  and Shift+Space for a run and Enter in the year box; and at 390 in the phone's shape, the bar
+  pinned to the foot at the screen's width, and *Today*. **The stub** (`e2e/support/igdb-stub.mjs`)
+  gained other names, served only to a question that names `alternative_names.name` and read by its
+  search as IGDB's search reads them; platforms' short names when asked for, from `PLATFORM_SHORT`,
+  absent for a platform not in it so the fallback to a full name runs; and three games, 3301 to
+  3303, *Metal Gear Solid V* and the two *Resident Evil 4*s, with no ratings and no hype so they are
+  on no Discover list. `queued_titles` is named in the truncation between specs.
+- **The keyboard in Firefox found a bug.** Shift+Space on a box selected that box alone in Firefox,
+  red before the fix, because Firefox's click from a key carries no Shift where Chromium's carries
+  it. The box's `onKeyDown` now notes Shift for the change that follows, `spaceWithShift` in
+  `QueueList`, and a mouse's Shift-click is read from the click as before. The spec went 6 of 6 in
+  Chromium, and 5 with the phone case skipped in Firefox, which has no phone to emulate;
+  `QueuePage.test.tsx` 36 of 36 after the fix.
+- **The faults were put back by a third runner**, `faults-playwright.mjs` beside the other two,
+  which runs the spec under Playwright's own servers, so a backend fault is built into the run that
+  tests it and out again in the next: eleven runs, eight and a half minutes. **Its first reading
+  missed every red but Firefox's**, because Playwright names the project, `[firefox]`, only when
+  `--browser` names one, and the pattern wanted it. The logs were read again with the pattern fixed
+  (`reds-of.mjs`), and this is the whole table.
+
+| Fault put back | What goes red |
+|---|---|
+| None, the spec as it is | nothing, 6 of 6 |
+| IGDB's first result, the plan's | *a pasted list: … a tie asks which one*, where *Resident Evil 4* is found rather than asked, and *a year in brackets settles a tie …*, where *(2023)* queues the 2005 game |
+| A search's question for a pasted line, no other names asked | *a pasted list …*: *MGSV* never goes in |
+| The year in brackets sent to IGDB | *a year in brackets settles a tie …*: the line never goes in, the stub finding no game with *2023* among its words |
+| A year in brackets never read | the same case: the tie stays a tie |
+| The quarter putting the title on the board | *a search result goes into the queue from its quarter, and the queue has it* |
+| The adds sent first first, the plan's | *a selection goes on the board finished in a year, in the queue's order*: Completed reads *Hollow Knight, Hades, Celeste* |
+| Shift read from the click alone, in Firefox | *the keyboard selects a run with Shift …*: two selected where Shift makes three |
+| Shift read from the click alone, in Chromium | **nothing**, as measured at the build: Chromium's click from a key carries Shift, so only a run in Firefox can see this fault |
+| Enter in the year box doing nothing | *the keyboard selects a run …*: nothing added |
+| The bar never pinned | *a selection is added from the bar pinned to the foot of the screen*: no pinned sheet to measure |
 
 ---
 
