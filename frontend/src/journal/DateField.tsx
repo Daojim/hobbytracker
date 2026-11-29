@@ -1,8 +1,14 @@
 import { useRef, useState } from 'react';
 import { isDay } from './fields';
+import { SmallSwitch } from '../lib/SmallSwitch';
 
 /** Which kind of date a box holds: a day, or a year kept as a year (#24). */
 type Mode = 'day' | 'year';
+
+const MODES = [
+  { value: 'day', label: 'Day' },
+  { value: 'year', label: 'Year' },
+] as const;
 
 const BOX = 'rounded border border-line bg-surface px-2 py-1 text-sm';
 
@@ -86,25 +92,9 @@ export function DateField({ id, label, value, onChange, onEdit, moving, message 
         <label htmlFor={id} className="text-xs font-medium text-muted">
           {label}
         </label>
-        <div
-          role="group"
-          aria-label={`${label} as`}
-          className="flex h-5 divide-x divide-line rounded border border-line text-[0.6875rem] leading-none pointer-coarse:h-7 pointer-coarse:text-xs"
-        >
-          {(['day', 'year'] as const).map((which) => (
-            <button
-              key={which}
-              type="button"
-              aria-pressed={mode === which}
-              onClick={() => switchTo(which)}
-              className={`px-1.5 first:rounded-l-[3px] last:rounded-r-[3px] ${
-                mode === which ? 'bg-hover font-medium text-fg' : 'text-muted hover:text-fg'
-              }`}
-            >
-              {which === 'day' ? 'Day' : 'Year'}
-            </button>
-          ))}
-        </div>
+        {/* The app's small switch since #33, which lifted it out of here into lib/ for the
+            calendar's Agenda | Month: the same frame, the same halves. */}
+        <SmallSwitch name={`${label} as`} choices={MODES} chosen={mode} onChoose={switchTo} />
       </div>
 
       {/* Keyed on the mode, so a switch is a new box rather than a date input turned into text

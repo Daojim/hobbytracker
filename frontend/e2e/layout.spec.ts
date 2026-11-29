@@ -288,7 +288,9 @@ test.describe('the release calendar, at 1440px', () => {
     //
     // Compared against the space inside a group rather than against a number, because what was
     // wrong is the ranking: a month break has to read as bigger than a row break.
-    const groups = calendar(page).getByRole('group');
+    //
+    // The groups holding rows: the switch at the heading's end is a group too since #33.
+    const groups = calendar(page).getByRole('group').filter({ has: page.getByRole('listitem') });
     await expect(groups).toHaveCount(3);
 
     const first = await boxOf(groups.nth(0), 'the first month');

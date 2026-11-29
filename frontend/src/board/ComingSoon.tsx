@@ -12,7 +12,10 @@ import {
   releaseProgress,
 } from '../lib/release';
 import { readStored, writeStored } from '../lib/storage';
+import { SmallSwitch } from '../lib/SmallSwitch';
 import { CollapseArrow } from './CollapseArrow';
+import { ComingSoonMonth } from './ComingSoonMonth';
+import { useCalendarView, type CalendarView } from './calendarView';
 import { todayHere } from '../lib/time';
 import type { Voice } from '../lib/voice';
 import { upcomingKey } from './keys';
@@ -42,6 +45,12 @@ export const upcomingQuery = (hobby: string): UpcomingRequest => ({
 const SHOWN_AT_FIRST = 20;
 
 const OPEN_KEY = (hobby: string) => `hobbytracker.coming-soon.${hobby}`;
+
+/** The switch's two words, the agenda first: what every board opens on until a month is chosen. */
+const VIEWS: readonly { value: CalendarView; label: string }[] = [
+  { value: 'agenda', label: 'Agenda' },
+  { value: 'month', label: 'Month' },
+];
 
 /**
  * A stable handle on a calendar row's name, for the drawer it opens to hand the keyboard back to.
@@ -109,6 +118,8 @@ export function ComingSoon({ hobby, columns, query, voice, remembers, onOpen }: 
   const headingId = useId();
   const [open, setOpen] = useState(() => !remembers || readOpen(hobby));
   const [showAll, setShowAll] = useState(false);
+  // The agenda or the month (#33): kept per board on yours, for the visit on a share.
+  const [view, setView] = useCalendarView(hobby, remembers);
 
   // Hooks first, always: a hobby without a calendar still has to run every one of them, or
   // switching boards would change how many hooks this component calls.
@@ -183,12 +194,29 @@ export function ComingSoon({ hobby, columns, query, voice, remembers, onOpen }: 
           <h2 id={headingId} className="text-sm font-medium tracking-wide uppercase">
             {words.heading} <span className="text-muted">{items.length}</span>
           </h2>
+
+          {/* The agenda or the month (#33), at the row's end in the journal's *Day | Year* form:
+              picked from renders on 29 November 2026 over the same right after the count and
+              over the search's *Titles | Notes*, 30px tall where this keeps the row its 20. It
+              goes with the well it switches, so a folded calendar draws none. */}
+          {open && (
+            <div className="ml-auto">
+              <SmallSwitch
+                name={`${words.heading} as`}
+                choices={VIEWS}
+                chosen={view}
+                onChoose={setView}
+              />
+            </div>
+          )}
         </div>
 
         {open && (
           <div className="rounded-xl border border-line-soft bg-well p-3">
             {items.length === 0 ? (
               <p className="text-sm text-muted">{words.empty[voice]}</p>
+            ) : view === 'month' ? (
+              <ComingSoonMonth items={items} today={today} />
             ) : (
               <>
                 {groups.map(({ key, rows }) => (

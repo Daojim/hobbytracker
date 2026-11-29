@@ -7777,8 +7777,14 @@ the red cases from each runner's JSON report.
   not remounted from one hobby to the next, so a view read once would carry one board's into
   another's. A share's is page state. A third fault was put back beside the plan's two, a share
   starting from what this browser keeps, since the share's case claims that too.
+- **The switch is `lib/SmallSwitch.tsx`**, the journal's *Day | Year* frame and halves exactly,
+  `DateField` drawing it with the same name and words. `EntryDrawer.test.tsx` and
+  `BoardPage.test.tsx` went 293 green before the lift and 293 after. **It is a group, as the
+  journal's always was, so four agenda cases that read every group on the calendar as a heading
+  read the switch too**: three went red, and they, the e2e case for *No date yet* and
+  `layout.spec.ts`'s spacing case now read the groups holding rows. Both e2e cases pass.
 
-**Where it stands:** steps 1 and 2 done.
+**Where it stands:** steps 1 to 3 done.
 
 | Step | Fault put back | What went red |
 |---|---|---|
@@ -7789,6 +7795,7 @@ the red cases from each runner's JSON report.
 | 2 | One key for every board | *keeps the month across a remount, for that board and no other* |
 | 2 | A share writing it down | *on a share, opens on the agenda whatever this browser keeps, and writes nothing down* |
 | 2 | A share starting from what this browser keeps | the same case |
+| 3 | The switch drawn while folded | *draws no switch while folded, and the same one when opened again* |
 
 ---
 

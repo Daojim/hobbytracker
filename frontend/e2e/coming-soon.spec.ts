@@ -66,9 +66,11 @@ test('a title nobody has announced a date for is on the calendar, at the bottom'
   const calendar = page.getByRole('region', { name: /^Coming soon/ });
   await expect(calendar.getByText('Celeste 64')).toBeVisible();
 
-  const groups = await calendar.getByRole('group').evaluateAll((nodes) =>
-    nodes.map((node) => node.getAttribute('aria-label')),
-  );
+  // The groups holding rows: the switch at the heading's end is a group too since #33.
+  const groups = await calendar
+    .getByRole('group')
+    .filter({ has: page.getByRole('listitem') })
+    .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('aria-label')));
 
   expect(groups.at(-1)).toBe('No date yet');
 });
