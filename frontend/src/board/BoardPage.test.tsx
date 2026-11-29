@@ -6,6 +6,9 @@ import type { QueryClient } from '@tanstack/react-query';
 import { BoardPage } from './BoardPage';
 import { hiddenColumnsKey } from './hiddenColumns';
 import { collapsedColumnsKey } from './collapsedColumns';
+import { calendarViewKey } from './calendarView';
+import { addDays } from '../lib/release';
+import { todayHere } from '../lib/time';
 import { statsKey, statsYearsKey } from './keys';
 import { finish, stats } from '../test/stats';
 import { server } from '../test/server';
@@ -900,6 +903,34 @@ describe('BoardPage', () => {
 
     await waitFor(() =>
       expect(screen.getByRole('button', { name: 'Hades III' })).toHaveFocus(),
+    );
+  });
+
+  it('hands focus back to the cover on the calendar’s month when the drawer it opened closes', async () => {
+    // #33: on the month a title is its cover on its day, and the cover wears the row's id, so
+    // the keyboard comes back to it as it comes back to a row. Dated from today, so the title is
+    // always on a month the arrows reach.
+    const day = addDays(todayHere(), 40);
+    localStorage.setItem(calendarViewKey('games'), 'month');
+    boardServer({
+      upcoming: [
+        libraryItem({
+          mediaId: 4004,
+          title: 'Hades III',
+          releaseDate: day,
+          releaseEnd: day,
+          releasePrecision: 'Day',
+        }),
+      ],
+    });
+    journalServer({ detail: gameDetail({ title: 'Hades III' }) });
+
+    renderWithProviders(<BoardPage />, BOARD_ROUTE);
+    await userEvent.click(await screen.findByRole('button', { name: /^Hades III, / }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Close' }));
+
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /^Hades III, / })).toHaveFocus(),
     );
   });
 

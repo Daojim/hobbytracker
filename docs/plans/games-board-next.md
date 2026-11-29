@@ -7783,8 +7783,16 @@ the red cases from each runner's JSON report.
   journal's always was, so four agenda cases that read every group on the calendar as a heading
   read the switch too**: three went red, and they, the e2e case for *No date yet* and
   `layout.spec.ts`'s spacing case now read the groups holding rows. Both e2e cases pass.
+- **`UpcomingRow`, the agenda's grouping (`UpcomingGroups`) and `calendarTitleId` are
+  `board/UpcomingRows.tsx`**, moved unchanged, so the month's strip and list are the agenda's own
+  rows and its covers wear the row's id; `BoardPage` imports the id from there.
+- **Decided at the build, for the user to object to: a press that takes an arrow to an end of the
+  range hands the keyboard to the other arrow.** A dimmed button cannot hold it, and Chromium drops
+  it on the page when the button it is on goes dim, as #35 measured. Only when the press had the
+  keyboard. Its fault, the keyboard left on the dimmed arrow, is put back with the plan's.
 
-**Where it stands:** steps 1 to 3 done.
+**Where it stands:** steps 1 to 4 done. Until step 6 a share's cover is a button that opens
+nothing, which is step 6's red.
 
 | Step | Fault put back | What went red |
 |---|---|---|
@@ -7796,6 +7804,12 @@ the red cases from each runner's JSON report.
 | 2 | A share writing it down | *on a share, opens on the agenda whatever this browser keeps, and writes nothing down* |
 | 2 | A share starting from what this browser keeps | the same case |
 | 3 | The switch drawn while folded | *draws no switch while folded, and the same one when opened again* |
+| 4 | Today read as the UTC day | *says which square is today, the day in New York, though it is already tomorrow in UTC* |
+| 4 | Six weeks always | *draws as many weeks as the month needs*, and step 1's February and November |
+| 4 | A cover without its id | `BoardPage`'s *hands focus back to the cover on the calendar's month when the drawer it opened closes* |
+| 4 | *Cancelled* in colour alone, a red ring | *says a cancelled title is cancelled, under its cover and in its name, not in colour alone* |
+| 4 | A release day read through the journal zone | five cases, the month's *opens on January with each title … on its square* among them: Ananta on the 14th, and the 21st's cancelled title on the 20th |
+| 4 | The keyboard left on a dimmed arrow, the build's own | *keeps the keyboard on the arrows when one goes dim at an end* |
 
 ---
 

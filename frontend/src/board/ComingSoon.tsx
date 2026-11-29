@@ -1,20 +1,12 @@
 import { useId, useState } from 'react';
 import { useQuery, type QueryKey } from '@tanstack/react-query';
 import { upcoming } from '../api/library';
-import { genreStripe, hobbyDefinition, resolveGenre } from '../hobbies';
-import {
-  countsDown,
-  describeDistance,
-  formatGroup,
-  formatRelease,
-  releaseGroup,
-  releaseNote,
-  releaseProgress,
-} from '../lib/release';
+import { hobbyDefinition } from '../hobbies';
 import { readStored, writeStored } from '../lib/storage';
 import { SmallSwitch } from '../lib/SmallSwitch';
 import { CollapseArrow } from './CollapseArrow';
 import { ComingSoonMonth } from './ComingSoonMonth';
+import { UpcomingGroups } from './UpcomingRows';
 import { useCalendarView, type CalendarView } from './calendarView';
 import { todayHere } from '../lib/time';
 import type { Voice } from '../lib/voice';
@@ -53,14 +45,6 @@ const VIEWS: readonly { value: CalendarView; label: string }[] = [
 ];
 
 /**
- * A stable handle on a calendar row's name, for the drawer it opens to hand the keyboard back to.
- *
- * A title waiting on the calendar has no card, so `cardTitleId` finds nothing for it: closing a
- * journal opened from here used to leave the keyboard on the page.
- */
-export const calendarTitleId = (mediaId: number) => `calendar-title-${mediaId}`;
-
-/**
  * Remembered per board, and never allowed to take the page down for it — see `lib/storage.ts`.
  * The choice applies to this page either way, because it is also held in state below.
  */
@@ -87,9 +71,10 @@ export interface ComingSoonProps {
   voice: Voice;
 
   /**
-   * Whether the section remembers being folded, per board. Yes on your own board. On a share the
-   * fold is the visitor's choice about somebody else's board, and remembering it under the
-   * board's key would fold the visitor's own calendar along with it.
+   * Whether the section remembers being folded, and which view it shows, per board. Yes on your
+   * own board. On a share both are the visitor's choice about somebody else's board, and
+   * remembering either under the board's key would fold or switch the visitor's own calendar
+   * along with it.
    */
   remembers: boolean;
 
@@ -107,6 +92,9 @@ export interface ComingSoonProps {
  * you have queued; it is simply drawn on a time axis instead of in the well, because the useful
  * question about it is *when* rather than *what next*. Nothing moves when it comes out — the day
  * the date passes, the Backlog column starts answering with it and this stops.
+ *
+ * **Two views of the same titles since #33**: the agenda, a row a title under headings, and a
+ * month at a time on a grid (`ComingSoonMonth`), chosen by the switch at the heading's end.
  *
  * Rendered from `HobbyDefinition.releases` and nothing else: a hobby with none renders no
  * section, and there is no branch on the slug here.
@@ -133,7 +121,7 @@ export function ComingSoon({ hobby, columns, query, voice, remembers, onOpen }: 
 
   // Today is read once for the whole section rather than per row, so every distance on screen is
   // measured from the same day — a list rendered across midnight would otherwise disagree with
-  // itself.
+  // itself. The month's today is the same day, so its square and the countdown cannot disagree.
   const today = todayHere();
 
   // The server has already ordered these: each at the last day it could come out, undated last.
@@ -146,8 +134,6 @@ export function ComingSoon({ hobby, columns, query, voice, remembers, onOpen }: 
   // whenever there is room for them.
   const shown = showAll ? items : items.slice(0, SHOWN_AT_FIRST);
   const hidden = items.length - shown.length;
-
-  const groups = groupOf(shown, today);
 
   return (
     /*
@@ -163,7 +149,10 @@ export function ComingSoon({ hobby, columns, query, voice, remembers, onOpen }: 
      * against the Playing column, so any drift is a red test rather than a quiet misalignment.
      *
      * A row here is one line about when a title arrives, and at the board's full width the date
-     * ends up a foot from the name it belongs to — which is why this is not the whole width.
+     * ends up a foot from the name it belongs to — which is why this is not the whole width. The
+     * month keeps the same two tracks (#33), with covers alone: picked from renders over the whole
+     * board's width with a name beside each cover, which would have widened the section when the
+     * switch was pressed.
      *
      * `min-w-0` because the section is a grid item, and a grid item is never narrower than its
      * content unless told: here, the longest title it holds, which a row keeps to one line. Without
@@ -216,40 +205,22 @@ export function ComingSoon({ hobby, columns, query, voice, remembers, onOpen }: 
             {items.length === 0 ? (
               <p className="text-sm text-muted">{words.empty[voice]}</p>
             ) : view === 'month' ? (
-              <ComingSoonMonth items={items} today={today} />
+              <ComingSoonMonth
+                items={items}
+                today={today}
+                hobby={hobby}
+                onOpen={onOpen}
+                noDateHeading={words.noDateHeading}
+              />
             ) : (
               <>
-                {groups.map(({ key, rows }) => (
-                  /*
-                   * The margin belongs to the group, not to the heading, and that is the whole of
-                   * the fix it once needed. A heading is always the first child of its own group,
-                   * so `first:mt-0` on the heading applied to every one of them and a month began
-                   * flush against the last row of the month before. On the group it selects what
-                   * it says: only the first group, whose top is the well's own padding.
-                   */
-                  <div
-                    key={key}
-                    role="group"
-                    aria-label={formatGroup(key, words.noDateHeading)}
-                    className="mt-3 first:mt-0"
-                  >
-                    <p className="mb-2 text-xs font-medium tracking-wide text-muted uppercase">
-                      {formatGroup(key, words.noDateHeading)}
-                    </p>
-
-                    <ul className="flex flex-col gap-2">
-                      {rows.map((item) => (
-                        <UpcomingRow
-                          key={item.mediaId}
-                          item={item}
-                          hobby={hobby}
-                          today={today}
-                          onOpen={onOpen}
-                        />
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+                <UpcomingGroups
+                  items={shown}
+                  hobby={hobby}
+                  today={today}
+                  onOpen={onOpen}
+                  noDateHeading={words.noDateHeading}
+                />
 
                 {hidden > 0 && (
                   <button
@@ -267,128 +238,4 @@ export function ComingSoon({ hobby, columns, query, voice, remembers, onOpen }: 
       </section>
     </div>
   );
-}
-
-/**
- * One title on the calendar.
- *
- * Deliberately a row rather than a card. The board's cards answer "what is this", where these
- * answer "how far off is it" — which is a comparison between rows, and a comparison wants them
- * stacked on one axis rather than tiled.
- */
-function UpcomingRow({
-  item,
-  hobby,
-  today,
-  onOpen,
-}: {
-  item: LibraryItem;
-  hobby: Hobby;
-  today: string;
-  onOpen: ((mediaId: number) => void) | undefined;
-}) {
-  const definition = hobbyDefinition(hobby);
-
-  const genre = resolveGenre(definition.genres, item.genres, item.primaryGenre);
-  const stripe = genreStripe(definition.genres, genre);
-
-  const when = formatRelease(item.releaseDate, item.releasePrecision);
-  const note = releaseNote(item.releaseStatus);
-
-  // A day still coming is counted down, in words and in the bar, and nothing vaguer is. A
-  // window's date is its first day, and measured from that, Witchbrook's "2026" read "295 days
-  // ago" with a full bar.
-  const counting = countsDown(item.releasePrecision, item.releaseStatus);
-  const distance =
-    counting && item.releaseDate !== null ? describeDistance(item.releaseDate, today) : null;
-  const progress = counting ? releaseProgress(item.releaseDate, today) : null;
-
-  return (
-    <li className="flex items-center gap-3 rounded-lg border border-card-line bg-surface p-2 shadow-card">
-      {/* Decoration beside the genre's name on a card; here it is the only trace of the genre,
-          and that is deliberate — a calendar row is about when, and a genre word would compete
-          with the date for the one line that matters. */}
-      <span
-        aria-hidden="true"
-        className={`h-10 w-1 shrink-0 rounded-full ${stripe ?? 'bg-transparent'}`}
-      />
-
-      {item.coverUrl === null ? (
-        <span
-          aria-hidden="true"
-          className="flex aspect-[5/7] w-8 shrink-0 items-center justify-center rounded bg-sunken text-xs font-semibold text-muted"
-        >
-          {item.title.charAt(0)}
-        </span>
-      ) : (
-        // Empty alt: the title is beside it, so the cover only repeats what is already said.
-        <img src={item.coverUrl} alt="" className="aspect-[5/7] w-8 shrink-0 rounded object-cover" />
-      )}
-
-      <div className="min-w-0 flex-1">
-        {onOpen === undefined ? (
-          <p className="max-w-full truncate text-sm font-medium">{item.title}</p>
-        ) : (
-          <button
-            type="button"
-            id={calendarTitleId(item.mediaId)}
-            onClick={() => onOpen(item.mediaId)}
-            className="block max-w-full truncate text-left text-sm font-medium hover:underline"
-          >
-            {item.title}
-          </button>
-        )}
-
-        <p className="mt-0.5 text-xs text-muted">
-          {when}
-          {distance !== null && <span> · {distance}</span>}
-          {note !== null && <span className="text-danger"> · {note}</span>}
-        </p>
-      </div>
-
-      {/* The bar is aria-hidden and the distance above carries the meaning, exactly as a card's
-          genre stripe is decoration beside the genre's name.
-
-          The width is an inline style and must stay one: Tailwind scans source text, so an
-          interpolated `w-[${x}%]` generates no class at all and every bar renders at nought —
-          a calendar where everything is equally far away, painted rather than broken. */}
-      {progress !== null && (
-        <span
-          aria-hidden="true"
-          className="hidden h-1.5 w-28 shrink-0 overflow-hidden rounded-full bg-sunken sm:block"
-        >
-          <span
-            className="block h-full rounded-full bg-accent"
-            style={{ width: `${Math.round(progress * 100)}%` }}
-          />
-        </span>
-      )}
-    </li>
-  );
-}
-
-/**
- * The rows gathered under their headings, in the order the server sent them.
- *
- * Insertion-ordered rather than sorted afterwards: the server has already decided what comes
- * first, and re-deriving that here is a second ordering that could disagree with it.
- */
-function groupOf(
-  items: readonly LibraryItem[],
-  today: string,
-): { key: string; rows: LibraryItem[] }[] {
-  const groups: { key: string; rows: LibraryItem[] }[] = [];
-
-  for (const item of items) {
-    const key = releaseGroup(item.releaseDate, item.releasePrecision, today);
-    const last = groups.at(-1);
-
-    if (last !== undefined && last.key === key) {
-      last.rows.push(item);
-    } else {
-      groups.push({ key, rows: [item] });
-    }
-  }
-
-  return groups;
 }
