@@ -822,6 +822,14 @@ with every finish had made the page long to scroll past.
 - **The calendar folds by the same arrow**, `board/CollapseArrow.tsx`, in place of the word
   *Hide*, named *Collapse Coming soon* and *Expand Coming soon*: still remembered per board under
   `hobbytracker.coming-soon.<hobby>`, still at every width, and still forgotten on a share.
+- **And its view is kept beside its fold** (#33): the agenda or the month, from the switch at the
+  heading's end, which goes with the well, so a folded calendar draws none. Per board and per
+  browser under `hobbytracker.coming-soon-view.<hobby>`, nothing stored and anything unrecognised
+  the agenda. **Not read once into state as the fold is**, but through `lib/preferenceStore.ts` as
+  the collapsed columns are (`board/calendarView.ts`), because `Board` is not remounted from one
+  hobby to the next, so a view read once would carry one board's into another's. The month shown
+  is page state: a reload opens on the first month holding a title again. What the month draws is
+  `docs/games-igdb.md`'s, under **A month at a time**.
 - **Nothing in Settings.** #27 left *Collapsed columns* to #29, which answered it: the arrow is on
   the column it folds, where a column taken off can only come back from Settings.
 - **A collapsed column draws no *Load more*, and keeps the pages it had loaded** (#35): the
@@ -1298,6 +1306,12 @@ board until the years arrive, for the board's reason. Backlog and On Hold are ex
 **The calendar is under it when ticked, and does not remember being folded.** Your board keeps the
 fold in this browser under the board's key, and a share's fold remembered there would fold the
 visitor's own calendar too, so `ComingSoon` takes `remembers={false}` from a share.
+
+**Nor which view it shows** (#33): a share opens on the agenda whatever this browser keeps for its
+own board, and a switch to the month there is for the visit, written nowhere, for the fold's
+reason. On the month a share's cover is a named picture, *Ananta, Jan 15, 2027*, and opens
+nothing, as a share's row is its title as text. `SharedBoardPage.test.tsx` reads the whole page
+for words addressed to the owner with the month shown too.
 
 ### Query keys, ordering, and the traps
 

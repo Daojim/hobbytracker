@@ -66,7 +66,7 @@ named symbol if a line has moved. Lines were read at `162db83` unless a section 
 | 31 | The installed app's bottom bar ignores the theme | S | **Planned 25 November 2026**, at the user's request: a bug, measured that day on the user's Android phone. With Dusk chosen and the app closed and reopened, the status bar at the top is Dusk's ground and the navigation bar at the bottom is the manifest's `theme_color`, Shelf Light's, which a stored setting cannot change. First whether anything newer changes that, then a manifest that follows the theme, one fixed colour, or leaving it and saying why. `docs/design.md` gains the measurement whichever is picked. **Checked 27 November 2026 in Chromium's source**: Chrome 153 is what paints the bar from the manifest, from the installed app's own copy, and nothing newer lets the page reach it. **(a) picked, every pick the recommendation**: a manifest per theme, System keeping today's and a theme of your own its base's. **Built the same day, tests first**: the full e2e suite went 279 green, the 278 before and 1 new, Vitest 1,706, every fault put back turned its cases red, and the pre-paint script held in Firefox. **Shipped and deployed 27 November 2026** (PR #113): frontend and docs only, api and caddy both recreated because `aspnet:10.0` had moved, the stylesheet the local build's byte for byte, and every manifest served as one and the commit's bytes. **On the user's phone the same evening, a fresh install wore the theme at the bottom**; an installed app's update to a new theme is yet to be seen. See its section |
 | 32 | A queue for adding many games at once | L | **Planned 25 November 2026**, at the user's request, a workshop first: a list kept apart from the board, filled from search or from a pasted list of names matched against IGDB and never guessed, then a selection added to one column in one go, Completed with #24's year or *I don't remember*. The app's first multi-select, and where the queue lives is the workshop's to propose. A rating, hours and anything done in bulk to titles already on the board come later. **Workshopped 27 November 2026, every pick the recommendation**, 26 of them: round one in words, then the user's own pasted list run live through the app's search, which picked the rule (a name or one of IGDB's alternative names, then the part after the colon, a tie asked: seven of the nine matched, none wrong), then round two in renders and four follow-ups. A page of its own at `/board/:hobby/queue`, found lines into the queue at once, a box on every row with Shift-click, the bar under the heading and at a phone's foot, a fourth quarter on every tile, *Open your queue* under the search box. **Load more on a column first, as #35, so this build waits for it.** **Built 28 November 2026, tests first**, on `queue-for-adding-many` fresh from `main` after #35 shipped, a commit per step: the matcher, pure, with `HltbMatcher`'s checks lifted into `TitleComparison` for both; the paste's question, a line a request with IGDB's other names, no faster than 700ms; the queue's table and routes, every query naming the user; the page; the tile's quarter and the ways in; and the e2e cases, where the keyboard in Firefox found a bug, Shift+Space selecting one box because Firefox's click from a key carries no Shift. Five more picks were asked at the build, every one the recommendation, the first IGDB's short names for a title's platforms, which cost a column and a second migration. Every fault put back turned its cases red, in the backend suite, Vitest and the e2e suite: one only once a case was written for it, and Firefox's Shift in Firefox alone. The backend suite went 1,229 green, Vitest 1,767, the type check clean; the first full e2e run found two cases still counting a tile's thirds, both moved to quarters, and two full runs then went 290 green each, the 284 before and 6 new; the queue's, the search strip's and Discover's specs pass in Firefox, every keyboard case among them. **Shipped and deployed 28 November 2026** (PR #119), at about 22:51 Eastern: both halves and **two migrations**, `AddQueuedTitles` and `AddPlatformShortNames`, each named in the API's log as it applied, with no variable; api and caddy both recreated, api first, 15 seconds; the stylesheet the local build's byte for byte, and the four new routes an empty 404 to a 401 signed out. `POST /api/games/refresh`, the one step after it, went to the user to run from a signed-in browser. See its section |
 | 35 | A column's Load more | S–M | **Planned 27 November 2026, at #32's workshop**, the user's pick: a *Load more* under a column past 100 titles, on Discover's shape, built as its own PR **before #32**. Completed holds 75 under All years. What a drag does in a column partly loaded is its main question. **Workshopped 28 November 2026** on branch `column-load-more`, all seven picks the recommendation. Round one in words: the server numbers what a drag did not send after what it did, which also ends the interleave a year's drags left under All years, found in the production copy; the next 100 a press; the same button on a share; nothing while folded, its pages kept. Round two in renders, with a column staged past 100 from the production copy: today's *Showing 100 of N* over Discover's *Load more*, at its own width on a phone, and nothing once every page is in. **Built 28 November 2026, tests first**, a commit per step, with one more pick asked at the build, a share's keyboard on the first new card's name, the recommendation: the backend suite went 1,151 green, Vitest 1,721, every fault put back turned its cases red but one jsdom cannot see, which the e2e suite holds in Chromium; the full e2e suite went 283 green, the 279 before and 5 new, with #24's known flake the one red; the desktop cases pass in Firefox; and every shot of the picked states is the prototype's byte for byte. **Shipped and deployed 28 November 2026** (PR #116): both halves, no migration, no variable and no new route; api and caddy both recreated, api first, no layer downloaded, 15 seconds; the stylesheet the local build's byte for byte. See its section |
-| 33 | Month and week views of the release calendar | M | **Planned 25 November 2026**, at the user's request: a month view, and perhaps a week view, as a choice beside the *Coming soon* agenda, with a place for the titles no day fits. A week view only if the user's real calendar has enough exact days, and a phone considered from the start. **Workshopped 29 November 2026 in two rounds, all sixteen picks the recommendation**, after the user's calendar was read from production: 13 titles, 5 with a day, all in January and February 2027, and 10 of the 13 weeks to the last of them empty, so **no week view**. A switch, *Agenda · Month*, at the heading's end in the journal's *Day \| Year* form, kept per board; the month two tracks wide with covers alone, a month window in its strip and every wider window and the undated listed under the grid; arrows from this month to the last holding a day, opening on the first holding a title; Sunday first; on a phone a mark per title, a pressed day listing them. No server change. The build is written and waits for the user's word. See its section |
+| 33 | Month and week views of the release calendar | M | **Planned 25 November 2026**, at the user's request: a month view, and perhaps a week view, as a choice beside the *Coming soon* agenda, with a place for the titles no day fits. A week view only if the user's real calendar has enough exact days, and a phone considered from the start. **Workshopped 29 November 2026 in two rounds, all sixteen picks the recommendation**, after the user's calendar was read from production: 13 titles, 5 with a day, all in January and February 2027, and 10 of the 13 weeks to the last of them empty, so **no week view**. A switch, *Agenda · Month*, at the heading's end in the journal's *Day \| Year* form, kept per board; the month two tracks wide with covers alone, a month window in its strip and every wider window and the undated listed under the grid; arrows from this month to the last holding a day, opening on the first holding a title; Sunday first; on a phone a mark per title, a pressed day listing them. No server change. **Built the same day, tests first**, at the user's word, a commit per step: the month's arithmetic in `board/calendarMonth.ts`, the view kept per board, the journal's switch lifted into `lib/SmallSwitch.tsx`, the month in `board/ComingSoonMonth.tsx` (the plan's `CalendarMonth.tsx` is one file with `calendarMonth.ts` to Vite on this checkout), a phone's marks, a share's month, and the e2e cases. Every fault put back turned its cases red, twenty of them, two end to end in Chromium and in Firefox both. Vitest 1,813 green, the backend 1,229; two full e2e runs each went 296 green with a different one-off red outside the calendar, a TV and a films case that then passed alone. The built month differs from the picked prototype by no pixel in 19 states, once a `relative` the build had dropped went back. Not pushed. See its section |
 | 34 | A better sign-in page | S–M | **Planned 25 November 2026**, at the user's request, a workshop first, in renders: the sign-in page saying what the app is before asking anyone to sign in, from the README's shots, and a sentence that no longer says *a game*. The neutral buttons, the full-bleed ground and *Account deleted* stay. See its section |
 
 Production runs `b2bffe5`'s code, which was `main` on 28 November 2026. Deploying is the runbook in
@@ -101,7 +101,7 @@ Production runs `b2bffe5`'s code, which was `main` on 28 November 2026. Deployin
   #32's build can start from it.
 - **#33 and #34 are independent**, of each other and of #32. #33 begins by reading the user's real
   calendar, which decides whether a week view is drawn at all. **Read and workshopped 29 November
-  2026: no week view**, and the build waits for the user's word.
+  2026: no week view. Built the same day**, at the user's word.
 
 ## Rules every plan below follows
 
@@ -7487,7 +7487,7 @@ downloaded, `dotnet publish` and `npm run build` run afresh, and the script took
 
 ---
 
-## 33. Month and week views of the release calendar · workshopped
+## 33. Month and week views of the release calendar · built
 
 **Planned 25 November 2026**, at the user's request. Lines were read at `762161f`.
 
@@ -7740,24 +7740,38 @@ one request, `upcomingQuery`, and today is `todayHere()`, one of the four places
    **What exists** and **Settled**, *Coming soon*, which stays two tracks wide and gains its
    month. `docs/api.md` is unchanged, with no route added.
 
-**Where it stands, 29 November 2026.** Workshopped and not built: no app code has changed. Branch
-`release-calendar-views`, made from `origin/main` at `5e599c1` with no upstream, holds this
-section's workshop record **uncommitted**, the only change in the tree; the build commits it first,
-as the workshop record, as #29 and #35 did. The workshop is in the gitignored
+**Where it stood when the workshop ended, 29 November 2026.** Workshopped and not built. Branch
+`release-calendar-views`, made from `origin/main` at `5e599c1` with no upstream, held this
+section's workshop record uncommitted, which the build committed first, as the workshop record, as
+#29 and #35 did. The workshop is in the gitignored
 `frontend/workshop.local/release-calendar-views/`: `read-calendar.sql` and its answer
 `calendar.json` (the read of the 29th), `measures.json` (step 1's counts), the prototype
 `ComingSoonProto.tsx`, `stage.mjs`, `harness.mjs` (the clock at noon Eastern on the 29th),
 `shoot.mjs`, `measures-r2.json`, `build-page.mjs` and the shots. Its Vite is run from `frontend/`
-with `npx vite --config workshop.local/release-calendar-views/vite.config.mjs --port 5197`, and is
-not running. Step 8's comparison runs the built app on the same stage with the swap taken out,
-against the prototype behind `?view=month&today=tint`.
+with `npx vite --config workshop.local/release-calendar-views/vite.config.mjs --port 5197`. Step
+8's comparison ran the built app on the same stage with the swap taken out, against the prototype
+behind `?view=month&today=tint`.
 
-### The build, 29 November 2026
+### Built, 29 November 2026
 
-Begun on `release-calendar-views` the same day, at the user's word, with the workshop record
-committed first. Tests first in each step, each shown red, each step's faults put back one at a
-time by a scratchpad script that runs the cases named and restores the file byte for byte, reading
-the red cases from each runner's JSON report.
+On `release-calendar-views` the same day, at the user's word, after the workshop record was
+committed: tests first in each step, each shown red, and each step's faults put back one at a time
+by a scratchpad script that plants a fault, runs the cases named, restores the file byte for byte
+and reads the red cases from each runner's JSON report. A commit a step:
+
+1. **`board/calendarMonth.ts`**, the month's arithmetic, pure: where every title goes, the months
+   the arrows run over and the one the month opens on, and a month's weeks, Sunday first.
+2. **`board/calendarView.ts`**, the agenda or the month, kept per board and per browser, and on a
+   share for the visit.
+3. **`lib/SmallSwitch.tsx`**, the journal's *Day | Year* switch lifted out of `DateField`, and
+   *Agenda · Month* at the end of the calendar's heading, named *Coming soon as*.
+4. **`board/ComingSoonMonth.tsx`** at two tracks, the agenda's row, grouping and
+   `calendarTitleId` moved to **`board/UpcomingRows.tsx`** for both views to draw.
+5. A phone's form: a mark per title, a day a button, a press listing its titles.
+6. A share's month: covers that name themselves and open nothing.
+7. The e2e cases, in Chromium and Firefox.
+8. The comparison against the prototype, which put one class back, and the full e2e suite.
+9. These docs.
 
 **Found at the build:**
 
@@ -7790,18 +7804,15 @@ the red cases from each runner's JSON report.
   range hands the keyboard to the other arrow.** A dimmed button cannot hold it, and Chromium drops
   it on the page when the button it is on goes dim, as #35 measured. Only when the press had the
   keyboard. Its fault, the keyboard left on the dimmed arrow, is put back with the plan's.
-
 - **A phone's day says itself through `monthAndDay`**, so *Fri Jan 15* is *Fri 15 Jan* with dates
   day first (#27), as the covers' dates already turn round through `formatRelease`. The prototype
   wrote the month first always. **And a day holding titles says whether it is open**, with
   `aria-expanded`, since its name stays the same either way; neither changes a pixel.
-
 - **Step 7's seven e2e cases pass in Chromium and in Firefox**, `--browser=firefox`, the keyboard's
   among them; the phone's case takes no `isMobile`, so it runs in both. Beside the plan's three in
   `coming-soon.spec.ts`, a fourth: **the arrows keeping the keyboard at an end**, because jsdom
   never takes the keyboard off a button that goes dim, and both engines do. Its fault and a cover
   without its id were put back in each engine, and each went red in both.
-
 - **Step 8 found one difference, and it was the build's.** `compare-built.mjs`, #29's shape, runs
   the prototype's Vite on 5197 behind `?view=month&today=tint` beside the app's own on 5198 with no
   swap, both answered from the workshop's stage with the clock at noon Eastern on the 29th, the
@@ -7815,12 +7826,27 @@ the red cases from each runner's JSON report.
   the agenda and folded, the staged January, November with today, February, and a phone's marks
   before and after a press, each in both themes, and the whole page once. A look at the built
   November and the pressed phone confirmed each showed the state it was named for.
-- **The first full e2e run went 296 green and 1 red**, the 290 before and 7 new: `tv.spec.ts`'s
-  *choosing a season re-sizes the episode list to that season*, its Episode list empty for 10
-  seconds. The TV board draws no calendar, and the case passed 3 of 3 alone and its spec 13 of 13.
 
-**Where it stands:** steps 1 to 8 done, and the whole Vitest suite 1,813 green, the 1,767 before
-and 46 new.
+**The suites:**
+
+- **Vitest 1,813 green**, the 1,767 before and 46 new, and the type check clean. **The backend
+  suite 1,229 green**, as before: no server change.
+- **Two full e2e runs, each 296 green and 1 red, a different red each time and neither the
+  calendar's**, 297 being the 290 before and 7 new. The first was `tv.spec.ts`'s *choosing a season
+  re-sizes the episode list to that season*, its Episode list empty for 10 seconds, which then
+  passed 3 of 3 alone, its spec 13 of 13, and the second run. The second was `movies.spec.ts`'s
+  *dragging a film through the columns stamps the same dates a game would*, *drag needs both ends
+  of the gesture to be on screen* at its second drag, which had passed the first run. Alone on the
+  branch the film case went 2 of 3, then 10 of 10, and its spec 9 of 9; on the branch's base,
+  `5e599c1`, 5 of 5. Neither board draws a calendar, the branch changes nothing either reads but a
+  hook the calendar runs and returns nothing from, and neither case is recorded flaking before: so
+  first sightings, noted here, with the cause not looked for. **A check of the base went wrong
+  once on the way**: local `main` is #118's merge, behind `origin/main`, so a first run against
+  `git checkout main --` tested an older frontend and is not counted.
+- **In Firefox**, the whole of `coming-soon.spec.ts`, 15 cases, and `layout.spec.ts`'s three month
+  cases pass.
+
+### Checked by putting each fault back
 
 | Step | Fault put back | What went red |
 |---|---|---|
@@ -7844,6 +7870,10 @@ and 46 new.
 | 7 | A section spanning the board's every track on the month | both of `layout.spec.ts`'s month cases at 1440, five columns and four: *ends on the Playing column* |
 | 7 | The keyboard left on a dimmed arrow | `coming-soon.spec.ts`'s *keeps the keyboard on its arrows when one goes dim at an end*, in Chromium and in Firefox |
 | 7 | A cover without its id | *opens a cover's journal from the keyboard, and Escape hands the keyboard back to it*, in Chromium and in Firefox |
+
+**Where it stands, 29 November 2026:** built, all nine steps, a commit each after the workshop
+record, on `release-calendar-views`. Not pushed and no PR, until the user says. Frontend and docs
+only: no route, no migration and no variable.
 
 ---
 

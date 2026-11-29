@@ -33,7 +33,7 @@ two densities in Settings beside it (#27).
 | Collapsing a column | **The journal's chevron before every column's heading, side by side**, down open and right collapsed, and a collapsed column is its header with no cards, its hours and sort control kept. The calendar folds by the same arrow. Picked on 22 November 2026 in two rounds, every pick the recommendation. See **Collapsing a column** |
 | How long | **A quiz behind a link under the estimates**, not a calculator always open — two questions, then a sentence with a date in it. Picked on 2 October 2026 from three options rendered in the drawer, the modal and at 390px. See **How long will it take me?** |
 | Stats | **Four tiles of numbers, then panels two across in the board's wells**: covers by month, a column per rating, a bar per game either side of its estimate, and the backlog oldest first. Picked on 2 October 2026 from eight choices rendered at 1440 and 390px. See **Stats** |
-| Coming soon | **Two of the board's tracks wide**, laid out on the board's own grid, so its right edge lands on a grid line however many columns there are |
+| Coming soon | **Two of the board's tracks wide**, laid out on the board's own grid, so its right edge lands on a grid line however many columns there are. **Since #33 a month at a time too**, from *Agenda · Month* at its heading's end: covers alone on the same two tracks, and on a phone a mark per title. Picked on 29 November 2026 in two rounds, every pick the recommendation. See **The calendar's month** |
 | Settings toggles | **Real checkboxes, tinted with the accent**, where every other group there draws its own dots. Squares drawn to match were rendered first and lost: at 8px a square barely differs from a dot, and an unticked one all but vanished on the dark themes |
 | Sharing | **A Sharing group after Columns, holding one row that opens a dialog**: the address and Copy, the columns beside the rest, and *Stop sharing*, which asks first in the delete tint. Picked on 4 October 2026 in two rounds, and four of its states on the 5th. In the board's half of the Settings dialog since #27. See **Sharing a board** |
 | A share | **A banner across the top, then the board under the owner's name** when they ticked it, which is never in the banner. Picked over the recommended heading. **A share addresses nobody**: twelve phrases written to the owner have a second form. See **Sharing a board** |
@@ -357,6 +357,9 @@ it lands on the grid line by construction, at every count and every width. Two t
 
 - **Nothing spans below `md`**, where the grid is one track and spanning two would invent a second;
   nor on a board showing one column, for the same reason at every width.
+- **The month keeps the same two tracks** (#33), picked from renders over the whole board's
+  width, which would have widened the section when its switch was pressed. `layout.spec.ts`
+  measures the month's right edge against Playing's too, with five columns and with four.
 - **`layout.spec.ts` still measures the right edge against the Playing column's**, with nothing
   taken off and with On Hold taken off. Handing the calendar the unfiltered count — five tracks under
   a four-column board — puts it 141px off the line, and that case goes red; this is what says the
@@ -586,6 +589,61 @@ Dark and at 390: https://claude.ai/artifact/KuJQpFFvcSz6zMMebTXpaU. What it does
   to the pixel. The 16th is where the keyboard is after a failed page: on the page's body for the
   prototype, which Chromium left there when it blurred the disabled button, and on *Load more* for
   the build, which hands it back.
+
+### The calendar's month
+
+**A month on the agenda's two tracks, covers alone, and a phone's grid of marks.** Picked at the
+#33 workshop on 29 November 2026 in two rounds, all sixteen picks the recommendation, from renders
+of the shipped app with the month swapped in, on the user's calendar as production answered it that
+morning and the clock at noon Eastern: https://claude.ai/artifact/6hYof7mMjaB8NwkGFHBJdx. What it
+does is `docs/games-igdb.md`'s, under **A month at a time**.
+
+| Choice | Picked | Rendered against |
+|---|---|---|
+| The switch | **The journal's *Day \| Year* form at the heading row's end**, 99 × 20, so the row stays 20px | the same right after *Coming soon 13*; the search's *Titles \| Notes*, 152 × 30, the row 30px |
+| The month at 1440 | **Two tracks, covers only**: a day 73 × 72 and a cover 31 × 43 with five columns, 93 wide with four | the whole board, 1,392px, a day 194 wide with a cover and its name, which would have widened the section with the switch; a list of the month's weeks |
+| A full day | **The third cover wraps**, every cover 31 × 43, that week's row 72px to 116 | all three shrunk to one line |
+| A cancelled title on its square | **The word *Cancelled* in the agenda's red under the cover**, and in its name; the row 72px to 83 | the cover at 45% under a red ×, the word in its name alone |
+| Today's square | **The accent at 25% behind its number**, #6's mark | the number in the accent, the faintest; the square ringed, which is a phone's pressed day |
+| The grid's rows | **As many as the month needs**: February 387px, January 460 | six always |
+| On a phone | **A mark per title, a press on a day listing its titles under the grid**: a day 46 × 44, the grid 292px | small covers, 19 × 27 in a 46 × 52 day; the agenda alone, no switch below 768px; a list of weeks |
+
+- **The switch is `lib/SmallSwitch.tsx`**, the journal's, lifted out of `journal/DateField.tsx`
+  unchanged, at `ml-auto` on the heading's row. It goes with the well: a folded calendar draws none.
+- **The month's top row** is its name in `text-sm font-medium` at the left and two `size-6`
+  buttons at the right holding the app's one chevron turned `rotate-90` and `-rotate-90`, named and
+  titled *Show December 2026* and *Show February 2027*, at 40% and taking no pointer at the ends
+  of the range. A press that reaches an end hands the keyboard to the other arrow, since a dimmed
+  button cannot hold it.
+- **The grid** is `grid-cols-7 gap-px` on `bg-line-soft` in a `rounded-lg` border, so the 1px
+  lines are the gap; a day is `bg-surface`, another month's day `bg-well` and empty, both
+  `min-h-[4.5rem] p-1` side by side and `min-h-11 p-0.5` on a phone. Sunday to Saturday over it in
+  `text-[0.6875rem]` muted capitals, three letters, and one on a phone. **A day's number is a flex
+  item**, `leading-4`: as an inline block alone it took the page's 24px line box, and a day holding
+  a cover stood 5px taller than an empty one, which the workshop found before anything was shown.
+- **A cover is the Stats page's**: `aspect-[5/7] w-full rounded object-cover shadow-card`, two
+  across in `grid-cols-2 gap-1`, with the ring `outline-2 outline-offset-2 outline-accent` under the
+  pointer and the keyboard. **Its wrapper is `relative`**, though nothing in it is placed: a
+  positioned box is painted after the boxes in flow, so a cover's shadow lies over the next week's
+  days, as the prototype drew it, rather than under their ground. *Cancelled* is
+  `text-[0.5625rem] leading-3 text-danger`, centred under the cover.
+- **On a phone a mark is `size-1.5 rounded-full`**, `bg-accent`, or `bg-danger` for a cancelled
+  title, under the number; a day pressed open is ringed `ring-2 ring-inset ring-accent` and lists
+  its titles under the grid as the agenda's rows, headed by the day in words in the agenda's
+  heading type, *Fri Jan 15*, or *Fri 15 Jan* with dates day first.
+- **The strip over the grid and the list under it are the agenda's own rows**,
+  `board/UpcomingRows.tsx`: the strip `mb-3`, the list `mt-4` with the agenda's headings.
+- **Measured against the picked prototype, pixel for pixel**, by the gitignored
+  `workshop.local/release-calendar-views/compare-built.mjs` on the workshop's own stage: the
+  prototype's Vite behind `?view=month&today=tint` beside the app's own with no swap, both answered
+  from the production read with the clock at noon Eastern on the 29th, the build's month kept in
+  storage and its other months and its pressed day reached by a press, as a person reaches them.
+  January at 1440 with five columns and four, the heading on the agenda and folded, the staged
+  January with its strip, its full day and its cancelled title, November with today, February, and
+  a phone's marks before and after a press, each in Shelf Light and Shelf Dark, and the whole page
+  once: **no pixel differs in any of the 19.** The first run found 3,259 apart in January's week
+  of the 14th and 15th, the covers' shadows at their foot: the build had dropped the wrapper's
+  `relative` as doing nothing. It went back, and every state matched.
 
 ### How long will it take me?
 
@@ -1201,7 +1259,8 @@ under **The ✓ asks when it was finished**, and the switch's is `docs/journal.m
   under.
 - **The switch is `h-5` and `pointer-coarse:h-7`**, its halves 18px tall at a desk and 26px under
   a coarse pointer, in `text-[0.6875rem]`, the chosen half `bg-hover font-medium text-fg`: the
-  date row stays the 54px it was.
+  date row stays the 54px it was. **Since #33 it is `lib/SmallSwitch.tsx`**, lifted out of
+  `DateField` unchanged for the release calendar's *Agenda · Month*.
 - **The year's group is `sm:border-l sm:border-line-soft sm:pl-1.5`**, the rule the renders
   needed, and on a phone it is a row after December's with none. **All years' covers are `w-8`
   at every width**, the phone's: given a stack's `sm:w-full`, a cover in a row is as wide as the
