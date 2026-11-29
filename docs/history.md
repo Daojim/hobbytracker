@@ -296,4 +296,17 @@
       turn about down the column. Built before the queue for adding many games at once, whose
       first import would take Completed past a hundred. Eight choices, every one the
       recommendation, and the built column matches the picked renders to the pixel
+- [x] A queue for adding many games at once. Entering a history of past games was one search and
+      one add a game. The games board now has a queue, a page of its own beside Discover and
+      Stats, where games wait without being on the board yet. They go in from a fourth part on
+      every search result and Discover tile, or from a list of names pasted into a box, one a
+      line, as you would write it: *MGSV*, *Link to the Past*, *totk*. Each line is looked up on
+      IGDB, together with the other names IGDB keeps for a game, which is where that shorthand
+      lives, and a line that could be two games asks *Which one?* rather than guessing: there are
+      two *Resident Evil 4*s, and *Resident Evil 4 (2005)* picks between them by the year. On the
+      user's own list of nine, seven matched and none wrongly. Then a box on every row, with Shift
+      for a run, and a bar that adds what is selected to one column in one go, a finished history
+      in the year it was finished, landing on the board in the order it was queued. Workshopped
+      with the user's own list asked live and their board read from production, and every one of
+      the thirty-one choices was the recommendation
 - [ ] Books and music, on hold — each would be a sibling detail table plus its source integration

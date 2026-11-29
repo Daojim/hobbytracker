@@ -210,6 +210,30 @@ the column in `media` too and leaves the base table with no `id` at all.
   takes its hides, as it takes every pass; the deletion warning does not count them, the
   workshop's pick. From `media`, as `log_entries` does: nothing in the app deletes a title, and the
   e2e suite's truncation of `media` takes the hides with it.
+- **`queued_titles` is `discover_hides`' shape** (#32, 28 November 2026): keyed on
+  `(user_id, media_id)`, one row per person per title waiting to go on a board, cascading from
+  `users` and from `media` for the same reasons. A second put is the first, and keeps its place:
+  the service checks before it adds, and a 23505 from two landing at once means the title is
+  queued. Kept per account rather than per browser, the workshop's pick, because a history entered
+  over several sittings, on a phone and then a desktop, should be one list. Deleting an account
+  takes the queue, and the deletion warning does not count it, as it does not count the hides: the
+  queue is titles on no board yet.
+- **`queued_titles.position` is one past the person's last, counted over every board's queue**, as
+  a column's place is counted over every hobby's, and only the order inside one board's queue is
+  ever read. So a pasted list reads as it was written and a title from a tile goes to the bottom.
+  Read and then written, so two puts at once can share a place, and the order falls to the media
+  id. **A board's queue is its titles of that hobby**: the games board's reads `queued_titles`
+  joined to `games`, an inner join under Table-Per-Type, so a film in the table is never read
+  there, and a put refuses a media id that is not a game.
+- **`games.platform_short_names` is IGDB's `platforms.abbreviation`, in IGDB's order** (#32): PS3,
+  PS4, PC, what the queue's lines and rows name a game's platforms with, the user's pick at the
+  build over `platforms`, which is sorted by name and cut 6 of 18 lines at 1440. A platform IGDB
+  never shortened keeps its full name, so a line is never a platform short. **`'{}'` for the rows
+  there**, hand-added to migration `AddPlatformShortNames` as genres' default was, because Postgres
+  refuses a `NOT NULL` `text[]` with no default on a table with rows; a game kept before it shows
+  its full names until it is next searched, seen on Discover or refreshed, and
+  `POST /api/games/refresh` after the deploy fills the rest, CLAUDE.md's rule for a column a
+  provider owns.
 - **A pass's date is a day or a year, and the year is a column of its own** (#24, 14 November
   2026): `started_year` and `completed_year`, `int`, beside `started_at` and `completed_at`, each
   read only where its instant is empty. They are for a game finished long ago that somebody

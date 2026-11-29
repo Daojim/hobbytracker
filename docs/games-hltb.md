@@ -223,6 +223,18 @@ mapping. **That refusal is correct, and it is exactly what the pin is for.** Nor
 conservative: diacritics folded, punctuation flattened, a leading "The" dropped. Stripping subtitles
 or the word "edition" is how a matcher becomes confident about the wrong game.
 
+**The checks are `Services/TitleComparison` since #32, shared with `PasteMatcher`**, the matcher
+for a line pasted into the queue's box (**A pasted list, matched** in `docs/games-igdb.md`).
+`Normalise`, `NumeralsIn`, `Similarity` and `PenalisedForYear` moved there unchanged, and
+`HltbMatcherTests`' 14 stayed green. The threshold and the margin stay this file's options in
+`HltbOptions`, and the paste's are constants starting at the same values: two matchers starting at
+one number is not one setting. **Where the paste differs, and why it can**: a person's line is
+matched against IGDB's other names as well as the name, since that is where their shorthand lives;
+the part after a colon is tried, but only when no name is close, because a person writing *a link
+between worlds* wrote the subtitle, where HowLongToBeat's candidates are a provider's names for a
+title IGDB already named; and a year in brackets speaks only among the tied, never refusing a lone
+candidate, which is this section's own rule reached by another road.
+
 ### Nothing a person does waits on HowLongToBeat
 
 Adding a title writes its log entry, drops the id in a bounded `Channel`, and replies.

@@ -244,7 +244,7 @@ wrote on this board rather than what there is to add. Built on 9 October 2026 fo
   notes. The page's key on the hobby starts each board there.
 - **In Notes the box is named *Search your notes***, with *Search your notes…* inside it, the same
   on every board, so a screen reader hears the switch flip. Discover's line hides, because it
-  offers titles. A search that finds nothing says *Nothing in your notes matched “x”.*, the strip's
+  offers titles, and since #32 so does the queue's, *Adding a lot at once? Open your queue*. A search that finds nothing says *Nothing in your notes matched “x”.*, the strip's
   own sentence.
 - **The two searches are two queries, and only the switch's is enabled**, so a search of your
   notes never reaches IGDB's quota. The strip is shown for whichever is.
@@ -321,6 +321,18 @@ reads every row of the library anyway and used to throw the column away.
 - **No `overflow-hidden`**, the usual way to round the end thirds' hover fill. It clips a focused
   button's outline at the control's edge, leaving the keyboard two short bars; the end thirds round
   their own inner corners instead, the border's 4px less its 1px width.
+- **Since #32 a board with a queue has quarters for thirds**: the queue's mark
+  (`queue/QueueSymbol`, three lines of a list and a plus, drawn as the others are) after + ▶ ✓, on
+  every search result and Discover tile, putting the title in your queue and not on the board. Named
+  *Put Hollow Knight in your queue* aloud and *Put in your queue* under a resting pointer; 31px on
+  the strip where a third is 42, and 40 on the wall at 1440, round two's pick over a button of its
+  own beside the control. **A title queued says *In your queue* in the control's place**, with the
+  mark, as a title on your board says its column, and it comes back out on the queue's page. **Never
+  on a title not out**, which offers the calendar alone, since a history is of games that are out;
+  and a board with no queue in its definition keeps its thirds. The queue is not a column, so it is
+  not in `ADD_STATUSES`. The strip and the wall share `queue/useQueued`, which reads the queue under
+  the page's own `queueKey`, writes a put into it at once and asks again, and asks nothing on a
+  board with no queue. The page is **A pasted list**, below, and `docs/design.md`'s.
 
 #### The ✓ asks when it was finished
 
@@ -384,6 +396,79 @@ answer on, and the server's half is **Adding straight to a column** in `docs/boa
   and no spec went red, because nothing between it and the window makes a containing block. A
   card's `@container` would, and so would a transform, so the portal stays, with no test of where
   it sits in the page.
+
+### A pasted list, matched
+
+**Built 28 November 2026** (#32), the day after its workshop, for the queue: a list kept apart from
+the board, filled from a tile's quarter (above) or from a list of names pasted into a box on the
+queue's page, `/board/:hobby/queue`. The page is `docs/design.md`'s and its adds are
+`docs/board.md`'s; this is how a line becomes a title. The plan's section holds the workshop's
+measurements and every fault table.
+
+- **One line a request, `GET /api/games/match?line=`**, and the box sends them one after another,
+  the next only once the last has answered, and nothing until your board and your queue are read,
+  since what a found line does depends on both. The answer is `PastedLineDto`: the outcome, the
+  title found, and the choices, three at most.
+- **The paste's own question asks for other names.** `IgdbClient.SearchGamesWithOtherNamesAsync` is
+  the strip's two questions with `alternative_names.name` in both halves' fields, and the strip's
+  limit of 20, so a line's choices are the search somebody typing those words would have seen.
+  **IGDB keeps people's shorthand there**, measured on the user's own list: `MGSV`, `TotK`, `DMC4`,
+  `SEKIRO`, `Origami King`, `P5R` and `BotW`. A search tile is never sent them, so a search does not
+  ask, and they are never stored.
+- **A year in brackets at a line's end is never searched for**, `PasteMatcher.Read`: *Resident
+  Evil 4 (2005)* asks about *Resident Evil 4*, since in IGDB's full text the year would only narrow
+  it to games with that number in their names.
+- **Ranked, cut and kept exactly as a search is**: `IgdbRelevance`, then 20, then the upsert. A
+  lookup is a search, so a paste grows the catalogue as typing those names would, and every title
+  it offers has a media id the queue can keep.
+- **The rule is `Services/PasteMatcher`, pure, beside `HltbMatcher`, and it refuses to guess as
+  that does.** A candidate matches by its name or one of its other names; **only when none is
+  close**, by the part after a colon, of its name or another, without a leading article, which is
+  how people write *a link between worlds*. Mixed into one pass, *Final Fantasy VII* answered to
+  *Crisis Core: Final Fantasy VII* as well as itself. `HltbMatcher`'s checks hold through
+  `TitleComparison` (see `docs/games-hltb.md`): numerals agree outright, roman ones folded first,
+  so *Final Fantasy VII* never matches *VIII*; a candidate 0.9 alike; and the best 0.05 ahead of
+  the next, or the line is a tie. **Four outcomes**: `Found`; `Tie`, *Which one?*, the tied titles;
+  `NothingClose`, the search's best three with *Nothing is an exact match*, which is *smash bros*;
+  and `NotFound`, a search that found nothing.
+- **A year in brackets speaks only among the tied**, decided at the build. The workshop's port
+  penalised every candidate by it, as `HltbMatcher` does with IGDB's year, which answers every line
+  it measured the same and would refuse the one game called Celeste over *Celeste (2010)*. A year
+  that rules out the whole tie leaves it as it was. **A year narrows and may not settle**: IGDB
+  files *Resident Evil 4* four times, two of them 2005, so *Resident Evil 4 (2005)* still asks.
+- **Beside a title found, the choices are the search's next best**, in its order: what *Not this
+  one* offers, so the page needs no second question to offer them.
+- **Measured on the user's own list at the workshop**, nine lines as they would write them: the
+  rule matched seven, none wrongly, and asked about *Link to the Past* (the 1991 game, the 2002 one,
+  and an unrelated *Trump Anthology Episode 1: A Link to the Past*) and *totk* (2023, or the Switch
+  2 Edition). IGDB's first result, the plan's named fault, matched all nine and was wrong:
+  *persona 4* is Golden, and *Dawn of Sorrow* is *Aria of Sorrow*. Giving a tie to a game over its
+  own port matched eight, and would take the user's 2021 *Aria of Sorrow* and *Circle of the Moon*
+  and 2024 *Dawn of Sorrow*, all on the board, for the GBA and DS originals.
+  `PasteMatcherCases.json` holds the search's answers to all 28 lines the workshop asked, cut to
+  what the matcher reads.
+- **No faster than `IgdbOptions.MinMillisecondsBetweenPasteLines`, 700ms by default.** IGDB allows
+  four requests a second and a line is a search, which is two at once, so 700 keeps a paste under
+  three a second with room for somebody searching meanwhile: the pace the workshop asked the live
+  API at, 28 lines with no 429. A 429 is still a 502, never a back-off, and a pasted list of forty
+  sent at once would be twenty times the limit. **`IgdbPasteThrottle` is `HltbThrottle`'s shape**, a
+  singleton for every caller, since the limit is the app's and not a person's, whose gate is let go
+  before IGDB is asked, so it spaces lines rather than queueing them behind IGDB's answers. Nought
+  in both test suites stands it aside.
+- **A board with a queue says so in `HobbyDefinition.queue`**, its words and its four calls, the
+  match among them, so a films queue would be matched through TMDB's search by filling it in. Only
+  games sets it, and the queue's routes are the games board's, under `/api/games`, as Discover's
+  are.
+
+**The stub knows other names and short names since #32.** `alternative_names` is served only to a
+question whose `fields` names `alternative_names.name`, as IGDB answers only what is asked, so a
+search and a refresh answer as before; and `matchesTerm` reads a game's other names as well as its
+name, as IGDB's search does, so *MGSV* finds *Metal Gear Solid V: The Phantom Pain*.
+`platforms.abbreviation` comes from `PLATFORM_SHORT` when asked for, and is absent for a platform
+not in it, as some of IGDB's have none, so the fallback to a full name runs too. Three fixtures,
+3301 to 3303, with no hype and no ratings so they are on no Discover list: *Metal Gear Solid V*,
+with *MGSV* among its other names, and two games called *Resident Evil 4*, the 2005 original and
+the 2023 remake.
 
 ## Genres and colour
 
