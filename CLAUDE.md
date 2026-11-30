@@ -873,7 +873,7 @@ shuffled.
         nobody named; on a phone a mark per title. No week view, because the user's calendar,
         read from production first, had 10 of 13 weeks empty. Workshopped and built tests first
         on 29 November 2026, every one of sixteen picks the recommendation, and the built month
-        the prototype's to the pixel (built on `release-calendar-views`, not yet merged)
+        the prototype's to the pixel (PR #121, not yet merged)
       - [ ] a better sign-in page — a workshop in renders: the page saying what the app is
         before it asks anyone to sign in, from the README's shots, keeping the neutral buttons,
         the full-bleed ground and *Account deleted*
