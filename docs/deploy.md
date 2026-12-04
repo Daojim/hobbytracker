@@ -153,8 +153,9 @@ else in the suite is quietly running against an origin it never mentioned.
   every cache but the browser's out. `nosniff` goes with it. Checked through the e2e suite's Vite
   proxy, and at `<origin>` signed out by the deploy that carried #18, on 31 October 2026: a
   picture's address answered 401 with `cf-cache-status: DYNAMIC`, Cloudflare's word for an address
-  nothing in the zone makes eligible for its cache. **The signed-in look has not been had yet**: a
-  real picture's request in the browser's network panel, with no `cf-cache-status: HIT`.
+  nothing in the zone makes eligible for its cache. **And signed in, on 3 December 2026**: a real
+  picture's request, read in the network panel of the user's Firefox, answered
+  `cf-cache-status: DYNAMIC` as well, not `HIT`, so Cloudflare kept no copy to hand anyone else.
 - **Kestrel keeps the note form's size limit, and answers past it with a 400.** The form write
   refuses a request larger than any note can need, 8,716,288 bytes, before reading any of it. MVC
   reads the form, so the refusal arrives as one it could not read: a 400 under no field rather
