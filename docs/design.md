@@ -1632,8 +1632,9 @@ an experiment that is off by default, with a second switch for a standalone one
   2026 the user uninstalled the app and installed it again, rather than asking `about://webapks`
   for an update, and reported the bar right. A fresh install is built from the manifest the page
   links, so that proves the link and the files. **An app already installed following a new
-  address under the same `id` is not yet seen**: the next change of theme is its test, and its
-  bar should follow within a day or two with no reinstall.
+  address under the same `id` is not yet seen, and will not be checked**: the user's call on
+  3 December 2026, since theirs is the only install. Its bar should follow within a day or two
+  with no reinstall.
 
 **An iPhone takes none of this.** Several developers report that Safari 26 ignores `theme-color`
 and takes its bars' colour from the page's own background, or from a fixed bar at the top. **The
