@@ -375,6 +375,7 @@ serves the new build, so prove that from outside:
 |---|---|---|
 | `app/ has local changes; refusing to deploy over them` | Somebody has been debugging on the server | Stop and ask the maintainer. Never discard the changes |
 | The `git pull --ff-only` fails | The server's clone has diverged from `main` | Stop and ask |
+| `Could not resolve host: github.com`, at that pull | The server's own DNS is failing, not its clone: `getent hosts github.com` there answers nothing | Nothing was touched. The app's containers resolve through the same resolver, so their provider lookups are failing too, and the tunnel's own lookups fail while the connections it already has keep the site up. The fix is on the host, as root, which is the maintainer's: ask. Then check that names resolve on the host and in the API's container, and run it again from the top. #33's deploy met it on 3 December 2026 |
 | A required variable is missing a value | The `.env` check above was skipped | Nothing was touched and the site is still up. The maintainer adds the value, and it runs again |
 | An image fails to build | A broken build | Compose stops before recreating anything, so the old containers go on serving. Fix it on `main` and run again |
 | `the api never answered … deploy did NOT complete cleanly` | The new API is not answering — usually a migration that failed, or a setting it refuses at boot and names | Run `cd <dir> && docker compose logs api --tail 50` on the server. The site is down, so roll back while it is fixed |
