@@ -19,7 +19,9 @@ refreshed once those five are built, was asked for on 20 November 2026. Four mor
 25 November 2026: the installed app's bottom bar, a bug measured on the user's Android phone; a
 queue for adding many games at once; month and week views of the release calendar; and a better
 sign-in page. A thirty-fifth, a column's Load more, came out of #32's workshop on 27 November
-2026, to be built before it. CLAUDE.md's **What is next** points here.
+2026, to be built before it. A thirty-sixth and a thirty-seventh were asked for on 3 December
+2026: what's new after a deploy, and moving several cards at once. CLAUDE.md's **What is next**
+points here.
 
 **This file lives in the repo.** It began in `~/.claude/plans/`, which Claude Code sweeps after 30
 days; the hosting plan was lost from there, so this one moved on 1 October 2026. See **The plan
@@ -68,6 +70,8 @@ named symbol if a line has moved. Lines were read at `162db83` unless a section 
 | 35 | A column's Load more | S–M | **Planned 27 November 2026, at #32's workshop**, the user's pick: a *Load more* under a column past 100 titles, on Discover's shape, built as its own PR **before #32**. Completed holds 75 under All years. What a drag does in a column partly loaded is its main question. **Workshopped 28 November 2026** on branch `column-load-more`, all seven picks the recommendation. Round one in words: the server numbers what a drag did not send after what it did, which also ends the interleave a year's drags left under All years, found in the production copy; the next 100 a press; the same button on a share; nothing while folded, its pages kept. Round two in renders, with a column staged past 100 from the production copy: today's *Showing 100 of N* over Discover's *Load more*, at its own width on a phone, and nothing once every page is in. **Built 28 November 2026, tests first**, a commit per step, with one more pick asked at the build, a share's keyboard on the first new card's name, the recommendation: the backend suite went 1,151 green, Vitest 1,721, every fault put back turned its cases red but one jsdom cannot see, which the e2e suite holds in Chromium; the full e2e suite went 283 green, the 279 before and 5 new, with #24's known flake the one red; the desktop cases pass in Firefox; and every shot of the picked states is the prototype's byte for byte. **Shipped and deployed 28 November 2026** (PR #116): both halves, no migration, no variable and no new route; api and caddy both recreated, api first, no layer downloaded, 15 seconds; the stylesheet the local build's byte for byte. See its section |
 | 33 | Month and week views of the release calendar | M | **Planned 25 November 2026**, at the user's request: a month view, and perhaps a week view, as a choice beside the *Coming soon* agenda, with a place for the titles no day fits. A week view only if the user's real calendar has enough exact days, and a phone considered from the start. **Workshopped 29 November 2026 in two rounds, all sixteen picks the recommendation**, after the user's calendar was read from production: 13 titles, 5 with a day, all in January and February 2027, and 10 of the 13 weeks to the last of them empty, so **no week view**. A switch, *Agenda · Month*, at the heading's end in the journal's *Day \| Year* form, kept per board; the month two tracks wide with covers alone, a month window in its strip and every wider window and the undated listed under the grid; arrows from this month to the last holding a day, opening on the first holding a title; Sunday first; on a phone a mark per title, a pressed day listing them. No server change. **Built the same day, tests first**, at the user's word, a commit per step: the month's arithmetic in `board/calendarMonth.ts`, the view kept per board, the journal's switch lifted into `lib/SmallSwitch.tsx`, the month in `board/ComingSoonMonth.tsx` (the plan's `CalendarMonth.tsx` is one file with `calendarMonth.ts` to Vite on this checkout), a phone's marks, a share's month, and the e2e cases. Every fault put back turned its cases red, twenty of them, two end to end in Chromium and in Firefox both. Vitest 1,813 green, the backend 1,229; two full e2e runs each went 296 green with a different one-off red outside the calendar, a TV and a films case that then passed alone. The built month differs from the picked prototype by no pixel in 19 states, once a `relative` the build had dropped went back. **Shipped and deployed 3 December 2026** (PR #121), at about 20:04 Eastern: frontend and docs only, no migration, no variable and no new route; api and caddy both recreated, api first, because `aspnet:10.0` and `sdk:10.0` had moved, 24 seconds; the stylesheet the local build's byte for byte. The first run stopped at its fetch and touched nothing: the server could resolve no name until its resolver was restarted. See its section |
 | 34 | A better sign-in page | S–M | **Planned 25 November 2026**, at the user's request, a workshop first, in renders: the sign-in page saying what the app is before asking anyone to sign in, from the README's shots, and a sentence that no longer says *a game*. The neutral buttons, the full-bleed ground and *Account deleted* stay. See its section |
+| 36 | What's new, after a deploy | M | **Planned 3 December 2026**, at the user's request, a workshop first: the app telling whoever is signed in what changed when a new version is deployed, from a changelog it ships with, each entry its own version, a date and a slug, and the newest one a person has seen remembered. Nothing is versioned today. Whether the changelog is made from `docs/history.md`, written beside it or replaces it is the workshop's, with a test holding the two together whichever is picked; so is whether a page left open across a deploy being told to reload belongs here or in an item of its own. Found while planning: the last twelve features' entries in `docs/history.md` run 140 to 219 words, written for a reader of the repository, and a page open across a deploy cannot load a lazy chunk the new image no longer holds. Never on a share. See its section |
+| 37 | Moving several cards at once | M–L | **Planned 3 December 2026**, at the user's request, a workshop first: several cards selected on the board and moved to one column together, which #32 left for later. #32's boxes, Shift and bar in `frontend/src/queue/` are the parts to lift into a shared place. The workshop's: how selecting begins on a card that already drags and opens its journal, #14's question in bulk, whether a move into Completed asks #24's year as the queue's bar does (no board move asks it today: a drag stamps today), where the cards land in a column partly loaded, and a phone's one column. Moves only to start, with removing from the board the one candidate to add. Games first, and never on a share. See its section |
 
 Production runs `a58a2e2`'s code, which was `main` on 3 December 2026. Deploying is the runbook in
 `docs/deploy.md`.
@@ -102,6 +106,10 @@ Production runs `a58a2e2`'s code, which was `main` on 3 December 2026. Deploying
 - **#33 and #34 are independent**, of each other and of #32. #33 begins by reading the user's real
   calendar, which decides whether a week view is drawn at all. **Read and workshopped 29 November
   2026: no week view. Built the same day**, at the user's word.
+- **#36 and #37 are independent**, of each other and of #34. #36's first question is whether a
+  page open across a deploy being told to reload belongs in it. #37's first step is lifting #32's
+  selection out of `frontend/src/queue/` into a place the board can share, with the queue's own
+  cases holding it as it moves.
 
 ## Rules every plan below follows
 
@@ -8381,6 +8389,328 @@ recreated, api first**, no layer downloaded, and the script took 15 seconds.
   fail or crit, *No migrations were applied*. **Both timers ran five minutes on**, `Queued 0 titles
   for HowLongToBeat.` and `Release refresh brought 15 not-yet-released titles up to date.`, waited
   for with a background until-loop over `ssh … docker compose logs api --since 20m`.
+
+---
+
+## 36. What's new, after a deploy · planned
+
+**Planned 3 December 2026**, at the user's request, a workshop first. Lines were read at `2fd1a7f`.
+
+**Why.** A deploy changes the app under whoever is using it, and nothing says so. The user wants
+the app to tell them, and anyone else signed in, what changed whenever a new version is deployed:
+a pop-up, or something like one.
+
+**What.** A changelog the app ships with, an entry for each change a person would notice, and the
+newest entry a person has seen remembered, so the first visit after a deploy shows whatever is
+newer, once. **No version numbers**: each entry is its own version, a date and a slug, say
+`2026-12-03-calendar-month`, and newer is later in the file. **Never on a share link**, as the
+user said.
+
+**It is the app's, not a board's**, as #27's Settings, #28's theme and #31's bar are: the header
+is every board's, and so is a deploy, so there is no games board to build it on first.
+
+**What it builds on.**
+
+- **Nothing is versioned today.** `frontend/package.json` has said `0.1.0` since the frontend was
+  scaffolded on 20 August 2026, and production is known only by the commit it runs, the line under
+  this file's status table.
+- **The words exist, written for another reader.** `docs/history.md` gains an entry for every
+  feature that ships (CLAUDE.md, **The map**), 49 so far, each a bullet of prose with no date and
+  no slug to key on. The last twelve features' run 140 to 219 words each, and they are written for
+  somebody reading the repository: the queue's ends *every one of the thirty-one choices was the
+  recommendation*, and a column's Load more's *the built column matches the picked renders to the
+  pixel*. Not every entry is something a person using the app could see: #30's is the README,
+  which is GitHub's, and *A deployment* is the server's.
+- **The frontend's image never sees `docs/`.** The Dockerfile's frontend stage copies `frontend/`
+  alone, and `.dockerignore` says *Documentation is for the repository, not the runtime*. A
+  changelog the app ships lives under `frontend/`, or the stage copies it in.
+- **Per browser is `lib/preferenceStore.ts`**, the store the columns taken off a board and your
+  pace already share. **Per account is a column on `users`**, which holds `display_name`, `role`
+  and `created_at` today: read with the session, since every load asks `GET /api/auth/me` already
+  and it answers `{ id, displayName }`, and written by a route beside `GET` and
+  `DELETE /api/account`.
+- **A dialog has its keyboard already**, `lib/useModalPanel.ts`, which the journal, the share
+  dialog, the picker and a picture's lightbox share. **A mark has a place**: the header's top right
+  holds the session badge, the palette and the gear (`shell/AppHeader.tsx`). The header is drawn
+  on the four pages behind the session, the board, Discover, Stats and the queue, and on no share
+  page, which draws `SharedFrame`'s banner instead.
+- **The reload, from `docs/deploy.md`**, *A change to both recreates the API first*: a page loaded
+  before a deploy talks to the new API until it is reloaded, which is safe while a change only adds
+  to a response, and not when it renames or removes something. There is no service worker, so a
+  reload is all it takes: the Caddyfile serves `index.html` with `no-cache`, and everything under
+  `/assets/` is fingerprinted and kept a year. **A page left alone asks little**: the query
+  client's `refetchOnWindowFocus` is off (`api/queryClient.ts`), so a page open across a deploy
+  asks the API nothing until it is used, unless an estimate is on its way.
+- **Two ways a page can learn it is behind**, both read while planning:
+  - **The commit**, as the user put it: the API says which commit it runs, and the page compares
+    it with its own. The deploy script knows the commit, printing `deployed <sha>`, and hands the
+    build nothing. A local build of the API stamps it already, `AssemblyInformationalVersion`
+    reading `1.0.0+05b2e4f…` in `obj/`, by the SDK's
+    `IncludeSourceRevisionInInformationalVersion`; the image is built with `.git/` left out of its
+    context, so it has no commit to read unless one is handed in, as `SourceRevisionId` for the API
+    and a build argument for the bundle. `api/client.ts` is *the one place that talks to the API*,
+    so a header on every answer is read with no new request.
+  - **The bundle's own name.** `index.html` names the build's `/assets/index-*` files, which is how
+    **Proving it** in `docs/deploy.md` proves a deploy from outside. A page knows the names it was
+    loaded with, and asking for `index.html` again says whether they are still the ones served. It
+    changes exactly when the bundle does, so a deploy of the API or the docs alone asks for no
+    reload, and it needs no build argument, no route and no change to the script. It is a request
+    of its own, made when the page comes back into view, say.
+
+### Decide at pickup
+
+- **Where the app's changelog comes from, and what becomes of the rule.** CLAUDE.md says *a feature
+  that ships adds its entry to `history.md`*, and `docs/history.md` says it of itself. Render real
+  entries each way: (a) **made from `docs/history.md`**, one text for two readers, its entries
+  gaining a date and a slug and either losing what only a reader of the repository wants or marking
+  the part the app shows; (b) **written beside it**, a file under `frontend/src/` with an entry in
+  the app's own voice for each change a person would notice, each naming its `history.md` entry,
+  and the rule becoming *a feature that ships adds its entry to `history.md`, and one to the app's
+  changelog when a person using the app would notice it*; (c) **in its place**, the app's file the
+  one record, `docs/history.md` made from it or retired, and the README's link following.
+  Recommended: (b). The readers differ, and `history.md` holds entries the app should never show.
+  **Whichever is picked, a test holds it**, reading both files from disk as `readme.test.ts` reads
+  the README. For (b): every app entry names a `history.md` entry that exists, and every
+  `history.md` entry from #36 on names its app entry or says it has none, so an entry added to
+  either without a word about the other goes red.
+- **The reload: here, or an item of its own**, the user's question. Recommended: **here, as its
+  first step.** A page left open across a deploy, a tab or an installed app a phone keeps, would
+  otherwise show what is new only when next loaded, and to the person the prompt and the entries
+  say one thing: the app changed. Its own item is the other way, smaller and built first. And how
+  a page learns it is behind: **the bundle's own name**, recommended over the commit, for the
+  reasons under **Things to get right**.
+- **Seen per account or per browser.** Per account is a column, so an entry read on the desktop is
+  not news again on the phone, at the cost of a migration and a route; per browser is a store, and
+  each device shows each entry once. Recommended: per account, since what a person has read is
+  theirs and not the screen's.
+- **A dialog, or a quieter mark.** Render: a dialog over the page on the first visit after a
+  deploy; a mark in the header's top right, a dot or a word, opening the same entries in a panel; a
+  line under the header, gone when pressed. Recommended: the mark, per *HobbyTracker is for
+  leisure*: nothing stands between a person and what they opened the app to do, and the entries
+  wait to be read. By the status table, eleven features were deployed on seven days from 14
+  November to 3 December, so a dialog would have opened on seven of those twenty days.
+- **Every deploy, or only what a person would notice.** With a changelog the entries decide: a
+  deploy carrying none shows nothing, so a deploy of the API or the docs alone is silent by having
+  no entry. What is left is which changes earn one: a fix a person met, as #11's *276 days ago*
+  was; a change only the installed app on an Android phone shows, as #31's; a change nobody can
+  see. Recommended: whatever changes what a person sees or does.
+- **What an entry shows.** Render the last five features' as a heading and a sentence; as a
+  heading, a sentence and a picture; and whole. And whether entries already read can be read again,
+  from Settings.
+- **How far back a first visit reaches.** Recommended: nothing. A new account, and a new browser
+  if it is kept per browser, starts at the newest entry, since everything the app ever gained is
+  not news. **But the deploy that carries #36 meets every existing account in that same state**,
+  having seen nothing, so a first visit that shows nothing never shows #36's own entry to the
+  people already using the app. Decide which it is: those accounts marked as having seen everything
+  before #36's entry, or #36's the one entry a first visit always shows.
+
+### Things to get right
+
+- **A slug is kept for good once shipped.** The newest slug a person has seen is the marker, so an
+  entry renamed reads as never seen, and a marker naming no entry has to mean something:
+  recommended, *show nothing*. The test holds slugs unique and in order.
+- **A commit baked into the bundle changes the bundle on every deploy.** Caddy's image is then
+  rebuilt and recreated every time, where today *only a container whose image changed is
+  recreated* (`docs/deploy.md`, **Running it**), and every open page is told to reload after a
+  deploy that changed only the API.
+- **The first deploy carrying a change to `deploy/scripts/deploy.sh` runs the script from before
+  it**, which copies the newer one over itself only once the API answers. So a commit the script
+  hands the build misses the deploy that brings it, and a page has to read *no commit* as *say
+  nothing*. The bundle's name needs nothing from the script.
+- **A page from before a deploy cannot load a chunk it has not loaded yet.** The new image holds the
+  new build's files alone, and today's lazy chunks are the spreadsheet's writer
+  (`export/download.ts`) and a theme of your own's panel (`theme/ThemeMenu.tsx`), each renamed
+  whenever it changes. The Caddyfile answers a missing file with `index.html`, and its own comment
+  says its `header` matchers decide on the path before `try_files` rewrites it, so a missing
+  `/assets/` file would come back as HTML marked to keep for a year. Measure it at pickup: it says
+  whether a page open across a deploy should reload, not merely may.
+- **A reload loses what is unsaved**: a note being written, a pass's autosave not yet sent, the
+  paste box's lines (#32), which are kept for the visit. The prompt asks, and never reloads by
+  itself.
+- **Nothing counts at you** (*HobbyTracker is for leisure*): no number of unread entries that grows,
+  and nothing on every board until it is read.
+- **Never on a share, nor on the sign-in page**: neither has a session or draws the header. Its
+  words speak to whoever is signed in, so the reading of each share page for *you* and *your* in
+  `SharedBoardPage.test.tsx` and `SharedStatsPage.test.tsx` is what says none of it reaches one.
+- **The e2e suite runs Vite's dev server** (`npm run dev` in `playwright.config.ts`), where nothing
+  is fingerprinted, so a check on the bundle's name belongs to the built app alone: its logic in
+  Vitest with the names handed in, and once against a build.
+- **The rule changes in the same PR**: CLAUDE.md's **The map**, and the first lines of
+  `docs/history.md`, which say *A feature that ships adds its entry here*.
+
+### Tests first
+
+- The changelog's test, as picked, red first. For (b): every app entry names a `history.md` entry
+  that exists, and every `history.md` entry from #36 on names its app entry or says it has none;
+  slugs unique and in order. **Put the fault back**: add a `history.md` entry that says neither,
+  and it goes red; name a `history.md` entry that is not there, and it goes red.
+- A visit after an entry not yet seen shows that entry and nothing older; once seen, nothing. The
+  marker kept where the workshop picked.
+- A first visit shows nothing and keeps the newest as seen, and the accounts from before #36 see
+  #36's entry, as picked.
+- Per account: two people's markers never meet, as every scoping site here is tested.
+- Never on a share, and never on the sign-in page, with an entry unseen.
+- The reload: names that differ from what `index.html` names say so, names that agree say nothing,
+  and in development, where nothing is fingerprinted, nothing. **Put the fault back**: compare
+  nothing, and the first case goes red.
+- At 390, the mark and what it opens, in Playwright's phone block.
+
+---
+
+## 37. Moving several cards at once · planned
+
+**Planned 3 December 2026**, at the user's request, a workshop first. Lines were read at `2fd1a7f`.
+
+**Why.** On the board a card moves one at a time, by a drag or its `⋯` menu, so tidying a column,
+several finished games out of Playing or a shelf of Backlog given up on, is one move a card.
+
+**What.** Select several cards and move them to another column together. #32 left exactly this for
+later: *anything done in bulk to titles already on the board*. **Built on the games board first**,
+as #32's queue was.
+
+**Scope is not settled.** The user has not said whether the first version is moves only or also
+removing from the board in bulk. Ask at the workshop; moves only, with removing as the one
+candidate to add, is the starting recommendation.
+
+**What it builds on.**
+
+- **#32's selection, in `frontend/src/queue/`.** `QueueList` has a box on every row, *Select all*,
+  and Shift for a run from the last box pressed, with `spaceWithShift` reading Shift from the key,
+  since Firefox's click from a key carries none (found at #32's build; CLAUDE.md, **What fails
+  silently**). `QueueBar` has one column for the lot, and for Completed #24's year, *Today* and
+  *I don't remember*, its year box starting at `search/lastYear.ts`'s; *Adding 2 of 3…* while it
+  goes; and the API's words over it when an add fails, *Add* again the retry. The bar is `sticky`
+  under the heading on a desktop and pinned to a phone's foot, and its look and measurements are
+  **Your queue** in `docs/design.md`. **All of it is written inside those two components**, so
+  reusing it means lifting the selection, a set, an anchor and the Shift rule, into a shared place
+  first, with the queue's 36 cases in `QueuePage.test.tsx` and six in `queue.spec.ts` holding the
+  queue as it moves.
+- **A move is one card's, and two requests in My order.** `useBoard`'s `move` sends
+  `POST /api/library/{mediaId}/status`, then in manual sort `PUT /api/library/order` with every card
+  the column it went to has loaded. Which pass moves, and what dates it gets, are the server's, by
+  the table under **Board semantics** in `docs/board.md`. The optimistic write, the rollback and
+  `settleMove` are one card's too.
+- **A move into Completed asks nothing today.** A drag or a menu move into Completed stamps today,
+  `completed_at` = now, and `StatusTransitionRequest` carries a column and `notFinished` alone.
+  #24's question, a year, *Today* or *I don't remember*, is asked by a tile's ✓
+  (`search/WhenFinished.tsx`) and by the queue's bar, which both add, through `AddToBoardRequest`'s
+  `CompletedYear` and `Undated`. A bulk move that asked it would be the first move to name a
+  finish, and the move route would take one.
+- **Leaving Completed asks first** (#14). A drag or a menu move out of Completed leaves the card
+  where it is and asks on it *Did you finish it on Oct 8, 2026?*: *Yes — start a new pass*, a
+  replay; *No — move it to Playing*, which sends `notFinished`, so the pass itself moves and the
+  history forgets its finish; or *Cancel*. The words are `lib/finishQuestion.ts`'s, with each
+  card's own date. `useBoard` holds one card asking, `leaving`, and `moveOrAsk` is the one place a
+  board move turns into a question.
+- **Every move is written down** by `StatusHistoryRecorder` during the save (#2), a `status_changes`
+  row a pass, and a card shuffled between columns inside ten minutes folds away. One request a card
+  keeps all of it as it is; a route for the lot would have to go through tracked entities, by
+  CLAUDE.md's **What fails silently**.
+- **Where a moved card lands** (#35). A menu move puts it at the foot of what the column it went to
+  has loaded (`withCard` with no index), and the server numbers everything never loaded after it.
+  A card's id is known only once its page is loaded.
+- **A card's surface answers three things already**: a drag, from 8px with a mouse or a quarter of
+  a second held still with a finger; a press on its title, which opens its journal; and Space on
+  the card, which picks it up for dnd-kit's keyboard sensor (`board/sensors.ts`). Its corner, the
+  open menu, the remove confirm and #14's answers stop a press from starting a drag (`NOT_A_DRAG`
+  in `Card.tsx`), and the keyboard sensor never starts from an element inside the card.
+- **Remove from board takes every pass of yours and everything written in them**, after a confirm
+  on the card that names the title and counts its passes (`describeRemoval`), and it is not
+  optimistic.
+- **On a phone** one column shows under a switcher pinned to the top, and a column not shown is not
+  mounted. The card asking, the open menu and the remove confirm are held above the cards, in
+  `useBoard` and `BoardPage`, since a refetch remounts them, and a selection would be held there
+  too.
+
+### Decide at pickup
+
+- **How selecting begins.** A card's press opens its journal and its drag moves it, so render: a
+  mode entered on purpose, *Select* in a column's header and a box on each of its cards until
+  *Done*; a box on every card always, as the queue's rows have, beside a title that still opens
+  and a surface that still drags; a long press on a phone, which is the drag's gesture there.
+  Recommended: the mode, entered and left on purpose, the board unchanged until then. In it a press
+  on a card selects it rather than opening its journal, nothing drags, and *Done* or Escape leaves.
+- **One column at a time, or across them.** Recommended: one column, the one whose *Select* was
+  pressed, so a selection comes from one place and goes to one.
+- **The bar.** One column for the lot, from those a card's menu offers, every other column the
+  board draws. Where it sits: as the queue's, under the column's heading and pinned to a phone's
+  foot; or across the top of the board. Render both, at 1440 and 390.
+- **Into Completed.** Stamp today, as a drag does; or ask #24's question once for the lot, a year,
+  *Today* or *I don't remember*, as the queue's bar does, which needs the move route to take a
+  finish. Recommended: ask, in the bar's own form, since games finished over a year and moved at
+  once would otherwise all read as finished today.
+- **Out of Completed.** #14's question once for the lot, *Yes* replaying every card and *No* putting
+  every finish back; or each card asked in turn, its own date in its own words; or no bulk move out
+  of Completed at all. Recommended: once for the lot, the question saying how many, and *No* saying
+  it takes their finishes, since a selection is one decision.
+- **Where the cards land, and in what order.** At the foot of what the column has loaded, as a menu
+  move lands one, in the order they had; or on top, as an add lands. Recommended: the foot, a menu
+  move's rule, the block keeping its order.
+- **A column not fully loaded.** *Select all* takes the cards loaded and says so, *Select the 100
+  shown*; or the whole column, which this side cannot name until every page is in, so a route that
+  acts on a column by its filter, or *Load more* to the end first. Recommended: the cards loaded,
+  since a selection is what is on screen. Under a year Completed and Dropped show that year alone,
+  so a selection there is that year's.
+- **Removing in bulk**, the scope question: in the first version, or later. In, it is a confirm
+  counting titles, passes and notes across the selection, the most one press removes short of
+  deleting the account, which asks for a typed word (#8). Recommended: moves only first.
+- **Requests: one a card, or one for the lot.** Recommended, as #32's adds: one a card, one after
+  another, through the route that exists, so every rule a move has holds; and in My order the order
+  written once at the end rather than once a card. A route for the lot is one transaction, all or
+  none, and a second set of rules.
+- **On a phone.** Where *Select* sits, in the column's header or by the switcher; whether switching
+  columns ends the mode; and the bar at the foot. Render at 390.
+- **The keyboard.** Space on a box selects it, Space on a card still picks it up, and Escape leaves
+  the mode. And where the keyboard goes once the lot has moved, which #32 left unasked (its **What
+  the plan got wrong, or left out**): ask it here first.
+
+### Things to get right
+
+- **One move after another, never at once.** Each move's optimistic write, and the order it writes,
+  read the cache as the move before left it; sent at once, two orders race and the one written last
+  leaves out the others. In My order, twenty cards moved a card at a time would also be forty
+  requests, so the order goes once, after the moves.
+- **A move to Backlog clears both dates**, and a move back does not bring them back: ten cards from
+  Playing to Backlog is ten starts gone in one press. Whether the bar says so is for the renders.
+- **Leaving Completed with *No* takes each finish out of the history** (#14), so once for the lot
+  is one press for every one of them.
+- **A card mounted twice** (`docs/board.md`): every card moved comes off whichever page holds it
+  and is drawn once, in the column it went to. `withoutCard` and `withCard` do it for one card.
+- **A selection outlives a refetch**, held by id above the cards as the card asking is; a card that
+  leaves the column another way meanwhile, from the journal or another device, leaves the
+  selection.
+- **Selected is not said by colour alone**: each box is labelled with its title, as the queue's
+  are, *Select* and the title.
+- **Firefox's Shift**: Shift+Space selects one box in Firefox unless Shift is read from the key, as
+  `QueueList` reads it. Prove it with `--browser=firefox`.
+- **A collapsed column** (#29) has no cards and so nothing to select, and stays a place to drop one.
+- **Games first, by the data.** The board's code is every hobby's, so *Select* is offered where
+  `HobbyDefinition` says so, never on the slug, and the other boards follow by saying so.
+- **Settled once for the lot**: the columns, their hours and counts, the years, the calendar and
+  the Stats page, as `settleMove` and `settleStats` settle one move.
+- **Never on a share**, which has no menu and no drag.
+
+### Tests first
+
+- Selecting: *Select* puts a box on every card of its column, Shift selects a run, *Select all* the
+  cards loaded, and *Done* empties it. In the mode a press on a card selects it and opens no
+  journal, and nothing drags.
+- A selection moved to Playing, On Hold, Dropped and Backlog: each card left as a menu move would
+  leave it, dates and all, each move a row in `status_changes`, landing at the foot of what is
+  loaded in the order the cards had.
+- Into Completed, if the workshop picks asking: a year, *Today* and *I don't remember*, each pass
+  as the queue's bar would finish it.
+- Out of Completed: *Yes* a new pass for every card, *No* every finish put back, *Cancel* nothing
+  moved.
+- Into a column with 100 of 140 loaded, the selection lands under the 100 and over the 40 never
+  loaded, which keep their order.
+- A move that fails partway stops there, says why, and leaves the rest selected; what moved stays.
+- At 390, in Playwright's phone block: the way in, what switching columns does, and the bar at the
+  foot. The keyboard in Firefox too.
+- On a share, no way in.
+- **Put the fault back**: send the moves at once, and the order case goes red; read Shift from the
+  click alone, and Firefox's case goes red; let a press in the mode open the journal, and the
+  selecting case goes red.
 
 ---
 

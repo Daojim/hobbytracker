@@ -109,8 +109,8 @@ Everything below is built, merged and green. Nothing is half-finished.
 | **The schema** | Table-Per-Type over a shared `Media`, an Eastern journal clock, and instants rather than dates | `docs/data-model.md` |
 
 **Four hobbies are live**, anime included, and **no new phase is queued**: the games board's
-planned list has one not yet built, #34, and books and music are on hold. See **What is
-next**, which also lists the smaller things named but not built.
+planned list has three not yet built, #34, #36 and #37, and books and music are on hold. See
+**What is next**, which also lists the smaller things named but not built.
 
 ## Start here
 
@@ -696,8 +696,8 @@ shuffled.
       7 October, two more about it on 8 October, after a mistaken finish cost a pass its
       notes, two from suggestions the user picked on 23 October, one asked for on 30 October,
       two more on 3 November, one on 4 November, one on 7 November, out of #17's workshop,
-      two on 8 November, five on 14 November, one on 20 November, four on 25 November, and one
-      on 27 November, out of #32's workshop:
+      two on 8 November, five on 14 November, one on 20 November, four on 25 November, one on
+      27 November, out of #32's workshop, and two on 3 December:
       - [x] a board that works on a phone — a swipe scrolls and a hold drags; one column at a
         time under a pinned switcher; and since 2 October 2026 a manifest and an icon, so it
         installs to a home screen (PR #48, deployed). Installed on an Android phone and reported
@@ -877,6 +877,15 @@ shuffled.
       - [ ] a better sign-in page — a workshop in renders: the page saying what the app is
         before it asks anyone to sign in, from the README's shots, keeping the neutral buttons,
         the full-bleed ground and *Account deleted*
+      - [ ] what's new, after a deploy — a workshop first: the app telling whoever is signed in
+        what changed, from a changelog it ships with, each entry its own version and the newest
+        one seen remembered. Whether it is made from `docs/history.md`, written beside it or
+        replaces it, with a test holding the two together, and whether a page left open across
+        a deploy being told to reload belongs in it. Never on a share
+      - [ ] moving several cards at once — a workshop first: a selection on the board moved to
+        one column in one go, with #32's boxes, Shift and bar lifted out of the queue; #14's
+        question in bulk, and whether a move into Completed asks #24's year, which no board move
+        does today. Moves only to start, with removing the one candidate to add
 
       **Noted for the other hobbies and deliberately not planned:** a +1 episode button on
       Watching cards. Importing a MAL list was dropped on 1 November 2026.
