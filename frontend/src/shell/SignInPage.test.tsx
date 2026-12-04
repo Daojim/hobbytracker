@@ -65,6 +65,40 @@ describe('SignInPage', () => {
   });
 });
 
+describe('SignInPage, reached from a page that needs a session', () => {
+  const hrefs = () => screen.getAllByRole('link').map((link) => link.getAttribute('href'));
+
+  it('sends each provider back to the address the gate turned away', () => {
+    renderWithProviders(<SignInPage />, {
+      route: '/signin',
+      routeState: { returnTo: '/board/movies/stats/2026' },
+    });
+
+    expect(hrefs()).toEqual([
+      '/api/auth/google/start?returnUrl=%2Fboard%2Fmovies%2Fstats%2F2026',
+      '/api/auth/discord/start?returnUrl=%2Fboard%2Fmovies%2Fstats%2F2026',
+    ]);
+  });
+
+  it('takes no address that is not a path on this site, and opens the board that opens first', () => {
+    // Router state is whatever a navigation sent, so it is checked rather than trusted. The
+    // server refuses any of these with a 400 (AuthController.Start's IsLocalUrl), so a link
+    // carrying one is a link that cannot sign anybody in.
+    for (const returnTo of ['https://evil.example/board', '//evil.example/board', '/\\evil.example', 'board', 42]) {
+      const { unmount } = renderWithProviders(<SignInPage />, {
+        route: '/signin',
+        routeState: { returnTo },
+      });
+
+      expect(hrefs(), String(returnTo)).toEqual([
+        '/api/auth/google/start?returnUrl=%2Fboard',
+        '/api/auth/discord/start?returnUrl=%2Fboard',
+      ]);
+      unmount();
+    }
+  });
+});
+
 describe('SignInPage, after an account is deleted', () => {
   beforeEach(() => {
     renderWithProviders(<SignInPage />, { route: '/signin', routeState: { accountDeleted: true } });

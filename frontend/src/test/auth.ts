@@ -19,3 +19,20 @@ export const someone: Me = { id: 1, displayName: 'Jimmy Dao' };
 export function authServer(me: Me | null = someone) {
   server.use(http.get('/api/auth/me', () => HttpResponse.json(me)));
 }
+
+/**
+ * Answers *Sign out*, a 204 as `POST /api/auth/logout` gives, and the session probe as the server
+ * does on either side of it: signed in until then, and nobody afterwards. Signing out empties the
+ * cache, so whatever is still mounted asks again, and the answer has to be the true one.
+ */
+export function signOutServer(me: Me = someone) {
+  let signedIn = true;
+
+  server.use(
+    http.get('/api/auth/me', () => HttpResponse.json(signedIn ? me : null)),
+    http.post('/api/auth/logout', () => {
+      signedIn = false;
+      return new HttpResponse(null, { status: 204 });
+    }),
+  );
+}

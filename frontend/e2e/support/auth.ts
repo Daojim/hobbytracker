@@ -24,7 +24,7 @@ export async function signIn(
   who: StubIdentity = {},
   provider = 'google',
 ): Promise<void> {
-  await page.request.post(`${GOOGLE_STUB}/__identity`, { data: who });
+  await nextSignIn(page.request, who);
 
   await page.goto(`/api/auth/${provider}/start?returnUrl=/board`);
 
@@ -32,6 +32,16 @@ export async function signIn(
   // handed out, and it redirects. Waiting for where it lands is what keeps that redirect from
   // quietly disappearing — a sign-in that stopped on /board would leave a blank page.
   await expect(page).toHaveURL(/\/board\/games$/);
+}
+
+/**
+ * Who the stub will say signed in, the next time anybody goes through a provider: for a spec that
+ * presses a provider on the sign-in page, rather than going straight to the start route as
+ * `signIn` does.
+ */
+export async function nextSignIn(request: APIRequestContext, who: StubIdentity): Promise<void> {
+  const response = await request.post(`${GOOGLE_STUB}/__identity`, { data: who });
+  expect(response.ok(), 'tell the stub who signs in next').toBeTruthy();
 }
 
 /** Ends the session, as the sign-out control will. */

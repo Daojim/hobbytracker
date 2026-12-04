@@ -5,6 +5,7 @@ import { signInUrl } from '../api/auth';
 import { hobbyDefinition } from '../hobbies';
 import { HOBBIES } from './hobbies';
 import { PROVIDERS } from './providers';
+import { returnAddress } from './returnAddress';
 import { whatItIs } from './whatItIs';
 
 /** Every board that is built, in the nav's order: what the page says the app is for. */
@@ -42,8 +43,13 @@ export function SignInPage() {
   // worked is the question on your mind. Picked from renders on 4 October 2026 over a line in
   // place of the intro and over a notice above it. Only the navigation from a delete carries
   // this; signing out lands on the ordinary card.
-  const deleted = wasDeleted(useLocation().state);
+  const { state } = useLocation();
+  const deleted = wasDeleted(state);
   const heading = useRef<HTMLHeadingElement>(null);
+
+  // Where signing in comes back to: the address the gate turned you away from, or, after signing
+  // out, a delete, or /signin typed, nowhere, which opens the board that opens first (#34).
+  const back = returnAddress(state);
 
   // The board the delete came from went from under the keyboard, which would otherwise be left
   // on the document with nothing announced. The heading is where it goes instead.
@@ -80,7 +86,7 @@ export function SignInPage() {
           {PROVIDERS.map(({ id, label, Mark }) => (
             <a
               key={id}
-              href={signInUrl(id)}
+              href={signInUrl(id, back)}
               className="flex items-center justify-center gap-3 rounded-lg border border-line
                 px-4 py-2.5 text-sm font-medium text-fg hover:bg-hover
                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

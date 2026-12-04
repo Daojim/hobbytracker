@@ -6,7 +6,7 @@ import { App } from './App';
 import { BackButton, renderWithProviders } from './test/render';
 import { boardServer, libraryItem } from './test/library';
 import { gameDetail, journalServer } from './test/games';
-import { authServer } from './test/auth';
+import { authServer, signOutServer } from './test/auth';
 import { TOKEN, sharedServer } from './test/share';
 
 /**
@@ -163,6 +163,44 @@ describe('App', () => {
     } finally {
       localStorage.clear();
     }
+  });
+
+  describe('where signing in lands (#34)', () => {
+    const providerLinks = () =>
+      ['Continue with Google', 'Continue with Discord'].map((name) =>
+        screen.getByRole('link', { name }).getAttribute('href'));
+
+    it('is where you were going when the gate turned you away', async () => {
+      // A share's *Make your own* on a films board, or a session that ended on a Stats page:
+      // signing in used to land everybody on the board that opens first, so a visitor from a
+      // films share signed up onto an empty games board.
+      boardServer({ hobby: 'movies' });
+      authServer(null);
+
+      renderWithProviders(<App />, { route: '/board/movies/stats/2026' });
+
+      await screen.findByRole('link', { name: 'Continue with Google' });
+      expect(providerLinks()).toEqual([
+        '/api/auth/google/start?returnUrl=%2Fboard%2Fmovies%2Fstats%2F2026',
+        '/api/auth/discord/start?returnUrl=%2Fboard%2Fmovies%2Fstats%2F2026',
+      ]);
+    });
+
+    it('is the board that opens first after signing out, as after a delete', async () => {
+      // Signing out is leaving, not being turned away: back to the page with no address, so
+      // signing in again opens the board that opens first, as /signin typed or bookmarked does.
+      boardServer({ hobby: 'movies', years: [2026] });
+      signOutServer();
+
+      renderWithProviders(<App />, { route: '/board/movies' });
+      await userEvent.click(await screen.findByRole('button', { name: 'Sign out' }));
+
+      await screen.findByRole('link', { name: 'Continue with Google' });
+      expect(providerLinks()).toEqual([
+        '/api/auth/google/start?returnUrl=%2Fboard',
+        '/api/auth/discord/start?returnUrl=%2Fboard',
+      ]);
+    });
   });
 
   describe('the board chosen to open first', () => {
