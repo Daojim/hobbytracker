@@ -688,6 +688,17 @@
   --color-brand-discord: #5865f2;
 
   /*
+   * The phone in the sign-in page's picture (#34): a bezel round the README's board as a phone
+   * shows it, over the big board's corner. Content rather than chrome, on the reasoning above: it
+   * is a picture of a phone, so it is one colour whatever the app is wearing, and only the picture
+   * it holds decides which. The light picture's is near-black, a phone's body; the dark picture's
+   * is a warm grey with a white ring at 15% inside it, or a black phone on a black board would be
+   * no shape at all. #30's README hero drew the same two, and the workshop's prototype took them.
+   */
+  --color-bezel-light: #141210;
+  --color-bezel-dark: #2c2722;
+
+  /*
    * HowLongToBeat's estimates, which are that site's numbers rather than this app's.
    *
    * Content, not chrome, on the genre stripes' argument exactly: the four figures in the drawer
