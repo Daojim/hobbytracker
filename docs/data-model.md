@@ -380,6 +380,13 @@ is `journalYear`'s, the third. The Stats page files a kept year at `SpanOf(year)
 of its year, which is how a year's undated finishes come after its dated ones in every list it
 makes.
 
+**The calendar's month adds no fifth place** (#33). Its today's square is `todayHere()`'s day,
+the fourth place, handed down from the section that measures the countdown from it, so the square
+and the countdown cannot disagree. Every release day is filed by its string's parts and every date
+on the grid built with `Date.UTC` and read back with the UTC getters (`board/calendarMonth.ts`), so
+no day meets the zone: read through it, *Ananta* on 15 January lands on the 14th, which a fault put
+back in the month's tests shows.
+
 **Dates written day first add no fifth place** (#27). Settings' *Dates* turns *Oct 8, 2026* into *8
 Oct 2026*, and only the order of the day and the month changes: the formatters in `lib/time.ts` and
 `lib/release.ts` read the order as they write a day they had already put through the zone, or a

@@ -2,11 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ComingSoon, upcomingQuery } from './ComingSoon';
-import { boardServer, libraryItem } from '../test/library';
+import { boardServer } from '../test/library';
 import { TOKEN, sharedServer } from '../test/share';
+import { upcomingItem, usersCalendar } from '../test/upcoming';
 import { sharedUpcomingQuery } from '../share/queries';
 import { renderWithProviders } from '../test/render';
-import type { LibraryItem, ReleasePrecision } from '../api/types';
+import type { LibraryItem } from '../api/types';
 
 /**
  * The release calendar under the board.
@@ -17,48 +18,20 @@ import type { LibraryItem, ReleasePrecision } from '../api/types';
  */
 const TODAY = new Date('2026-09-15T16:00:00Z');
 
+// Each title's window is built as the API sends one, by `upcomingItem` in `test/upcoming.ts`,
+// which the month's tests share.
+
 /**
- * A title on the calendar, its window shaped the way the API sends one.
- *
- * Dated to the day unless `releasePrecision` says otherwise, since an undated one is the
- * interesting exception. A vaguer window is built as `ReleaseWindow.For` builds it on the
- * server: `releaseDate` is the first day of the month, quarter or year that `day` falls in, and
- * `releaseEnd` the last.
- *
- * It used to send `day` as both ends, which the API never does, and that is how a window read
- * from its first day stayed green: no case here ever handed the calendar a first day already
- * gone. A quarter written as 31 March went on measuring from 31 March.
+ * The agenda's headings, in order: every group on the calendar but the switch at its heading's
+ * end, which is a group of two buttons since #33, as the journal's *Day | Year* always was.
  */
-function upcomingItem(
-  title: string,
-  day: string | null,
-  overrides: Partial<LibraryItem> = {},
-): LibraryItem {
-  const precision = overrides.releasePrecision ?? (day === null ? 'Unknown' : 'Day');
-  const [releaseDate, releaseEnd] = day === null ? [null, null] : windowAround(day, precision);
+function agendaHeadings(): (string | null)[] {
+  const theSwitch = screen.queryByRole('group', { name: 'Coming soon as' });
 
-  return libraryItem({ title, releaseDate, releaseEnd, releasePrecision: precision, ...overrides });
-}
-
-/** The first and last day of the unit `day` falls in, at the precision it was announced at. */
-function windowAround(day: string, precision: ReleasePrecision): [string, string] {
-  const [year, month] = day.split('-').map(Number) as [number, number];
-  const first = (m: number) => `${year}-${String(m).padStart(2, '0')}-01`;
-  const last = (m: number) =>
-    `${year}-${String(m).padStart(2, '0')}-${new Date(Date.UTC(year, m, 0)).getUTCDate()}`;
-
-  switch (precision) {
-    case 'Month':
-      return [first(month), last(month)];
-    case 'Quarter': {
-      const opens = Math.floor((month - 1) / 3) * 3 + 1;
-      return [first(opens), last(opens + 2)];
-    }
-    case 'Year':
-      return [first(1), last(12)];
-    default:
-      return [day, day];
-  }
+  return screen
+    .getAllByRole('group')
+    .filter((group) => group !== theSwitch)
+    .map((group) => group.getAttribute('aria-label'));
 }
 
 /** A row on the calendar, by the title it names. */
@@ -141,7 +114,7 @@ describe('ComingSoon', () => {
 
     await screen.findByText('Out This Month');
 
-    const groups = screen.getAllByRole('group').map((group) => group.getAttribute('aria-label'));
+    const groups = agendaHeadings();
     expect(groups).toEqual(['This month', 'Nov 2026']);
   });
 
@@ -153,7 +126,7 @@ describe('ComingSoon', () => {
 
     await screen.findByText('Dated');
 
-    const groups = screen.getAllByRole('group').map((group) => group.getAttribute('aria-label'));
+    const groups = agendaHeadings();
     expect(groups.at(-1)).toBe('No date yet');
   });
 
@@ -171,7 +144,7 @@ describe('ComingSoon', () => {
     expect(lineOf('Vague')).toBe('Q1 2027');
     expect(screen.queryByText(/Jan 1|Mar 31/)).not.toBeInTheDocument();
 
-    const groups = screen.getAllByRole('group').map((group) => group.getAttribute('aria-label'));
+    const groups = agendaHeadings();
     expect(groups).toEqual(['Q1 2027']);
   });
 
@@ -197,7 +170,7 @@ describe('ComingSoon', () => {
 
     await screen.findByText('Undated');
 
-    const groups = screen.getAllByRole('group').map((group) => group.getAttribute('aria-label'));
+    const groups = agendaHeadings();
     expect(groups).toEqual([
       'This month',
       'Q3 2026',
@@ -429,6 +402,92 @@ describe('ComingSoon', () => {
 
     expect(container.querySelector('[data-board]')).toBeNull();
     expect(within(screen.getByRole('list')).getAllByRole('listitem')).toHaveLength(1);
+  });
+});
+
+/**
+ * The calendar's switch (#33): the agenda or a month at a time, at the end of its heading, in the
+ * journal's *Day | Year* form. On the user's calendar as production answered it on 29 November
+ * 2026, with the clock at noon in New York that day, as the workshop drew it.
+ */
+describe('ComingSoon’s switch', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date('2026-11-29T12:00:00-05:00'));
+    localStorage.clear();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const theSwitch = () => screen.getByRole('group', { name: 'Coming soon as' });
+
+  it('ends its heading’s row with the switch, the agenda chosen', async () => {
+    renderCalendar(usersCalendar());
+
+    await screen.findByText('Danganronpa 2x2');
+
+    const agenda = within(theSwitch()).getByRole('button', { name: 'Agenda' });
+    const month = within(theSwitch()).getByRole('button', { name: 'Month' });
+    expect(agenda).toHaveAttribute('aria-pressed', 'true');
+    expect(month).toHaveAttribute('aria-pressed', 'false');
+
+    // After the heading, at the row's end, where the word *Hide* was before #29.
+    expect(
+      screen.getByRole('heading', { name: /^Coming soon/ }).compareDocumentPosition(theSwitch()) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it('shows the month once Month is pressed, opening on the first month holding a title', async () => {
+    renderCalendar(usersCalendar());
+
+    await screen.findByText('Danganronpa 2x2');
+    await userEvent.click(within(theSwitch()).getByRole('button', { name: 'Month' }));
+
+    expect(within(theSwitch()).getByRole('button', { name: 'Month' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(await screen.findByRole('heading', { level: 3, name: 'January 2027' })).toBeInTheDocument();
+
+    // January's days are on its squares now, not under the agenda's heading for the month.
+    expect(screen.queryByRole('group', { name: 'Jan 2027' })).not.toBeInTheDocument();
+  });
+
+  it('opens on the month next time, once the month is chosen', async () => {
+    const { unmount } = renderCalendar(usersCalendar());
+
+    await screen.findByText('Danganronpa 2x2');
+    await userEvent.click(within(theSwitch()).getByRole('button', { name: 'Month' }));
+    unmount();
+
+    renderCalendar(usersCalendar());
+
+    expect(await screen.findByRole('heading', { level: 3, name: 'January 2027' })).toBeInTheDocument();
+    expect(within(theSwitch()).getByRole('button', { name: 'Month' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+
+  it('draws no switch while folded, and the same one when opened again', async () => {
+    // The switch goes with the well it switches: folded, there is nothing to draw either way.
+    renderCalendar(usersCalendar());
+
+    await screen.findByText('Danganronpa 2x2');
+    await userEvent.click(within(theSwitch()).getByRole('button', { name: 'Month' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Collapse Coming soon' }));
+
+    expect(screen.queryByRole('group', { name: 'Coming soon as' })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Expand Coming soon' }));
+
+    expect(within(theSwitch()).getByRole('button', { name: 'Month' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   });
 });
 

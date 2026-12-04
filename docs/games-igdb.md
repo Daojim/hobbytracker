@@ -572,9 +572,10 @@ count of what was queued.
 
 ## The release calendar
 
-**A "Coming soon" agenda under the board, holding the Backlog entries whose title is not out yet.**
-Built September 2026, and it is half of what **Discovery** below was written to describe; the
-Discover page is the other half, built the same month.
+**A "Coming soon" agenda under the board, holding the Backlog entries whose title is not out yet,
+and since #33 the same titles a month at a time.** Built September 2026, and it is half of what
+**Discovery** below was written to describe; the Discover page is the other half, built the same
+month. The month is **A month at a time**, below.
 
 ### It is a view of Backlog, not a fifth column
 
@@ -799,6 +800,46 @@ proves nothing about the shape it does.
 
 Every choice was picked from renders of the real calendar on 23 October 2026, and every pick was
 the recommendation. The choices and the page are in `docs/plans/games-board-next.md`, #11.
+
+### A month at a time
+
+**A switch at the end of the heading, *Agenda · Month*, draws the same titles a month at a time on
+a grid.** Built on 29 November 2026 for #33 in `docs/plans/games-board-next.md`, which has both
+rounds of its workshop and every pick; the look is `docs/design.md`'s, under **The calendar's
+month**, and where the choice is kept is `docs/board.md`'s. **There is no week view**, and that
+was measured rather than guessed: the user's calendar, read from production that morning, held 13
+titles, 5 with a day, and from that week to the last of them 10 of the 13 weeks were empty.
+
+- **Where each title goes is `board/calendarMonth.ts`, pure, and the precision decides, never the
+  dates.** A day is on its square. A month window is in a strip over its month's grid, as the
+  agenda's row. Everything wider, a quarter, a year and a title with no date, is in one list under
+  the grid with the agenda's headings, **the same under every month**, so all of the calendar is on
+  every month's page. That was round one's pick over the plan's, a quarter in the strip of the
+  month it closes on and the rest left to the agenda, which showed 6 of the 13 and put *Kingdom
+  Hearts IV* in December 2027's strip, thirteen months on.
+- **Never a day nobody named** (#11), now on a grid: a window arrives as two real days, and a
+  square that took its first would print one. *never puts a title on a square unless it was
+  announced to the day* hands the month every precision with each window's first day inside the
+  months shown, and the plan's fault, a window drawn on its first day, turns it and six more red.
+- **A cancelled title is on its square while its month can be shown**, its word under the cover
+  and in its name, and in the list once its day has gone, where the agenda says it.
+- **The arrows run from this month to the last month holding a day or a month window, and the
+  month opens on the first of those holding a title**: November 2026 to February 2027 on the 29th,
+  opening on January. Opening on this month would have shown two empty grids first, and running on
+  to where the years close, December 2028, two dozen grids with nothing on a day. The month shown
+  is page state; the view is kept.
+- **Today's square is `todayHere()`'s day**, the countdown's, handed down from the section so the
+  two cannot disagree: at 11pm in New York on 30 November, already 1 December in UTC, it is the
+  30th. It never holds a title, a cancelled one aside, because a title is in Backlog on its
+  release day. A day is filed by its string's parts, never a `Date` of the string, which would put
+  *Ananta*, announced for 15 January, on the 14th.
+- **No new route**: the month reads the calendar's one request, `upcomingQuery`, which answers the
+  whole calendar unpaged, each title with both ends of its window. The rows in the strip and the
+  list are the agenda's own, `board/UpcomingRows.tsx`, so nothing in the month says a date the
+  agenda would not.
+- **The stub needed nothing.** `coming-soon.spec.ts` reads *Silksong II*'s day from the API, since
+  the stub dates it from the day the run starts, and finds its cover on that square; *Hades III*'s
+  quarter and the two undated titles are rows under the grid.
 
 ### The backfill is a thing you run, and the sweep is not
 

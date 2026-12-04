@@ -309,4 +309,15 @@
       in the year it was finished, landing on the board in the order it was queued. Workshopped
       with the user's own list asked live and their board read from production, and every one of
       the thirty-one choices was the recommendation
+- [x] The release calendar a month at a time. *Coming soon* was only ever an agenda, a row a
+      title under its month or its quarter. A switch at the end of its heading now draws the same
+      titles a month at a time: a game announced for a day is its cover on that day's square, one
+      announced only for a month sits in a strip over its grid, and anything vaguer, a quarter, a
+      year or no date at all, is listed under every month, so nothing is ever put on a day nobody
+      named. Arrows run from this month to the last one with anything on a day, and it opens on
+      the first that has a title. On a phone a day holds a dot for each game and a press lists
+      them. There is no week view, and that was measured first: on the user's own calendar, 10 of
+      the 13 weeks to its last release were empty. The choice is kept per board, a share switches
+      for the visit, sixteen choices in two rounds were every one the recommendation, and the
+      built month matches the picked renders to the pixel
 - [ ] Books and music, on hold — each would be a sibling detail table plus its source integration

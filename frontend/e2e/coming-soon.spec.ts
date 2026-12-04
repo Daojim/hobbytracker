@@ -1,7 +1,7 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { psql, resetDatabase } from './support/database';
 import { signIn } from './support/auth';
-import { card, column, seed, titlesIn } from './support/board';
+import { card, column, seed, titlesIn, today } from './support/board';
 
 /**
  * The release calendar, end to end.
@@ -66,9 +66,11 @@ test('a title nobody has announced a date for is on the calendar, at the bottom'
   const calendar = page.getByRole('region', { name: /^Coming soon/ });
   await expect(calendar.getByText('Celeste 64')).toBeVisible();
 
-  const groups = await calendar.getByRole('group').evaluateAll((nodes) =>
-    nodes.map((node) => node.getAttribute('aria-label')),
-  );
+  // The groups holding rows: the switch at the heading's end is a group too since #33.
+  const groups = await calendar
+    .getByRole('group')
+    .filter({ has: page.getByRole('listitem') })
+    .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('aria-label')));
 
   expect(groups.at(-1)).toBe('No date yet');
 });
@@ -232,6 +234,150 @@ test('the calendar folds away and stays folded', async ({ page }) => {
 
   await expect(page.getByRole('button', { name: 'Expand Coming soon' })).toBeVisible();
   await expect(page.getByText('Silksong II')).toHaveCount(0);
+});
+
+/**
+ * The month (#33), against the stub as it is: *Silksong II* on a day three months out, *Hades
+ * III* a quarter, and two titles with no date, each placed where the month puts it.
+ */
+test.describe('a month at a time', () => {
+  const MONTHS = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
+  ];
+
+  /** A day's month as the month's heading names it: `March 2027`. */
+  const monthOf = (day: string) => `${MONTHS[Number(day.slice(5, 7)) - 1]} ${day.slice(0, 4)}`;
+
+  /** How many months the second day's month is after the first's. */
+  const monthsBetween = (from: string, to: string) =>
+    (Number(to.slice(0, 4)) - Number(from.slice(0, 4))) * 12 +
+    (Number(to.slice(5, 7)) - Number(from.slice(5, 7)));
+
+  /**
+   * A title's announced day, as the API answers it. The stub dates its upcoming titles from the
+   * day the run starts, so a spec reads the day rather than working it out a second time.
+   */
+  async function dayOf(page: Page, title: string): Promise<string> {
+    const response = await page.request.get('/api/library/upcoming', { params: { hobby: 'games' } });
+    expect(response.ok(), 'the calendar').toBeTruthy();
+
+    const items = (await response.json()) as { title: string; releaseDate: string | null }[];
+    const day = items.find((item) => item.title === title)?.releaseDate ?? null;
+    expect(day, `${title} has a day`).not.toBeNull();
+    return day!;
+  }
+
+  const calendarOf = (page: Page) => page.getByRole('region', { name: /^Coming soon/ });
+
+  async function showTheMonth(page: Page) {
+    await calendarOf(page)
+      .getByRole('group', { name: 'Coming soon as' })
+      .getByRole('button', { name: 'Month' })
+      .click();
+    await expect(calendarOf(page).getByRole('heading', { level: 3 })).toBeVisible();
+  }
+
+  test('puts a title on its day in the month it opens on, and lists the wider windows under the grid', async ({
+    page,
+  }) => {
+    for (const title of ['Silksong II', 'Hades III', 'Celeste 64', 'Stellar Blade: Blood Rain']) {
+      await seed(page.request, title, 'Backlog');
+    }
+    const silksong = await dayOf(page, 'Silksong II');
+
+    await page.goto('/board/games');
+    await showTheMonth(page);
+    const calendar = calendarOf(page);
+
+    // It opens on the first month holding a title, which is Silksong II's, and the cover is on
+    // the square of the day the API sent.
+    await expect(calendar.getByRole('heading', { level: 3 })).toHaveText(monthOf(silksong));
+    await expect(
+      calendar.locator(`[data-day="${silksong}"]`).getByRole('button', { name: /^Silksong II, / }),
+    ).toBeVisible();
+
+    // A quarter and the two with no date: the agenda's own rows, under the grid, on no square.
+    const lastDay = await calendar.locator('[data-day]').last().boundingBox();
+    for (const title of ['Hades III', 'Celeste 64', 'Stellar Blade: Blood Rain']) {
+      const row = calendar
+        .getByRole('listitem')
+        .filter({ has: page.getByRole('button', { name: title, exact: true }) });
+      await expect(row).toBeVisible();
+
+      const box = await row.boundingBox();
+      expect(box!.y, `${title} is under the grid`).toBeGreaterThan(lastDay!.y + lastDay!.height);
+      await expect(calendar.getByRole('button', { name: `${title},` })).toHaveCount(0);
+    }
+  });
+
+  test('is kept across a reload, and the agenda is one press away', async ({ page }) => {
+    await seed(page.request, 'Silksong II', 'Backlog');
+
+    await page.goto('/board/games');
+    await showTheMonth(page);
+    const calendar = calendarOf(page);
+    await expect(calendar.getByRole('button', { name: /^Silksong II, / })).toBeVisible();
+
+    await page.reload();
+
+    const theSwitch = calendar.getByRole('group', { name: 'Coming soon as' });
+    await expect(calendar.getByRole('button', { name: /^Silksong II, / })).toBeVisible();
+    await expect(theSwitch.getByRole('button', { name: 'Month' })).toHaveAttribute('aria-pressed', 'true');
+
+    await theSwitch.getByRole('button', { name: 'Agenda' }).click();
+    await expect(calendar.getByRole('button', { name: 'Silksong II', exact: true })).toBeVisible();
+    await expect(calendar.getByRole('heading', { level: 3 })).toHaveCount(0);
+  });
+
+  test('opens a cover’s journal from the keyboard, and Escape hands the keyboard back to it', async ({
+    page,
+  }) => {
+    await seed(page.request, 'Silksong II', 'Backlog');
+
+    await page.goto('/board/games');
+    await showTheMonth(page);
+
+    const cover = calendarOf(page).getByRole('button', { name: /^Silksong II, / });
+    await cover.focus();
+    await page.keyboard.press('Enter');
+
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(cover).toBeFocused();
+  });
+
+  test('keeps the keyboard on its arrows when one goes dim at an end', async ({ page }) => {
+    // A dimmed button cannot hold the keyboard, and the browser takes it off one that goes dim
+    // under it, which jsdom never does: so this is the case that says the hand-off happens.
+    await seed(page.request, 'Silksong II', 'Backlog');
+    const steps = monthsBetween(today(), await dayOf(page, 'Silksong II'));
+
+    await page.goto('/board/games');
+    await showTheMonth(page);
+
+    // It opens on Silksong II's month, the last the arrows reach, so on to the next is dim.
+    const arrows = calendarOf(page).getByRole('button', { name: /^Show / });
+    await expect(arrows).toHaveCount(2);
+    const back = arrows.first();
+    const on = arrows.last();
+    await expect(on).toBeDisabled();
+
+    await back.focus();
+    for (let step = 0; step < steps; step += 1) {
+      await page.keyboard.press('Enter');
+    }
+    await expect(back).toBeDisabled();
+    await expect(on).toBeFocused();
+
+    for (let step = 0; step < steps; step += 1) {
+      await page.keyboard.press('Enter');
+    }
+    await expect(on).toBeDisabled();
+    await expect(back).toBeFocused();
+  });
 });
 
 test('a board whose hobby has no calendar has no section at all', async ({ page }) => {

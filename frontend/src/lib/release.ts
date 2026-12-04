@@ -27,8 +27,12 @@ const MONTHS = [
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
 ];
 
-/** The parts of a day string, or null if it is not one. */
-function partsOf(day: Day): { year: number; month: number; date: number } | null {
+/**
+ * The parts of a day string, or null if it is not one. Exported for the calendar's month
+ * (`board/calendarMonth.ts`), which files a title by its day's parts and so needs no second
+ * reading of the string.
+ */
+export function partsOf(day: Day): { year: number; month: number; date: number } | null {
   const match = DAY_PATTERN.exec(day);
 
   return match === null

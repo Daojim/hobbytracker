@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
@@ -6,6 +6,8 @@ import { SharedBoardPage } from './SharedBoardPage';
 import { setCardShows } from '../board/cardShows';
 import { setColumnHidden } from '../board/hiddenColumns';
 import { collapsedColumnsKey, setColumnCollapsed } from '../board/collapsedColumns';
+import { calendarViewKey } from '../board/calendarView';
+import { upcomingItem, usersCalendar } from '../test/upcoming';
 import { setPace } from '../lib/pace';
 import { libraryItem, manyGames } from '../test/library';
 import { windowOfWidth } from '../test/media';
@@ -418,6 +420,78 @@ describe('SharedBoardPage', () => {
 
       expect(screen.queryByRole('region', { name: /^Coming soon/ })).not.toBeInTheDocument();
       expect(share.asked.some((url) => url.pathname.endsWith('/upcoming'))).toBe(false);
+    });
+
+    /**
+     * The month (#33) on a share: the owner's calendar a month at a time, for the visit. On the
+     * user's calendar as production answered it on 29 November 2026, with the clock at noon in
+     * New York that day, so it opens on January as the workshop drew it.
+     */
+    describe('a month at a time', () => {
+      beforeEach(() => {
+        vi.useFakeTimers({ shouldAdvanceTime: true });
+        vi.setSystemTime(new Date('2026-11-29T12:00:00-05:00'));
+      });
+
+      afterEach(() => {
+        vi.useRealTimers();
+      });
+
+      const showTheMonth = async () => {
+        const theSwitch = await screen.findByRole('group', { name: 'Coming soon as' });
+        await userEvent.click(within(theSwitch).getByRole('button', { name: 'Month' }));
+        return screen.findByRole('heading', { level: 3, name: 'January 2027' });
+      };
+
+      it('opens on the agenda, whatever this browser keeps for its own board', async () => {
+        localStorage.setItem(calendarViewKey('games'), 'month');
+        sharedServer({ upcoming: usersCalendar(), years: [2026] });
+        renderShare();
+
+        const theSwitch = await screen.findByRole('group', { name: 'Coming soon as' });
+
+        expect(within(theSwitch).getByRole('button', { name: 'Agenda' })).toHaveAttribute(
+          'aria-pressed',
+          'true',
+        );
+        expect(screen.queryByRole('heading', { level: 3 })).not.toBeInTheDocument();
+      });
+
+      it('names each cover as a picture that opens nothing, and keeps none of it', async () => {
+        // A share has no journal, so a cover is named as a row's title is there, as text rather
+        // than a button that leads nowhere; and the switch is the visitor's, for the visit.
+        sharedServer({ upcoming: usersCalendar(), years: [2026] });
+        renderShare();
+
+        await showTheMonth();
+
+        const ananta = screen.getByRole('img', { name: 'Ananta, Jan 15, 2027' });
+        expect(ananta).toHaveAttribute('title', 'Ananta');
+        expect(screen.queryByRole('button', { name: /^Ananta, / })).not.toBeInTheDocument();
+        expect(screen.getByRole('img', { name: 'Danganronpa 2x2, Jan 14, 2027' })).toBeInTheDocument();
+
+        // The list under the grid names its titles without offering to open them either.
+        expect(screen.getByText('Kingdom Hearts IV')).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Kingdom Hearts IV' })).not.toBeInTheDocument();
+
+        expect(localStorage.length).toBe(0);
+      });
+
+      it('addresses nobody on the month either', async () => {
+        sharedServer({
+          upcoming: [
+            ...usersCalendar(),
+            upcomingItem('The Last Night', '2027-01-21', { releaseStatus: 'Cancelled' }),
+          ],
+          years: [2026],
+        });
+        renderShare();
+
+        await showTheMonth();
+        await screen.findByRole('img', { name: 'The Last Night, Jan 21, 2027, Cancelled' });
+
+        expect(wordsOf(screen.getByRole('main'))).not.toMatch(/\b(you|your|yours|my)\b/i);
+      });
     });
   });
 

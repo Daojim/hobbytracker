@@ -79,15 +79,18 @@ Settled:
   in 2019?*, where a day takes *on*, round three's pick.
 - **Each date is a day or a year, from a Day \| Year switch beside its label** (#24, 14 November
   2026), for a game somebody remembers only by the year. `journal/DateField.tsx` is both dates on
-  every board and every pass. **The switch beside the label, each box on its own** was round two's
-  pick over a link under each box and a select before it. The select ran 34px past the 448px drawer
-  whenever both boxes held a day, which is most passes. The switch sits beside the label rather
-  than at the field's far end because an error widens the field and pushed it away. It is 18px tall
-  at a desk and 26px under a coarse pointer, so the row stays the 54px it was. **The mode follows
-  the value**: a box holding a day is in Day mode and anything else is a year, so a pass that keeps
-  a year opens on it. **The switch carries what it can and invents nothing**, the user's pick at
-  the build: Day to Year keeps the day's year, Year to Day leaves the day empty, and switching back
-  while the drawer is open brings back what was there. What the boxes show is what is saved.
+  every board and every pass, and **its switch is `lib/SmallSwitch.tsx` since #33**, lifted out
+  unchanged for the release calendar's *Agenda · Month*, as #29 lifted the chevron; this drawer's
+  and the board's cases went 293 green before the lift and after. **The switch beside the label,
+  each box on its own** was round two's pick over a link under each box and a select before it.
+  The select ran 34px past the 448px drawer whenever both boxes held a day, which is most passes.
+  The switch sits beside the label rather than at the field's far end because an error widens the
+  field and pushed it away. It is 18px tall at a desk and 26px under a coarse pointer, so the row
+  stays the 54px it was. **The mode follows the value**: a box holding a day is in Day mode and
+  anything else is a year, so a pass that keeps a year opens on it. **The switch carries what it
+  can and invents nothing**, the user's pick at the build: Day to Year keeps the day's year, Year
+  to Day leaves the day empty, and switching back while the drawer is open brings back what was
+  there. What the boxes show is what is saved.
 - **A year's words are round three's.** A year the box cannot take, text that is not one or a year
   either side of the range, says *A year from 1900 to 2026.*, ending at this year here, in the order
   rule's red. The order rule says *Cannot be earlier than Started.* on every board and for a day as
