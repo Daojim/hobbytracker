@@ -39,6 +39,7 @@ two densities in Settings beside it (#27).
 | A share | **A banner across the top, then the board under the owner's name** when they ticked it, which is never in the banner. Picked over the recommended heading. **A share addresses nobody**: twelve phrases written to the owner have a second form. See **Sharing a board** |
 | Your data | **A row in Settings after Columns**, and after Sharing where a board can be shared: a download glyph, *Download a spreadsheet*, and what the file holds under it. Picked on 4 October 2026 from three forms rendered in the real panel. **Across the foot of the Settings dialog since #27**, the user's pick. See **Your data** |
 | Deleting your account | **A tinted row under it, on every board, that opens into the warning**: what it takes in each hobby's words, a word to type, and a filled button. Afterwards the sign-in card reads *Account deleted*. Picked on 4 October 2026 in two rounds. See **Deleting your account** |
+| The sign-in page | **The app's name and the README's first line on the card, beside the README's hero, with the journal and Stats under them**, the card first on a phone. Each picture on the README's soft backdrop made from the theme's own colours, and in the theme's light or dark, never the device's. After a delete, the card alone. Picked on 3 and 4 December 2026; three pictures over the hero alone and no credits line were the user's. See **The sign-in page** |
 | Searching your notes | **A *Titles \| Notes* switch beside the search box**, a card per title with its cover for the notes found, **the accent at 25% behind each word found**, and a bar of the accent beside the note the journal opens at. Picked on 9 October 2026 from renders; the mark was the user's, over bold. See **Searching your notes** |
 | What should I play next? | **A dialog opened by a die and *Pick* in Backlog's header**: two rows of chips, a line saying what is in the draw, then a wheel of up to eight covers or three suggestions as rows. Picked on 25 October 2026 from renders of the real backlog. The header button was the user's, over a sentence under the search box. **Since #26 on 20 November 2026, 576 wide and centred from 768px, with a 400 wheel and each length's count on a line of its own**, every pick the recommendation. See **What should I play next?** |
 | Card size | **From its column, not the window** — the cover and the title are sized in `cqi` |
@@ -866,8 +867,10 @@ page are each read whole for *you*, *your*, *yours* and *my*, accessible labels 
   sentence is `text-muted`, held on `well` already, and *Make your own →* is the first accent ink
   on that ground: measured on 5 October 2026 at 5.37:1 at its lowest, on Ember, and held since by
   `index.css.test.ts` beside accent on `sunken`, the year row's link, at 5.24 on Shelf Light.
-- **The dead link's card and the unreachable one are the sign-in screen's card** on the page's
-  ground, with a bordered way on where the sign-in card has its providers.
+- **The dead link's card and the unreachable one are the card the sign-in page had before #34**,
+  alone on the page's ground, with a bordered way on where the sign-in card has its providers. #34
+  kept them so, the recommendation: *Make your own board* leads to the new sign-in page, so the
+  app is one press away, and *Try again* belongs alone, since that link may be fine.
 - **The credits are `text-[11px] text-muted`** under a `line-soft` rule: *Shared from HobbyTracker.
   Game data from IGDB, and estimates from HowLongToBeat.*
 
@@ -1490,6 +1493,110 @@ different. Worth knowing before the next comparison of a page whose theme change
 - **Playwright gives `<input type="color">` the textbox role**, where jsdom gives it none, so a spec
   that asks for the textbox *Card* finds the swatch and the box both; `theme.spec.ts` finds each by
   its label and its type.
+
+### The sign-in page
+
+**The app's name and what it is on the card, beside the README's hero, with the journal and Stats
+under them, each on a backdrop of the theme's own colours and in the theme's light or dark.**
+Picked at #34's workshop on 3 and 4 December 2026: round one in words, round two in renders of the
+real app with a prototype swapped in for `SignInPage`, every option in all eight themes at 1440
+and 390, and a follow-up for how three pictures sit. The page is private:
+https://claude.ai/artifact/FRgmUDUCRCjsj6LcVqmrKt. Fourteen picks, twelve the recommendation;
+every one is in #34's section of `docs/plans/games-board-next.md`, and where signing in lands is
+`docs/auth.md`'s.
+
+| Choice | Picked | Rendered or offered against |
+|---|---|---|
+| The heading | ***HobbyTracker***, as the README opens. *Continue with Google* already says what a press does | *Sign in to HobbyTracker*; *Sign in* with the name where the board's header writes it; *Sign in* as it was, the name in the tab alone |
+| The sentence | **The README's first line**, its nouns the built boards' own (`shell/whatItIs.ts`), so a fifth joins by being built | naming no board; the old sentence less *about a game*; the README's line and a line on privacy |
+| After a delete | **The card alone, as it was** | the new page with *Account deleted* in the heading's place |
+| Credits | **None, the user's pick over the recommendation**: the pictures are of the app, as the README's are | a games share's own line, since a visitor has no Settings |
+| Which pictures | **Three, the board, the journal and Stats, the user's pick over the hero alone** | the hero alone, all on one screen; a strip of nine scrolled sideways |
+| Where the card goes | **Beside the pictures from `lg`, and first on a phone**, so the name, the sentence and both providers are on a phone's first screen whatever the pictures | the pictures first on a phone; the card first at every width; the pictures behind the card |
+| How three sit | **The hero beside the card, the journal and Stats side by side under them**, their tops at the first screen's foot | the two half-width under the hero beside the card; all three down the column beside a card that stays put |
+| The frame | **The README's soft backdrop in the theme's own colours** | round one's, the card's hairline and shadow on the picture alone; a mat of the card's surface |
+| Light or dark | **The theme's, by the root's computed `color-scheme`**, never the device's | the README's files as they are, Shelf's backdrop baked in; a picture per theme; Shelf Light's for everybody |
+| Their weight | **Copies made for the page, by `srcset`**, never the GIF | the README's 1,760px files for everybody; the wheel moving, eleven times the page |
+| A share's two cards | **As they are**, each alone on the page's ground, *Make your own board* now leading here | both following the new page; the dead link alone following |
+
+**Its values are the prototype's, class for class** (`shell/SignInPage.tsx`):
+
+- **From `lg`**, the card and the hero in a row, `max-w-6xl` (1,152) with `gap-12`, its
+  `min-h-[calc(100dvh-10rem)]` centring the pair in the screen less 10rem, so the row under it
+  shows its top at the foot: the journal and Stats in a two-column grid across the same 1,152,
+  `gap-12`. **Below `lg`**, one `max-w-sm` column, the card, the hero, the journal and Stats,
+  `gap-8` between, `gap-10` between the two blocks, the page `p-6`.
+- **The card is the card it was**, `max-w-sm rounded-xl border border-line bg-surface p-8
+  shadow-xl`, its heading `text-2xl font-semibold` and its sentence `text-sm text-muted`: 384 ×
+  286 at 1440 and 342 × 306 at 390, the README's line taking the old sentence's 3 and 4 lines.
+- **The backdrop** is `rounded-2xl bg-linear-to-br from-sunken
+  to-[color-mix(in_oklab,var(--accent)_16%,var(--sunken))] p-[5%] ring-1 ring-line-soft`, and
+  every picture inside it wears the card's frame, `rounded-xl border border-line shadow-xl` on
+  `bg-surface`.
+- **The hero is #30's composite drawn by the page**, in a figure that is a container, of the
+  aspect 784 by 537.8: the board 92.35% of its width at the top left, and the phone 26.02% at the
+  bottom right, 74 of the 784 lower, in a bezel of `rounded-[4.34cqw] p-[0.89cqw] shadow-xl`
+  round a screen of `rounded-[3.44cqw]`, #30's 34, 7 and 27 of the 784. **The bezel is one of two
+  colours `index.css` owns beside the brand colours**, `--color-bezel-light` `#141210` round the
+  light picture and `--color-bezel-dark` `#2c2722` with `ring-1 ring-white/15 ring-inset` round
+  the dark one, #30's own two, since a picture of a phone is content and not chrome. The phone
+  says nothing to a screen reader, being the board again; the board's words say it is there.
+- **Every picture carries its own size**, half its crop's, the hero's two as well, so nothing
+  waits on a load for its box. The prototype's hero carried none; it changes no pixel once loaded.
+
+**Measured in the prototype, and so in the build, which differs from it by no pixel**: at 1440 ×
+900 the card 251 to 537 down, its providers ending at 504, the hero 172 to 616 inside its
+backdrop's 136 to 652, and the row's backdrops from 804, its pictures from 832, so 68px of them
+show; the page 1,413 tall, as the build's is. **At 390 × 844** the providers end 297 down, and the
+page is 1,422 tall, the hero, the journal and Stats each 308 wide.
+
+**The near-black three found round one's frame faint**, which is why there is a backdrop at all.
+The picture's own ground matches the page on five themes, 1.00 to 1.06:1, Shelf Light, Frost,
+Shelf Dark, Console and Ember. On the light ones the frame's shadow carries its edge, but a black
+shadow on near-black shows nothing, so on Shelf Dark, Console and Ember the hairline alone was
+left, at 1.35, 1.42 and 1.33:1 (`workshop.local/sign-in-page/contrast.mjs`). A mat of the card's
+surface fixed the edge and made a second white card beside the sign-in card on the light themes,
+and a bright red panel on Blood Red. The soft backdrop is distinct on all eight; on Ember a faint
+red glow in one corner, round the picture and never under a cover.
+
+**What fails quietly here, each found by the workshop or the build:**
+
+- **A `<picture>` with a `prefers-color-scheme` source follows the device, not the theme**: Dusk
+  on a light phone would be shown the light picture. `lib/useColorScheme.ts` reads the root's
+  computed `color-scheme` instead, which every theme's block stamps, System's under the device's
+  own media query, and which a theme of your own sets inline; it follows a stamp, an inline style
+  and, under System, the device. `theme/palettes.ts` knows each theme's scheme too, but it carries
+  index.css's text, about 12 KB gzipped, and is the theme panel's lazy chunk.
+- **jsdom computes no `color-scheme` from `index.css`**, which Vitest hands a test as an empty
+  string, so it reads as light everywhere. A test says the scheme inline on the root, which jsdom
+  does reflect, and `e2e/signin.spec.ts` proves the real themes, each on a device set the other
+  way round: Shelf Light on a dark one fetches the light files, Dusk on a light one the dark,
+  System the device's.
+- **Padding in `cqw` on the `@container` element itself resolves against an outer container**, or
+  the window when there is none: the backdrop's 5cqw came out 72px at 1440. A percentage is of
+  the column, which is what `p-[5%]` is.
+- **On the development server every copy is a module of its own**, since `import.meta.glob` with
+  `?url` imports each, and the page asks for all twenty as modules whichever it draws. A spec
+  counting fetched pictures counts images alone (`request.resourceType()`); a production build
+  has no such requests, only the addresses in its script.
+- **`loading="lazy"` holds back almost nothing this near the first screen**: the workshop's strip
+  fetched 9 of 9 stills on arrival at 1440. So the page asks for none lazily, and what it weighs
+  is what it fetches.
+
+**What it weighs.** The copies are WebP at quality 90, the README's recipe, made from #30's
+unframed crops at 640, 960 and 1,280 for the three large pictures and 320 for the phone, 919 KB in
+`src/shell/pictures/` for both schemes. Vite fingerprints them under `/assets/`, where Caddy keeps a
+file a year. A desktop at 1x fetches 108 KB of pictures, at 2x 243, and a phone at 3x 173. The
+page's own code adds 1.8 KB of script and 0.6 KB of CSS to every first load, gzipped, measured
+against the build before it: 160.6 and 10.7 then, 162.4 and 11.3 now.
+
+**Measured against the picked prototype, pixel for pixel**, by the gitignored
+`workshop.local/sign-in-page/compare-built.mjs`: the prototype's Vite on 5199 at `?three=below`
+beside the app's own on 5198 with no swap, each theme stamped before the bundle, every picture
+loaded. **No pixel differs in any of 24 states**: all eight themes at 1440 and 390 at a scale of 2,
+Shelf Light and Shelf Dark at 1440 at a scale of 1 and on a phone at 3, and the card after a delete
+at both widths in both, each fetching the same files. The script saw 579,893 pixels differ when
+the row's gap was planted 4px narrower, so it can see.
 
 ### The page's ground
 

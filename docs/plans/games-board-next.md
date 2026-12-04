@@ -69,7 +69,7 @@ named symbol if a line has moved. Lines were read at `162db83` unless a section 
 | 32 | A queue for adding many games at once | L | **Planned 25 November 2026**, at the user's request, a workshop first: a list kept apart from the board, filled from search or from a pasted list of names matched against IGDB and never guessed, then a selection added to one column in one go, Completed with #24's year or *I don't remember*. The app's first multi-select, and where the queue lives is the workshop's to propose. A rating, hours and anything done in bulk to titles already on the board come later. **Workshopped 27 November 2026, every pick the recommendation**, 26 of them: round one in words, then the user's own pasted list run live through the app's search, which picked the rule (a name or one of IGDB's alternative names, then the part after the colon, a tie asked: seven of the nine matched, none wrong), then round two in renders and four follow-ups. A page of its own at `/board/:hobby/queue`, found lines into the queue at once, a box on every row with Shift-click, the bar under the heading and at a phone's foot, a fourth quarter on every tile, *Open your queue* under the search box. **Load more on a column first, as #35, so this build waits for it.** **Built 28 November 2026, tests first**, on `queue-for-adding-many` fresh from `main` after #35 shipped, a commit per step: the matcher, pure, with `HltbMatcher`'s checks lifted into `TitleComparison` for both; the paste's question, a line a request with IGDB's other names, no faster than 700ms; the queue's table and routes, every query naming the user; the page; the tile's quarter and the ways in; and the e2e cases, where the keyboard in Firefox found a bug, Shift+Space selecting one box because Firefox's click from a key carries no Shift. Five more picks were asked at the build, every one the recommendation, the first IGDB's short names for a title's platforms, which cost a column and a second migration. Every fault put back turned its cases red, in the backend suite, Vitest and the e2e suite: one only once a case was written for it, and Firefox's Shift in Firefox alone. The backend suite went 1,229 green, Vitest 1,767, the type check clean; the first full e2e run found two cases still counting a tile's thirds, both moved to quarters, and two full runs then went 290 green each, the 284 before and 6 new; the queue's, the search strip's and Discover's specs pass in Firefox, every keyboard case among them. **Shipped and deployed 28 November 2026** (PR #119), at about 22:51 Eastern: both halves and **two migrations**, `AddQueuedTitles` and `AddPlatformShortNames`, each named in the API's log as it applied, with no variable; api and caddy both recreated, api first, 15 seconds; the stylesheet the local build's byte for byte, and the four new routes an empty 404 to a 401 signed out. `POST /api/games/refresh`, the one step after it, went to the user to run from a signed-in browser. See its section |
 | 35 | A column's Load more | S–M | **Planned 27 November 2026, at #32's workshop**, the user's pick: a *Load more* under a column past 100 titles, on Discover's shape, built as its own PR **before #32**. Completed holds 75 under All years. What a drag does in a column partly loaded is its main question. **Workshopped 28 November 2026** on branch `column-load-more`, all seven picks the recommendation. Round one in words: the server numbers what a drag did not send after what it did, which also ends the interleave a year's drags left under All years, found in the production copy; the next 100 a press; the same button on a share; nothing while folded, its pages kept. Round two in renders, with a column staged past 100 from the production copy: today's *Showing 100 of N* over Discover's *Load more*, at its own width on a phone, and nothing once every page is in. **Built 28 November 2026, tests first**, a commit per step, with one more pick asked at the build, a share's keyboard on the first new card's name, the recommendation: the backend suite went 1,151 green, Vitest 1,721, every fault put back turned its cases red but one jsdom cannot see, which the e2e suite holds in Chromium; the full e2e suite went 283 green, the 279 before and 5 new, with #24's known flake the one red; the desktop cases pass in Firefox; and every shot of the picked states is the prototype's byte for byte. **Shipped and deployed 28 November 2026** (PR #116): both halves, no migration, no variable and no new route; api and caddy both recreated, api first, no layer downloaded, 15 seconds; the stylesheet the local build's byte for byte. See its section |
 | 33 | Month and week views of the release calendar | M | **Planned 25 November 2026**, at the user's request: a month view, and perhaps a week view, as a choice beside the *Coming soon* agenda, with a place for the titles no day fits. A week view only if the user's real calendar has enough exact days, and a phone considered from the start. **Workshopped 29 November 2026 in two rounds, all sixteen picks the recommendation**, after the user's calendar was read from production: 13 titles, 5 with a day, all in January and February 2027, and 10 of the 13 weeks to the last of them empty, so **no week view**. A switch, *Agenda · Month*, at the heading's end in the journal's *Day \| Year* form, kept per board; the month two tracks wide with covers alone, a month window in its strip and every wider window and the undated listed under the grid; arrows from this month to the last holding a day, opening on the first holding a title; Sunday first; on a phone a mark per title, a pressed day listing them. No server change. **Built the same day, tests first**, at the user's word, a commit per step: the month's arithmetic in `board/calendarMonth.ts`, the view kept per board, the journal's switch lifted into `lib/SmallSwitch.tsx`, the month in `board/ComingSoonMonth.tsx` (the plan's `CalendarMonth.tsx` is one file with `calendarMonth.ts` to Vite on this checkout), a phone's marks, a share's month, and the e2e cases. Every fault put back turned its cases red, twenty of them, two end to end in Chromium and in Firefox both. Vitest 1,813 green, the backend 1,229; two full e2e runs each went 296 green with a different one-off red outside the calendar, a TV and a films case that then passed alone. The built month differs from the picked prototype by no pixel in 19 states, once a `relative` the build had dropped went back. **Shipped and deployed 3 December 2026** (PR #121), at about 20:04 Eastern: frontend and docs only, no migration, no variable and no new route; api and caddy both recreated, api first, because `aspnet:10.0` and `sdk:10.0` had moved, 24 seconds; the stylesheet the local build's byte for byte. The first run stopped at its fetch and touched nothing: the server could resolve no name until its resolver was restarted. See its section |
-| 34 | A better sign-in page | S–M | **Planned 25 November 2026**, at the user's request, a workshop first, in renders: the sign-in page saying what the app is before asking anyone to sign in, from the README's shots, and a sentence that no longer says *a game*. The neutral buttons, the full-bleed ground and *Account deleted* stay. **Workshop begun 3 December 2026** on branch `sign-in-page`. **Round one, in words, done 4 December 2026: ten picks, nine the recommendation**: *HobbyTracker* as the heading, the README's first line built from the boards that exist, after a delete the card alone; the README's hero alone, beside the card on a desktop and after it on a phone, Shelf Light's or Shelf Dark's by the theme's `color-scheme` in the page's own frame, and copies in `srcset`, never the GIF; the share's two cards as they are, and signing in landing where you were going, but not after *Sign out*. No credits line, the user's pick over the recommendation. **Round two, in renders, 4 December 2026**: the card beside the picture and first on a phone, as leaned, and the picture on the README's soft backdrop in each theme's colours, a question the eight themes raised, both the recommendation; and **three pictures, the board, the journal and Stats, the user's pick over the hero alone**. A follow-up rendered their arrangement and took the recommendation: the hero beside the card on the first screen, the journal and Stats side by side under them, their tops showing at its foot. **Every pick is in**, fourteen, twelve the recommendation; *The page as picked* in its section is the build's brief, the prototype its reference. See its section |
+| 34 | A better sign-in page | S–M | **Planned 25 November 2026**, at the user's request, a workshop first, in renders: the sign-in page saying what the app is before asking anyone to sign in, from the README's shots, and a sentence that no longer says *a game*. The neutral buttons, the full-bleed ground and *Account deleted* stay. **Workshop begun 3 December 2026** on branch `sign-in-page`. **Round one, in words, done 4 December 2026: ten picks, nine the recommendation**: *HobbyTracker* as the heading, the README's first line built from the boards that exist, after a delete the card alone; the README's hero alone, beside the card on a desktop and after it on a phone, Shelf Light's or Shelf Dark's by the theme's `color-scheme` in the page's own frame, and copies in `srcset`, never the GIF; the share's two cards as they are, and signing in landing where you were going, but not after *Sign out*. No credits line, the user's pick over the recommendation. **Round two, in renders, 4 December 2026**: the card beside the picture and first on a phone, as leaned, and the picture on the README's soft backdrop in each theme's colours, a question the eight themes raised, both the recommendation; and **three pictures, the board, the journal and Stats, the user's pick over the hero alone**. A follow-up rendered their arrangement and took the recommendation: the hero beside the card on the first screen, the journal and Stats side by side under them, their tops showing at its foot. **Every pick is in**, fourteen, twelve the recommendation; *The page as picked* in its section is the build's brief, the prototype its reference. **Built 4 December 2026, tests first**, on `sign-in-page`, a commit per step after the workshop record: the README's first line from the built boards' own words, the gate's address carried to both providers and none on signing out, twenty WebP copies imported so Vite fingerprints them, and the page, its pictures the theme's light or dark. **Found at the build: only the games board can be shared**, so the plan's films-share case became a session ending on the films board. Every fault put back turned its cases red, and **the built page differs from the picked prototype by no pixel in 24 states**, all eight themes at both widths. Vitest 1,832 green, the 1,813 before and 19 new; the full e2e run was still going when this was written, one red so far, a heading check this change made stale, since fixed. Not pushed. See its section |
 | 36 | What's new, after a deploy | M | **Planned 3 December 2026**, at the user's request, a workshop first: the app telling whoever is signed in what changed when a new version is deployed, from a changelog it ships with, each entry its own version, a date and a slug, and the newest one a person has seen remembered. Nothing is versioned today. Whether the changelog is made from `docs/history.md`, written beside it or replaces it is the workshop's, with a test holding the two together whichever is picked; so is whether a page left open across a deploy being told to reload belongs here or in an item of its own. Found while planning: the last twelve features' entries in `docs/history.md` run 140 to 219 words, written for a reader of the repository, and a page open across a deploy cannot load a lazy chunk the new image no longer holds. Never on a share. See its section |
 | 37 | Moving several cards at once | M–L | **Planned 3 December 2026**, at the user's request, a workshop first: several cards selected on the board and moved to one column together, which #32 left for later. #32's boxes, Shift and bar in `frontend/src/queue/` are the parts to lift into a shared place. The workshop's: how selecting begins on a card that already drags and opens its journal, #14's question in bulk, whether a move into Completed asks #24's year as the queue's bar does (no board move asks it today: a drag stamps today), where the cards land in a column partly loaded, and a phone's one column. Moves only to start, with removing from the board the one candidate to add. Games first, and never on a share. See its section |
 
@@ -7926,7 +7926,7 @@ the merge, and the local build's type check was clean.
 
 ---
 
-## 34. A better sign-in page · planned
+## 34. A better sign-in page · built
 
 **Planned 25 November 2026**, at the user's request, a workshop first, in renders, as the recent
 features were. Lines were read at `762161f`.
@@ -8203,17 +8203,118 @@ first and shown red, a commit per step, each guard checked by putting its fault 
    1440 and 390 in Shelf Light, Shelf Dark, Dusk and Blood Red at least.
 7. **The suites**: Vitest, the type check, the full e2e suite, and the focus case in Firefox.
 
-### Where the build stands, 4 December 2026
+### Built, 4 December 2026
 
-- **Branch `sign-in-page`**, fresh from `origin/main` at `3477353`. **Uncommitted**: this file,
-  #34's workshop record and this note, and nothing else. No code has been written.
-- **The harness** is `frontend/workshop.local/sign-in-page/`, gitignored and in this checkout
-  alone: `SignInProto.tsx` (the reference, `?three=below`; `?pics=`, `?place=`, `?mat=` and
-  `?deleted=` draw the rest), `vite.config.mjs` (port 5199), `images.mjs` (the copies, into
-  `img/`), `shoot.mjs` and `measures.json`, `contrast.mjs` and `contrast.json`, `build-page.mjs`
-  and `page/`. #30's crops are in `../readme-refreshed/tour/`.
-- **The workshop's page** is https://claude.ai/artifact/FRgmUDUCRCjsj6LcVqmrKt, private, its
-  section 4 the follow-up. **Its Vite is stopped.**
+On `sign-in-page` the same day, at the user's word, the workshop record committed first on its own
+(`c919363`): tests first in each step, each shown red, and each step's faults put back one at a
+time from snapshots in the scratchpad, every file restored byte for byte and checked with `cmp`.
+A commit a step:
+
+1. **The words** (`23de186`). `shell/whatItIs.ts` says the README's first line from the built
+   boards' `titleNoun(2)`, and the page's heading is *HobbyTracker*. The list joiner the account's
+   warning and the theme panel each had is `lib/spoken.ts`, the sign-in page its third reader.
+2. **Where signing in lands** (`be01195`). `shell/returnAddress.ts` holds the gate's `{ returnTo }`
+   and checks it; both providers carry it as `returnUrl`; *Sign out* goes to `/signin` with none.
+3. **The pictures' files** (`3bf6f5c`). Twenty WebPs in `src/shell/pictures/`, imported by
+   `shell/signInPictures.ts`; the page's light or dark by `lib/useColorScheme.ts`.
+4. **The page** (`02a532f`). The layout, the backdrop and the hero's composite, the bezels' two
+   colours in `index.css`, and `e2e/signin.spec.ts`.
+5. **The comparison** against the prototype, pixel for pixel: no pixel differs in 24 states.
+6. **The suites.**
+7. **These docs.**
+
+**The order moved twice from the plan's.** The comparison came before the docs, as the user's
+hand-over asked, so the docs could say what it found. And step 3's page cases, each picture in
+`srcset` with its alt text and the dark set under a dark scheme, went to step 4 with the page that
+draws them; step 3 kept what is true of the files and the hook.
+
+**Found at the build:**
+
+- **The plan's end-to-end case cannot happen: only the games board can be shared.** *Make your
+  own on a films share lands on Movies* was round one's example for where signing in lands, and
+  the first run of the case went red on the games board. `share` is `null` on every definition
+  but games', so a films share made by hand against the API opens the dead link's card
+  (`SharedBoardPage` says so of exactly that share), and its *Make your own board* goes to `/`. So
+  end to end, beside the plan's new case pressing a provider from `/signin`, **a session that ends
+  on the films board comes back to it** (the cookies cleared, as a browser that kept none, then a
+  reload and a press), and **signing out of the films board and in again opens the games board**.
+  The pick stands: the return address serves every session that ends somewhere other than the
+  first board, and a films share's *Make your own* the day films can be shared.
+- **Signing out had leaned on the gate.** `SessionBadge` wrote the session as nobody and let the
+  gate move the app to `/signin`, so once the gate carried an address, signing out carried the
+  board left: its case went red on the gate's change alone, before `SessionBadge` was touched.
+  It goes to `/signin` itself now, before writing the session, as a delete does; written the
+  other way round, its case still passed in jsdom, so that order is a precaution and not a guard.
+- **A component test that signs out needs the probe to answer nobody afterwards.** The case first
+  stayed on the board: signing out empties the cache, the gate asked `/api/auth/me` again, and the
+  stub still answered somebody. `signOutServer` in `src/test/auth.ts` answers as the server does.
+- **The board's header is an *HobbyTracker* h1 too**, so `App.test.tsx`'s three checks that found
+  the sign-in screen by *Sign in* find it by *Continue with Google* now: two of them assert the
+  screen is absent, and by the new heading would have passed for nothing. The plan's two heading
+  checks were one in `auth.spec.ts` and one in `account.spec.ts`.
+- **`whatItIs` is handed the boards, not the hobby list.** A fifth board handed in as a hobby slug
+  would be read as games, `hobbyDefinition`'s fallback, so the function takes each board's
+  `titleNoun` and the page hands it the built list's; the page's case reads the hobby list itself,
+  so a fifth built board is a sentence that has to name it.
+- **On the development server every copy is a module request**, since `import.meta.glob` with
+  `?url` imports each one, so the first scheme cases saw all twenty "fetched" whichever the page
+  drew. They count images alone, by `request.resourceType()`; a production build makes no such
+  requests.
+- **A MutationObserver reports in a microtask**, after a synchronous `act` has returned, so the
+  hook's following case uses the asynchronous one.
+- **No headroom on the rungs, decided here.** The shoot's three screens fetch 640, 960 and 1,280
+  of the large pictures and 320 of the phone, and every scale between lands on one: 1.25x and
+  1.5x on 960, a phone at 2x on 640. Only a desktop window narrower than 1024 at 1x asks less than
+  it is given. So 919 KB in the repo for both schemes, where the full ladder was 3,291.
+- **The hero's two pictures carry their sizes**, half each crop's, as the journal's and Stats'
+  already did in the prototype, so nothing waits on a load for its box. No pixel differs once
+  loaded.
+- **The bezels' colours are #30's**, `#141210` and `#2c2722` in `compose.mjs`, now
+  `--color-bezel-light` and `--color-bezel-dark` in `index.css`; #30's ring was 14% where the
+  prototype's is 15%, and the prototype's is kept.
+- **Measured in production builds**, gzipped at level 9 as the workshop measured: the script
+  160.6 KB at `c919363` and 162.4 now, the CSS 10.7 and 11.3, so 2.4 KB more on every first load,
+  and the pictures 108 KB at 1x, 243 at 2x and 173 on a phone at 3x, as the workshop measured.
+- **The comparison saw nothing to fix**: `compare-built.mjs` ran the prototype's Vite on 5199 at
+  `?three=below` beside the app's own on 5198, each theme stamped before the bundle and every
+  picture loaded, and no pixel differs in any of 24 states, all eight themes at 1440 and 390 at a
+  scale of 2, Shelf Light and Shelf Dark at 1440 at 1 and on a phone at 3, and the card after a
+  delete at both widths, reached in the build by the router state a delete leaves. Each pair
+  fetched the same files and asked the API nothing. With the row's gap planted 4px narrower,
+  579,893 pixels differed, so it can see.
+
+### Checked by putting each fault back
+
+| Step | Fault put back | What went red |
+|---|---|---|
+| 1 | The sentence written out, red first | `whatItIs`'s fifth board and its two shorter lists, and the page's heading and sentence |
+| 2 | The gate passing nothing, the plan's | `App.test.tsx`'s *is where you were going when the gate turned you away*, and end to end *a session that ends on the films board comes back to it once you sign in again* |
+| 2 | *Sign out* left to the gate | *is the board that opens first after signing out, as after a delete*, and end to end *signing out and in again opens the board that opens first, not the one you left* |
+| 2 | The page taking any string as the address | *takes no address that is not a path on this site …*, on `https://evil.example/board` |
+| 2 | The page taking any path that starts with a slash | the same, on `//evil.example/board` |
+| 3 | No copies, red first, then `dark/stats-960` missing | the file's, the folder's and the `srcset`'s cases |
+| 3 | The wheel's GIF beside the copies | *keeps nothing in its folder that the page does not offer, and never the wheel's GIF* |
+| 3 | The 960 copy kept as the 1280 | *has a copy of every picture at every width it offers …* |
+| 3 | The hook reading the device, red first | its two dark cases |
+| 3 | The hook not watching the root's `style` | *follows the root as its scheme changes* |
+| 4 | The light picture under every theme, the plan's | *draws the dark pictures where the theme is dark, on a light device too*, and end to end Dusk on a light device and System on a dark one |
+| 4 | The device's scheme read by the page | end to end Shelf Light on a dark device and Dusk on a light one |
+| 4 | Pictures after a delete | *is the card alone, with no picture* |
+| 4 | The wheel's GIF drawn on the page | *offers every picture as WebP copies …, and never a GIF*, and the three cases that count or read the pictures |
+| 4 | A picture with no `sizes` | *offers every picture as WebP copies …* |
+| 4 | The card under the hero at 1440 | *at 1440 × 900, the card beside the board …* |
+| 4 | The row pushed past the fold, `lg:min-h-dvh` | the same |
+| 4 | The hero first on a phone | *on a phone › the card first, both providers on the first screen …* |
+| 5 | The row's gap 4px narrower | the comparison, 579,893 pixels in Dusk at 1440 |
+
+### What the plan got wrong, or left out
+
+- **A films share**, above: the workshop's example for the return address, and the plan's e2e
+  case, needs a board that can be shared, and only games can be.
+- ***The page as picked*'s measures say *the hero's backdrop 172 to 616***, which are the hero's
+  own; its backdrop is 136 to 652 (`measures.json`), and `docs/design.md` has both.
+- ***Things the workshop found*'s phone at 175px** is the hero alone's; in the picked arrangement
+  it is drawn 157 wide, which 320 still more than covers.
 
 ---
 

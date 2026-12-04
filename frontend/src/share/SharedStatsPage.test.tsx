@@ -220,6 +220,8 @@ describe('SharedStatsPage', () => {
     open(`/share/${TOKEN}/stats/2026`);
 
     expect(await section('Completion')).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: /sign in/i })).not.toBeInTheDocument();
+    // By a provider's link: the sign-in page has had no *Sign in* heading since #34, so a check
+    // for one would pass whatever page this was.
+    expect(screen.queryByRole('link', { name: 'Continue with Google' })).not.toBeInTheDocument();
   });
 });

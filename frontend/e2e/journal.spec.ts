@@ -468,7 +468,10 @@ test('closing the drawer takes its history entry with it', async ({ page }) => {
 
   await page.goBack();
 
-  await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+  // By a provider's link and the address: the sign-in page's heading is HobbyTracker since #34,
+  // as the board's header is, so a heading would be found on a Back that never left the board.
+  await expect(page).toHaveURL(/\/signin$/);
+  await expect(page.getByRole('link', { name: 'Continue with Google' })).toBeVisible();
 });
 
 test('the drawer comes back with the page, because its openness is a history entry', async ({

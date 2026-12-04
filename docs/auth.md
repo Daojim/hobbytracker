@@ -603,6 +603,31 @@ also matches *Finished each month*, so it asks with `exact: true`, as `stats.spe
 - **It renders nothing while the session is in flight rather than guessing.** Guessing "signed out"
   flashes the sign-in screen at a signed-in person on every reload; removing the guard fails three
   tests, not one.
+- **It hands the sign-in page the address it turned away, and signing in comes back to it**
+  (#34). What the page says and shows since then, and how it was picked, is `docs/design.md`'s,
+  under **The sign-in page**. Signing in always came back to `/board`, the board that opens
+  first, wherever the session had ended. Now the gate's redirect carries `{ returnTo }` as router
+  state, the way a delete carries `accountDeleted` (`shell/returnAddress.ts` owns the shape), and
+  both providers' links send it as `returnUrl`, encoded, so a session that ended on the films board
+  or a Stats page comes back to it. The page takes only a path on this site, what
+  `Url.IsLocalUrl` takes on the server, which answers anything else with a 400: `//host` and
+  `/\host` are another site to a browser.
+- **Signing out carries no address, on purpose.** `SessionBadge` goes to `/signin` itself, as a
+  delete does, so signing in again opens the board that opens first, as `/signin` typed or
+  bookmarked does: the workshop's pick, since signing out is leaving rather than being turned
+  away. It used to leave the move to the gate, which would now carry the board just left. It moves
+  before it writes the session as nobody, a delete's order, but that order is a precaution rather
+  than something a test holds: written the other way round, the sign-out case still passed in
+  jsdom.
+- **The workshop's own example cannot happen yet.** It was *Make your own* on a films share landing
+  on the films board, but only the games board can be shared (`share` is `null` on every other
+  hobby's definition), so a films share made by hand against the API opens the dead link's card,
+  whose *Make your own board* goes to `/`. *Make your own* on a games share lands on the games
+  board, where it always landed for a stranger. The return address is there for the day a second
+  board can be shared, and for every session that ends somewhere other than the first board.
+- **The sign-in page's heading is *HobbyTracker* since #34, as the board's header is.** A test that
+  finds the sign-in screen by its heading finds the board as well, and one asserting the screen is
+  absent passes for nothing; `App.test.tsx` finds it by a provider's link.
 - **A probe that fails reads as signed out, which is a known gap rather than a decision.**
   `useSession` turns anything short of an answer into `me === null` — a 502, or a server it cannot
   reach, once the retries run out after about seven seconds — and `RequireSession` sends you to
@@ -672,4 +697,14 @@ the two-user specs expressible.
 
 **Every spec signs in in its `beforeEach`, and seeds through `page.request`.** Playwright's standalone
 `request` fixture keeps its own cookie jar, so signing the page in leaves the seeding anonymous.
+
+**Three specs press a provider on the sign-in page itself** (#34, in `auth.spec.ts`): one from
+`/signin` with no address, one after a session ends on the films board, and one after signing out
+of it. `nextSignIn` tells the stub who signs in next without starting the flow. Until then every
+spec went straight to the start route, past the page, so nothing pressed one of its links.
+
+**A component test that signs out needs the session probe to change its answer.** Signing out
+empties the cache, so whatever is still mounted asks `/api/auth/me` again, and a stub that still
+answers somebody signs them straight back in. `signOutServer` in `src/test/auth.ts` answers as the
+server does, somebody until the sign-out and nobody after.
 

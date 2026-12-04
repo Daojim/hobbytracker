@@ -320,4 +320,19 @@
       the 13 weeks to its last release were empty. The choice is kept per board, a share switches
       for the visit, sixteen choices in two rounds were every one the recommendation, and the
       built month matches the picked renders to the pixel
+- [x] A sign-in page that says what the app is. The one stranger the app sends anywhere on
+      purpose arrives from a share's *Make your own*, and the page asked them to sign in without
+      saying to what: its heading was *Sign in*, the app's name was in the tab alone, and its
+      sentence still spoke of *a game* with four boards live. Now the card says *HobbyTracker*
+      and the README's first line, naming every board that is built, beside the README's own
+      picture of the board with a phone over its corner, and the journal and the Stats page under
+      them; on a phone the card comes first, so both buttons are on the first screen. Each
+      picture sits on a backdrop made from the theme's own colours, because the README's own
+      backdrop would have been a near-black mat on Blood Red's oxblood page, and each is the
+      theme's light or dark rather than the device's, so Dusk on a light phone shows the dark
+      pictures. The files are copies made for the sizes the page draws them, 108 KB on a
+      desktop. And signing in now comes back to where you were going, where it always went to
+      the first board; signing out does not, since leaving is not being turned away. Fourteen
+      choices in two rounds of renders, twelve the recommendation, and the built page matches the
+      picked prototype to the pixel in all eight themes
 - [ ] Books and music, on hold — each would be a sibling detail table plus its source integration
