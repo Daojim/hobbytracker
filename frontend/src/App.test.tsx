@@ -26,7 +26,7 @@ describe('App', () => {
     renderWithProviders(<App />, { route: '/board' });
 
     return waitFor(() =>
-      expect(screen.getByRole('heading', { name: /sign in/i })).toBeInTheDocument(),
+      expect(screen.getByRole('link', { name: 'Continue with Google' })).toBeInTheDocument(),
     );
   });
 
@@ -47,7 +47,7 @@ describe('App', () => {
     renderWithProviders(<App />, { route: `/share/${TOKEN}` });
 
     expect(await screen.findByRole('banner')).toHaveTextContent('A board shared from HobbyTracker.');
-    expect(screen.queryByRole('heading', { name: /sign in/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Continue with Google' })).not.toBeInTheDocument();
   });
 
   it('does not flash the sign-in screen while it is still asking', () => {
@@ -58,7 +58,7 @@ describe('App', () => {
 
     renderWithProviders(<App />, { route: '/board' });
 
-    expect(screen.queryByRole('heading', { name: /sign in/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Continue with Google' })).not.toBeInTheDocument();
   });
 
   it('keeps the board it goes back to, because closing a drawer is not a reload', async () => {

@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { screen } from '@testing-library/react';
 import { SignInPage } from './SignInPage';
+import { HOBBIES } from './hobbies';
+import { whatItIs } from './whatItIs';
+import { hobbyDefinition } from '../hobbies';
 import { renderWithProviders } from '../test/render';
 
 describe('SignInPage', () => {
@@ -8,8 +11,20 @@ describe('SignInPage', () => {
     renderWithProviders(<SignInPage />, { route: '/signin' });
   });
 
-  it('says what the screen is', () => {
-    expect(screen.getByRole('heading', { level: 1, name: /sign in/i })).toBeInTheDocument();
+  it('names the app, as its heading', () => {
+    // A share's Make your own sends a stranger here, and the page never said what it was the
+    // way in to: HobbyTracker was the tab's title alone. Picked at #34's workshop, as the README
+    // opens; Continue with Google already says what a press does.
+    expect(screen.getByRole('heading', { level: 1, name: 'HobbyTracker' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /sign in/i })).not.toBeInTheDocument();
+  });
+
+  it('says what the app is for, naming every board that is built', () => {
+    // From the hobby list as it is, so a board built later is a sentence that has to name it.
+    const built = HOBBIES.filter((hobby) => hobby.ready).map((hobby) => hobbyDefinition(hobby.slug));
+
+    expect(screen.getByText(whatItIs(built))).toBeInTheDocument();
+    expect(screen.queryByText(/a game/)).not.toBeInTheDocument();
   });
 
   it('offers every provider as a link, not a button', () => {
@@ -59,7 +74,7 @@ describe('SignInPage, after an account is deleted', () => {
     // Straight after something that cannot be undone, whether it worked is the question on
     // your mind, and the heading is where the answer goes. Picked from renders on 4 October 2026.
     expect(screen.getByRole('heading', { level: 1, name: 'Account deleted' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: /sign in/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'HobbyTracker' })).not.toBeInTheDocument();
   });
 
   it('says what signing in again does now', () => {

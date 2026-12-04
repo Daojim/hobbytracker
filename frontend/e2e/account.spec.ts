@@ -101,7 +101,7 @@ test('every other device signed in to the account is signed out', async ({ page,
   // And it lands on the ordinary card: this device deleted nothing.
   await other.reload();
   await expect(other).toHaveURL(/\/signin$/);
-  await expect(other.getByRole('heading', { level: 1, name: 'Sign in' })).toBeVisible();
+  await expect(other.getByRole('heading', { level: 1, name: 'HobbyTracker' })).toBeVisible();
 
   await phone.close();
 });

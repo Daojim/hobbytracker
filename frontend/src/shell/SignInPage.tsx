@@ -2,7 +2,13 @@ import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 import { wasDeleted } from '../account/useDeleteAccount';
 import { signInUrl } from '../api/auth';
+import { hobbyDefinition } from '../hobbies';
+import { HOBBIES } from './hobbies';
 import { PROVIDERS } from './providers';
+import { whatItIs } from './whatItIs';
+
+/** Every board that is built, in the nav's order: what the page says the app is for. */
+const BUILT = HOBBIES.filter((hobby) => hobby.ready).map((hobby) => hobbyDefinition(hobby.slug));
 
 /**
  * The only screen you can reach without a session.
@@ -61,12 +67,12 @@ export function SignInPage() {
             </p>
           </div>
         ) : (
+          // The app's name and what it is, as the README opens (#34): a share's *Make your own*
+          // sends a stranger here, and the page used to ask them to sign in without saying to
+          // what. *Continue with Google* already says what a press does.
           <div className="space-y-2">
-            <h1 className="text-2xl font-semibold">Sign in</h1>
-            <p className="text-sm text-muted">
-              Your backlog, your ratings and everything you have written about a game are yours
-              alone. Signing in is what makes them yours.
-            </p>
+            <h1 className="text-2xl font-semibold">HobbyTracker</h1>
+            <p className="text-sm text-muted">{whatItIs(BUILT)}</p>
           </div>
         )}
 

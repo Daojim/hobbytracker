@@ -127,7 +127,8 @@ test('the board is not reachable without signing in', async ({ page }) => {
   await page.goto('/board');
 
   await expect(page).toHaveURL(/\/signin$/);
-  await expect(page.getByRole('heading', { level: 1, name: /sign in/i })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'HobbyTracker' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Continue with Google' })).toBeVisible();
 });
 
 test('the header says who you are, and lets you leave', async ({ page }) => {

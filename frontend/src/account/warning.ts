@@ -1,5 +1,6 @@
 import type { Account } from '../api/types';
 import { hobbyDefinition } from '../hobbies';
+import { spoken } from '../lib/spoken';
 import { isReadyHobby } from '../shell/hobbies';
 import { PROVIDERS } from '../shell/providers';
 
@@ -10,13 +11,6 @@ import { PROVIDERS } from '../shell/providers';
 const NBSP = '\u00a0';
 
 const NUMBER = new Intl.NumberFormat('en-US');
-
-/** A list said aloud: "a", "a and b", "a, b and c". No serial comma, as the app's lists go. */
-function spoken(items: readonly string[]): string {
-  return items.length <= 1
-    ? items.join('')
-    : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
-}
 
 const counted = (count: number, noun: string) => `${NUMBER.format(count)}${NBSP}${noun}`;
 
