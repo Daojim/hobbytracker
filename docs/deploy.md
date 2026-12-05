@@ -138,13 +138,24 @@ else in the suite is quietly running against an origin it never mentioned.
 - **`index.html` must never be cached and `/assets/*` always should.** Vite fingerprints everything
   under `assets`, so those files never change content; `index.html` is what names the current
   bundle, so a held copy pins a browser to the previous deployment with nothing saying so.
+- **An address under `/assets/` that is no file is a 404 that says `no-store`**, never the page.
+  Until 5 December 2026 it fell through to `try_files` and was answered with `index.html`, under
+  the year the path is given, and Cloudflare keeps a `.js` or a `.webp` at its edge by the
+  extension: one of #34's pictures, asked for before the deploy that built it, went on being the
+  page at the edge after it until the maintainer purged the address. Nothing in ordinary use asks
+  for a build's file before that build serves it, so only a probe met it, but a page left open
+  across a deploy asks for chunks the new build no longer has, and is told 404 rather than handed
+  the page. **`CaddyfileTests` runs the Caddyfile** in the Caddy the `Dockerfile`'s web target is
+  built `FROM`, in front of a stand-in for the built SPA, and holds every kind of answer and its
+  `Cache-Control`. It is in the backend suite, which needs Docker already for its Postgres.
 - **The manifest and the icons get `no-cache` along with `index.html`, and that is right for them.**
   They come from `frontend/public/` and keep their names from build to build, so a browser
   revalidates them and picks up a changed icon the next time it asks. Measured on 2 October 2026,
   serving a build with the production image and this Caddyfile, the types came from the image's own
   `/etc/mime.types`: `application/manifest+json`, `image/png`, `image/svg+xml` and
-  `image/vnd.microsoft.icon`. **A file that is not there comes back `200 text/html`**, by
-  `try_files`, so a missing icon looks like success to anything that checks only the status.
+  `image/vnd.microsoft.icon`. **A file outside `/assets/` that is not there comes back
+  `200 text/html`**, by `try_files`, so a missing icon looks like success to anything that checks
+  only the status.
 - **A picture in a note is the first thing the API serves that Cloudflare would keep, and
   `private` is what stops it.** Since #18 a note's pictures are read from
   `GET /api/note-pictures/{id}` and `/{id}/thumbnail`. Cloudflare keeps the file types it knows at
@@ -244,12 +255,12 @@ Each check reads what `main` has gained since the commit the server is on:
   DLL. For a backend change with neither a route nor a migration, record the count under
   **Proving it**: a name the change adds, in the DLL that is running.
 
-  **Never by asking for a file the new build adds**, a picture under `/assets/` or a chunk a local
-  build names. Before the deploy its address is not a file, so the answer is the page, under the
-  year-long `immutable` header Caddy gives every `/assets/` path, and Cloudflare's edge keeps it by
-  the address's extension. #34's proof asked for one picture early, and the edge went on handing
-  out the page for it after the deploy until the maintainer purged the address in Cloudflare's
-  dashboard.
+  **Not by asking for a file the new build adds**, a picture under `/assets/` or a chunk a local
+  build names: before the deploy its address is not a file, so the answer proves nothing. Since
+  5 December 2026 it is a 404 that says `no-store`. Before that it was the page, under the year
+  `/assets/` is given, and Cloudflare's edge kept it by the address's extension: #34's proof asked
+  for one picture early, and the edge went on handing out the page for it after the deploy until
+  the maintainer purged the address in Cloudflare's dashboard.
 
 ### Running it
 
@@ -339,9 +350,20 @@ serves the new build, so prove that from outside:
   deploy.** Its fingerprinted address is in the new bundle, so read it from there and ask for it
   by name: it should come back as what it is, `image/webp` for #34's pictures, and hash equal to
   the committed file read with `git show`. All twenty of #34's did, once the one asked for early
-  had been purged at Cloudflare. **`text/html` with `cf-cache-status: HIT`** where the server
-  itself answers the file is that edge holding the page, and only a purge in Cloudflare's
-  dashboard clears it.
+  had been purged at Cloudflare. A 404 says the build has no such file. **`text/html` with
+  `cf-cache-status: HIT`** where the server itself answers the file is an edge copy of the page
+  from before 5 December 2026, and only a purge in Cloudflare's dashboard clears it.
+- **A change to the Caddyfile is proved by what it answers**, since the bundle keeps its name when
+  the build has not changed. Ask Caddy itself, past Cloudflare, before the deploy and after it,
+  then `<origin>` after it with `curl -sI`, for each kind of address the change touches:
+
+  ```bash
+  ssh -o BatchMode=yes <host> 'cd <dir> && docker compose exec -T caddy wget -S -O /dev/null http://localhost/assets/<name>'
+  ```
+
+  **Ask for an address that is no file at the server alone before the deploy**, since through the
+  edge the old Caddyfile's answer is the one Cloudflare would keep. Afterwards, ask `<origin>` for
+  a made-up one twice: a 404 saying `no-store` both times, and never `cf-cache-status: HIT`.
 - **A new route answers 401**, and a new anonymous one its controller's 404, with a body, where
   there was an empty one.
 - **A backend change with no new route and no migration is proved inside the container.** Nothing
@@ -464,15 +486,6 @@ found:
 and `Auth:AllowNewAccounts` is not built (CLAUDE.md, **Small things**). The risk is resources
 rather than privacy: the provider quotas, and HowLongToBeat lookups from the server's own
 address.
-
-**A missing file under `/assets/` is answered with the page, held for a year.** `@fingerprinted`
-in `deploy/Caddyfile` matches on the path, and `try_files` swaps a missing file for `index.html`
-after it, so the page goes out under `immutable`, and Cloudflare's edge keeps it by the address's
-extension. In ordinary use nothing asks for a build's file before that build serves it, so only
-#34's proof has met it, by asking early. A `file` matcher on `@fingerprinted` and a plain 404 for
-the rest of `/assets/` would close it. A page left open across a deploy, asking for a chunk the
-new build no longer has, would then be told 404 rather than handed the page; #36's plan notes
-that chunk.
 
 **Where a deployment is not code**: moving nameservers, creating the tunnel, registering the
 production redirect URIs on both provider apps, and writing `.env`. None of those live here, and
