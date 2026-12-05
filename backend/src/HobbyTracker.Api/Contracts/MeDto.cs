@@ -8,8 +8,15 @@ namespace HobbyTracker.Api.Contracts;
 ///
 /// Deliberately not the email or the provider. Nothing displays either yet, and a contract
 /// carrying a field nothing reads is a promise somebody has to keep later for no reason.
+///
+/// <para>
+/// <b><paramref name="SeenChange"/> is the newest entry of the app's changelog this account has
+/// seen</b> (#36), or null for an account the app has shown nothing yet. Here rather than on a
+/// route of its own because every load asks this already, so the header knows what is new with
+/// no request more.
+/// </para>
 /// </summary>
-public sealed record MeDto(int Id, string DisplayName)
+public sealed record MeDto(int Id, string DisplayName, string? SeenChange)
 {
-    public static MeDto From(User user) => new(user.Id, user.DisplayName);
+    public static MeDto From(User user) => new(user.Id, user.DisplayName, user.SeenChange);
 }

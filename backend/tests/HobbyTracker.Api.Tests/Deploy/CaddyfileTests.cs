@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
+using HobbyTracker.Api.Tests.Infrastructure;
 
 namespace HobbyTracker.Api.Tests.Deploy;
 
@@ -110,7 +111,7 @@ public sealed class CaddyfileTests(CaddyfileTests.Site site) : IClassFixture<Cad
             var builder = new ContainerBuilder(CaddyImage())
                 // LF, as the image's copy is: the clone it is built from is on Linux.
                 .WithResourceMapping(
-                    Encoding.UTF8.GetBytes(ReadFromRepository("deploy/Caddyfile").ReplaceLineEndings("\n")),
+                    Encoding.UTF8.GetBytes(Repository.Read("deploy/Caddyfile").ReplaceLineEndings("\n")),
                     FilePath.Of("/etc/caddy/Caddyfile"))
                 .WithResourceMapping(
                     Encoding.UTF8.GetBytes($"<!doctype html>{Page}"), FilePath.Of("/srv/index.html"))
@@ -155,25 +156,11 @@ public sealed class CaddyfileTests(CaddyfileTests.Site site) : IClassFixture<Cad
         private static string CaddyImage()
         {
             var from = Regex.Match(
-                ReadFromRepository("Dockerfile"), @"^FROM\s+(caddy:\S+)\s+AS\s+web\b", RegexOptions.Multiline);
+                Repository.Read("Dockerfile"), @"^FROM\s+(caddy:\S+)\s+AS\s+web\b", RegexOptions.Multiline);
 
             return from.Success
                 ? from.Groups[1].Value
                 : throw new InvalidOperationException("The Dockerfile's web target is not built FROM a caddy image.");
-        }
-
-        /// <summary>A file of the repository, by its path from the root, the folder global.json is in.</summary>
-        private static string ReadFromRepository(string path)
-        {
-            for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
-            {
-                if (File.Exists(Path.Combine(folder.FullName, "global.json")))
-                {
-                    return File.ReadAllText(Path.Combine(folder.FullName, path));
-                }
-            }
-
-            throw new InvalidOperationException($"No global.json above {AppContext.BaseDirectory} to find {path} from.");
         }
     }
 }

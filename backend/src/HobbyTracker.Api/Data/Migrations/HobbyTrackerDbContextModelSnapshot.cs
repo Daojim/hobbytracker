@@ -672,6 +672,11 @@ namespace HobbyTracker.Api.Data.Migrations
                         .HasDefaultValue("user")
                         .HasColumnName("role");
 
+                    b.Property<string>("SeenChange")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("seen_change");
+
                     b.HasKey("Id")
                         .HasName("pk_users");
 
