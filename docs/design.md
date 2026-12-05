@@ -40,6 +40,7 @@ two densities in Settings beside it (#27).
 | Your data | **A row in Settings after Columns**, and after Sharing where a board can be shared: a download glyph, *Download a spreadsheet*, and what the file holds under it. Picked on 4 October 2026 from three forms rendered in the real panel. **Across the foot of the Settings dialog since #27**, the user's pick. See **Your data** |
 | Deleting your account | **A tinted row under it, on every board, that opens into the warning**: what it takes in each hobby's words, a word to type, and a filled button. Afterwards the sign-in card reads *Account deleted*. Picked on 4 October 2026 in two rounds. See **Deleting your account** |
 | The sign-in page | **The app's name and the README's first line on the card, beside the README's hero, with the journal and Stats under them**, the card first on a phone. Each picture on the README's soft backdrop made from the theme's own colours, and in the theme's light or dark, never the device's. After a delete, the card alone. Picked on 3 and 4 December 2026; three pictures over the hero alone and no credits line were the user's. See **The sign-in page** |
+| What's new | **The word *What's new* first in the header's top right from 768px, opening a panel 416 wide under its right edge, and a line under the nav on a phone**, a heading and a sentence an entry, gone once opened; *Updated* and *Reload* in the same places on a page left open across a deploy; every entry from a row last in Settings' *Every board*. Picked on 5 December 2026 in two rounds, fifteen of sixteen the recommendation. See **What's new** |
 | Searching your notes | **A *Titles \| Notes* switch beside the search box**, a card per title with its cover for the notes found, **the accent at 25% behind each word found**, and a bar of the accent beside the note the journal opens at. Picked on 9 October 2026 from renders; the mark was the user's, over bold. See **Searching your notes** |
 | What should I play next? | **A dialog opened by a die and *Pick* in Backlog's header**: two rows of chips, a line saying what is in the draw, then a wheel of up to eight covers or three suggestions as rows. Picked on 25 October 2026 from renders of the real backlog. The header button was the user's, over a sentence under the search box. **Since #26 on 20 November 2026, 576 wide and centred from 768px, with a 400 wheel and each length's count on a line of its own**, every pick the recommendation. See **What should I play next?** |
 | Card size | **From its column, not the window** — the cover and the title are sized in `cqi` |
@@ -1600,6 +1601,78 @@ loaded. **No pixel differs in any of 24 states**: all eight themes at 1440 and 3
 Shelf Light and Shelf Dark at 1440 at a scale of 1 and on a phone at 3, and the card after a delete
 at both widths in both, each fetching the same files. The script saw 579,893 pixels differ when
 the row's gap was planted 4px narrower, so it can see.
+
+### What's new
+
+**The app says what changed in each update, from a changelog it ships, to whoever is signed in.**
+Picked at #36's workshop on 5 December 2026: round one in words, eleven choices, and round two in
+renders of the real app on #33's stage of the user's board with a prototype header swapped in,
+five choices, at https://claude.ai/artifact/55kDbwudUKMTrkLcY6TT2J. Fifteen of the sixteen were
+the recommendation; the last month's features written up too was the user's. Every pick is in
+#36's section of `docs/plans/games-board-next.md`, the changelog's rule is CLAUDE.md's, the
+marker is `docs/auth.md`'s and a page that is behind is `docs/deploy.md`'s.
+
+| Choice | Picked | Rendered or offered against |
+|---|---|---|
+| How a new entry is offered | **The word *What's new*, first in the header's top right**, opening a panel under the header's right edge, and gone once opened; **on a phone the line under the header**, *New*, the newest's heading and *and more*, and *See what's new* | a dialog on the first visit after a deploy, which would have opened on 7 of the 20 days from 14 November to 3 December; the line at every width; a dot on a sparkle; a dot on the gear |
+| What an entry shows | **A heading and a sentence**, its day beside the heading | a picture each; two or three sentences |
+| A page that is behind | **In the word's place, *Updated* and *Reload***; on a phone the line, *HobbyTracker has been updated since you opened this page.* | the line at every width; a card at the foot of the window |
+| *Make your own…* on one | **Said in the palette's own list**, which stays open | the panel's frame, where it would have opened |
+| Settings' row | **Last in *Every board***, under *Boards in the header* | first in *Every board* |
+| When it counts as seen | **When it is opened**: offered visit after visit until then, one word however many wait | when first shown; a week after the entry's date |
+
+**Its values are the prototypes', class for class** (`news/WhatsNew.tsx`, `news/ChangeList.tsx`,
+`news/Updated.tsx`, `news/EveryChange.tsx`):
+
+- **The word** is *Sign out*'s frame in the accent: `rounded border border-line px-2 py-0.5 text-sm
+  whitespace-nowrap text-accent hover:bg-hover`, 92 × 26. **Its panel** hangs from the header's
+  top-right row, made `relative` for it: `absolute top-full right-0 z-30 mt-2 w-[26rem]
+  max-w-[calc(100vw-2rem)] rounded-lg border border-line bg-surface p-4 shadow-xl`, headed
+  *What's new* in a group heading's letters, the entries scrolling past `min(70vh, 40rem)`, and a
+  foot under a `line-soft` rule, *Every entry is in Settings, under What's new.*
+- **An entry** is an `article` of `py-3`, ruled from the next by `divide-line-soft`: its heading
+  `text-sm font-semibold`, its day `text-xs text-muted` at the line's end, written as the board
+  writes a day and in Settings' order, and its sentence `mt-1 text-sm`, a control's name in
+  italics. A day, so it never meets the journal's zone.
+- **The phone's line** is `mt-3 rounded-lg border border-line-soft bg-surface px-3 py-2 text-sm`
+  under the nav: *New* in the accent, semibold, then the heading, then *See what's new* in the
+  accent, wrapping as it must; open, the panel's heading and a × over the entries. It moves the
+  board down 70px, measured at the workshop, and the word moves nothing.
+- ***Updated*** is `text-sm text-muted` beside *Reload*, the word's frame; the phone's line is the
+  news line's frame. ***Reload*** is the only way on, and nothing reloads by itself.
+- **The palette's notice** is `px-2 pt-1 pb-1 pl-6` under *Make your own…*, its sentence `text-xs
+  text-muted` and *Reload* under it.
+- **Settings' row** is the share row's `ROW` with a 14px four-point sparkle, and its line `LINE`.
+  **Every entry** opens in the share dialog's frame, `max-w-md md:max-w-lg`, over the scrim, with
+  `useModalPanel`'s keyboard: *What's new* and its line, *What changed in each update, newest
+  first.*, then every entry.
+
+**The keyboard.** The word is a toggle, and its panel follows it in the page's order, so Tab goes
+from one into the other. **Shut, the word is gone, so the keyboard goes to the gear**, which holds
+every entry, as the panel's foot says: from the word, its ×, Escape, the phone's × and every
+entry's dialog. A press elsewhere shuts the panel, as it shuts the palette's list, and leaves the
+keyboard where it was.
+
+**At 768**, which the renders did not shoot, the word, *Jimmy*, *Sign out* and both icons sit in
+one row beside the title, and the panel's 416 lies over the board's right half: looked at in the
+build before anything else, as the plan asked.
+
+**What fails quietly here, each found at the build:**
+
+- **A press that waits for a chunk keeps the list open meanwhile.** *Make your own…* loads the
+  panel's chunk before drawing it, so the list stays for the moment the chunk takes and shuts as the
+  panel opens; that is the catch, not a delay to remove. A `lazy` drawn first fails into React,
+  and with no boundary anywhere the app unmounts.
+- **A case that a page shows nothing can pass before the page could have shown anything.** The
+  sign-in page and a share are drawn before the session's answer arrives, so *is never on a share*
+  passed with the line planted in the share's frame. They now hand the page the session and let
+  it settle first, and the plant turns them red.
+- **TanStack tells a query's readers on the next task, not when its data is set.** A test that
+  sets the cache and looks at once sees the page from before; the never-on cases let that task run
+  inside `act`.
+- **A session nothing reads is collected at once in a component test**, by `renderWithProviders`'
+  `gcTime: 0`, so Settings alone, which never asks who is signed in, finds no session to write the
+  marker into unless the case keeps the cache.
 
 ### The page's ground
 

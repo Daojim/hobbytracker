@@ -362,7 +362,16 @@
       picked prototype to the pixel in all eight themes.
       In the app: `2026-12-04-sign-in-page`
 - [x] What's new, after a deploy. A deploy changed the app under whoever was using it, and nothing
-      said so. The app now ships a changelog beside this file, an entry in its own words for each
-      change a person would notice, and keeps on each account the newest entry it has seen.
+      said so; a page left open across one could even go blank, because *Make your own…* asked
+      for a part of the app the new build no longer had and nothing caught the failure, which was
+      measured before anything was built. The app now ships a changelog beside this file, an entry
+      in its own words for each change a person would notice, and keeps on each account the newest
+      entry it has seen, so an entry read on the desktop is not news on the phone. The word *What's
+      new* at the header's top right, or a line under it on a phone, offers whatever is newer until
+      it is opened, and Settings keeps every entry. A page open across a deploy notices when it is
+      looked at again, by the name of the script the server now hands out, and offers to reload
+      rather than reloading by itself; *Make your own…* on one says why instead of going blank.
+      The month before it was written up in the app's words too, the user's pick, and fifteen of
+      sixteen choices were the recommendation.
       In the app: `2026-12-05-whats-new`
 - [ ] Books and music, on hold — each would be a sibling detail table plus its source integration
