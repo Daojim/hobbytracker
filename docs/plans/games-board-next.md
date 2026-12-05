@@ -9169,6 +9169,56 @@ order above. What the build found and decided:
 **Counts at the end of step 5**: the backend suite 1,255 green, 16 new; Vitest 1,890, the 1,832
 before and 58 new. Each step's faults put back are in its commit message.
 
+### Where the build stands, 5 December 2026
+
+Handed over to a fresh session with step 7 part done. Branch `whats-new-after-a-deploy`, eight
+commits on `f85102e` (the workshop record, one a step for steps 1 to 6, and `c8c5788`, the end to
+end spec), nothing uncommitted. **Steps 1 to 6 are done and green.** Step 7 so far:
+
+- **`e2e/whats-new.spec.ts`, committed**: 8 of 8 in Chromium, and 8 of 8 three times in Firefox
+  (`--browser=firefox`), the keyboard cases included. One React error reached the development
+  server's log in the first Firefox run, *Should not already be working*: #34's build met the same
+  one in `auth.spec.ts` on `main` (step 6 of #34's section). Two more runs of the spec did not show
+  it; the settings and auth specs showed it once on the branch, and once run on `main`'s
+  frontend (`git checkout f85102e -- frontend/src`, run, `git checkout HEAD -- frontend/src`) did
+  not. Taken as #34's intermittent; say so in the closing docs.
+- **The full e2e suite in Chromium was running at the hand-over**, 314 specs on one worker,
+  logged to Git Bash's `/tmp/e2e-all.log`: 215 green and **one red, `hltb.spec.ts:129`, *a title
+  HowLongToBeat has never heard of says so rather than showing nothing***, not yet looked at.
+  Run it alone; if it stays red, find whether #36 is why (every new account's first visit now
+  writes its marker, and the header asks more), with `main`'s frontend put back as above. Then run
+  the whole suite to the end, redirected to a file and never piped through `tail`.
+
+What is left of step 7, in order:
+
+1. **The pixel comparison**, `frontend/workshop.local/whats-new/compare-built.mjs`, written and
+   not yet run: the prototype's Vite on 5181 (`npx vite --config
+   workshop.local/whats-new/vite.config.mjs --port 5181`, from `frontend/`) beside the app's own on
+   5182 (`npx vite --port 5182 --strictPort`), the same stage, 19 states of the picked forms: the
+   word closed and open, five entries in the panel, the line closed and open and with five,
+   *Updated* at both widths, the palette's notice at both widths, Settings with its row, and every
+   entry's dialog. PNGs in `compare/` and the counts in `compare-results.json`. **Expected: no pixel
+   differs.** A difference is a finding, explained or fixed, as #26's text nodes were.
+2. **The workshop's measurement run again against two builds of the branch**: `node
+   workshop.local/whats-new/build-two.mjs` rebuilds `build-A/`, `-B/` and `-C/` from the branch
+   (the workshop's own results are kept as `skew-workshop.json`, `skew-cancel-workshop.json` and
+   `names-workshop.json`, its shots in `shots-old/`), then `node
+   workshop.local/whats-new/measure-skew-built.mjs`, written and not yet run, which needs Docker
+   for the Caddy image and writes `skew-built.json` and `shots-built/`. **Expected, in Chromium and
+   Firefox**: before the swap the page says nothing; after it, *Updated* and *Reload* and no word;
+   *Make your own…* says why in the list, which stays open, with `#root` still holding the app.
+3. **The closing docs commit**, as #34's *finished*: the results into **Built** above and this
+   subsection taken out; `docs/design.md`'s **What's new** with the comparison; `docs/deploy.md`'s
+   paragraph on a page left open with the measurement run again; #36's status row; and
+   `docs/history.md`'s entry gaining *the built pieces match the picked renders to the pixel* if
+   they do. The changelog test reads `history.md`, so run it after that edit.
+4. **Leave no workshop server running**: the session that handed over left Vite on 5181 and 5182.
+
+**One thing to settle before the merge, not after**: #36's own changelog entry is dated by its
+slug, `2026-12-05-whats-new`, the day it was built. If it deploys on a later day, rename the slug,
+its `In the app` line in `docs/history.md` and nothing else, while it is still unshipped; once
+shipped, a slug is kept for good.
+
 ---
 
 ## 37. Moving several cards at once · planned
