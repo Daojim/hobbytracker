@@ -1571,7 +1571,10 @@ red glow in one corner, round the picture and never under a cover.
   string, so it reads as light everywhere. A test says the scheme inline on the root, which jsdom
   does reflect, and `e2e/signin.spec.ts` proves the real themes, each on a device set the other
   way round: Shelf Light on a dark one fetches the light files, Dusk on a light one the dark,
-  System the device's.
+  System the device's. **And it reads what each picture drew**, since a folder's name says which
+  scheme was asked for and not what is in it: drawn small into a canvas, every light copy's mean
+  luminance is 0.88 to 0.97 and every dark one's 0.11 to 0.13, so the case's line at 0.5 has room
+  on both sides.
 - **Padding in `cqw` on the `@container` element itself resolves against an outer container**, or
   the window when there is none: the backdrop's 5cqw came out 72px at 1440. A percentage is of
   the column, which is what `p-[5%]` is.
