@@ -70,10 +70,10 @@ named symbol if a line has moved. Lines were read at `162db83` unless a section 
 | 35 | A column's Load more | S–M | **Planned 27 November 2026, at #32's workshop**, the user's pick: a *Load more* under a column past 100 titles, on Discover's shape, built as its own PR **before #32**. Completed holds 75 under All years. What a drag does in a column partly loaded is its main question. **Workshopped 28 November 2026** on branch `column-load-more`, all seven picks the recommendation. Round one in words: the server numbers what a drag did not send after what it did, which also ends the interleave a year's drags left under All years, found in the production copy; the next 100 a press; the same button on a share; nothing while folded, its pages kept. Round two in renders, with a column staged past 100 from the production copy: today's *Showing 100 of N* over Discover's *Load more*, at its own width on a phone, and nothing once every page is in. **Built 28 November 2026, tests first**, a commit per step, with one more pick asked at the build, a share's keyboard on the first new card's name, the recommendation: the backend suite went 1,151 green, Vitest 1,721, every fault put back turned its cases red but one jsdom cannot see, which the e2e suite holds in Chromium; the full e2e suite went 283 green, the 279 before and 5 new, with #24's known flake the one red; the desktop cases pass in Firefox; and every shot of the picked states is the prototype's byte for byte. **Shipped and deployed 28 November 2026** (PR #116): both halves, no migration, no variable and no new route; api and caddy both recreated, api first, no layer downloaded, 15 seconds; the stylesheet the local build's byte for byte. See its section |
 | 33 | Month and week views of the release calendar | M | **Planned 25 November 2026**, at the user's request: a month view, and perhaps a week view, as a choice beside the *Coming soon* agenda, with a place for the titles no day fits. A week view only if the user's real calendar has enough exact days, and a phone considered from the start. **Workshopped 29 November 2026 in two rounds, all sixteen picks the recommendation**, after the user's calendar was read from production: 13 titles, 5 with a day, all in January and February 2027, and 10 of the 13 weeks to the last of them empty, so **no week view**. A switch, *Agenda · Month*, at the heading's end in the journal's *Day \| Year* form, kept per board; the month two tracks wide with covers alone, a month window in its strip and every wider window and the undated listed under the grid; arrows from this month to the last holding a day, opening on the first holding a title; Sunday first; on a phone a mark per title, a pressed day listing them. No server change. **Built the same day, tests first**, at the user's word, a commit per step: the month's arithmetic in `board/calendarMonth.ts`, the view kept per board, the journal's switch lifted into `lib/SmallSwitch.tsx`, the month in `board/ComingSoonMonth.tsx` (the plan's `CalendarMonth.tsx` is one file with `calendarMonth.ts` to Vite on this checkout), a phone's marks, a share's month, and the e2e cases. Every fault put back turned its cases red, twenty of them, two end to end in Chromium and in Firefox both. Vitest 1,813 green, the backend 1,229; two full e2e runs each went 296 green with a different one-off red outside the calendar, a TV and a films case that then passed alone. The built month differs from the picked prototype by no pixel in 19 states, once a `relative` the build had dropped went back. **Shipped and deployed 3 December 2026** (PR #121), at about 20:04 Eastern: frontend and docs only, no migration, no variable and no new route; api and caddy both recreated, api first, because `aspnet:10.0` and `sdk:10.0` had moved, 24 seconds; the stylesheet the local build's byte for byte. The first run stopped at its fetch and touched nothing: the server could resolve no name until its resolver was restarted. See its section |
 | 34 | A better sign-in page | S–M | **Planned 25 November 2026**, at the user's request, a workshop first, in renders: the sign-in page saying what the app is before asking anyone to sign in, from the README's shots, and a sentence that no longer says *a game*. The neutral buttons, the full-bleed ground and *Account deleted* stay. **Workshop begun 3 December 2026** on branch `sign-in-page`. **Round one, in words, done 4 December 2026: ten picks, nine the recommendation**: *HobbyTracker* as the heading, the README's first line built from the boards that exist, after a delete the card alone; the README's hero alone, beside the card on a desktop and after it on a phone, Shelf Light's or Shelf Dark's by the theme's `color-scheme` in the page's own frame, and copies in `srcset`, never the GIF; the share's two cards as they are, and signing in landing where you were going, but not after *Sign out*. No credits line, the user's pick over the recommendation. **Round two, in renders, 4 December 2026**: the card beside the picture and first on a phone, as leaned, and the picture on the README's soft backdrop in each theme's colours, a question the eight themes raised, both the recommendation; and **three pictures, the board, the journal and Stats, the user's pick over the hero alone**. A follow-up rendered their arrangement and took the recommendation: the hero beside the card on the first screen, the journal and Stats side by side under them, their tops showing at its foot. **Every pick is in**, fourteen, twelve the recommendation; *The page as picked* in its section is the build's brief, the prototype its reference. **Built 4 December 2026, tests first**, on `sign-in-page`, a commit per step after the workshop record: the README's first line from the built boards' own words, the gate's address carried to both providers and none on signing out, twenty WebP copies imported so Vite fingerprints them, and the page, its pictures the theme's light or dark. **Found at the build: only the games board can be shared**, so the plan's films-share case became a session ending on the films board. Every fault put back turned its cases red, and **the built page differs from the picked prototype by no pixel in 24 states**, all eight themes at both widths. Vitest 1,832 green, the 1,813 before and 19 new; **the full e2e run 306 of 306 in Chromium**, and the sign-in, auth and account specs 28 of 28 in Firefox. At the finish, a case that reads whether each picture drew light or dark, since a folder's name says only which was asked for. **Shipped and deployed 4 December 2026** (PR #125), at about 23:05 Eastern: frontend and docs only, no migration, no variable and no new route; caddy alone recreated, the API keeping its uptime, 13 seconds; the stylesheet the local build's byte for byte, and all twenty pictures the committed files'. One picture's address came back as the page from Cloudflare's edge, cached there by the proof's own request before the deploy, until the maintainer purged it. See its section |
-| 36 | What's new, after a deploy | M | **Planned 3 December 2026**, at the user's request, a workshop first: the app telling whoever is signed in what changed when a new version is deployed, from a changelog it ships with, each entry its own version, a date and a slug, and the newest one a person has seen remembered. Nothing is versioned today. Whether the changelog is made from `docs/history.md`, written beside it or replaces it is the workshop's, with a test holding the two together whichever is picked; so is whether a page left open across a deploy being told to reload belongs here or in an item of its own. Found while planning: the last twelve features' entries in `docs/history.md` run 140 to 219 words, written for a reader of the repository, and a page open across a deploy cannot load a lazy chunk the new image no longer holds. Never on a share. See its section |
+| 36 | What's new, after a deploy | M | **Planned 3 December 2026**, at the user's request, a workshop first: the app telling whoever is signed in what changed when a new version is deployed, from a changelog it ships with, each entry its own version, a date and a slug, and the newest one a person has seen remembered. Nothing is versioned today. Whether the changelog is made from `docs/history.md`, written beside it or replaces it is the workshop's, with a test holding the two together whichever is picked; so is whether a page left open across a deploy being told to reload belongs here or in an item of its own. Found while planning: the last twelve features' entries in `docs/history.md` run 140 to 219 words, written for a reader of the repository, and a page open across a deploy cannot load a lazy chunk the new image no longer holds. Never on a share. **Picked up 5 December 2026** on branch `whats-new-after-a-deploy`, measured first: **on a page left open across a frontend deploy, *Make your own…* blanks the whole app**, in Chromium and Firefox, because the panel's chunk is renamed by every frontend change, its old name has been a 404 since #127, and nothing catches a failed lazy load; the spreadsheet's writer keeps its name. **Round one, in words, the same day: eleven picks, ten the recommendation**: the reload here as the first step, a page learning it is behind by the bundle's own name after every frontend deploy, and the panel's failed load caught; a changelog beside `history.md`, in the app's voice, seen per account and when opened, an entry for whatever a person notices and a fix in both files, *What's new* in Settings to read them again, and #36's own entry shown once to every account already there. **The last month's twelve features get entries too, the user's pick** over starting at #36's. **Round two, in renders, the same day: five picks, every one the recommendation**: the word *What's new* in the header's top right and the line under the header on a phone, where the header was measured to have no room; a heading and a sentence an entry; *Updated* and *Reload* in the word's place; the reason said in the palette's list; and the row last in *Every board*. **Every pick is in, sixteen, fifteen the recommendation**; *The page as picked* in its section is the build's brief, the prototypes its reference. Built next, tests first. See its section |
 | 37 | Moving several cards at once | M–L | **Planned 3 December 2026**, at the user's request, a workshop first: several cards selected on the board and moved to one column together, which #32 left for later. #32's boxes, Shift and bar in `frontend/src/queue/` are the parts to lift into a shared place. The workshop's: how selecting begins on a card that already drags and opens its journal, #14's question in bulk, whether a move into Completed asks #24's year as the queue's bar does (no board move asks it today: a drag stamps today), where the cards land in a column partly loaded, and a phone's one column. Moves only to start, with removing from the board the one candidate to add. Games first, and never on a share. See its section |
 
-Production runs `a58a2e2`'s code, which was `main` on 3 December 2026. Deploying is the runbook in
+Production runs `719c6fe`'s code, which was `main` on 5 December 2026. Deploying is the runbook in
 `docs/deploy.md`.
 
 ## Suggested order (any order works)
@@ -107,9 +107,10 @@ Production runs `a58a2e2`'s code, which was `main` on 3 December 2026. Deploying
   calendar, which decides whether a week view is drawn at all. **Read and workshopped 29 November
   2026: no week view. Built the same day**, at the user's word.
 - **#36 and #37 are independent**, of each other and of #34. #36's first question is whether a
-  page open across a deploy being told to reload belongs in it. #37's first step is lifting #32's
-  selection out of `frontend/src/queue/` into a place the board can share, with the queue's own
-  cases holding it as it moves.
+  page open across a deploy being told to reload belongs in it. **Answered 5 December 2026: here,
+  as its first step**, once a page open across a deploy was measured going blank. #37's first step
+  is lifting #32's selection out of `frontend/src/queue/` into a place the board can share, with
+  the queue's own cases holding it as it moves.
 
 ## Rules every plan below follows
 
@@ -8883,12 +8884,14 @@ is every board's, and so is a deploy, so there is no games board to build it on 
   hands the build misses the deploy that brings it, and a page has to read *no commit* as *say
   nothing*. The bundle's name needs nothing from the script.
 - **A page from before a deploy cannot load a chunk it has not loaded yet.** The new image holds the
-  new build's files alone, and today's lazy chunks are the spreadsheet's writer
-  (`export/download.ts`) and a theme of your own's panel (`theme/ThemeMenu.tsx`), each renamed
-  whenever it changes. The Caddyfile answers a missing file with `index.html`, and its own comment
-  says its `header` matchers decide on the path before `try_files` rewrites it, so a missing
-  `/assets/` file would come back as HTML marked to keep for a year. Measure it at pickup: it says
-  whether a page open across a deploy should reload, not merely may.
+  new build's files alone. **Since #127, deployed 5 December 2026, a missing `/assets/` file is a
+  404 that says `no-store`**, where it had been `index.html` marked to keep for a year
+  (`docs/deploy.md`, *The things that fail quietly here*, and `CaddyfileTests`). Of today's two
+  lazy chunks, a theme of your own's panel (`theme/ThemeMenu.tsx`) is renamed by every deploy that
+  changes the frontend, and the spreadsheet's writer (`export/download.ts`) by none that leaves
+  write-excel-file alone. **Measured at pickup, below: on a page open across such a deploy,
+  *Make your own…* blanks the whole app.** So a page that is behind should reload, not merely may,
+  and the panel's failed load has to be caught whichever way the reload goes.
 - **A reload loses what is unsaved**: a note being written, a pass's autosave not yet sent, the
   paste box's lines (#32), which are kept for the visit. The prompt asks, and never reloads by
   itself.
@@ -8919,6 +8922,216 @@ is every board's, and so is a deploy, so there is no games board to build it on 
   and in development, where nothing is fingerprinted, nothing. **Put the fault back**: compare
   nothing, and the first case goes red.
 - At 390, the mark and what it opens, in Playwright's phone block.
+
+### Measured at pickup, 5 December 2026
+
+On branch `whats-new-after-a-deploy`, from `f85102e`, `origin/main` with #127 deployed. The
+scripts and every answer are in the gitignored `frontend/workshop.local/whats-new/`.
+
+**A deploy, as an open page meets it.** Three production builds of today's source: A as it
+stands; B with one statement added to `src/main.tsx`, the shape of nearly every frontend change;
+and C with one rule added to `src/index.css`, a change to a look alone. Each was served by the real
+Caddyfile in `caddy:2-alpine`, the image the `Dockerfile`'s web target is built `FROM`, from a
+folder bound into the container, and swapped in under an open page as a deploy swaps the image:
+the new build's files copied over the old, and the old ones it lacks taken away. `/api/` was
+answered in the browser, a reader signed in with an empty games board, so no API or database was
+involved.
+
+- **What each change renames.** Of A's 27 files under `assets/`, B renames two, the page's script
+  (`index-*.js`) and a theme of your own's panel (`ThemePanel-*.js`), and C three, those two and
+  the stylesheet. The panel imports from the page's script, so it is renamed whenever the script
+  is; and it reads `index.css` as text (`theme/palettes.ts`), so a change to the stylesheet alone
+  renames it too, and with it the script, which names the panel. **So in this app the script's
+  name changes with every change to the frontend**, a look included. The spreadsheet's writer,
+  `browser-CRI6s8R1.js`, is built from write-excel-file alone and imports nothing: it has had that
+  name since #61 measured it on 4 October 2026, and keeps it until the package moves. The fonts and
+  #34's pictures keep theirs.
+- **The server's answer.** Each renamed file, asked for after the swap: 404, `no-store`, an empty
+  body, as `CaddyfileTests` holds.
+- **What the page does, in Chromium and Firefox alike.** After the swap, *Download a spreadsheet*
+  downloads the workbook. *Make your own…* asks for the panel by its old name, is told 404, and
+  **the whole app goes blank**: `#root` holds nothing and the page is its ground alone until a
+  reload. Nothing in the app catches a failed lazy load, since there is no error boundary
+  anywhere, so React unmounts the root. Chromium says *Failed to fetch dynamically imported
+  module*, Firefox *error loading dynamically imported module*. A page loaded after the swap opens
+  the panel, so the harness was not the fault.
+- **Vite says so first.** Both lazy loads go through Vite's preload helper, in the built script as
+  in Vite's docs, and it dispatches a cancelable `vite:preloadError` on `window` before the failure
+  reaches React. It fired once in each engine. **Cancelling it does not save the page**, measured:
+  the helper then hands `lazy` nothing, and React fails reading `default` of `undefined`, blank in
+  both engines just the same. A failed load has to be caught where the panel is drawn, whatever is
+  done with the event.
+- **Everything else an open page does is in the script it already holds**, so nothing else asks
+  for a file. What it asks the API is `docs/deploy.md`'s mix, a page from before a deploy talking
+  to the API from after it.
+
+**What it decides.** A page open across a frontend deploy **should** reload, not merely may: one
+of the header's two buttons blanks it. And the blank page is on `main` and in production today, for
+anybody who presses *Make your own…* on a page loaded before the last frontend deploy. The panel
+has been lazy since #28, 22 November 2026.
+
+**And for the check, if it is the bundle's name**: since every frontend change renames the script,
+comparing the script `index.html` names with the one the page was loaded with misses no frontend
+deploy here. A deploy of the API alone leaves Caddy's image as it was (`docs/deploy.md`, *Running
+it*), so it renames nothing. Not measured: a web image rebuilt only because `node:22` moved, which
+builds the same source again on the same server.
+
+**`docs/history.md`, counted again:** 50 shipped entries now, #34's included, and the last twelve
+run 140 to 238 words, #34's the longest.
+
+### The workshop, 5 December 2026
+
+On branch `whats-new-after-a-deploy`, from `f85102e`. The harness is
+`frontend/workshop.local/whats-new/`, gitignored.
+
+**Round one, in words, 5 December 2026**, through AskUserQuestion with an ASCII preview on every
+option: eleven choices in three calls, the measurement above in the first question. **Ten were the
+recommendation, and the user picked the last month's entries over starting at #36's own.**
+
+The first call, the parts:
+
+| Choice | Picked | Against |
+|---|---|---|
+| The reload | **Here, as #36's first step**, in one branch and one PR: a page that is behind says so, and *Make your own…* on one is caught and says the same; then the changelog builds on it. The blank page stays in production until #36 ships | its own item, #38, the reload and the catch built and deployed first, the changelog waiting for it; the blank page fixed now on a PR of its own, the reload left as #36's first step |
+| How a page learns it is behind | **The bundle's own name**: when the page comes back into view it asks for `index.html`, about 3 KB gzipped, and compares the script it names with the one the page was loaded with. No route, no build argument and no change to the deploy script, and in development nothing | the commit, the user's first idea: the API's on every answer against one built into the bundle, the script handing both builds the commit, Caddy rebuilt by every deploy, and every open page told to reload after an API-only one, to the same bundle; no check at all, a page learning it is behind only when a press needs a renamed file |
+| Where the changelog comes from | **(b), beside `docs/history.md`**: a `.ts` file under `frontend/src/` with an entry in the app's own voice for each change a person would notice, each naming its `history.md` entry, and a test reading both | (a) made from `history.md`, its entries rewritten for both readers or marking the part the app shows, the image copying `docs/history.md` in and the app reading Markdown; (c) in its place, `history.md` made from it or retired and the README's link following |
+| Seen by | **Per account**: a column on `users`, answered with the session by `GET /api/auth/me` and written by a route beside `GET` and `DELETE /api/account`, so an entry read on the desktop is not news again on the phone | per browser, in `lib/preferenceStore.ts`, nothing on the server and each device showing each entry once |
+
+The second call, the entries:
+
+| Choice | Picked | Against |
+|---|---|---|
+| Which changes earn an entry | **Whatever a person notices**: new things, changed looks, and fixes a person could have met, as #11's *276 days ago* was. Of the 13 changes deployed from 14 November to 5 December, 12, all but PR #127's 404 | new things and looks and never a fix, 11, not #31's bar; new things only, 9, not #26's picker, #31's bar or #34's sign-in page |
+| When an entry counts as seen | **When it is opened**: whichever form round two picks stays, visit after visit, until it is pressed, one mark however many entries wait and no number on it. That settles the plan's two lines that pulled apart: the entries wait to be read, and *nothing on every board until it is read* means no count and nothing louder than the mark | when it is first shown, one visit and then gone whether opened or not; opened, or a week after the entry's date, whichever comes first |
+| Read again | **A row in Settings**, *What's new* in the *Every board* group, opening every entry, newest first, in the panel the mark opens | read once and gone, `history.md` on GitHub keeping the long version; a third button in the header beside the palette and the gear, always there and marked when something is new |
+| The first visit, and #36's own entry | **Every account that exists when #36 deploys sees #36's entry once**, on its next visit, and an account made later starts at the newest entry and sees nothing until the next one ships | nobody sees #36's entry, the first anyone is shown being the next; #36's entry on every first visit, so a new account is told what is new on its first day |
+
+The third call, three that the first two raised:
+
+| Choice | Picked | Against |
+|---|---|---|
+| Where the changelog starts | **The last month's entries too, the user's pick over the recommendation**: one in the app's voice for each of the 12 features shipped since 14 November, #23 to #34 less #30, whose README is GitHub's, every one counted as seen by every account, so Settings' row holds 13 on the day #36 ships, and their `history.md` entries name them | #36's own entry first and nothing written for the past, Settings' row holding one; every feature a person noticed from the first board on, the phases left out |
+| When an open page says it is behind | **After every frontend deploy**, entry or not: a page that is behind is behind, its next press may need a renamed file, and the API from after the deploy may answer it differently. A deploy of the API alone says nothing | only after one that brings an entry, the build writing the newest entry's slug into `index.html` beside the script |
+| A fix shipped on its own | **In both files**: a line in `history.md` as well as an entry in the app, so the test holds every app entry to one in `history.md`, and `history.md` becomes everything a person noticed, fixes included | the app's alone, its entry saying it has no `history.md` entry, and `history.md` staying features and phases |
+
+What follows from them, and is not a choice:
+
+- **The test holds both ways from #23's entry, not from #36's**: every app entry names a
+  `history.md` entry that exists, and every `history.md` entry from *Hiding a game from Discover* on
+  names its app entry or says it has none. #30's says none. Slugs unique, in order, never renamed.
+- **The twelve entries for the past are written in the app's voice**, dated by the day each
+  deployed: #23 and #24 on 14 November, #25 on the 20th, #26 and #27 on the 21st, #28 and #29 on the
+  22nd, #31 on the 27th, #35 and then #32 on the 28th, #33 on 3 December and #34 on the 4th.
+  Round two renders them.
+- **Every account that exists at the deploy starts at #34's entry**, the newest written for the
+  past, so its next visit shows #36's alone; an account made later starts at the newest. How the
+  migration says so is the build's, and a marker naming no entry still shows nothing.
+- **The reload and the catch are one step's**: the script's name compared when the page comes back
+  into view, after every frontend deploy, and *Make your own…*'s failed load caught where the panel
+  is drawn, saying the same. Neither reloads by itself.
+- **CLAUDE.md's rule becomes**: a feature that ships adds its entry to `history.md`, and one to the
+  app's changelog when a person using the app would notice it; a fix a person could have met adds
+  both.
+
+**Round two, in renders, 5 December 2026**, from https://claude.ai/artifact/55kDbwudUKMTrkLcY6TT2J.
+The real app on Vite alone (`vite.config.mjs`, port 5181): the four pages' `../shell/AppHeader`
+swapped for `AppHeaderProto.tsx`, today's header with the parts compared behind `?form=`, `?new=`,
+`?shape=`, `?open=`, `?behind=`, `?stale=` and `?all=` (`WhatsNewProto.tsx`), and copies of the
+palette (`ThemeMenuProto.tsx`) and Settings (`SettingsMenuProto.tsx`, written by
+`make-settings-proto.mjs` from the real file). The stage, `stage.mjs`, is #33's read of the user's
+board from production on 29 November, with four of #32's matched titles queued; the clock noon on
+5 December; the entries' pictures shot from the real app by `pics.mjs`; 57 shots and what each
+measured by `shoot.mjs`; and the page by `build-page.mjs`, so no caption was typed. Measured on the
+way:
+
+- **On a 390 phone the header's top right has no room.** The word overflowed the page by 46px,
+  *Updated* and *Reload* by 80, and even a 34px icon wrapped *Sign out* onto two lines. So on a
+  phone the word and the reload prompt are each the line under the header, which moves the board
+  down 70px there and 50 on a desktop, 126 and 106 opened.
+- **Five entries at once**, in the word's panel, 416 wide and scrolling past 640px: 440px as a
+  heading and a sentence, 1,371 with pictures, 894 whole. All thirteen in Settings' dialog: 1,200,
+  2,338 and 2,132. A picture as the app would ship it, WebP at twice the width drawn, weighs 12 to
+  27 KB, and at the panel's 384px the queue's and the sign-in page's own words cannot be read.
+- **The sizes**: the word 92 × 26 in *Sign out*'s frame; *Updated* and *Reload* together 126 × 26;
+  a dot's icon 34 × 26; a card at the foot of the window 538 × 52 at 1440 and 358 × 66 on a phone.
+
+Five choices, asked four and then one. **All five were the recommendation.**
+
+| Choice | Picked | Against |
+|---|---|---|
+| How a new entry is offered | **The word *What's new***, in the accent in *Sign out*'s frame, first in the header's top right, opening a panel 416 wide hung from the header's right edge, and gone once opened; **on a phone, the line under the header**: *New*, the newest entry's title and *and more* when there are several, never a count, and *See what's new*, opening the entries in place | a dialog over the page on the first visit after a deploy, which would have opened on 7 of the 20 days from 14 November to 3 December; the line at every width; a dot, on a sparkle icon beside the palette and the gear, the line on a phone, or on the gear itself, opening Settings with the row marked *New*, two presses |
+| What an entry shows | **A heading and a sentence**, the entry's date beside the heading | with a picture, shot on the demo board for every entry; whole, two or three sentences |
+| Where a page that is behind says so | **In the word's place**: *Updated* and *Reload*, first in the header's top right; **on a phone, the line**: *HobbyTracker has been updated since you opened this page.* and *Reload* | the line at every width; a card at the foot of the window until it is pressed or put away |
+| *Make your own…* on a page that is behind | **Said in the palette's own list**: the list stays open, and under the press go *HobbyTracker has been updated since you opened this page, and this needs the new version.* and *Reload* | the panel's own frame, where it would have opened, saying why, with *Cancel* and *Reload* |
+| *What's new* in Settings | **Last in *Every board***, under *Boards in the header*, its line *What changed in each update, newest first.*, opening every entry, newest first, in a dialog of its own | first in *Every board* |
+
+**Every pick is in: sixteen, fifteen the recommendation**, the last month's entries the user's own.
+
+### The page as picked
+
+The build's brief. The prototypes in `frontend/workshop.local/whats-new/` are its reference for
+every value, and the words drafted for the thirteen entries in its `entries.ts` are the place to
+start from, each checked against `history.md` again as it is written.
+
+- **The changelog** is a `.ts` file under `frontend/src/`, oldest first with newer later in the
+  file, each entry a slug (its date and a name, `2026-12-03-calendar-month`), a heading, a sentence,
+  and the `history.md` entry it belongs to. Thirteen at the deploy: #23, #24, #25, #26, #27, #28,
+  #29, #31, #35, #32, #33 and #34, on the days each deployed, then #36's own. **Not a module and a
+  component apart by case alone** (`case-only-file-names-collide` in the auto memory): #33 met
+  that.
+- **`docs/history.md`**: its first lines take the new rule, and every entry from *Hiding a game
+  from Discover* on names its app entry, or says it has none, as #30's does. The test reads both
+  files from disk, as `readme.test.ts` reads the README.
+- **The marker**: `users.seen_change`, null, by a migration that sets every account already there
+  at #34's slug; `GET /api/auth/me` answers it, and a route beside `GET` and `DELETE /api/account`
+  writes it, for the account asking alone. A null marker is a new account: its first visit writes
+  the newest slug and shows nothing. A marker naming no entry shows nothing.
+- **The word**, at `md` and wider: what is newer than the marker, in a panel under the header's
+  right edge, each entry its heading, its date (the date setting's order) and its sentence, the
+  panel's foot saying *Every entry is in Settings, under What's new.* Opening it writes the marker,
+  and once the panel shuts the word is gone. Below `md`, the line under the header in its place,
+  opening in place, with a × once open. The renders were shot at 1440 and 390 alone, so the word at
+  768 is the build's to look at first.
+- **The reload**: when the page comes back into view, `index.html` asked again and the script it
+  names compared with the one the page was loaded with. When they differ, *Updated* and *Reload* in
+  the word's place, and below `md` the line. The reload replaces the word, since a page that is
+  behind cannot know what is new. Nothing reloads by itself, and in development, where the script
+  is `/src/main.tsx` both times, nothing is said.
+- **The catch**: the theme panel's lazy load caught where it is drawn, so *Make your own…* on a page
+  that is behind says so in the palette's list, with *Reload*, and the app stays mounted. A
+  `vite:preloadError` also tells the header the page is behind, which can come before the next
+  look at `index.html`.
+- **Settings' row**: `ROW` with a sparkle glyph, last in *Every board*, its `LINE`, opening every
+  entry, newest first, in a dialog of the share dialog's frame, closing Settings as Sharing's row
+  does.
+- **Never on a share or the sign-in page**, since neither draws the header.
+
+### The build, in order
+
+Tests first, a commit per step, each fault put back:
+
+1. **The changelog and its test**, red first: every app entry names a `history.md` entry that
+   exists; every `history.md` entry from #23's on names its app entry or says none; slugs unique,
+   dated and in order. Put back an entry that says neither, and one naming an entry that is not
+   there.
+2. **The marker**, backend tests first: the migration, `seenChange` on `GET /api/auth/me`, the
+   route, two people's markers never meeting, and the accounts from before #36 starting at #34's
+   entry, held to the changelog by a test that reads it.
+3. **The word, its panel and the phone's line**: a visit with an entry newer than the marker shows
+   it and nothing older; once opened, nothing; a first visit nothing. Vitest with
+   `windowOfWidth(390)`, and never on a share or the sign-in page.
+4. **Settings' row and its dialog.**
+5. **The reload and the catch**: names that differ say so, names that agree say nothing, and in
+   development nothing; put back *compare nothing* and the first goes red. A rejected lazy load
+   leaves the app mounted with the reason in the list, which jsdom can hold with a rejected import.
+6. **The words**: CLAUDE.md's map line and **Schema** (`users.seen_change`), `docs/history.md`'s
+   first lines and its `In the app:` lines, `docs/api.md` for the route, `docs/history.md`'s entry
+   for #36, and the areas' files: `docs/auth.md` for the marker on the session, `docs/design.md`
+   for the word and the line, `docs/deploy.md` for a page that is behind.
+7. **End to end**, Chromium and the keyboard in Firefox: the word, its panel, the phone's line,
+   the row. Then the built pieces against the prototypes, pixel for pixel, and the measurement
+   above run again against two builds of the branch: the prompt after the swap, and *Make your
+   own…* saying why instead of going blank.
 
 ---
 
