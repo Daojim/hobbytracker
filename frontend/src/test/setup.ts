@@ -3,6 +3,7 @@ import { Blob as NodeBlob, File as NodeFile } from 'node:buffer';
 import { afterAll, afterEach, beforeAll } from 'vitest';
 import { server } from './server';
 import { forgetYearsAdded } from '../search/lastYear';
+import { forgetBehind } from '../news/behind';
 
 /**
  * `localStorage`, which the environment does not otherwise provide.
@@ -85,3 +86,7 @@ afterAll(() => server.close());
 // The year each board's ✓ last added in is kept in memory for the visit (#24), and a test is a
 // visit: one that added in 2019 would otherwise put 2019 in the next test's box.
 afterEach(() => forgetYearsAdded());
+
+// Whether the page is behind its deploy (#36) is kept for the visit too, since only a reload ends
+// it, and a test is a visit: one that found the page behind would otherwise start the next there.
+afterEach(() => forgetBehind());

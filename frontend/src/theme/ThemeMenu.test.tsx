@@ -1,6 +1,7 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { authServer } from '../test/auth';
 import { renderWithProviders } from '../test/render';
 import { ThemeMenu } from './ThemeMenu';
 import { MINE_KEY, THEMES, THEME_ATTRIBUTE, THEME_KEY, type Mine } from './theme';
@@ -183,6 +184,60 @@ describe('ThemeMenu', () => {
       expect(localStorage.getItem(MINE_KEY)).not.toBeNull();
       expect(screen.getByRole('radio', { name: 'Your own' })).not.toBeChecked();
       expect(screen.getByRole('button', { name: 'Edit…' })).toBeInTheDocument();
+    });
+  });
+
+  /**
+   * Make your own… on a page left open across a frontend deploy (#36). The panel is a chunk of its
+   * own, renamed by every change to the frontend, and the server keeps the new build's files
+   * alone, so the page asks for the old name and is told 404. Measured at the workshop, nothing
+   * caught that and React unmounted the whole app, in Chromium and Firefox. Here the import fails
+   * as it would, on a registry of its own so the failure reaches nothing else.
+   */
+  describe('on a page that is behind its deploy', () => {
+    beforeEach(() => {
+      vi.resetModules();
+      vi.doMock('./ThemePanel', () => {
+        throw new TypeError('Failed to fetch dynamically imported module');
+      });
+    });
+
+    afterEach(() => {
+      vi.doUnmock('./ThemePanel');
+      vi.resetModules();
+    });
+
+    it('says why in the list, with Reload, and the app stays', async () => {
+      const { ThemeMenu: Behind } = await import('./ThemeMenu');
+      renderWithProviders(
+        <>
+          <Behind />
+          <p>The board</p>
+        </>,
+      );
+      await open();
+
+      await userEvent.click(screen.getByRole('button', { name: 'Make your own…' }));
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(
+        'HobbyTracker has been updated since you opened this page, and this needs the new version.',
+      );
+      expect(screen.getByRole('button', { name: 'Reload' })).toBeInTheDocument();
+      expect(screen.getByRole('radiogroup', { name: 'Theme' })).toBeInTheDocument();
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(screen.getByText('The board')).toBeInTheDocument();
+    });
+
+    it('tells the header the page is behind, which says so in the word’s place', async () => {
+      authServer();
+      const { AppHeader } = await import('../shell/AppHeader');
+      renderWithProviders(<AppHeader title="HobbyTracker" hobby="games" />);
+      await screen.findByRole('button', { name: 'Sign out' });
+      await open();
+
+      await userEvent.click(screen.getByRole('button', { name: 'Make your own…' }));
+
+      expect(await screen.findByRole('status')).toHaveTextContent('Updated');
     });
   });
 });

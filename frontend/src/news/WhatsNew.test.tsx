@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { http, HttpResponse } from 'msw';
 import { AppHeader } from '../shell/AppHeader';
 import { formatDayShort } from '../lib/release';
 import { setDateOrder } from '../lib/time';
@@ -8,7 +9,9 @@ import { authServer, seenServer, someoneWhoSaw } from '../test/auth';
 import { hiddenServer } from '../test/games';
 import { windowOfWidth } from '../test/media';
 import { renderWithProviders } from '../test/render';
+import { server } from '../test/server';
 import { shareServer } from '../test/share';
+import { reloader } from './behind';
 import { CHANGES, type Change } from './changelog';
 
 /**
@@ -225,5 +228,153 @@ describe('what is new, in the header', () => {
 
       expect(screen.queryByRole('region', { name: 'New' })).not.toBeInTheDocument();
     });
+  });
+});
+
+/**
+ * A page left open across a deploy (#36). When it comes back into view it asks for index.html
+ * again, and when that names another script than the page was loaded with, the page is behind:
+ * *Updated* and *Reload* in the word's place, and on a phone a line, since a page that is behind
+ * cannot know what is new and its next press may need a file the server no longer has. Nothing
+ * reloads by itself, because a reload loses whatever is unsaved.
+ */
+describe('a page that is behind', () => {
+  const ours: HTMLScriptElement[] = [];
+
+  /** The script this page was loaded with, as Vite writes it into a built page's head. */
+  const loadedWith = (src: string) => {
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.setAttribute('src', src);
+    document.head.append(script);
+    ours.push(script);
+  };
+
+  /** What the server hands a page loaded now, counting how often it is asked. */
+  const serving = (head: string) => {
+    const asked = { times: 0 };
+    server.use(
+      http.get('/', () => {
+        asked.times += 1;
+        return HttpResponse.html(`<!doctype html><html><head>${head}</head><body><div id="root"></div></body></html>`);
+      }),
+    );
+    return asked;
+  };
+  const built = (name: string) => `<script type="module" crossorigin src="/assets/${name}"></script>`;
+
+  /** The page coming back into view, from another tab or another app. */
+  const comesBack = () => act(() => document.dispatchEvent(new Event('visibilitychange')));
+
+  const reload = () => screen.queryByRole('button', { name: 'Reload' });
+
+  afterEach(() => {
+    ours.splice(0).forEach((script) => script.remove());
+    vi.restoreAllMocks();
+  });
+
+  it('says Updated, with Reload, in the word’s place once the page served names another script', async () => {
+    loadedWith('/assets/index-Cf3Fv4AO.js');
+    serving(built('index-B8kQzP1x.js'));
+    renderHeader(second.slug);
+    await screen.findByRole('button', { name: 'What’s new' });
+
+    await comesBack();
+
+    expect(await screen.findByRole('button', { name: 'Reload' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Updated');
+    expect(word()).not.toBeInTheDocument();
+  });
+
+  it('says nothing when the page served names the script this one was loaded with', async () => {
+    loadedWith('/assets/index-Cf3Fv4AO.js');
+    const asked = serving(built('index-Cf3Fv4AO.js'));
+    renderHeader(second.slug);
+    await screen.findByRole('button', { name: 'What’s new' });
+
+    await comesBack();
+
+    await waitFor(() => expect(asked.times).toBe(1));
+    expect(reload()).not.toBeInTheDocument();
+    expect(word()).toBeInTheDocument();
+  });
+
+  it('says nothing on the development server, where both are the app’s own module', async () => {
+    loadedWith('/src/main.tsx');
+    const asked = serving('<script type="module" src="/@vite/client"></script><script type="module" src="/src/main.tsx"></script>');
+    renderHeader(newest.slug);
+    await signedIn();
+
+    await comesBack();
+
+    await waitFor(() => expect(asked.times).toBe(1));
+    expect(reload()).not.toBeInTheDocument();
+  });
+
+  it('asks only when the page comes back into view, not as it goes', async () => {
+    loadedWith('/assets/index-Cf3Fv4AO.js');
+    const asked = serving(built('index-B8kQzP1x.js'));
+    renderHeader(newest.slug);
+    await signedIn();
+    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+
+    await comesBack();
+
+    expect(asked.times).toBe(0);
+    expect(reload()).not.toBeInTheDocument();
+  });
+
+  it('says so on a phone in a line under the header', async () => {
+    windowOfWidth(390);
+    loadedWith('/assets/index-Cf3Fv4AO.js');
+    serving(built('index-B8kQzP1x.js'));
+    renderHeader(second.slug);
+    await screen.findByRole('button', { name: 'See what’s new' });
+
+    await comesBack();
+
+    const line = await screen.findByRole('status');
+    expect(line).toHaveTextContent('HobbyTracker has been updated since you opened this page.');
+    expect(within(line.parentElement!).getByRole('button', { name: 'Reload' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'See what’s new' })).not.toBeInTheDocument();
+  });
+
+  it('says so when a part of the app the page has not loaded yet cannot be had', async () => {
+    // Vite tells the window before the failure reaches whatever asked, and this can come before
+    // the page next comes into view: a press on Make your own… is one.
+    renderHeader(newest.slug);
+    await signedIn();
+
+    act(() => {
+      window.dispatchEvent(new Event('vite:preloadError'));
+    });
+
+    expect(await screen.findByRole('button', { name: 'Reload' })).toBeInTheDocument();
+  });
+
+  it('reloads when Reload is pressed', async () => {
+    const reloads = vi.spyOn(reloader, 'reload').mockImplementation(() => {});
+    loadedWith('/assets/index-Cf3Fv4AO.js');
+    serving(built('index-B8kQzP1x.js'));
+    renderHeader(newest.slug);
+    await signedIn();
+
+    await comesBack();
+    await userEvent.click(await screen.findByRole('button', { name: 'Reload' }));
+
+    expect(reloads).toHaveBeenCalledTimes(1);
+  });
+
+  it('never reloads by itself', async () => {
+    const reloads = vi.spyOn(reloader, 'reload').mockImplementation(() => {});
+    loadedWith('/assets/index-Cf3Fv4AO.js');
+    serving(built('index-B8kQzP1x.js'));
+    renderHeader(newest.slug);
+    await signedIn();
+
+    await comesBack();
+    await screen.findByRole('button', { name: 'Reload' });
+
+    expect(reloads).not.toHaveBeenCalled();
   });
 });

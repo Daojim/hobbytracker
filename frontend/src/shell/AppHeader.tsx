@@ -2,7 +2,9 @@ import { useCallback, useRef } from 'react';
 import { NavLink } from 'react-router';
 import { SIDE_BY_SIDE } from '../board/grid';
 import { useMediaQuery } from '../lib/useMediaQuery';
+import { UpdatedLine, UpdatedMark } from '../news/Updated';
 import { WhatsNewLine, WhatsNewWord } from '../news/WhatsNew';
+import { useBehind } from '../news/behind';
 import { useNews } from '../news/useNews';
 import { SettingsMenu } from '../theme/SettingsMenu';
 import { ThemeMenu } from '../theme/ThemeMenu';
@@ -56,8 +58,12 @@ export function AppHeader({ title, hobby }: AppHeaderProps) {
   // below that a line under the nav, because a 390 phone's top right has no room for it. Read
   // through the board's own breakpoint, as Settings' Journal row is. Once read it goes, and the
   // keyboard goes to the gear, behind which every entry is kept.
+  //
+  // A page left open across a deploy says so in the same places, Updated and Reload, and offers
+  // nothing new while it does: a page from before an update cannot know what is new in it.
   const wide = useMediaQuery(SIDE_BY_SIDE, true);
   const news = useNews();
+  const behind = useBehind();
   const gear = useRef<HTMLButtonElement>(null);
   const toSettings = useCallback(() => gear.current?.focus(), []);
 
@@ -70,7 +76,7 @@ export function AppHeader({ title, hobby }: AppHeaderProps) {
             wraps on a narrow screen. Relative, for What's new's panel to hang from its right
             edge. */}
         <div className="relative ml-auto flex items-center gap-3 self-center">
-          {wide && news.offered && <WhatsNewWord news={news} onShut={toSettings} />}
+          {wide && (behind ? <UpdatedMark /> : news.offered && <WhatsNewWord news={news} onShut={toSettings} />)}
           <SessionBadge />
           <ThemeMenu />
           <SettingsMenu hobby={hobby} gear={gear} />
@@ -112,7 +118,7 @@ export function AppHeader({ title, hobby }: AppHeaderProps) {
         </ul>
       </nav>
 
-      {!wide && news.offered && <WhatsNewLine news={news} onShut={toSettings} />}
+      {!wide && (behind ? <UpdatedLine /> : news.offered && <WhatsNewLine news={news} onShut={toSettings} />)}
     </header>
   );
 }

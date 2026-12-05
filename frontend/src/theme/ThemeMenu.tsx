@@ -1,4 +1,6 @@
 import { Suspense, lazy, useEffect, useId, useRef, useState } from 'react';
+import { NeedsTheUpdate } from '../news/Updated';
+import { markBehind } from '../news/behind';
 import { THEMES, type Mine, type NamedTheme, type ThemeChoice } from './theme';
 import { useTheme } from './useTheme';
 
@@ -6,10 +8,17 @@ import { useTheme } from './useTheme';
  * The panel that makes a theme of your own, loaded when it is first asked for: it carries
  * index.css's text for the eight themes' values, about 12 KB gzipped that nobody pays for until
  * they press *Make your own…*, as the spreadsheet's writer is loaded when its row is pressed.
+ *
+ * **Loaded by the press, before it is drawn** (#36). Its chunk is renamed by every change to the
+ * frontend, and after a deploy the server has the new build's files alone, so on a page left open
+ * across one the load is a 404. Drawn first, the failure reached React with nothing to catch it,
+ * and the whole app went blank, in Chromium and Firefox alike. So the press asks for the chunk and
+ * opens the panel once it is here, and a load that fails says why in the list and tells the
+ * header the page is behind. Asked for twice, it is fetched once: the module is kept.
  */
-const ThemePanel = lazy(() =>
-  import('./ThemePanel').then((module) => ({ default: module.ThemePanel })),
-);
+const loadPanel = () => import('./ThemePanel');
+
+const ThemePanel = lazy(() => loadPanel().then((module) => ({ default: module.ThemePanel })));
 
 /** A theme's name as the list says it: *Shelf Dark*. */
 const labelOf = (theme: NamedTheme) => THEMES.find((each) => each.value === theme)!.label;
@@ -47,6 +56,7 @@ export function ThemeMenu() {
   const { theme, mine, setTheme, keepMine, putBack } = useTheme();
   const [open, setOpen] = useState(false);
   const [making, setMaking] = useState(false);
+  const [needsTheUpdate, setNeedsTheUpdate] = useState(false);
 
   const choices: readonly { value: ThemeChoice; label: string; hint: string }[] = [
     ...THEMES,
@@ -142,13 +152,23 @@ export function ThemeMenu() {
             <button
               type="button"
               onClick={() => {
-                setOpen(false);
-                setMaking(true);
+                // The list stays while the panel's chunk comes, and says why if it cannot.
+                loadPanel().then(
+                  () => {
+                    setOpen(false);
+                    setMaking(true);
+                  },
+                  () => {
+                    setNeedsTheUpdate(true);
+                    markBehind();
+                  },
+                );
               }}
               className="w-full rounded px-2 py-1 pl-6 text-left text-sm text-accent hover:bg-hover"
             >
               {mine === null ? 'Make your own…' : 'Edit…'}
             </button>
+            {needsTheUpdate && <NeedsTheUpdate />}
           </div>
         </div>
       )}
