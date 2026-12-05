@@ -6,10 +6,10 @@ import { getMe, signOut } from './auth';
 describe('getMe', () => {
   it('answers with whoever is signed in', async () => {
     server.use(
-      http.get('/api/auth/me', () => HttpResponse.json({ id: 4, displayName: 'Jimmy Dao' })),
+      http.get('/api/auth/me', () => HttpResponse.json({ id: 4, displayName: 'Jimmy Dao', seenChange: '2026-12-05-whats-new' })),
     );
 
-    expect(await getMe()).toEqual({ id: 4, displayName: 'Jimmy Dao' });
+    expect(await getMe()).toEqual({ id: 4, displayName: 'Jimmy Dao', seenChange: '2026-12-05-whats-new' });
   });
 
   it('reads a null body as nobody, rather than throwing', async () => {

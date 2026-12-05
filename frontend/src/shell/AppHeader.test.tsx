@@ -7,7 +7,7 @@ import { shareServer } from '../test/share';
 import { hiddenServer } from '../test/games';
 import { HOBBIES } from './hobbies';
 import { renderWithProviders } from '../test/render';
-import { authServer } from '../test/auth';
+import { authServer, someone } from '../test/auth';
 
 const nav = () => screen.getByRole('navigation', { name: 'Hobbies' });
 
@@ -138,7 +138,7 @@ describe('AppHeader', () => {
   });
 
   it('puts the palette between who is signed in and Settings', async () => {
-    authServer({ id: 3, displayName: 'Jimmy Dao' });
+    authServer({ ...someone, id: 3 });
     renderWithProviders(<AppHeader title="HobbyTracker" hobby="games" />);
 
     const signOut = await screen.findByRole('button', { name: /sign out/i });
@@ -150,7 +150,7 @@ describe('AppHeader', () => {
   });
 
   it('says who is signed in', async () => {
-    authServer({ id: 3, displayName: 'Jimmy Dao' });
+    authServer({ ...someone, id: 3 });
 
     renderWithProviders(<AppHeader title="HobbyTracker" hobby="games" />);
 

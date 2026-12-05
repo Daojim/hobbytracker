@@ -1,12 +1,16 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { setOpeningBoard } from './shell/openingBoard';
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
+import type { QueryClient } from '@tanstack/react-query';
+import { sessionKey } from './api/auth';
 import userEvent from '@testing-library/user-event';
 import { App } from './App';
 import { BackButton, renderWithProviders } from './test/render';
 import { boardServer, libraryItem } from './test/library';
 import { gameDetail, journalServer } from './test/games';
-import { authServer, signOutServer } from './test/auth';
+import { authServer, seenServer, signOutServer, someoneWhoSaw } from './test/auth';
+import { windowOfWidth } from './test/media';
+import { CHANGES } from './news/changelog';
 import { TOKEN, sharedServer } from './test/share';
 
 /**
@@ -231,5 +235,62 @@ describe('App', () => {
       expect(await screen.findByRole('heading', { level: 2, name: 'Backlog 0' })).toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'Movies' })).toHaveAttribute('aria-current', 'page');
     });
+  });
+
+  describe('what is new (#36)', () => {
+    // Somebody signed in with the newest entry unseen. Its words speak to whoever is signed in,
+    // and neither page below draws the header, which is where they live.
+    const unseen = someoneWhoSaw(CHANGES.at(-2)!.slug);
+    const said = () => screen.queryByText(/what’s new/i);
+
+    /**
+     * The session, as an answer in hand. Both pages are drawn before an answer could arrive, so
+     * without this a page that did offer what is new would not have yet when it was looked at.
+     * The cache tells whatever reads it on the next task, not at once, so that task runs too.
+     */
+    const answered = (queryClient: QueryClient) =>
+      act(async () => {
+        queryClient.setQueryData(sessionKey, unseen);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+
+    afterEach(() => vi.unstubAllGlobals());
+
+    it('is offered on the board, so the pages below could show it if they drew it', async () => {
+      boardServer({ years: [2026] });
+      authServer(unseen);
+      seenServer();
+
+      renderWithProviders(<App />, { route: '/board' });
+
+      expect(await screen.findByRole('button', { name: 'What’s new' })).toBeInTheDocument();
+    });
+
+    for (const width of [1440, 390]) {
+      it(`is never on a share, at ${width}`, async () => {
+        windowOfWidth(width);
+        sharedServer({ years: [2026] });
+        authServer(unseen);
+        seenServer();
+
+        const { queryClient } = renderWithProviders(<App />, { route: `/share/${TOKEN}` });
+        expect(await screen.findByRole('banner')).toHaveTextContent('A board shared from HobbyTracker.');
+        await answered(queryClient);
+
+        expect(said()).not.toBeInTheDocument();
+      });
+
+      it(`is never on the sign-in page, at ${width}`, async () => {
+        windowOfWidth(width);
+        authServer(unseen);
+        seenServer();
+
+        const { queryClient } = renderWithProviders(<App />, { route: '/signin' });
+        expect(await screen.findByRole('link', { name: 'Continue with Google' })).toBeInTheDocument();
+        await answered(queryClient);
+
+        expect(said()).not.toBeInTheDocument();
+      });
+    }
   });
 });

@@ -1,4 +1,4 @@
-import { type ReactNode, useId, useRef, useState } from 'react';
+import { type ReactNode, type RefObject, useId, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { DeleteAccount } from '../account/DeleteAccount';
 import { useDeleteAccount } from '../account/useDeleteAccount';
@@ -28,6 +28,12 @@ import { useTheme } from './useTheme';
 export interface SettingsMenuProps {
   /** The board this sits over, whose settings the dialog's second half holds. */
   hobby: Hobby;
+
+  /**
+   * The gear, for the header to hand the keyboard to: What's new goes from the header once it is
+   * read (#36), and every entry is in here, under What's new.
+   */
+  gear?: RefObject<HTMLButtonElement | null>;
 }
 
 /**
@@ -51,7 +57,7 @@ export interface SettingsMenuProps {
  * which shuts as the share dialog opens, so that is the one thing open, and closing it hands the
  * keyboard back to the gear.
  */
-export function SettingsMenu({ hobby }: SettingsMenuProps) {
+export function SettingsMenu({ hobby, gear }: SettingsMenuProps) {
   const [open, setOpen] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [listingHidden, setListingHidden] = useState(false);
@@ -59,7 +65,8 @@ export function SettingsMenu({ hobby }: SettingsMenuProps) {
   const spreadsheet = useSpreadsheet(hobby);
   const deletion = useDeleteAccount();
 
-  const button = useRef<HTMLButtonElement>(null);
+  const own = useRef<HTMLButtonElement>(null);
+  const button = gear ?? own;
   const handBack = () => button.current?.focus();
 
   return (

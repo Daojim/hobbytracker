@@ -1,4 +1,9 @@
+import { useCallback, useRef } from 'react';
 import { NavLink } from 'react-router';
+import { SIDE_BY_SIDE } from '../board/grid';
+import { useMediaQuery } from '../lib/useMediaQuery';
+import { WhatsNewLine, WhatsNewWord } from '../news/WhatsNew';
+import { useNews } from '../news/useNews';
 import { SettingsMenu } from '../theme/SettingsMenu';
 import { ThemeMenu } from '../theme/ThemeMenu';
 import { SessionBadge } from './SessionBadge';
@@ -47,17 +52,28 @@ export function AppHeader({ title, hobby }: AppHeaderProps) {
   const off = useHeaderBoards();
   const named = HOBBIES.filter((each) => each.slug === hobby || !off.has(each.slug));
 
+  // What is new since the account last looked (#36): the word in the top right from 768px, and
+  // below that a line under the nav, because a 390 phone's top right has no room for it. Read
+  // through the board's own breakpoint, as Settings' Journal row is. Once read it goes, and the
+  // keyboard goes to the gear, behind which every entry is kept.
+  const wide = useMediaQuery(SIDE_BY_SIDE, true);
+  const news = useNews();
+  const gear = useRef<HTMLButtonElement>(null);
+  const toSettings = useCallback(() => gear.current?.focus(), []);
+
   return (
     <header className="mb-6">
       <div className="flex items-baseline gap-4">
         <h1 className="text-2xl font-semibold">{title}</h1>
 
         {/* Top right, and pushed there rather than positioned, so it stays put when the title
-            wraps on a narrow screen. */}
-        <div className="ml-auto flex items-center gap-3 self-center">
+            wraps on a narrow screen. Relative, for What's new's panel to hang from its right
+            edge. */}
+        <div className="relative ml-auto flex items-center gap-3 self-center">
+          {wide && news.offered && <WhatsNewWord news={news} onShut={toSettings} />}
           <SessionBadge />
           <ThemeMenu />
-          <SettingsMenu hobby={hobby} />
+          <SettingsMenu hobby={hobby} gear={gear} />
         </div>
       </div>
 
@@ -95,6 +111,8 @@ export function AppHeader({ title, hobby }: AppHeaderProps) {
           ))}
         </ul>
       </nav>
+
+      {!wide && news.offered && <WhatsNewLine news={news} onShut={toSettings} />}
     </header>
   );
 }

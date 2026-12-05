@@ -21,3 +21,11 @@ export function getAccount(): Promise<Account> {
 export function deleteAccount(): Promise<void> {
   return apiVoid('/api/account', { method: 'DELETE' });
 }
+
+/**
+ * Keeps `slug` as the newest entry of the app's changelog this account has seen (#36), so every
+ * device it signs in on shows only what is newer. The session's answer carries it back.
+ */
+export function markSeen(slug: string): Promise<void> {
+  return apiVoid('/api/account/seen-change', { method: 'PUT', body: { slug } });
+}
