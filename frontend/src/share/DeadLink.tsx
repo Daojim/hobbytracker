@@ -5,8 +5,10 @@ import { Link } from 'react-router';
  * answers an unknown token, a stopped share and a part switched off with the same 404 — so this
  * cannot say which, and says what may have happened instead.
  *
- * The sign-in screen's card, on the page's ground, with a way to a board of the visitor's own
- * where the sign-in screen has its providers. Rendered at the #9 workshop and not asked about.
+ * The sign-in page's card, alone on the page's ground as that page was before #34, with a way to
+ * a board of the visitor's own where the sign-in card has its providers. Rendered at the #9
+ * workshop and not asked about; #34 kept it alone, since *Make your own board* leads to the
+ * sign-in page, which shows what the app is.
  */
 export function DeadLink() {
   return (

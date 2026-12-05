@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { resetDatabase, psql } from './support/database';
-import { signIn, signOut, whoAmI } from './support/auth';
+import { nextSignIn, signIn, signOut, whoAmI } from './support/auth';
 import { column, seed } from './support/board';
 
 /**
@@ -127,7 +127,8 @@ test('the board is not reachable without signing in', async ({ page }) => {
   await page.goto('/board');
 
   await expect(page).toHaveURL(/\/signin$/);
-  await expect(page.getByRole('heading', { level: 1, name: /sign in/i })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'HobbyTracker' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Continue with Google' })).toBeVisible();
 });
 
 test('the header says who you are, and lets you leave', async ({ page }) => {
@@ -192,4 +193,58 @@ test('the sign-in screen offers both providers', async ({ page }) => {
 
   await expect(page.getByRole('link', { name: /google/i })).toBeVisible();
   await expect(page.getByRole('link', { name: /discord/i })).toBeVisible();
+});
+
+test('pressing a provider on the sign-in page signs you in and lands on the board', async ({
+  page,
+}) => {
+  // Every other spec signs in by going straight to the start route, past the page, so until
+  // #34 nothing pressed one of its links. /signin typed or bookmarked has no address to go back
+  // to, so it opens the board that opens first.
+  await page.goto('/signin');
+  await nextSignIn(page.request, { sub: 'google-1', name: 'Jimmy Dao' });
+
+  await page.getByRole('link', { name: 'Continue with Google' }).click();
+
+  await expect(page).toHaveURL(/\/board\/games$/);
+  await expect(page.getByRole('heading', { level: 2, name: /^Backlog/ })).toBeVisible();
+  expect((await whoAmI(page.request))!.displayName).toBe('Jimmy Dao');
+});
+
+test('a session that ends on the films board comes back to it once you sign in again', async ({
+  page,
+}) => {
+  // Signing in used to come back to /board, the board that opens first, wherever the session
+  // ended. The gate hands the sign-in page the address it turned away, and both providers carry
+  // it (#34). The cookie cleared is the session ending: thirty days away, or a browser that kept
+  // no cookie.
+  await signIn(page, { sub: 'google-1' });
+  await page.goto('/board/movies');
+  await expect(page.getByRole('link', { name: 'Movies' })).toHaveAttribute('aria-current', 'page');
+
+  await page.context().clearCookies();
+  await page.reload();
+  await expect(page).toHaveURL(/\/signin$/);
+
+  await nextSignIn(page.request, { sub: 'google-1' });
+  await page.getByRole('link', { name: 'Continue with Google' }).click();
+
+  await expect(page).toHaveURL(/\/board\/movies$/);
+  await expect(page.getByRole('link', { name: 'Movies' })).toHaveAttribute('aria-current', 'page');
+});
+
+test('signing out and in again opens the board that opens first, not the one you left', async ({
+  page,
+}) => {
+  // Signing out is leaving rather than being turned away, so it carries no address, as a delete
+  // does not (#34).
+  await signIn(page, { sub: 'google-1' });
+  await page.goto('/board/movies');
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page).toHaveURL(/\/signin$/);
+
+  await nextSignIn(page.request, { sub: 'google-1' });
+  await page.getByRole('link', { name: 'Continue with Google' }).click();
+
+  await expect(page).toHaveURL(/\/board\/games$/);
 });

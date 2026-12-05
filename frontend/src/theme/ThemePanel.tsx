@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { hobbyDefinition } from '../hobbies';
 import { MATCH_MARK } from '../lib/Marked';
+import { spoken } from '../lib/spoken';
 import { useModalPanel } from '../lib/useModalPanel';
 import { HOBBIES } from '../shell/hobbies';
 import { derive } from './derive';
@@ -143,10 +144,7 @@ const ratio = (value: number) => `${value.toFixed(2)}:1`;
 
 /** *the accent on a card (2.45:1), the accent in a column (2.68:1) and …* */
 function sentence(problems: readonly Problem[]): string {
-  const parts = problems.map((each) => `${each.words} (${ratio(each.ratio)})`);
-  return parts.length === 1
-    ? parts[0]!
-    : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
+  return spoken(problems.map((each) => `${each.words} (${ratio(each.ratio)})`));
 }
 
 /**
