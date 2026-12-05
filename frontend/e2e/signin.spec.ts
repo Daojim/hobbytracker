@@ -50,6 +50,27 @@ async function loaded(page: Page) {
 
 const box = async (locator: Locator) => (await locator.boundingBox())!;
 
+/**
+ * How light each picture the page drew is, 0 to 1: the mean luminance of its pixels, drawn small.
+ * A folder's name says which scheme was asked for and not what the files in it are, so a light
+ * copy saved among the dark ones would pass every other case here.
+ */
+const lightness = (page: Page) =>
+  page.locator('main img').evaluateAll((pictures: HTMLImageElement[]) =>
+    pictures.map((img) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 64;
+      canvas.height = 64;
+      const context = canvas.getContext('2d')!;
+      context.drawImage(img, 0, 0, 64, 64);
+      const { data } = context.getImageData(0, 0, 64, 64);
+      let sum = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        sum += (0.2126 * data[i]! + 0.7152 * data[i + 1]! + 0.0722 * data[i + 2]!) / 255;
+      }
+      return { picture: img.alt || 'the phone', lightness: sum / (data.length / 4) };
+    }));
+
 const board = (page: Page) => page.getByRole('img', { name: /^The games board/ });
 const journal = (page: Page) => page.getByRole('img', { name: /journal/ });
 const stats = (page: Page) => page.getByRole('img', { name: /^Stats for 2026/ });
@@ -77,7 +98,8 @@ test('at 1440 × 900, the card beside the board, both providers and the row unde
 });
 
 test.describe('on a phone', () => {
-  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  // A phone's width and nothing more: the case is the layout, and Firefox has no isMobile.
+  test.use({ viewport: { width: 390, height: 844 } });
 
   test('the card first, both providers on the first screen, then the pictures down the page', async ({
     page,
@@ -116,6 +138,15 @@ test.describe('the pictures’ light or dark', () => {
 
       expect(seen.length).toBeGreaterThanOrEqual(4);
       expect(seen.filter((file) => !file.startsWith(`${scheme}/`))).toEqual([]);
+
+      // And what was drawn is that scheme's: every picture light on the whole, or dark.
+      for (const { picture, lightness: drawn } of await lightness(page)) {
+        if (scheme === 'dark') {
+          expect(drawn, picture).toBeLessThan(0.5);
+        } else {
+          expect(drawn, picture).toBeGreaterThan(0.5);
+        }
+      }
     });
   }
 });
