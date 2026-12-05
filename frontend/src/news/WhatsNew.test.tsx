@@ -153,6 +153,18 @@ describe('what is new, in the header', () => {
     expect(word()).not.toBeInTheDocument();
   });
 
+  it('goes once every entry has been read in Settings, which shows the newest first', async () => {
+    const written = renderHeader(second.slug);
+    await screen.findByRole('button', { name: 'What’s new' });
+
+    await userEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    await userEvent.click(within(screen.getByRole('dialog', { name: 'Settings' })).getByRole('button', { name: 'What’s new' }));
+    await userEvent.keyboard('{Escape}');
+
+    await waitFor(() => expect(written).toEqual([newest.slug]));
+    expect(word()).not.toBeInTheDocument();
+  });
+
   it('shows a first visit nothing, and keeps the newest as seen', async () => {
     const written = renderHeader(null);
     await signedIn();

@@ -15,6 +15,7 @@ import { clearPace, formatPace, usePace } from '../lib/pace';
 import { DATE_ORDERS, setDateOrder, useDateOrder } from '../lib/time';
 import { useMediaQuery } from '../lib/useMediaQuery';
 import { useModalPanel } from '../lib/useModalPanel';
+import { EveryChange } from '../news/EveryChange';
 import { WHEEL_SPINS, setWheelSpin, useWheelSpin } from '../pick/wheelSpin';
 import { ShareDialog } from '../share/ShareDialog';
 import { SharingRow } from '../share/SharingRow';
@@ -56,11 +57,15 @@ export interface SettingsMenuProps {
  * The share dialog is held here for the same reason the panel held it: its row is in the dialog,
  * which shuts as the share dialog opens, so that is the one thing open, and closing it hands the
  * keyboard back to the gear.
+ *
+ * So are the games hidden from Discover, and since #36 every entry of What’s new, for the same
+ * reason: each opens in Settings’ place from a row in it.
  */
 export function SettingsMenu({ hobby, gear }: SettingsMenuProps) {
   const [open, setOpen] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [listingHidden, setListingHidden] = useState(false);
+  const [readingNews, setReadingNews] = useState(false);
 
   const spreadsheet = useSpreadsheet(hobby);
   const deletion = useDeleteAccount();
@@ -100,6 +105,19 @@ export function SettingsMenu({ hobby, gear }: SettingsMenuProps) {
             setOpen(false);
             setListingHidden(true);
           }}
+          onNews={() => {
+            setOpen(false);
+            setReadingNews(true);
+          }}
+        />
+      )}
+
+      {readingNews && (
+        <EveryChange
+          onClose={() => {
+            setReadingNews(false);
+            handBack();
+          }}
         />
       )}
 
@@ -137,6 +155,7 @@ interface SettingsDialogProps {
   onClose: () => void;
   onShare: () => void;
   onHidden: () => void;
+  onNews: () => void;
 }
 
 /** The boards `/` can open on: every built one, in the nav's order. */
@@ -164,6 +183,7 @@ function SettingsDialog({
   onClose,
   onShare,
   onHidden,
+  onNews,
 }: SettingsDialogProps) {
   const { density, journalView, setDensity, setJournalView } = useTheme();
   const definition = hobbyDefinition(hobby);
@@ -256,6 +276,24 @@ function SettingsDialog({
                     note={`${board} stays while you’re on it.`}
                   />
 
+                  {/* What changed in each update (#36), last in Every board, the workshop's pick
+                      over first: an update is every board's. Opens every entry in a dialog of its
+                      own, and shuts this one as it opens, as Sharing's row does. */}
+                  <div>
+                    <button
+                      type="button"
+                      onClick={onNews}
+                      aria-haspopup="dialog"
+                      aria-describedby={`${ids}-news`}
+                      className={ROW}
+                    >
+                      <SparkleGlyph />
+                      What’s new
+                    </button>
+                    <p id={`${ids}-news`} className={LINE}>
+                      What changed in each update, newest first.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -656,6 +694,24 @@ function Gear() {
     >
       <path d={GEAR} />
       <circle cx="8" cy="8" r="2.1" />
+    </svg>
+  );
+}
+
+/** Four points, the header prototype's sparkle without its small second star, at a row's 14px. */
+function SparkleGlyph() {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 16 16"
+      className="size-3.5 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinejoin="round"
+    >
+      <path d="M8 1.75c.45 2.9 1.35 3.8 4.25 4.25C9.35 6.45 8.45 7.35 8 10.25 7.55 7.35 6.65 6.45 3.75 6 6.65 5.55 7.55 4.65 8 1.75z" />
     </svg>
   );
 }

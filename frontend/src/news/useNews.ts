@@ -25,25 +25,13 @@ import { NEWEST, unseen } from './unseen';
 export function useNews() {
   const { me } = useSession();
   const queryClient = useQueryClient();
-  const write = useMutation({ mutationFn: markSeen });
+  const keepNewest = useKeepNewest();
 
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState<readonly Change[]>([]);
   const shut = useCallback(() => setOpen(false), []);
 
   const fresh = me === null ? [] : unseen(me.seenChange);
-
-  /** Keeps the newest as seen, here and on the account, unless the session already says so. */
-  const keepNewest = () => {
-    const was = queryClient.getQueryData<Me | null>(sessionKey);
-    if (was === undefined || was === null || was.seenChange === NEWEST) {
-      return;
-    }
-
-    const seen: Me = { ...was, seenChange: NEWEST };
-    queryClient.setQueryData(sessionKey, seen);
-    write.mutate(NEWEST);
-  };
 
   // A first visit. Asked of the cache rather than this render, so a second run of the effect,
   // which React's strict mode makes, finds the first one's write and makes none.
@@ -82,3 +70,28 @@ export function useNews() {
 }
 
 export type News = ReturnType<typeof useNews>;
+
+/**
+ * Keeps the newest entry as seen: in the session's answer at once, so nothing on the page offers
+ * it again, and on the account, so no device does. Nothing when the session already says so, or
+ * has not answered, or is nobody's. The header's offer calls it as it opens, and so does Settings'
+ * list of every entry, whose first is the newest.
+ *
+ * Asks the cache rather than the session's query, so Settings, which never asks who is signed in,
+ * asks nothing by opening the list.
+ */
+export function useKeepNewest() {
+  const queryClient = useQueryClient();
+  const write = useMutation({ mutationFn: markSeen });
+
+  return () => {
+    const was = queryClient.getQueryData<Me | null>(sessionKey);
+    if (was === undefined || was === null || was.seenChange === NEWEST) {
+      return;
+    }
+
+    const seen: Me = { ...was, seenChange: NEWEST };
+    queryClient.setQueryData(sessionKey, seen);
+    write.mutate(NEWEST);
+  };
+}
