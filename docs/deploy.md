@@ -354,16 +354,21 @@ serves the new build, so prove that from outside:
   `cf-cache-status: HIT`** where the server itself answers the file is an edge copy of the page
   from before 5 December 2026, and only a purge in Cloudflare's dashboard clears it.
 - **A change to the Caddyfile is proved by what it answers**, since the bundle keeps its name when
-  the build has not changed. Ask Caddy itself, past Cloudflare, before the deploy and after it,
-  then `<origin>` after it with `curl -sI`, for each kind of address the change touches:
+  the build has not changed. Ask Caddy itself, past Cloudflare, on the loopback debug port, before
+  the deploy and after it, then `<origin>` after it, for each kind of address the change touches:
 
   ```bash
-  ssh -o BatchMode=yes <host> 'cd <dir> && docker compose exec -T caddy wget -S -O /dev/null http://localhost/assets/<name>'
+  ssh -o BatchMode=yes <host> 'curl -s -D - -o /dev/null http://127.0.0.1:8081/assets/<name>'
   ```
 
-  **Ask for an address that is no file at the server alone before the deploy**, since through the
-  edge the old Caddyfile's answer is the one Cloudflare would keep. Afterwards, ask `<origin>` for
-  a made-up one twice: a 404 saying `no-store` both times, and never `cf-cache-status: HIT`.
+  The port is compose's `DEBUG_PORT`, 8081 unless `.env` says otherwise. **Not `wget` inside
+  Caddy's container**: busybox's prints a 404's status line and none of its headers, so it cannot
+  show the one that matters. **Ask for an address that is no file at the server alone before the
+  deploy**, since through the edge the old Caddyfile's answer is the one Cloudflare would keep.
+  Afterwards, ask `<origin>` for a made-up one twice. **Measured on 5 December 2026**, by the
+  deploy that made the 404: a made-up `.webp` and `.js` each answered 404 with `no-store` and
+  `cf-cache-status: BYPASS` both times, and the zone's *Browser Cache TTL*, which turns the icons'
+  `no-cache` into four hours, passed `no-store` through as it was.
 - **A new route answers 401**, and a new anonymous one its controller's 404, with a body, where
   there was an empty one.
 - **A backend change with no new route and no migration is proved inside the container.** Nothing
