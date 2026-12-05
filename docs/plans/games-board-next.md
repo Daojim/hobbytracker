@@ -9182,12 +9182,13 @@ end spec), nothing uncommitted. **Steps 1 to 6 are done and green.** Step 7 so f
   it; the settings and auth specs showed it once on the branch, and once run on `main`'s
   frontend (`git checkout f85102e -- frontend/src`, run, `git checkout HEAD -- frontend/src`) did
   not. Taken as #34's intermittent; say so in the closing docs.
-- **The full e2e suite in Chromium was running at the hand-over**, 314 specs on one worker,
-  logged to Git Bash's `/tmp/e2e-all.log`: 215 green and **one red, `hltb.spec.ts:129`, *a title
-  HowLongToBeat has never heard of says so rather than showing nothing***, not yet looked at.
-  Run it alone; if it stays red, find whether #36 is why (every new account's first visit now
-  writes its marker, and the header asks more), with `main`'s frontend put back as above. Then run
-  the whole suite to the end, redirected to a file and never piped through `tail`.
+- **The full e2e suite in Chromium finished just after the hand-over: 313 of 314**, 9.3 minutes on
+  one worker, logged to Git Bash's `/tmp/e2e-all.log`. **The one red is `hltb.spec.ts:129`, *a
+  title HowLongToBeat has never heard of says so rather than showing nothing***, failing on a
+  `toBeVisible`, not yet looked at. Run it alone; if it stays red, find whether #36 is why (every
+  new account's first visit now writes its marker, and the header asks more), with `main`'s
+  frontend put back as above. Then run the whole suite again after any fix, redirected to a file
+  and never piped through `tail`.
 
 What is left of step 7, in order:
 
