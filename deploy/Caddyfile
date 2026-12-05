@@ -17,21 +17,38 @@
 		reverse_proxy api:8080
 	}
 
+	# Vite fingerprints everything under /assets, so a file there never changes content -- a new
+	# build writes a new name -- and is kept a year.
+	#
+	# An address there that is no file is a 404 nobody keeps, never the page. Falling through to
+	# try_files below, it was answered with index.html under that year, and Cloudflare keeps a .js
+	# or a .webp at its edge by the extension: a picture asked for before the deploy that built it
+	# went on being the page there until the address was purged (#34, docs/deploy.md). No route
+	# lives under /assets, so a 404 costs nothing. CaddyfileTests runs this file.
+	handle /assets/* {
+		root * /srv
+
+		# In the order written: a file is served and kept a year, and anything else is refused,
+		# /assets/ itself included.
+		route {
+			@built file
+			header @built Cache-Control "public, max-age=31536000, immutable"
+			file_server @built
+
+			header Cache-Control "no-store"
+			respond 404
+		}
+	}
+
 	handle {
 		root * /srv
 
-		# Vite fingerprints everything under /assets, so a file there never changes content -- a
-		# new build writes a new name. index.html is the exact opposite and must never be held:
-		# it is the thing that names the current bundle, so a cached copy pins a browser to the
-		# previous deployment with nothing anywhere saying so.
-		@fingerprinted path /assets/*
-		header @fingerprinted Cache-Control "public, max-age=31536000, immutable"
-
-		# Everything else is index.html -- by try_files below, whatever the address said. Matching
-		# on /index.html would catch almost none of it: the request path is /board or /, and the
-		# rewrite to index.html happens after this matcher has already decided.
-		@spa not path /assets/*
-		header @spa Cache-Control "no-cache"
+		# Everything else is index.html -- by try_files below, whatever the address said -- and
+		# index.html must never be held: it is the thing that names the current bundle, so a cached
+		# copy pins a browser to the previous deployment with nothing anywhere saying so. Hence the
+		# whole block rather than a matcher on /index.html, which would catch almost none of it:
+		# the request path is /board or /, and the rewrite happens after a matcher has decided.
+		header Cache-Control "no-cache"
 
 		# Routing is on the client, so /board is not a file. Without this a reload anywhere but
 		# the root is a 404 from a server that is holding the page.
