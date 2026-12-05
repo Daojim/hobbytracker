@@ -882,7 +882,7 @@ shuffled.
         own colours, in the theme's light or dark, never the device's; and signing in coming
         back to where you were going, signing out not. Workshopped on 3 and 4 December 2026,
         fourteen picks, twelve the recommendation, and built tests first on the 4th, the built
-        page the prototype's to the pixel in 24 states (built on `sign-in-page`, not pushed)
+        page the prototype's to the pixel in 24 states (PR #125, deployed)
       - [ ] what's new, after a deploy — a workshop first: the app telling whoever is signed in
         what changed, from a changelog it ships with, each entry its own version and the newest
         one seen remembered. Whether it is made from `docs/history.md`, written beside it or

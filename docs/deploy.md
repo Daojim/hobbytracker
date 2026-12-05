@@ -244,6 +244,13 @@ Each check reads what `main` has gained since the commit the server is on:
   DLL. For a backend change with neither a route nor a migration, record the count under
   **Proving it**: a name the change adds, in the DLL that is running.
 
+  **Never by asking for a file the new build adds**, a picture under `/assets/` or a chunk a local
+  build names. Before the deploy its address is not a file, so the answer is the page, under the
+  year-long `immutable` header Caddy gives every `/assets/` path, and Cloudflare's edge keeps it by
+  the address's extension. #34's proof asked for one picture early, and the edge went on handing
+  out the page for it after the deploy until the maintainer purged the address in Cloudflare's
+  dashboard.
+
 ### Running it
 
 ```bash
@@ -328,6 +335,13 @@ serves the new build, so prove that from outside:
   Before #56 all six hashed as the previous commit's files, and after it as the new ones. Read the
   blob with `git show` rather than the working copy, where Git on Windows may have rewritten an
   SVG's line endings.
+- **A new file under `/assets/` is proved by its bytes too, and asked for only after the
+  deploy.** Its fingerprinted address is in the new bundle, so read it from there and ask for it
+  by name: it should come back as what it is, `image/webp` for #34's pictures, and hash equal to
+  the committed file read with `git show`. All twenty of #34's did, once the one asked for early
+  had been purged at Cloudflare. **`text/html` with `cf-cache-status: HIT`** where the server
+  itself answers the file is that edge holding the page, and only a purge in Cloudflare's
+  dashboard clears it.
 - **A new route answers 401**, and a new anonymous one its controller's 404, with a body, where
   there was an empty one.
 - **A backend change with no new route and no migration is proved inside the container.** Nothing
@@ -450,6 +464,15 @@ found:
 and `Auth:AllowNewAccounts` is not built (CLAUDE.md, **Small things**). The risk is resources
 rather than privacy: the provider quotas, and HowLongToBeat lookups from the server's own
 address.
+
+**A missing file under `/assets/` is answered with the page, held for a year.** `@fingerprinted`
+in `deploy/Caddyfile` matches on the path, and `try_files` swaps a missing file for `index.html`
+after it, so the page goes out under `immutable`, and Cloudflare's edge keeps it by the address's
+extension. In ordinary use nothing asks for a build's file before that build serves it, so only
+#34's proof has met it, by asking early. A `file` matcher on `@fingerprinted` and a plain 404 for
+the rest of `/assets/` would close it. A page left open across a deploy, asking for a chunk the
+new build no longer has, would then be told 404 rather than handed the page; #36's plan notes
+that chunk.
 
 **Where a deployment is not code**: moving nameservers, creating the tunnel, registering the
 production redirect URIs on both provider apps, and writing `.env`. None of those live here, and
