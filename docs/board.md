@@ -34,7 +34,7 @@ off the routing table; see **Sharing a board** in `docs/auth.md`.
 | `GET /api/library/years?hobby=` | years with any activity — started **or** finished — newest first |
 | `GET /api/library/upcoming?hobby=` | the release calendar: Backlog entries whose title is not out yet, each at the last day it could come out and the undated last. **Not paged.** See **What a window says, and where it sits** in `docs/games-igdb.md` |
 | `GET /api/library/export?hobby=` | everything on your board for the spreadsheet in Settings: every title in every column, the calendar's too, with every pass of yours and every note, in the board's order. **Not paged.** See `docs/export.md` |
-| `POST /api/library/{mediaId}/status` | move a title to a board column — what a drag calls. **`notFinished: true` puts a finish back**: the finished pass itself moves, without its finish |
+| `POST /api/library/{mediaId}/status` | move a title to a board column — what a drag calls. **`notFinished: true` puts a finish back**: the finished pass itself moves, without its finish. **Into Completed it can name the finish** (#37), `completedYear` or `undated: true`, as an add does, and a year before the pass's start is a 400 in the journal's words. See **Moving several cards at once** |
 | `POST /api/library/{mediaId}` | put a title on your board, in a column — what a tile's +, ▶ and ✓ call. **201** with the card; **409** when it is already on your board |
 | `DELETE /api/library/{mediaId}` | take a title off the board — **every pass of yours** |
 | `PUT /api/library/order` | store one column's manual ranking: the titles sent first, in the order sent, and every other title in the column after them, in the order it had. See **A column past a page** |
@@ -354,9 +354,15 @@ the app:
   which bubbling reaches from the corner and from every item. Focus goes back to the corner **by id**
   (`cardMenuId`, beside `cardTitleId`). Outside-click stays a `document` `pointerdown` listener,
   because there is no other way to hear a press elsewhere.
-- **The open card takes `relative z-10`.** `@container` on `CARD_CLASS` implies `contain: layout`,
-  making every card a stacking context — so the panel was *painted under* the card below it, and
-  under another column's cards at two-across widths.
+- **The open card takes `relative z-10`**, which costs nothing. This said `@container` on
+  `CARD_CLASS` implies `contain: layout`, making every card a stacking context, so the panel was
+  painted under the card below it. **Measured false at #37's build on 6 December 2026**, in
+  Chromium and Firefox and against `contain: layout` itself as the control
+  (`workshop.local/moving-several-cards/probe-container.mjs`): `container-type` applies no layout
+  containment, as the CSS Containment spec has it now, so a card is neither a stacking context nor
+  the containing block of an absolutely positioned child, and the panel, z-10 from the corner's
+  `relative` wrapper, paints over the cards after it with or without the lift. Round two of #37's
+  workshop met the second half first: a box drawn over a card's cover landed against the page.
 - **`aria-disabled` is dropped from the card.** dnd-kit stamps it when the sortable is off, which is
   true and is not what the attribute claims on a list item — both screen readers and Playwright read
   it as disabling every control *inside* the card.
@@ -617,6 +623,90 @@ against a server that records the most requests of a kind ever in flight at once
 *a selection goes on the board finished in a year, in the queue's order* goes red in
 `e2e/queue.spec.ts`. The page is `docs/design.md`'s, and a pasted line's matching
 `docs/games-igdb.md`'s.
+
+### Moving several cards at once
+
+**A column's *Select* puts a box on each of its cards, and a bar at the window's foot moves what is
+ticked to one other column, a card at a time through the route a drag uses.** Built on 6 December
+2026 for #37 in `docs/plans/games-board-next.md`, which has both rounds of its workshop and every
+pick, all eighteen the recommendation; the look is `docs/design.md`'s, under **Moving several
+cards at once**. On every board at once, round one's pick over the plan's games first, because
+nothing in a move is one hobby's: no `HobbyDefinition` flag, and the words each board's own.
+
+- **A mode, one column at a time** (`board/useSelecting.ts`), held in `BoardPage` above the cards,
+  as the card asking whether it was finished is, so a refetch keeps what is ticked. In it a card is
+  `SelectingCard`: the face with no corner and no way into the journal, as a share's card, and no
+  sortable, so nothing starts a drag from it, pointer or keyboard. A press anywhere on it ticks it
+  and takes the keyboard to its box. **The ticks, the last press and Shift for a run are the
+  queue's**, lifted out of `QueueList` into `lib/useSelection.ts`, Shift read from the key as well
+  as the click (see **Your queue** in `docs/design.md`). The rest of the board works as it did:
+  another column's cards drag and open, and a card dropped into the column selecting lands there.
+- ***Select all*, or *Select the 100 shown*** while the column holds more than it has loaded: a
+  selection is what is on screen, the rest a Load more away (#35). A ticked card that leaves the
+  column another way meanwhile is simply not drawn, so it is not counted or moved: every reader
+  reads the ticks against the cards the column has.
+- **The moves are `useBoard`'s `moveMany`, one after another, never at once**, each card's
+  optimistic write reading the cache as the card before left it: off whichever page holds it, and
+  at the foot of what the column it goes to has loaded, a menu move's place, so the lot lands in
+  the order it had. Sent at once, two writes would race over one column's pages, and on the real
+  server the order would race the moves: *into a column showing 100 of 140* in `e2e/select.spec.ts`
+  goes red. **In My order the order is written once, after the moves**, every card the column has
+  loaded with the lot at their foot, the server numbering what was never loaded after them; and
+  **everything a move refreshes is settled once for the lot**, `settleMoves` in `board/settle.ts`,
+  of which `settleMove` is now the one-card case.
+- **A move that fails stops the run there**, round one's pick and the queue's rule: its card goes
+  back where it was (`restore` of the snapshot taken before it), what moved stays moved, the API's
+  words go over the bar's controls, *Hades was not moved: Cannot be earlier than Started.*, the
+  rest stay ticked and *Move* again is the retry, the keyboard on it. A failure of the order
+  written afterwards is a drag's: the moves stand and the settle shows the order the server kept.
+- **Into Completed the bar asks #24's question once for the lot**, and the move route takes the
+  answer: `StatusTransitionRequest` gained the add's `CompletedYear` and `Undated`, refused for
+  any other column through the one rule both requests now share, `LogEntryRules.NamedFinish`, so a
+  drag and a menu move, which send neither, still stamp today. **A year before the pass's start is
+  the one refusal an add cannot meet**, since an add makes a pass with no start: `TransitionAsync`
+  answers `FinishBeforeStart`, writes nothing, and the controller says *Cannot be earlier than
+  Started.* on `completedYear`, the journal's rule through `LogEntryRules.OutOfOrder`, the day's
+  year here through `SpanOf`. A title already finished is left as it is, a finish named or not.
+- **Out of Completed it asks #14's question once for the lot**: *Yes* a replay for each, *No*
+  each pass moved itself with `notFinished`, so each finish leaves the history (#14). One card is
+  asked as #14 asks a card, in its words with its own day, decided at the build.
+- **Once the lot has moved the mode ends**, the line under the column's heading says so, *3 moved
+  to Dropped.*, until selecting begins again anywhere, and the keyboard goes back to *Select*. **A
+  column its selection emptied offers no *Select*** (it is offered while a column has cards), so
+  the keyboard goes to the column's sort control then, the control beside where *Select* was,
+  decided at the build: `sortControlId` in `board/SortSelect.tsx`. The board's fixtures in Vitest
+  answer the same cards after any move, so a case there empties the column itself to see it.
+- **What else ends it**, with the keyboard left where the reader put it: a phone's switch to
+  another column, so the pinned bar never acts on cards out of sight, and a change of the year or
+  of the column's sort, since the cards on screen may no longer be the ones ticked, round one's
+  picks; and, decided at the build for the same reason, the column collapsed or taken off in
+  Settings. The year and sort a selection began under are kept with it and compared while the board
+  renders, as the board follows its list of years.
+- **Never on a share**: `SharedColumn` hands its frame no action, so there is no *Select*.
+
+**A test of a run waits for the line it ends with**, because a case that returns while its moves'
+requests are on the way hands them to the next case: MSW is reset to the next case's handlers
+between cases, not the requests in flight, so the order the run writes after its moves landed in
+the next case's recorder and turned that case red with another case's order. Found by the first
+full Vitest run of #37's step 4, and true of any write a test starts and does not see finish.
+
+**Checked by putting each fault back**, one at a time against the finished feature, by the
+gitignored `workshop.local/moving-several-cards/faults.mjs`, which restores each file after its
+run. Sixty in all, over the six steps; the plan's three, and the ones that say something about the
+board:
+
+| Fault | What goes red |
+|---|---|
+| The moves sent at once | four cases in `SelectMode.test.tsx`, one counting the most in flight, and end to end *into a column showing 100 of 140* |
+| Shift read from the click alone | the Space and Shift case in Vitest, and *the keyboard ticks …* in `e2e/select.spec.ts` in Firefox alone, green in Chromium |
+| A press in the mode opening the journal | *ticks a card pressed anywhere on it, and opens no journal*, and end to end *a card in the mode opens no journal* |
+| The order written once a card, or not at all | *writes the order once, after the moves* |
+| The lot landing on top | that case, and *draws it once, at the foot of the one it went to* |
+| Settled once a card | *settles the board once for the lot* |
+| A failed card left where its move put it | **nothing, at first**: the settle refetch redrew the column. *Puts a card whose move failed back*, where the first move fails and nothing settles |
+| A year before the start not refused, or refused after writing | the two refusal cases in `StatusTransitionTests` |
+| The order read from a start day in UTC | *a start day is in the year it is here*, alone |
+| A column out of sight, collapsed, or under a new year or sort left selecting | each its own case in *what ends it* |
 
 ### The board is one year at a time
 

@@ -930,9 +930,234 @@ public sealed class StatusTransitionTests(PostgresFixture postgres) : DatabaseTe
         entries[1].CompletedYear.ShouldBeNull();
     }
 
+    // ------------------------------------------------- a move that names its finish (#37)
+
+    [Theory]
+    [InlineData(LogStatus.Backlog)]
+    [InlineData(LogStatus.InProgress)]
+    [InlineData(LogStatus.OnHold)]
+    [InlineData(LogStatus.Dropped)]
+    public async Task A_move_into_completed_in_a_year_keeps_the_year_and_makes_up_no_day(LogStatus from)
+    {
+        // The board's bar asking #24's question once for a selection, as the queue's does for an
+        // add: a game finished in 2019 and moved into Completed today is filed under 2019 and shown
+        // as 2019, never as a day nobody named and never as today.
+        var mediaId = await GivenGameAsync();
+        await GivenLogEntryAsync(mediaId, from, startedYear: from == LogStatus.Backlog ? null : 2018);
+
+        var response = await MoveAsync(mediaId, new StatusTransitionRequest(LogStatus.Completed, CompletedYear: 2019));
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var entry = (await EntriesAsync(mediaId)).ShouldHaveSingleItem();
+        entry.Status.ShouldBe(LogStatus.Completed);
+        entry.CompletedYear.ShouldBe(2019);
+        entry.CompletedAt.ShouldBeNull();
+        entry.StartedAt.ShouldBeNull();
+        entry.StartedYear.ShouldBe(from == LogStatus.Backlog ? null : 2018);
+    }
+
+    [Fact]
+    public async Task A_move_into_completed_in_a_year_keeps_a_start_day_from_that_year()
+    {
+        // A day and a year in the same year are in order: neither says which came first within it.
+        var mediaId = await GivenGameAsync();
+        var started = Eastern(2019, 5, 5);
+        await GivenLogEntryAsync(mediaId, LogStatus.InProgress, startedAt: started);
+
+        var response = await MoveAsync(mediaId, new StatusTransitionRequest(LogStatus.Completed, CompletedYear: 2019));
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var entry = (await EntriesAsync(mediaId)).ShouldHaveSingleItem();
+        entry.StartedAt.ShouldBe(started);
+        entry.CompletedYear.ShouldBe(2019);
+        entry.CompletedAt.ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task A_move_into_completed_with_no_date_leaves_the_finish_empty()
+    {
+        // I don't remember: the state a finish cleared by hand already has, filed under All years.
+        var mediaId = await GivenGameAsync();
+        var started = Eastern(2026, 7, 2);
+        await GivenLogEntryAsync(mediaId, LogStatus.InProgress, startedAt: started);
+
+        var response = await MoveAsync(mediaId, new StatusTransitionRequest(LogStatus.Completed, Undated: true));
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var entry = (await EntriesAsync(mediaId)).ShouldHaveSingleItem();
+        entry.Status.ShouldBe(LogStatus.Completed);
+        entry.CompletedAt.ShouldBeNull();
+        entry.CompletedYear.ShouldBeNull();
+        entry.StartedAt.ShouldBe(started);
+    }
+
+    [Fact]
+    public async Task A_move_into_completed_that_names_no_finish_is_today_as_a_drag_is()
+    {
+        // Saying neither is Today in the bar, and every drag and menu move, which send nothing: the
+        // request a move always sent still means what it meant.
+        var mediaId = await GivenGameAsync();
+        await GivenLogEntryAsync(mediaId, LogStatus.OnHold, startedYear: 2018);
+
+        var response = await MoveAsync(mediaId, new StatusTransitionRequest(LogStatus.Completed));
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var entry = (await EntriesAsync(mediaId)).ShouldHaveSingleItem();
+        entry.CompletedAt.ShouldBe(Now);
+        entry.CompletedYear.ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task The_board_files_a_move_into_completed_in_a_year_under_that_year()
+    {
+        var mediaId = await GivenGameAsync("Celeste");
+        await GivenLogEntryAsync(mediaId, LogStatus.InProgress, startedYear: 2018);
+
+        await MoveAsync(mediaId, new StatusTransitionRequest(LogStatus.Completed, CompletedYear: 2019));
+
+        var card = (await ReadAsync<PagedResult<LibraryItemDto>>(
+            await Client.GetAsync("/api/library?hobby=games&status=Completed&year=2019", Ct))).Items.ShouldHaveSingleItem();
+        card.MediaId.ShouldBe(mediaId);
+        card.CompletedYear.ShouldBe(2019);
+        card.CompletedAt.ShouldBeNull();
+    }
+
+    [Theory]
+    [InlineData(LogStatus.Backlog)]
+    [InlineData(LogStatus.InProgress)]
+    [InlineData(LogStatus.OnHold)]
+    [InlineData(LogStatus.Dropped)]
+    public async Task Only_a_move_into_completed_names_a_finish(LogStatus to)
+    {
+        // Nothing else has a finish to name, and a pass in Playing carrying one would be a finish
+        // no column shows. A drag and a menu move send neither, so nothing they do is refused.
+        var mediaId = await GivenGameAsync();
+        var started = Eastern(2026, 7, 2);
+        await GivenLogEntryAsync(mediaId, LogStatus.InProgress, startedAt: started);
+        var target = to == LogStatus.InProgress ? LogStatus.OnHold : to;
+
+        var withYear = await MoveAsync(mediaId, new StatusTransitionRequest(target, CompletedYear: 2019));
+        await ShouldRefuseAsync(withYear, "CompletedYear", "Only a move to Completed names a finish.");
+
+        var undated = await MoveAsync(mediaId, new StatusTransitionRequest(target, Undated: true));
+        await ShouldRefuseAsync(undated, "Undated", "Only a move to Completed names a finish.");
+
+        var entry = (await EntriesAsync(mediaId)).ShouldHaveSingleItem();
+        entry.Status.ShouldBe(LogStatus.InProgress);
+        entry.StartedAt.ShouldBe(started);
+    }
+
+    [Fact]
+    public async Task A_finish_a_move_names_is_a_year_or_none_and_not_both()
+    {
+        var mediaId = await GivenGameAsync();
+        await GivenLogEntryAsync(mediaId, LogStatus.Backlog);
+
+        var response = await MoveAsync(mediaId, new StatusTransitionRequest(
+            LogStatus.Completed, CompletedYear: 2019, Undated: true));
+
+        await ShouldRefuseAsync(response, "Undated", "A finish is a year or none, never both.");
+        (await EntriesAsync(mediaId)).ShouldHaveSingleItem().Status.ShouldBe(LogStatus.Backlog);
+    }
+
+    [Theory]
+    [InlineData(1899)]
+    [InlineData(2027)]
+    public async Task A_move_takes_a_year_by_the_journals_rule(int year)
+    {
+        // The rule the year boxes say, in their words: 1900 to this year here, which the stopped
+        // clock says is 2026.
+        var mediaId = await GivenGameAsync();
+        await GivenLogEntryAsync(mediaId, LogStatus.Backlog);
+
+        var response = await MoveAsync(mediaId, new StatusTransitionRequest(LogStatus.Completed, CompletedYear: year));
+
+        await ShouldRefuseAsync(response, "CompletedYear", "A year from 1900 to 2026.");
+        (await EntriesAsync(mediaId)).ShouldHaveSingleItem().Status.ShouldBe(LogStatus.Backlog);
+    }
+
+    [Fact]
+    public async Task A_finish_year_before_a_start_day_is_refused_in_the_journals_words()
+    {
+        // The one refusal a move has that an add cannot: an add makes a pass with no start, and a
+        // move finishes one that may have begun. A pass started in May 2026 cannot be finished in
+        // 2025, which the journal says as Cannot be earlier than Started. Nothing is written, so a
+        // run of moves stops there with the server's words.
+        var mediaId = await GivenGameAsync();
+        var started = Eastern(2026, 5, 1);
+        await GivenLogEntryAsync(mediaId, LogStatus.InProgress, startedAt: started);
+
+        var response = await MoveAsync(mediaId, new StatusTransitionRequest(LogStatus.Completed, CompletedYear: 2025));
+
+        await ShouldRefuseAsync(response, "CompletedYear", "Cannot be earlier than Started.");
+        var entry = (await EntriesAsync(mediaId)).ShouldHaveSingleItem();
+        entry.Status.ShouldBe(LogStatus.InProgress);
+        entry.StartedAt.ShouldBe(started);
+        entry.CompletedYear.ShouldBeNull();
+        entry.CompletedAt.ShouldBeNull();
+    }
+
+    [Fact]
+    public async Task A_finish_year_before_a_start_year_is_refused_in_the_journals_words()
+    {
+        // ck_log_entries_year_order would refuse it too, as a 500.
+        var mediaId = await GivenGameAsync();
+        await GivenLogEntryAsync(mediaId, LogStatus.OnHold, startedYear: 2020);
+
+        var response = await MoveAsync(mediaId, new StatusTransitionRequest(LogStatus.Completed, CompletedYear: 2019));
+
+        await ShouldRefuseAsync(response, "CompletedYear", "Cannot be earlier than Started.");
+        (await EntriesAsync(mediaId)).ShouldHaveSingleItem().Status.ShouldBe(LogStatus.OnHold);
+    }
+
+    [Fact]
+    public async Task A_start_day_is_in_the_year_it_is_here_when_set_against_the_finish_year()
+    {
+        // 8pm on New Year's Eve 2019 here is 2020 in UTC. A start then, finished in 2019, is in
+        // order; read in UTC it would be refused.
+        var mediaId = await GivenGameAsync();
+        await GivenLogEntryAsync(mediaId, LogStatus.InProgress, startedAt: Eastern(2019, 12, 31, hour: 20));
+
+        var response = await MoveAsync(mediaId, new StatusTransitionRequest(LogStatus.Completed, CompletedYear: 2019));
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        (await EntriesAsync(mediaId)).ShouldHaveSingleItem().CompletedYear.ShouldBe(2019);
+    }
+
+    [Fact]
+    public async Task Naming_a_finish_for_a_title_already_finished_changes_nothing()
+    {
+        // A move to the column a title is in is a no-op, a finish named with it or not: a finish is
+        // named on arriving in Completed, and rewriting one is the journal's.
+        var mediaId = await GivenGameAsync();
+        await GivenLogEntryAsync(mediaId, LogStatus.Completed, completedAt: Eastern(2024, 3, 2));
+
+        var response = await MoveAsync(mediaId, new StatusTransitionRequest(LogStatus.Completed, CompletedYear: 2019));
+
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        var entry = (await EntriesAsync(mediaId)).ShouldHaveSingleItem();
+        entry.CompletedAt.ShouldBe(Eastern(2024, 3, 2));
+        entry.CompletedYear.ShouldBeNull();
+    }
+
     private Task<HttpResponseMessage> MoveAsync(int mediaId, LogStatus status) =>
         Client.PostAsJsonAsync(
             $"/api/library/{mediaId}/status", new StatusTransitionRequest(status), Json, Ct);
+
+    private Task<HttpResponseMessage> MoveAsync(int mediaId, StatusTransitionRequest move) =>
+        Client.PostAsJsonAsync($"/api/library/{mediaId}/status", move, Json, Ct);
+
+    /// <summary>A 400 naming one field, and saying exactly one thing about it.</summary>
+    private static async Task ShouldRefuseAsync(HttpResponseMessage response, string field, string message)
+    {
+        response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+
+        using var problem = System.Text.Json.JsonDocument.Parse(
+            await response.Content.ReadAsStringAsync(Ct));
+        var errors = problem.RootElement.GetProperty("errors");
+        errors.TryGetProperty(field, out var said).ShouldBeTrue($"expected an error for {field} in {errors}");
+        said.EnumerateArray().Select(one => one.GetString()).ShouldBe([message]);
+    }
 
     /// <summary>A move out of Completed that says the finish never happened.</summary>
     private Task<HttpResponseMessage> PutBackAsync(int mediaId, LogStatus status) =>

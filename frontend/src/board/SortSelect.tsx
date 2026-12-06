@@ -1,5 +1,12 @@
-import type { LibrarySort } from '../api/types';
+import type { LibrarySort, LogStatus } from '../api/types';
 import type { Voice, Voiced } from '../lib/voice';
+
+/**
+ * A column's sort control, by id: where the keyboard goes once a selection has moved every card
+ * the column had, since *Select* is offered only while it has some, and this is the control beside
+ * where it was (#37). One board is drawn at a time, so the column names it.
+ */
+export const sortControlId = (status: LogStatus) => `sort-${status}`;
 
 /**
  * The order a column was put in by hand, which is the board's own.
@@ -34,6 +41,8 @@ const modesFor = (
 ];
 
 export interface SortSelectProps {
+  /** The column it orders, which names the control for the keyboard. See `sortControlId`. */
+  status: LogStatus;
   /** The column's name, so the control says which column it orders. */
   label: string;
   /** This hobby's word for `sort=length`. See `hobbies/`. */
@@ -44,13 +53,14 @@ export interface SortSelectProps {
   voice: Voice;
 }
 
-export function SortSelect({ label, lengthLabel, value, onChange, voice }: SortSelectProps) {
+export function SortSelect({ status, label, lengthLabel, value, onChange, voice }: SortSelectProps) {
   const modes = modesFor(lengthLabel, voice);
 
   return (
     <label>
       <span className="sr-only">{label} order</span>
       <select
+        id={sortControlId(status)}
         value={value}
         // The modes are the closed set of what this control can emit, so the cast cannot widen
         // past LibrarySort however the DOM types the value.

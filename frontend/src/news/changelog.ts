@@ -124,4 +124,11 @@ export const CHANGES: readonly Change[] = [
       'HobbyTracker now tells you what changed, once, the next time you open it after an update.',
     history: "What's new, after a deploy.",
   },
+  {
+    slug: '2026-12-06-moving-several-cards',
+    heading: 'Move several cards at once',
+    sentence:
+      '*Select* in a column’s header puts a box on each of its cards, and the bar along the bottom moves the ones you tick to another column together.',
+    history: 'Moving several cards at once.',
+  },
 ];

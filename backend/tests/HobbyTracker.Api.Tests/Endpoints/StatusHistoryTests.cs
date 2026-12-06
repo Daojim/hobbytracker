@@ -39,6 +39,29 @@ public sealed class StatusHistoryTests(PostgresFixture postgres) : DatabaseTestB
     }
 
     [Fact]
+    public async Task A_move_into_completed_that_names_its_finish_is_recorded_as_any_move_is()
+    {
+        // #37's bar moves a selection into Completed in a year, or with no date: the same route as
+        // a drag, so the same tracked save, and the same row. A finish kept as a year is a fact
+        // about the pass, not about when it changed column, which is now.
+        var mediaId = await GivenGameAsync();
+        var entryId = await GivenLogEntryAsync(mediaId, LogStatus.OnHold, startedYear: 2018);
+
+        var response = await Client.PostAsJsonAsync(
+            $"/api/library/{mediaId}/status",
+            new StatusTransitionRequest(LogStatus.Completed, CompletedYear: 2019),
+            Json,
+            Ct);
+        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+
+        var change = (await HistoryAsync()).ShouldHaveSingleItem();
+        change.LogEntryId.ShouldBe(entryId);
+        change.FromStatus.ShouldBe(LogStatus.OnHold);
+        change.ToStatus.ShouldBe(LogStatus.Completed);
+        change.ChangedAt.ShouldBe(Now);
+    }
+
+    [Fact]
     public async Task Leaving_completed_records_the_replay_being_made()
     {
         // The finished pass does not change, which is the rule StatusTransitionTests exists to

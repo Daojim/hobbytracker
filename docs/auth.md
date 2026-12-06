@@ -663,6 +663,14 @@ also matches *Finished each month*, so it asks with `exact: true`, as `stats.spe
   before it writes the session as nobody, a delete's order, but that order is a precaution rather
   than something a test holds: written the other way round, the sign-out case still passed in
   jsdom.
+- **And the precaution does not always hold: the sign-out case is flaky.** Measured at #37's build
+  on 6 December 2026, `App.test.tsx`'s *is the board that opens first after signing out* run alone
+  was red 14 of 20 on `origin/main`, the board's address carried after all, and it goes red now and
+  then in a full Vitest run. The navigation is a transition, which a render can be put ahead of,
+  and the session written as nobody right after it lets the gate render first on the board's
+  address and turn it away with that address, so signing in again would come back to the board.
+  Not fixed there, as #37 was not about it; a fix would write the session as nobody only once the
+  sign-in page is what is drawn.
 - **The workshop's own example cannot happen yet.** It was *Make your own* on a films share landing
   on the films board, but only the games board can be shared (`share` is `null` on every other
   hobby's definition), so a films share made by hand against the API opens the dead link's card,

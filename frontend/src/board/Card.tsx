@@ -1,4 +1,4 @@
-import { type SyntheticEvent, useEffect, useId, useRef } from 'react';
+import { type KeyboardEvent, type SyntheticEvent, useEffect, useId, useRef } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { finishQuestion, putBackAnswer, REPLAY_ANSWER } from '../lib/finishQuestion';
@@ -682,6 +682,68 @@ export function CardFace({ item, onMove, removal, leaving, menu, onOpen, shows }
 export const CARD_CLASS =
   '@container flex flex-wrap touch-manipulation select-none [-webkit-touch-callout:none] items-start gap-2 rounded-lg border border-card-line bg-surface p-card text-sm shadow-card';
 
+export interface SelectingCardProps {
+  item: LibraryItem;
+  /** Whether it is ticked. Held above the board, for `CardRemoval`'s reason. */
+  ticked: boolean;
+  /** While the ticked cards are being moved: the box takes no press, and nor does the card. */
+  disabled: boolean;
+  /** A press on the card or its box: it, or with Shift the run from the last one pressed. */
+  onPress: (press: SyntheticEvent) => void;
+  /** Spread onto the box: Shift with Space read from the key, and Escape leaving the mode. */
+  onKeyDown: (event: KeyboardEvent) => void;
+}
+
+/**
+ * A card in a column's Select mode (#37): its face, with no corner and no way into the journal,
+ * as a share's card is drawn, and a box before the stripe. Round two's picks, from renders on 6
+ * December 2026: the box where the queue's rows have theirs, which costs nothing against today
+ * because the corner it replaces was wider, and **the accent's edge on a ticked card**, as a ticked
+ * queue row wears, so ticked is not said by the box alone.
+ *
+ * **A press anywhere on it ticks it**, and nothing on it drags: it is no sortable, so no sensor
+ * starts from it and the keyboard sensor has nothing to pick up. A press that is not on the box
+ * takes the keyboard to the box, as a press on a label does, so Escape and Shift with Space carry
+ * on from the card pressed.
+ */
+export function SelectingCard({ item, ticked, disabled, onPress, onKeyDown }: SelectingCardProps) {
+  // A store, so the board hears a box ticked in Settings without a reload, as a card does.
+  const shows = useCardShows(item.hobby);
+  const box = useRef<HTMLInputElement>(null);
+
+  return (
+    <li
+      data-selecting=""
+      onClick={(event) => {
+        // The box's own press is its change, below. Anywhere else on the card is a press on it.
+        if (event.target === box.current || disabled) {
+          return;
+        }
+
+        onPress(event);
+        box.current?.focus({ preventScroll: true });
+      }}
+      // The card's edge in the accent in place of its own, never beside it: two border colours on
+      // one element are the stylesheet's to order, not the class list's.
+      className={`${ticked ? CARD_CLASS.replace('border-card-line', 'border-accent') : CARD_CLASS} cursor-pointer`}
+    >
+      <span className="flex h-5 shrink-0 items-center">
+        <input
+          ref={box}
+          type="checkbox"
+          checked={ticked}
+          disabled={disabled}
+          onKeyDown={onKeyDown}
+          onChange={onPress}
+          aria-label={`Select ${item.title}`}
+          className="size-4 shrink-0 accent-accent"
+        />
+      </span>
+      <CardFace item={item} shows={shows} />
+    </li>
+  );
+}
+
 export interface CardProps {
   item: LibraryItem;
   onMove: (mediaId: number, to: LogStatus) => void;
@@ -727,12 +789,15 @@ export function Card({ item, onMove, removal, leaving, menu, onOpen, draggable }
       // is ambiguous to a screen reader. The focusability the keyboard sensor needs comes from
       // its tabIndex, which survives.
       role="listitem"
-      // Lifted while its menu is open, and it has to be. `@container` on CARD_CLASS implies
-      // `contain: layout`, which makes every card a stacking context — so a panel hanging past
-      // the bottom of one card is painted *under* the card after it, and under the cards of
-      // whichever column sits below at two-across widths. Nothing clips it; it is only painted
-      // behind. z-10 leaves the drawer's z-20 and the settings menu's z-30 above it, which is
-      // the order those three want.
+      // Lifted while its menu is open. This said `@container` on CARD_CLASS implies `contain:
+      // layout` and so makes every card a stacking context, painting a panel that hangs past one
+      // card under the card after it. Measured false at #37's build, in Chromium and Firefox and
+      // against `contain: layout` itself, by a probe in the gitignored workshop folder (A card's
+      // corner, in docs/board.md): `container-type` applies no layout containment, so a card is
+      // neither a stacking context nor the containing block of a positioned child, and the panel,
+      // z-10 from the corner's relative wrapper, paints over the cards after it either way. Kept,
+      // since lifting the open card costs nothing. z-10 leaves the drawer's z-20 and the settings
+      // menu's z-30 above it, which is the order those three want.
       className={`${CARD_CLASS} ${draggable ? 'cursor-grab active:cursor-grabbing' : ''} ${
         isDragging ? 'opacity-40' : ''
       } ${menu.open ? 'relative z-10' : ''}`}

@@ -11,13 +11,37 @@ namespace HobbyTracker.Api.Contracts;
 /// client has to know which entry is current.
 ///
 /// <para>
-/// <b><paramref name="NotFinished"/> is the one thing more a caller can say</b>, and only about a
+/// <b><paramref name="NotFinished"/> is one thing more a caller can say</b>, and only about a
 /// finished pass: the finish never happened. Leaving Completed then moves that pass rather than
 /// starting a new one beside it, and takes its finish date away. Without it, leaving Completed is
 /// a replay, as it always was. It means nothing to a pass that is not finished.
 /// </para>
+///
+/// <para>
+/// <b>A move into Completed can name its finish</b> (#37), as an add does since #24, because the
+/// board's bar asks #24's question once for a selection: a year, <paramref name="CompletedYear"/>,
+/// kept as the year it is; none, <paramref name="Undated"/>, for <i>I don't remember</i>; or
+/// today, which is saying neither and what a drag and a card's menu send. Refused for any other
+/// column, and in the add's words. A year before the pass's start is the one refusal an add cannot
+/// meet, and it is the service's, which has the pass.
+/// </para>
 /// </summary>
-public sealed record StatusTransitionRequest(LogStatus Status, bool NotFinished = false);
+// Validation attributes on the constructor parameters, not behind [property:] — see
+// CreateLogEntryRequest for why MVC insists.
+public sealed record StatusTransitionRequest(
+    LogStatus Status,
+    bool NotFinished = false,
+    int? CompletedYear = null,
+    bool Undated = false) : IValidatableObject
+{
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext) =>
+        LogEntryRules.NamedFinish(
+            Status,
+            CompletedYear,
+            Undated,
+            "Only a move to Completed names a finish.",
+            validationContext.GetRequiredService<IJournalClock>());
+}
 
 /// <summary>
 /// Putting a title on your board, in a column. The caller names the column, as a move does: the
@@ -44,41 +68,21 @@ public sealed record AddToBoardRequest(
 {
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
-        if (Status != LogStatus.Completed)
+        // The finish's rules, which a move into Completed shares since #37.
+        foreach (var refusal in LogEntryRules.NamedFinish(
+            Status,
+            CompletedYear,
+            Undated,
+            "Only an add to Completed names a finish.",
+            validationContext.GetRequiredService<IJournalClock>()))
         {
-            if (CompletedYear is not null)
-            {
-                yield return new ValidationResult(
-                    "Only an add to Completed names a finish.", [nameof(CompletedYear)]);
-            }
-
-            if (Undated)
-            {
-                yield return new ValidationResult(
-                    "Only an add to Completed names a finish.", [nameof(Undated)]);
-            }
-
-            if (HoursPlayed is not null)
-            {
-                yield return new ValidationResult(
-                    "Only an add to Completed takes hours.", [nameof(HoursPlayed)]);
-            }
-
-            yield break;
+            yield return refusal;
         }
 
-        if (CompletedYear is not null && Undated)
+        if (Status != LogStatus.Completed && HoursPlayed is not null)
         {
             yield return new ValidationResult(
-                "A finish is a year or none, never both.", [nameof(Undated)]);
-        }
-
-        // The year boxes' rule, in their words: a year that has happened, here.
-        var thisYear = validationContext.GetRequiredService<IJournalClock>().Today.Year;
-        if (CompletedYear is { } year && (year < LogEntryRules.FirstYear || year > thisYear))
-        {
-            yield return new ValidationResult(
-                LogEntryRules.YearRule(thisYear), [nameof(CompletedYear)]);
+                "Only an add to Completed takes hours.", [nameof(HoursPlayed)]);
         }
     }
 }

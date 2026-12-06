@@ -130,19 +130,40 @@ public class LibraryController(ILibraryService library) : ControllerBase
     /// <summary>
     /// Moves a title to a board column — what dragging a card does.
     ///
-    /// The caller names the target column, and may say a finished pass was never finished.
-    /// Whether that edits the current entry or starts a new one, and which dates get filled in,
-    /// is decided server-side, so the board never has to know which entry is current.
+    /// The caller names the target column, and may say a finished pass was never finished, or,
+    /// moving into Completed, name the finish (#37): a year, or none. Whether that edits the
+    /// current entry or starts a new one, and which dates get filled in, is decided server-side,
+    /// so the board never has to know which entry is current.
+    ///
+    /// <para>
+    /// <b>400</b> for a finish named for any column but Completed, both kinds at once, a year the
+    /// year boxes would not take, and a year before the pass's start, the last in the journal's
+    /// words on <c>completedYear</c>, as the journal's own form would put it.
+    /// </para>
     /// </summary>
     [HttpPost("{mediaId:int}/status")]
     [ProducesResponseType<LibraryItemDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<LibraryItemDto>> Transition(
         int mediaId, StatusTransitionRequest request, CancellationToken cancellationToken)
     {
-        var item = await library.TransitionAsync(
-            mediaId, request.Status, request.NotFinished, cancellationToken);
-        return item is null ? NotFound() : Ok(item);
+        var (outcome, item) = await library.TransitionAsync(mediaId, request, cancellationToken);
+
+        switch (outcome)
+        {
+            case TransitionOutcome.NotOnBoard:
+                return NotFound();
+
+            case TransitionOutcome.FinishBeforeStart:
+                // The pass's start is the database's, so this is the one refusal no request can
+                // make: said as the request's own rules would say it, a field and its words.
+                ModelState.AddModelError(nameof(request.CompletedYear), LogEntryRules.OrderRule);
+                return ValidationProblem(ModelState);
+
+            default:
+                return Ok(item);
+        }
     }
 
     /// <summary>

@@ -147,6 +147,24 @@ describe('SharedBoardPage', () => {
       expect(name).toHaveAttribute('tabindex', '-1');
     });
 
+    it('offers no way to select the owner’s cards', async () => {
+      // A selection is moved, and a share moves nothing (#37). Select is your board's, handed to
+      // your columns alone, so a share's frame is never given one.
+      sharedServer({
+        columns: {
+          Backlog: [libraryItem({ title: 'Celeste' })],
+          InProgress: [libraryItem({ title: 'Tunic', currentStatus: 'InProgress' })],
+        },
+        years: [2026],
+      });
+      renderShare();
+
+      await screen.findByText('Tunic');
+
+      expect(screen.queryByRole('button', { name: 'Select' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+    });
+
     it('offers no way to pick what to play from the owner’s Backlog', async () => {
       // The picker moves a title to Playing, and a share moves nothing. Its way in is handed to
       // your board's Backlog alone, so a share's frame is never given one.

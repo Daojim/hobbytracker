@@ -28,7 +28,7 @@ export function useOffBoardMoves(hobby: string) {
 
   const move = useMutation({
     mutationFn: async ({ mediaId, to, notFinished }: Move) => {
-      await transition(mediaId, to, notFinished);
+      await transition(mediaId, to, { notFinished });
 
       const others = (await wholeColumn(hobby, to))
         .map((item) => item.mediaId)
