@@ -27,6 +27,15 @@ public class User
 
     public DateTimeOffset CreatedAt { get; set; }
 
+    /// <summary>
+    /// The newest entry of the app's changelog this account has seen, by its slug:
+    /// <c>2026-12-05-whats-new</c> (#36). Whatever the changelog has after it is what is new to
+    /// this account. Null until the app has shown it anything, which is a new account: its first
+    /// visit keeps the newest entry as seen and shows nothing. The changelog is the app's
+    /// (<c>frontend/src/news/changelog.ts</c>), so nothing here knows what a slug names.
+    /// </summary>
+    public string? SeenChange { get; set; }
+
     public ICollection<AuthIdentity> AuthIdentities { get; set; } = [];
     public ICollection<LogEntry> LogEntries { get; set; } = [];
 }

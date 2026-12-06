@@ -794,6 +794,13 @@ export interface ReorderColumn {
 export interface Me {
   id: number;
   displayName: string;
+
+  /**
+   * The newest entry of the app's changelog this account has seen, by its slug (#36), or null
+   * for an account the app has shown nothing yet. What comes after it in `news/changelog.ts` is
+   * what is new to this account.
+   */
+  seenChange: string | null;
 }
 
 /**

@@ -16,6 +16,12 @@ public interface IAccountService
     /// everybody's.
     /// </summary>
     Task DeleteAsync(CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Keeps <paramref name="slug"/> as the newest entry of the app's changelog you have seen
+    /// (#36), whatever was kept before: the app writes the newest it has once you have seen it.
+    /// </summary>
+    Task SeeAsync(string slug, CancellationToken cancellationToken);
 }
 
 /// <summary>
@@ -85,5 +91,17 @@ public sealed class AccountService(HobbyTrackerDbContext db, ICurrentUser user) 
         await db.Users
             .Where(candidate => candidate.Id == userId)
             .ExecuteDeleteAsync(cancellationToken);
+    }
+
+    public async Task SeeAsync(string slug, CancellationToken cancellationToken)
+    {
+        var userId = user.Id;
+
+        // One statement on your own row. Keyed on anything but the account asking, it would
+        // decide what somebody else is told is new.
+        await db.Users
+            .Where(candidate => candidate.Id == userId)
+            .ExecuteUpdateAsync(
+                set => set.SetProperty(candidate => candidate.SeenChange, slug), cancellationToken);
     }
 }

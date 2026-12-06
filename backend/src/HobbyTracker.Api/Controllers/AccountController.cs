@@ -45,4 +45,20 @@ public sealed class AccountController(IAccountService account) : ControllerBase
 
         return NoContent();
     }
+
+    /// <summary>
+    /// Keeps the newest entry of the app's changelog you have now seen (#36), by its slug.
+    /// <c>GET /api/auth/me</c> answers it, so the next load shows only what is newer.
+    ///
+    /// Here, beside what deleting would take, because it is the account's as a whole: an entry
+    /// read on the desktop is not news on the phone.
+    /// </summary>
+    [HttpPut("seen-change")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> See(SeenChangeRequest request, CancellationToken cancellationToken)
+    {
+        await account.SeeAsync(request.Slug, cancellationToken);
+        return NoContent();
+    }
 }

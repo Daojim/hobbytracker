@@ -99,6 +99,16 @@ the column in `media` too and leaves the base table with no `id` at all.
   so deleting a note, a title's last pass, *Remove from board* and an account all take them with
   no code of their own. Deleting one pass of several moves its notes to the current pass, and the
   pictures go with them because they hang off the note rather than the pass.
+- **`users.seen_change` is a slug of the app's changelog, and the database knows nothing of what
+  it names** (#36, 5 December 2026): the newest entry the account has seen, its day and a name,
+  `2026-12-05-whats-new`, and whatever comes after it in `frontend/src/news/changelog.ts` is what
+  is new to the account. **Null is an account shown nothing yet**, whose first visit keeps the
+  newest as seen, so no default: a default would be a slug written into the schema. **Every account
+  there when the column came was set to the entry before #36's** by the migration's one hand-added
+  `UPDATE`, so each is shown #36's once. A migration never reads the app, so the slug is written
+  out, and `SeenChangeMigrationTests` holds it to the changelog's file. `varchar(100)`, and the
+  route checks a slug's shape before it can be a 500. See **What's new, kept on the account** in
+  `docs/auth.md`.
 - **`users.role` has its first reader**, the account cap: an account whose role is `admin` has
   none, the user's choice at the #18 pickup for their own account. Nothing in the app grants it;
   it is one `UPDATE`, in `docs/deploy.md`.

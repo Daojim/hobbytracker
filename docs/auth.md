@@ -364,6 +364,50 @@ Checked the same way, against `account/warning.test.ts` (10 cases), the 14 in
 | The heading left unfocused | the sign-in page's *puts the keyboard on the heading*, and the menu's landing case |
 | No scroll into view, or a scroll only as it opens (end to end, at 1440 × 900) | *the warning scrolls itself into view, buttons and all, once the counts are in* |
 
+### What's new, kept on the account
+
+Built for #36 in `docs/plans/games-board-next.md` on 5 December 2026. What the app shows is
+`docs/design.md`'s, under **What's new**, and a page left open across a deploy is
+`docs/deploy.md`'s.
+
+**`users.seen_change` is the newest entry of the app's changelog the account has seen**, by its
+slug, `2026-12-05-whats-new`. **Per account rather than per browser**, the workshop's pick: an
+entry read on the desktop is not news again on the phone. The changelog is the app's,
+`frontend/src/news/changelog.ts`, shipped in its bundle, so the server keeps a slug and knows
+nothing of what it names; what is newer, and what a marker naming no entry means, are the app's.
+
+| Route | |
+|---|---|
+| `GET /api/auth/me` | carries it as `seenChange`, since every load asks this already: no request more |
+| `PUT /api/account/seen-change` | `{ slug }`, written for the account asking. **204**, a **400** for anything not a slug's shape, its day and a lowercase name, or longer than the column, and a **401** with nobody signed in |
+
+- **On `AccountController`, beside what deleting would take**, for that controller's reason:
+  `AuthController` is `[AllowAnonymous]` at class level, so a write there would reach
+  `ICurrentUser` with nobody signed in.
+- **One `ExecuteUpdate` keyed on the account asking**, read from `ICurrentUser`, as every write
+  here is. Keyed on anything else, it would decide what somebody else is told is new.
+  `SeenChangeTests.Two_peoples_markers_never_meet` writes two and reads both back.
+- **Null is an account the app has shown nothing yet.** Its first visit writes the newest slug and
+  shows nothing, since everything the app ever gained is not news to somebody who just arrived.
+  **Every account there when the column came was set by its migration**, `AddSeenChange`, to the
+  entry before #36's, so each is shown #36's once, the workshop's pick. Left null they would all
+  have read as new and been told nothing, with no error, which is why
+  `SeenChangeMigrationTests` runs the migration over a database holding an account, in a database
+  of its own, and holds the slug to the changelog's file.
+- **Only the shape is checked**, and the last write wins. A page from before a deploy knows only
+  the entries it was built with, so it writes an older slug than a newer page might; that costs a
+  re-offer of something already read, and a marker naming no entry shows nothing.
+
+`SeenChangeTests` has 15 cases, and each fault went red alone when put back:
+
+| Fault planted | Red |
+|---|---|
+| The write keyed on everybody | *two people's markers never meet* |
+| `me` answering no marker | every case that reads one back |
+| No update in the migration, then its slug one entry off | the migration's case, each |
+| The route open to anybody | *nobody signed in can write one*, a 500 from `ICurrentUser` |
+| No pattern, then no length limit | the shape's cases, then *longer than the column*, a 500 from the column |
+
 ### Sharing a board
 
 Built for #9 in `docs/plans/games-board-next.md` and deployed on 5 October 2026 (PR #65).

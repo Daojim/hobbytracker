@@ -1,8 +1,38 @@
 import { http, HttpResponse } from 'msw';
 import { server } from './server';
 import type { Me } from '../api/types';
+import { CHANGES } from '../news/changelog';
 
-export const someone: Me = { id: 1, displayName: 'Jimmy Dao' };
+/**
+ * Somebody signed in, who has seen every entry of the changelog (#36): so the header has nothing
+ * new to offer, and asks to write nothing, unless a test says otherwise.
+ */
+export const someone: Me = { id: 1, displayName: 'Jimmy Dao', seenChange: CHANGES.at(-1)!.slug };
+
+/**
+ * Somebody signed in who has seen the changelog up to `slug`, or nothing at all, for null: an
+ * account the app has never shown anything.
+ */
+export function someoneWhoSaw(slug: string | null): Me {
+  return { ...someone, seenChange: slug };
+}
+
+/**
+ * Answers the marker's write, `PUT /api/account/seen-change`, a 204 as the server gives, and
+ * keeps every slug written, in order, for a test to read.
+ */
+export function seenServer(): string[] {
+  const written: string[] = [];
+
+  server.use(
+    http.put('/api/account/seen-change', async ({ request }) => {
+      written.push(((await request.json()) as { slug: string }).slug);
+      return new HttpResponse(null, { status: 204 });
+    }),
+  );
+
+  return written;
+}
 
 /**
  * Answers the session probe.

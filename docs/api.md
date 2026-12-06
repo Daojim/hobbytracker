@@ -77,7 +77,7 @@ Sign in once and spend the cookie, as below.
 | | |
 |---|---|
 | `GET /api/auth/{provider}/start?returnUrl=` | 302 to Google or Discord. A navigation, not a fetch |
-| `GET /api/auth/me` | who is signed in, or 200 and a literal `null` — never 401 |
+| `GET /api/auth/me` | who is signed in, `{ id, displayName, seenChange }`, or 200 and a literal `null` — never 401. `seenChange` is the newest entry of the app's changelog the account has seen, by its slug, or null for an account shown nothing yet |
 | `POST /api/auth/logout` | ends the session. POST, so an `<img>` cannot sign you out |
 | `GET /api/games?search=&limit=` | search IGDB, cache the results, return them ranked. Each game carries its `platforms` in full, sorted by name, and since #32 `platformShortNames`, the same platforms as IGDB shortens them in IGDB's order (a platform it never shortened keeping its full name), empty on a game kept before then until it is next searched or refreshed |
 | `GET /api/games/match?line=` | what one line pasted into the queue's box matches: its words searched as `?search=` searches them, with IGDB's other names, the answers cached as a search caches them, and the line held against them. `{ outcome, found, choices }`: `Found` with the title and the search's next best, `Tie` with the tied titles, `NothingClose` with the search's best, or `NotFound` with nothing, three choices at most. A year in brackets at the end, `Resident Evil 4 (2005)`, is never searched for and only breaks a tie. One line every 700ms at most, for everybody at once; 400 for a blank line, and 502 when IGDB is unhappy |
@@ -124,6 +124,7 @@ Sign in once and spend the cookie, as below.
 | `GET /api/stats/years?hobby=` | the years there is something to show for |
 | `GET /api/account` | what deleting your account would take: each board's titles, every note, and which sign-in it is |
 | `DELETE /api/account` | delete your account and everything that is yours, and sign this browser out. The catalogue stays |
+| `PUT /api/account/seen-change` | keep `{ slug }` as the newest entry of the app's changelog you have seen, the day it deployed and a name, `2026-12-05-whats-new`. 204, and a 400 for anything not that shape. The app writes it when something new is opened, and on an account's first visit. The server knows nothing of the changelog, which the app ships |
 | `GET POST PUT DELETE /api/share?hobby=` | your board's read-only link: see it, make it, change what it shows, stop it |
 | `GET /api/shared/{token}`, and `library`, `years`, `upcoming`, `stats`, `stats/years` under it | a share, read with nobody signed in, for the token's owner. Reads only, and every refusal is one 404 |
 

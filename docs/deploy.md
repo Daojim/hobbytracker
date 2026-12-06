@@ -148,6 +148,26 @@ else in the suite is quietly running against an origin it never mentioned.
   the page. **`CaddyfileTests` runs the Caddyfile** in the Caddy the `Dockerfile`'s web target is
   built `FROM`, in front of a stand-in for the built SPA, and holds every kind of answer and its
   `Cache-Control`. It is in the backend suite, which needs Docker already for its Postgres.
+- **A page left open across a frontend deploy is behind it, and since #36 it says so.** The new
+  image holds the new build's files alone, so the page cannot load a part of the app it has not
+  loaded yet: measured on 5 December 2026, before #36, with three builds swapped under an open
+  page in the production image's Caddy, *Make your own…* asked for the theme panel's chunk by its
+  old name, was told 404, and **the whole app went blank** in Chromium and Firefox alike, since
+  nothing caught a failed `lazy` and React unmounted the root. Cancelling Vite's
+  `vite:preloadError` saved nothing. That chunk is renamed by every change to the frontend, a look
+  included, because it reads `index.css` and the page's script names it; the spreadsheet's writer,
+  built from a package alone, keeps its name. **So a page that is behind should reload, and is
+  told to**: when it comes back into view it asks for `index.html` again and compares the script
+  it names with its own, the bundle's own name (`news/behind.ts`), and the header says *Updated*
+  and *Reload*. A deploy of the API alone renames nothing and says nothing. Nothing reloads by
+  itself, since a reload loses whatever is unsaved, and *Make your own…* loads its chunk before
+  drawing it and says why in the palette's list when it cannot. **Measured again with #36 built**,
+  the same night and the same way, against two builds of the branch: before the swap the page says
+  nothing; after it, *Updated* and *Reload*; and *Make your own…* says why in the list, which stays
+  open, with the app still there, in Chromium and Firefox alike. **A new `lazy` anywhere needs the
+  same catch**; see `docs/design.md`, **What's new**. Not measured: an image rebuilt only because
+  `node:22` moved, which builds the same source again and would rename the script only if the
+  build's output changed.
 - **The manifest and the icons get `no-cache` along with `index.html`, and that is right for them.**
   They come from `frontend/public/` and keep their names from build to build, so a browser
   revalidates them and picks up a changed icon the next time it asks. Measured on 2 October 2026,
@@ -328,6 +348,10 @@ serves the new build, so prove that from outside:
   `index-CG2bcehz.js`. A CSS change can be counted in the stylesheet the origin names, as #63's
   `html{background-color:var(--sunken)}` was, 0 then 1, and #65's `padding-top:12vh`.
 - **`<origin>/api/auth/me` answers 200**, with `null` when nobody is signed in.
+- **A page open across a frontend deploy says *Updated***, since #36. Leave a signed-in tab on
+  `<origin>` before the deploy; after it, look at another tab and come back, and the header says
+  *Updated* and *Reload*, or a line does on a phone. A deploy that leaves Caddy's image as it was
+  says nothing, which is right: the page is not behind.
 - **A change to the manifest or the icons is served as what it is.** `curl -I
   <origin>/manifest.webmanifest` says `application/manifest+json`, and `curl -I
   <origin>/icon-512.png` says `image/png`. `text/html` means the file is missing and `try_files`

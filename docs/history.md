@@ -2,7 +2,13 @@
 
 > Moved out of `README.md` on 1 November 2026, when the README became a tour. Every phase and
 > feature in the order it shipped, written for a reader rather than for a session. **A feature that
-> ships adds its entry here**; what each one learned is in the `docs/` file for its area.
+> ships adds its entry here, and one to the app's changelog when a person using the app would
+> notice it; a fix a person could have met adds both.** The app's changelog is
+> `frontend/src/news/changelog.ts`, each change in the app's own words, and since #36 the app
+> shows whoever is signed in what is new in it. From *Hiding a game from Discover* on, each entry
+> here ends by naming its entries there, *In the app*, or saying it has none, and
+> `news/changelog.test.ts` holds the two files to each other. What each one learned is in the
+> `docs/` file for its area.
 
 - [x] Schema, IGDB integration, game search
 - [x] Journal, library, and the test suite
@@ -218,7 +224,8 @@
       their own list found a third of it in no series and *Forza Horizon* waiting to be caught
       by the name. A hide is kept per account and left out after IGDB's answer, which stays one
       answer shared by everybody, and search still finds a hidden game, because somebody who
-      typed its name asked for it
+      typed its name asked for it.
+      In the app: `2026-11-14-hide-from-discover`
 - [x] A game finished long ago. The ✓ on a search result or a Discover tile asks *When did you
       finish it?* before it adds anything, *watch* on a film: a year, today, or *I don't
       remember*, with the hours if they are known, and the box starts at the year given last, so
@@ -228,7 +235,8 @@
       *Completed in 2019*, the Stats page files a year's undated finishes after December, and the
       spreadsheet has a column of years beside each date. Nineteen choices in three rounds of
       renders, every one the recommendation, and the built pieces match the picked renders to the
-      pixel
+      pixel.
+      In the app: `2026-11-14-finished-long-ago`
 - [x] A journal from the Stats page. On your Stats page a finish opens its game's journal over
       the page: every cover in a year's months, and every row in a rating's list, which until now
       opened nothing. It is the board's drawer, whole, so a finish put back leaves its month while
@@ -236,7 +244,16 @@
       last in its new column, where the board's own journal puts it. A cover rings in the accent
       under the pointer and a row's name is in the accent, both picked from renders of the user's
       own finishes. Reading the code first found the page could show its old numbers for 30
-      seconds after a change on the board, and every write that can change a finish now clears them
+      seconds after a change on the board, and every write that can change a finish now clears them.
+      In the app: `2026-11-20-journal-from-stats`
+- [x] The picker, roomier. *Pick* opened its panel a tenth of the way down a desktop's window and
+      448px across, which read as squished, so it is 576 across now and in the middle of the
+      window, with a 400px wheel: at 300 a full wheel's covers had been smaller than the pick's
+      own. Each length says *5 games* on a line of its own above its hours, in the board's word
+      for a title. Rendering it found the plan wrong about a phone, where the taller chips would
+      have put the panel's foot 19px off a 390 × 844 screen, so there it starts 16px from the
+      top. All four choices were the recommendation.
+      In the app: `2026-11-21-picker-roomier`
 - [x] Settings, rearranged. The themes left Settings for a palette in the header, the user's own
       answer to the three places rendered for them, and Settings became a dialog behind a gear:
       every board's settings beside this board's, and what you have across the foot, each choice
@@ -246,7 +263,8 @@
       journal opens as a modal now, the user's ask, and fills a phone's screen whichever is chosen.
       The renders found two bugs on main, a long title on the calendar widening a phone's page and
       the modal running off one, both fixed, and the built header and dialog match the picked
-      renders to the pixel
+      renders to the pixel.
+      In the app: `2026-11-21-settings-rearranged`
 - [x] A theme of your own. *Make your own…* under the palette's list opens a panel beside the
       board with no scrim, so the board wears each colour as it is picked: the ground, the card
       and the accent, each a swatch and a box for a typed or pasted colour, made from one of the
@@ -257,7 +275,8 @@
       that runs before the page paints stamps it, so it never flashes. The way the seventeen are
       worked out was measured before anything was drawn, by making each of the eight from each of
       the others with its own three colours; every one of the thirteen choices was the
-      recommendation, and the built list and panel match the picked renders to the pixel
+      recommendation, and the built list and panel match the picked renders to the pixel.
+      In the app: `2026-11-22-theme-of-your-own`
 - [x] Collapsing a column. Every column side by side has an arrow before its heading, the chevron
       from the journal's heading, and a press leaves the column its header, its hours and its sort
       control with none of its cards, which is how Dropped had always folded. It is still a place
@@ -266,7 +285,8 @@
       2,400. Dropped starts collapsed as it always did and now stays open once opened; a share
       collapses for the visit only; and the calendar under the board folds by the same arrow in
       place of the word *Hide*. Eleven choices in a round of words and a round of renders, every
-      one the recommendation, and the built board matches the picked renders to the pixel
+      one the recommendation, and the built board matches the picked renders to the pixel.
+      In the app: `2026-11-22-collapse-a-column`
 - [x] The README, refreshed. Every screenshot retaken on the demo account, cropped to what it is
       about and framed on a soft backdrop of the app's own colours, because the old ones were the
       whole window shrunk until its words could not be read. The first image is the board with
@@ -275,7 +295,8 @@
       `<picture>` never could on GitHub, and the picker's wheel is a 656px GIF in a column of its
       own: GitHub's page had drawn it 88px wide in its table cell, and 25 on a phone. All of it
       was measured on GitHub's own page, in Chrome and Firefox, light and dark, before anything
-      was drawn, and every choice but one was the recommendation
+      was drawn, and every choice but one was the recommendation.
+      In the app: none, since the README is GitHub's
 - [x] The installed app's bottom bar. On an Android phone, the app installed from Chrome kept a
       paper-coloured bar along the bottom of the screen whatever the theme, while the bar along
       the top followed it. Chrome's own source said why: since Chrome 153 it paints that bar in
@@ -284,7 +305,8 @@
       Chrome builds the app again with it the next time it checks, a day or so after a change.
       System keeps the paper, since a bar that far behind could never follow a phone into dark
       mode at sunset, and a theme of your own takes the bar of the theme it was made from. Every
-      choice was the recommendation
+      choice was the recommendation.
+      In the app: `2026-11-27-bottom-bar`
 - [x] A column's Load more. A column past a hundred titles used to say *Showing 100 of 140* and
       offer no way to the rest. The same line now sits over a *Load more*, the Discover page's
       button word for word, which brings the next hundred, on your board and on a share; pressed
@@ -295,7 +317,8 @@
       each year's drags had interleaved Completed under All years, a 2025 game and a 2026 game
       turn about down the column. Built before the queue for adding many games at once, whose
       first import would take Completed past a hundred. Eight choices, every one the
-      recommendation, and the built column matches the picked renders to the pixel
+      recommendation, and the built column matches the picked renders to the pixel.
+      In the app: `2026-11-28-load-more`
 - [x] A queue for adding many games at once. Entering a history of past games was one search and
       one add a game. The games board now has a queue, a page of its own beside Discover and
       Stats, where games wait without being on the board yet. They go in from a fourth part on
@@ -308,7 +331,8 @@
       for a run, and a bar that adds what is selected to one column in one go, a finished history
       in the year it was finished, landing on the board in the order it was queued. Workshopped
       with the user's own list asked live and their board read from production, and every one of
-      the thirty-one choices was the recommendation
+      the thirty-one choices was the recommendation.
+      In the app: `2026-11-28-queue`
 - [x] The release calendar a month at a time. *Coming soon* was only ever an agenda, a row a
       title under its month or its quarter. A switch at the end of its heading now draws the same
       titles a month at a time: a game announced for a day is its cover on that day's square, one
@@ -319,7 +343,8 @@
       them. There is no week view, and that was measured first: on the user's own calendar, 10 of
       the 13 weeks to its last release were empty. The choice is kept per board, a share switches
       for the visit, sixteen choices in two rounds were every one the recommendation, and the
-      built month matches the picked renders to the pixel
+      built month matches the picked renders to the pixel.
+      In the app: `2026-12-03-calendar-month`
 - [x] A sign-in page that says what the app is. The one stranger the app sends anywhere on
       purpose arrives from a share's *Make your own*, and the page asked them to sign in without
       saying to what: its heading was *Sign in*, the app's name was in the tab alone, and its
@@ -334,5 +359,20 @@
       desktop. And signing in now comes back to where you were going, where it always went to
       the first board; signing out does not, since leaving is not being turned away. Fourteen
       choices in two rounds of renders, twelve the recommendation, and the built page matches the
-      picked prototype to the pixel in all eight themes
+      picked prototype to the pixel in all eight themes.
+      In the app: `2026-12-04-sign-in-page`
+- [x] What's new, after a deploy. A deploy changed the app under whoever was using it, and nothing
+      said so; a page left open across one could even go blank, because *Make your own…* asked
+      for a part of the app the new build no longer had and nothing caught the failure, which was
+      measured before anything was built. The app now ships a changelog beside this file, an entry
+      in its own words for each change a person would notice, and keeps on each account the newest
+      entry it has seen, so an entry read on the desktop is not news on the phone. The word *What's
+      new* at the header's top right, or a line under it on a phone, offers whatever is newer until
+      it is opened, and Settings keeps every entry. A page open across a deploy notices when it is
+      looked at again, by the name of the script the server now hands out, and offers to reload
+      rather than reloading by itself; *Make your own…* on one says why instead of going blank.
+      The month before it was written up in the app's words too, the user's pick; fifteen of
+      sixteen choices were the recommendation, and the built pieces match the picked renders to the
+      pixel.
+      In the app: `2026-12-05-whats-new`
 - [ ] Books and music, on hold — each would be a sibling detail table plus its source integration

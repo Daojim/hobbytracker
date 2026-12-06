@@ -15,6 +15,8 @@ import { paceKey, parsePace } from '../lib/pace';
 import { wheelSpinKey } from '../pick/wheelSpin';
 import { DATE_ORDER_KEY, todayHere } from '../lib/time';
 import { sessionKey } from '../api/auth';
+import { seenServer, someoneWhoSaw } from '../test/auth';
+import { CHANGES } from '../news/changelog';
 import type { Account, ExportTitle } from '../api/types';
 import { SignInPage } from '../shell/SignInPage';
 import { OPENING_BOARD_KEY } from '../shell/openingBoard';
@@ -414,6 +416,90 @@ describe('SettingsMenu', () => {
       await open();
 
       expect(screen.queryByRole('button', { name: 'Hidden from Discover…' })).not.toBeInTheDocument();
+    });
+  });
+
+  describe('what is new (#36)', () => {
+    const newest = CHANGES.at(-1)!;
+    const row = () => screen.getByRole('button', { name: 'What’s new' });
+
+    it('is a row last in Every board, saying what it holds', async () => {
+      renderWithProviders(<SettingsMenu hobby="games" />);
+      await open();
+
+      const every = screen.getByRole('group', { name: 'Every board' });
+      expect(within(every).getByRole('button', { name: 'What’s new' })).toHaveAccessibleDescription(
+        'What changed in each update, newest first.',
+      );
+
+      // Last: after Boards in the header, and nothing to press after it in the group.
+      const boards = within(every).getByRole('group', { name: 'Boards in the header' });
+      expect(boards.compareDocumentPosition(row()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      const presses = every.querySelectorAll('button, input');
+      expect(presses[presses.length - 1]).toBe(row());
+    });
+
+    it('is on every board, because an update is every board’s', async () => {
+      renderWithProviders(<SettingsMenu hobby="movies" />);
+      await open();
+
+      expect(row()).toBeInTheDocument();
+    });
+
+    it('shuts Settings and opens every entry, newest first, in a dialog of its own', async () => {
+      renderWithProviders(<SettingsMenu hobby="games" />);
+      await open();
+
+      await userEvent.click(row());
+
+      const dialog = await screen.findByRole('dialog', { name: 'What’s new' });
+      expect(screen.queryByRole('dialog', { name: 'Settings' })).not.toBeInTheDocument();
+      expect(dialog).toHaveAccessibleDescription('What changed in each update, newest first.');
+      expect(within(dialog).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(
+        CHANGES.map((change) => change.heading).reverse(),
+      );
+      expect(dialog).toHaveFocus();
+    });
+
+    it('closes on Escape and by its ×, handing the keyboard back to the gear', async () => {
+      renderWithProviders(<SettingsMenu hobby="games" />);
+
+      await open();
+      await userEvent.click(row());
+      await userEvent.keyboard('{Escape}');
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Settings' })).toHaveFocus();
+
+      await open();
+      await userEvent.click(row());
+      await userEvent.click(within(screen.getByRole('dialog', { name: 'What’s new' })).getByRole('button', { name: 'Close' }));
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Settings' })).toHaveFocus();
+    });
+
+    it('keeps the newest as seen, since it is the first thing the dialog shows', async () => {
+      const written = seenServer();
+      // The session is the header's to ask, and nothing here would keep it in the cache without this.
+      const { queryClient } = renderWithProviders(<SettingsMenu hobby="games" />, { keepsCache: true });
+      queryClient.setQueryData(sessionKey, someoneWhoSaw(CHANGES.at(-3)!.slug));
+      await open();
+
+      await userEvent.click(row());
+
+      await waitFor(() => expect(written).toEqual([newest.slug]));
+      expect(queryClient.getQueryData(sessionKey)).toMatchObject({ seenChange: newest.slug });
+    });
+
+    it('writes nothing for somebody who has seen every entry already', async () => {
+      const written = seenServer();
+      const { queryClient } = renderWithProviders(<SettingsMenu hobby="games" />, { keepsCache: true });
+      queryClient.setQueryData(sessionKey, someoneWhoSaw(newest.slug));
+      await open();
+
+      await userEvent.click(row());
+      await screen.findByRole('dialog', { name: 'What’s new' });
+
+      expect(written).toEqual([]);
     });
   });
 
