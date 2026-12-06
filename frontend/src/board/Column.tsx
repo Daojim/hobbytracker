@@ -593,6 +593,7 @@ export function ColumnFrame({
           <div className="ml-auto flex items-center gap-1">
             {action}
             <SortSelect
+              status={status}
               label={label}
               lengthLabel={definition.lengthLabel}
               value={sort}

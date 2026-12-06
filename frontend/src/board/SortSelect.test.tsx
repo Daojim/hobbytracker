@@ -7,7 +7,7 @@ import { SortSelect } from './SortSelect';
 describe('SortSelect', () => {
   it('offers the read-only views under names a person recognises', () => {
     render(
-      <SortSelect label="Backlog" lengthLabel="Time to beat" value="manual" onChange={vi.fn()} voice="own" />,
+      <SortSelect status="Backlog" label="Backlog" lengthLabel="Time to beat" value="manual" onChange={vi.fn()} voice="own" />,
     );
 
     const select = screen.getByRole('combobox', { name: 'Backlog order' });
@@ -20,7 +20,7 @@ describe('SortSelect', () => {
     // `manual` is the protocol and "My order" is the label; LibrarySort is what the API parses.
     const onChange = vi.fn();
     render(
-      <SortSelect label="Backlog" lengthLabel="Time to beat" value="manual" onChange={onChange} voice="own" />,
+      <SortSelect status="Backlog" label="Backlog" lengthLabel="Time to beat" value="manual" onChange={onChange} voice="own" />,
     );
 
     await userEvent.selectOptions(screen.getByRole('combobox'), 'rating');
@@ -31,7 +31,7 @@ describe('SortSelect', () => {
   it('wears the word this hobby uses for the length mode', () => {
     // The label moves and the wire value does not: sort=length is the same request from either
     // board, ordering on the same field.
-    render(<SortSelect label="Watched" lengthLabel="Runtime" value="manual" onChange={vi.fn()} voice="own" />);
+    render(<SortSelect status="Completed" label="Watched" lengthLabel="Runtime" value="manual" onChange={vi.fn()} voice="own" />);
 
     const select = screen.getByRole('combobox', { name: 'Watched order' });
     expect(
@@ -45,6 +45,7 @@ describe('SortSelect', () => {
     // it. Picked at the #9 workshop on 4 October 2026.
     render(
       <SortSelect
+        status="Completed"
         label="Completed"
         lengthLabel="Time to beat"
         value="manual"
@@ -61,7 +62,7 @@ describe('SortSelect', () => {
 
   it('shows the mode currently in force', () => {
     render(
-      <SortSelect label="Completed" lengthLabel="Time to beat" value="title" onChange={vi.fn()} voice="own" />,
+      <SortSelect status="Completed" label="Completed" lengthLabel="Time to beat" value="title" onChange={vi.fn()} voice="own" />,
     );
 
     expect(screen.getByRole('combobox', { name: 'Completed order' })).toHaveValue('title');

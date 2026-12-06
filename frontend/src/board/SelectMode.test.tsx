@@ -640,6 +640,40 @@ describe('the moves', () => {
     expect(within(region).queryByText('3 moved to Dropped.')).not.toBeInTheDocument();
   });
 
+  it('hands the keyboard to the column’s sort control when the lot was every card, and Select has gone', async () => {
+    // Select is offered while a column has cards, so a column emptied by its own selection has
+    // none to go back to: the control beside where it was takes the keyboard instead.
+    let moved = false;
+    board();
+    server.use(
+      http.get('/api/library', ({ request }) => {
+        const status = new URL(request.url).searchParams.get('status');
+        const items = status === 'OnHold' && !moved ? [WITCH, ZELDA, ASTLIBRA] : [];
+        return HttpResponse.json({
+          items,
+          total: items.length,
+          page: 1,
+          pageSize: 100,
+          hours: { length: null, lengthTitles: 0, played: null, playedLength: null, playedTitles: 0, withoutLength: null, withoutPlayed: null },
+        });
+      }),
+      http.post('/api/library/:mediaId/status', async ({ params }) => {
+        moved = true;
+        return HttpResponse.json(libraryItem({ mediaId: Number(params['mediaId']), currentStatus: 'Dropped' }));
+      }),
+    );
+    renderWithProviders(<BoardPage />, BOARD_ROUTE);
+    const region = await select(/^On Hold/, 'Astlibra Revision');
+    await userEvent.click(within(region).getByRole('checkbox', { name: 'Select all' }));
+
+    await userEvent.selectOptions(within(bar()).getByRole('combobox', { name: 'Move to' }), 'Dropped');
+    await userEvent.click(within(bar()).getByRole('button', { name: 'Move' }));
+
+    expect(await within(region).findByText('3 moved to Dropped.')).toBeInTheDocument();
+    await waitFor(() => expect(within(region).getByRole('combobox', { name: 'On Hold order' })).toHaveFocus());
+    expect(within(region).queryByRole('button', { name: 'Select' })).not.toBeInTheDocument();
+  });
+
   it('takes each card off the column it left and draws it once, at the foot of the one it went to', async () => {
     board({ InProgress: [libraryItem({ mediaId: 801, title: 'Hades', currentStatus: 'InProgress' })] });
     let release: () => void = () => {};

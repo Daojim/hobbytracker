@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useSelection } from '../lib/useSelection';
 import { selectButtonId } from './SelectButton';
+import { sortControlId } from './SortSelect';
 import { movedWords, type Moving } from './SelectBar';
 import type { ColumnSelect } from './Column';
 import type { ManyMoved, ManyMoves } from './useBoard';
@@ -66,9 +67,14 @@ export function useSelecting({ moveMany }: { moveMany: (moves: ManyMoves) => Pro
   // keyboard is gone by the time there is a Select to give it to.
   const [handBack, setHandBack] = useState<{ status: LogStatus } | null>(null);
 
+  // Select is offered while the column has cards, so a column a selection emptied has none: the
+  // sort control beside where it was takes the keyboard then, decided at the build.
   useEffect(() => {
     if (handBack !== null) {
-      document.getElementById(selectButtonId(handBack.status))?.focus();
+      (
+        document.getElementById(selectButtonId(handBack.status)) ??
+        document.getElementById(sortControlId(handBack.status))
+      )?.focus();
     }
   }, [handBack]);
 
