@@ -51,6 +51,8 @@ function columnElement(props: ColumnUnderTest) {
       select={{
         on: false,
         ticked: new Set(),
+        busy: false,
+        moved: null,
         onStart: vi.fn(),
         onDone: vi.fn(),
         onPress: vi.fn(),

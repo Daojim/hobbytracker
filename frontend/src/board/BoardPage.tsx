@@ -20,6 +20,7 @@ import { useMediaQuery } from '../lib/useMediaQuery';
 import { useOverlayHistory } from '../lib/useOverlayHistory';
 import { useBoard } from './useBoard';
 import { useSelecting } from './useSelecting';
+import { SelectBar } from './SelectBar';
 import { YearPicker } from './YearPicker';
 import { ALL_MANUAL, wholeColumnKey, yearFor, yearsKey } from './keys';
 import { BOARD_GAP, SIDE_BY_SIDE, boardTracks } from './grid';
@@ -101,10 +102,6 @@ function Board({ hobby }: { hobby: Hobby }) {
   // questions nobody asked.
   const [menuFor, setMenuFor] = useState<number | null>(null);
 
-  // Which column is selecting, if any, and what is ticked in it (#37): held here for the reason
-  // the two above are, since a refetch remounts the cards a selection is ticked on.
-  const selecting = useSelecting();
-
   // Whether "What should I play next?" is open: a history entry, as the journal is, so a phone's
   // Back closes it. A pick's name opens the journal on top of it, as a second entry, and Back from
   // the journal comes back to the pick where it was. The entry holds an id because the journal's
@@ -137,6 +134,11 @@ function Board({ hobby }: { hobby: Hobby }) {
 
   const board = useBoard({ hobby, sorts, year });
 
+  // Which column is selecting, if any, what is ticked in it and its run of moves (#37): held here
+  // for the reason the card asking and the open menu are, since a refetch remounts the cards a
+  // selection is ticked on. The moves are the board's own.
+  const selecting = useSelecting({ moveMany: board.moveMany });
+
   // The columns this board draws, in board order: the hobby's, less any taken off in Settings.
   // One list, read once, and handed to everything that has to agree about it — the grid, the
   // calendar whose width is counted in the grid's tracks, and every card's menu, whose moves come
@@ -159,6 +161,9 @@ function Board({ hobby }: { hobby: Hobby }) {
   const showing = columns.find(({ status }) => status === shown) ?? columns[0]!;
   const drawn = sideBySide ? columns : [showing];
   const switching = !sideBySide && columns.length > 1;
+
+  // The column selecting (#37), while it is one the board draws.
+  const selectingColumn = drawn.find(({ status }) => status === selecting.column);
 
   // When the picker closes, back to the button that opened it, by id, as the journal's opener is
   // found and for its reason: see useJournal.
@@ -391,6 +396,38 @@ function Board({ hobby }: { hobby: Hobby }) {
           remembers
           onOpen={(mediaId) => openJournalFrom(calendarTitleId(mediaId), mediaId)}
         />
+
+        {/* The bar a selection is moved from, while anything is ticked (#37): at the window's
+            foot, and the room it takes at the page's, so it comes last. Before the drawer, whose
+            scrim shares its layer and so covers it. */}
+        {selectingColumn !== undefined && (
+          <SelectBar
+            hobby={hobby}
+            status={selectingColumn.status}
+            label={selectingColumn.label}
+            request={columnQuery(
+              hobby,
+              selectingColumn.status,
+              sorts[selectingColumn.status],
+              yearFor(selectingColumn.status, year),
+            )}
+            ticked={selecting.ticked}
+            columns={columns}
+            pinned={!sideBySide}
+            moving={selecting.moving}
+            failure={selecting.failure}
+            onMove={(cards, to, said) =>
+              void selecting.move({
+                cards,
+                from: selectingColumn.status,
+                to,
+                label: columns.find((column) => column.status === to)?.label ?? to,
+                said,
+              })
+            }
+            onDone={() => selecting.end({ handBack: true })}
+          />
+        )}
       </div>
 
       {journalFor !== null && (

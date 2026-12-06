@@ -24,8 +24,11 @@ export interface Selection {
    */
   toggle: (id: number, order: readonly number[], press: SyntheticEvent) => ReadonlySet<number>;
 
-  /** The whole selection replaced: *Select all*, or what a run left behind. The last press stays. */
-  set: (next: ReadonlySet<number>) => void;
+  /**
+   * The whole selection replaced: *Select all*, or what a run left behind, given as it is or
+   * worked out from the selection as it stands then. The last press stays.
+   */
+  set: (next: ReadonlySet<number> | ((now: ReadonlySet<number>) => ReadonlySet<number>)) => void;
 
   /** Nothing ticked, and no last press for a run to start from. */
   clear: () => void;

@@ -4,9 +4,9 @@ import { type DragEndEvent, type DragOverEvent, type DragStartEvent } from '@dnd
 import { arrayMove } from '@dnd-kit/sortable';
 import { boardCollisions } from './collisions';
 import { isSegment } from './ColumnSwitcher';
-import { removeFromBoard, reorderColumn, transition } from '../api/library';
+import { removeFromBoard, reorderColumn, transition, type MoveSaid } from '../api/library';
 import { columnKey, mediaKey, yearFor } from './keys';
-import { settleMove, settleStats } from './settle';
+import { settleMove, settleMoves, settleStats } from './settle';
 import {
   cardsOf,
   reordered,
@@ -43,6 +43,24 @@ interface Move {
 interface Reorder {
   status: LogStatus;
   mediaIds: number[];
+}
+
+/** A selection moved to one column (#37): see `moveMany`. */
+export interface ManyMoves {
+  /** The cards, in the order the column they leave has them, top first. */
+  mediaIds: readonly number[];
+  from: LogStatus;
+  to: LogStatus;
+  /** What every move says besides its column: a finish put back, or a finish named. */
+  said?: MoveSaid;
+  /** Told as each card's move is sent, counted from one. */
+  onCard?: (at: number) => void;
+}
+
+/** What a selection's moves came to: the cards that moved, and where it stopped, if it did. */
+export interface ManyMoved {
+  moved: number[];
+  stopped: { mediaId: number; error: unknown } | null;
 }
 
 /**
@@ -207,6 +225,71 @@ export function useBoard({ hobby, sorts, year }: BoardView) {
     },
   });
 
+  /**
+   * A selection moved to one column (#37): **a card at a time, through the route a drag uses**, so
+   * every rule a move has holds, the server's table under *Board semantics* and the history row
+   * alike. Round one's pick over one route for the lot, which would be one transaction and a
+   * second set of rules to keep in step with a drag's.
+   *
+   * **One after another, never at once.** Each card's optimistic write reads the cache as the card
+   * before left it: off whichever page of its column holds it, and at the foot of what the column
+   * it goes to has loaded, a menu move's place, so the lot lands in the order it had. Sent at once,
+   * two writes would race over one column's pages.
+   *
+   * **A move that fails stops the run there**: its card goes back where it was, and what moved
+   * stays moved. **In My order the order is written once, after the moves**, every card the column
+   * has loaded with the lot at their foot, rather than once a card, which would be forty requests
+   * for twenty cards; the server numbers what was never loaded after them (#35). Its failure is a
+   * drag's: the moves stand, and the settle below shows the order the server kept. **Everything a
+   * move refreshes is settled once for the lot.**
+   */
+  async function moveMany({ mediaIds, from, to, said = {}, onCard }: ManyMoves): Promise<ManyMoved> {
+    const moved: number[] = [];
+    let stopped: ManyMoved['stopped'] = null;
+
+    for (const [index, mediaId] of mediaIds.entries()) {
+      onCard?.(index + 1);
+      await holdRefetches();
+      const taken = snapshot();
+
+      const source = columnOf(from);
+      const card = cardsOf(source).find((item) => item.mediaId === mediaId);
+
+      if (source !== undefined && card !== undefined) {
+        queryClient.setQueryData<Column>(keyFor(from), withoutCard(source, mediaId));
+
+        const target = columnOf(to);
+        if (target !== undefined) {
+          queryClient.setQueryData<Column>(keyFor(to), withCard(target, { ...card, currentStatus: to }));
+        }
+      }
+
+      try {
+        await transition(mediaId, to, said);
+        moved.push(mediaId);
+      } catch (error) {
+        restore(taken);
+        stopped = { mediaId, error };
+        break;
+      }
+    }
+
+    if (moved.length > 0) {
+      const landed = cardsOf(columnOf(to));
+      if (sorts[to] === 'manual' && landed.length > 0) {
+        try {
+          await reorderColumn({ hobby, status: to, mediaIds: landed.map((item) => item.mediaId) });
+        } catch {
+          // A drag's rule: the moves stand, and the refetch below shows the order the server kept.
+        }
+      }
+
+      void settleMoves(queryClient, hobby, { mediaIds: moved, from, to });
+    }
+
+    return { moved, stopped };
+  }
+
   const sensors = useBoardSensors();
 
   const findCard = (mediaId: number) =>
@@ -329,6 +412,8 @@ export function useBoard({ hobby, sorts, year }: BoardView) {
     stay: () => setLeaving(null),
     /** Taking the current pass off the board, which is the one ending a drag cannot express. */
     remove: (mediaId: number) => remove.mutate(mediaId),
+    /** A selection moved to one column, a card at a time (#37). */
+    moveMany,
     /** The card under the cursor, so the drag has something to follow. */
     dragging,
     dnd: {

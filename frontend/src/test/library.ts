@@ -160,9 +160,15 @@ export function boardServer(
   authServer();
 
   const listed: URL[] = [];
-  // `notFinished` only when a move says so, which is a finish put back. Every other move is
-  // recorded as it always was.
-  const transitions: { mediaId: number; status: LogStatus; notFinished?: true }[] = [];
+  // `notFinished` only when a move says so, which is a finish put back, and a finish only when a
+  // move into Completed names one (#37). Every other move is recorded as it always was.
+  const transitions: {
+    mediaId: number;
+    status: LogStatus;
+    notFinished?: true;
+    completedYear?: number;
+    undated?: true;
+  }[] = [];
   const reorders: { hobby: string; status: LogStatus; mediaIds: number[] }[] = [];
 
   server.use(
@@ -222,12 +228,20 @@ export function boardServer(
     }),
 
     http.post('/api/library/:mediaId/status', async ({ params, request }) => {
-      const { status, notFinished } = (await request.json()) as {
+      const { status, notFinished, completedYear, undated } = (await request.json()) as {
         status: LogStatus;
         notFinished?: boolean;
+        completedYear?: number;
+        undated?: boolean;
       };
       const mediaId = Number(params['mediaId']);
-      transitions.push(notFinished === true ? { mediaId, status, notFinished } : { mediaId, status });
+      transitions.push({
+        mediaId,
+        status,
+        ...(notFinished === true ? { notFinished } : {}),
+        ...(completedYear !== undefined ? { completedYear } : {}),
+        ...(undated === true ? { undated } : {}),
+      });
 
       return HttpResponse.json(libraryItem({ mediaId, currentStatus: status }));
     }),

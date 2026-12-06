@@ -15,6 +15,13 @@ export interface SettledMove {
   to: LogStatus;
 }
 
+/** A selection moved, as one move from one column to another of several titles (#37). */
+export interface SettledMoves {
+  mediaIds: readonly number[];
+  from: LogStatus;
+  to: LogStatus;
+}
+
 /**
  * The Stats page's answers for one hobby, after a write that can change a finish: a move, a pass
  * written in the journal, an add, a title taken off the board.
@@ -60,6 +67,19 @@ export function settleStats(queryClient: QueryClient, hobby: string) {
  * title then, and this answers at once.
  */
 export function settleMove(queryClient: QueryClient, hobby: string, { mediaId, from, to }: SettledMove) {
+  return settleMoves(queryClient, hobby, { mediaIds: [mediaId], from, to });
+}
+
+/**
+ * `settleMove` for a selection moved to one column (#37): **once for the lot**, the two columns,
+ * their counts and hours, the years, the calendar, the strip and the Stats page each asked again
+ * once, however many cards went, and every title's journal. Returns the journals' refetches.
+ */
+export async function settleMoves(
+  queryClient: QueryClient,
+  hobby: string,
+  { mediaIds, from, to }: SettledMoves,
+) {
   queryClient.removeQueries({ queryKey: ['library', hobby, from], type: 'inactive' });
   queryClient.removeQueries({ queryKey: ['library', hobby, to], type: 'inactive' });
 
@@ -87,5 +107,7 @@ export function settleMove(queryClient: QueryClient, hobby: string, { mediaId, f
   // And the Stats page: a move into or out of Completed is a finish made or taken back.
   void settleStats(queryClient, hobby);
 
-  return queryClient.invalidateQueries({ queryKey: mediaKey(hobby, mediaId) });
+  await Promise.all(
+    mediaIds.map((mediaId) => queryClient.invalidateQueries({ queryKey: mediaKey(hobby, mediaId) })),
+  );
 }

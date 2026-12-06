@@ -14,6 +14,9 @@ import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { listColumn } from '../api/library';
 import { Card, SelectingCard, type OpenJournal } from './Card';
 import { SelectButton } from './SelectButton';
+// The queue's tick, before the line a column says once its selection has moved, as the queue's
+// line has it (#37).
+import { Check } from '../queue/parts';
 import { SortSelect } from './SortSelect';
 import { type BoardColumn, hobbyDefinition } from '../hobbies';
 import { COLUMN_PAGE_SIZE, columnKey } from './keys';
@@ -108,6 +111,13 @@ export interface ColumnSelect {
   on: boolean;
   /** What is ticked, by id. It may name a card that has left the column; that one is not drawn. */
   ticked: ReadonlySet<number>;
+  /** The ticked cards are being moved, and nothing in the column can be pressed until they have. */
+  busy: boolean;
+  /**
+   * What this column's last selection came to, under its heading, the queue's line with its tick:
+   * *3 moved to Dropped.* Until selecting begins again, anywhere. Null otherwise.
+   */
+  moved: string | null;
   /** *Select* pressed: this column selects, nothing ticked. */
   onStart: () => void;
   /** *Done* pressed, here or in the bar: nothing selects, and the keyboard is on *Select*. */
@@ -271,48 +281,58 @@ export function Column({
       }
       onOpenLeftOut={onOpenLeftOut}
     >
-      {(items, total) =>
-        select.on ? (
-          <SelectingCards items={items} total={total} select={select} />
-        ) : (
-          <SortableContext
-            items={items.map((item) => item.mediaId)}
-            strategy={verticalListSortingStrategy}
-          >
-            <ul className="flex flex-col gap-cardgap">
-              {items.map((item) => (
-                <Card
-                  key={item.mediaId}
-                  item={item}
-                  onMove={onMove}
-                  removal={{
-                    confirming: removal.mediaId === item.mediaId,
-                    onAsk: () => removal.onAsk(item.mediaId),
-                    onCancel: removal.onCancel,
-                    onConfirm: () => removal.onConfirm(item.mediaId),
-                  }}
-                  leaving={{
-                    to: leaving.mediaId === item.mediaId ? leaving.to : null,
-                    onReplay: leaving.onReplay,
-                    onPutBack: leaving.onPutBack,
-                    onStay: leaving.onStay,
-                  }}
-                  menu={{
-                    open: menu.mediaId === item.mediaId,
-                    onOpen: () => menu.onOpen(item.mediaId),
-                    onClose: menu.onClose,
-                    columns: menu.columns,
-                  }}
-                  onOpen={onOpen}
-                  // Every other mode is a read-only view. Offering a drag there would promise a
-                  // ranking the API is not going to store.
-                  draggable={sort === 'manual'}
-                />
-              ))}
-            </ul>
-          </SortableContext>
-        )
-      }
+      {(items, total) => (
+        <>
+          {select.moved !== null && (
+            <p className="inline-flex items-start gap-1.5 text-sm text-muted">
+              <span className="mt-1">
+                <Check />
+              </span>
+              {select.moved}
+            </p>
+          )}
+          {select.on ? (
+            <SelectingCards items={items} total={total} select={select} />
+          ) : (
+            <SortableContext
+              items={items.map((item) => item.mediaId)}
+              strategy={verticalListSortingStrategy}
+            >
+              <ul className="flex flex-col gap-cardgap">
+                {items.map((item) => (
+                  <Card
+                    key={item.mediaId}
+                    item={item}
+                    onMove={onMove}
+                    removal={{
+                      confirming: removal.mediaId === item.mediaId,
+                      onAsk: () => removal.onAsk(item.mediaId),
+                      onCancel: removal.onCancel,
+                      onConfirm: () => removal.onConfirm(item.mediaId),
+                    }}
+                    leaving={{
+                      to: leaving.mediaId === item.mediaId ? leaving.to : null,
+                      onReplay: leaving.onReplay,
+                      onPutBack: leaving.onPutBack,
+                      onStay: leaving.onStay,
+                    }}
+                    menu={{
+                      open: menu.mediaId === item.mediaId,
+                      onOpen: () => menu.onOpen(item.mediaId),
+                      onClose: menu.onClose,
+                      columns: menu.columns,
+                    }}
+                    onOpen={onOpen}
+                    // Every other mode is a read-only view. Offering a drag there would promise a
+                    // ranking the API is not going to store.
+                    draggable={sort === 'manual'}
+                  />
+                ))}
+              </ul>
+            </SortableContext>
+          )}
+        </>
+      )}
     </ColumnFrame>
   );
 }
@@ -342,6 +362,7 @@ function SelectingCards({
           type="checkbox"
           className="accent-accent"
           checked={everything}
+          disabled={select.busy}
           onKeyDown={select.onKeyDown}
           onChange={() => select.onAll(everything ? [] : order)}
         />
@@ -354,6 +375,7 @@ function SelectingCards({
             key={item.mediaId}
             item={item}
             ticked={select.ticked.has(item.mediaId)}
+            disabled={select.busy}
             onPress={(press) => select.onPress(item.mediaId, order, press)}
             onKeyDown={select.onKeyDown}
           />

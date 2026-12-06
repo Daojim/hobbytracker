@@ -686,6 +686,8 @@ export interface SelectingCardProps {
   item: LibraryItem;
   /** Whether it is ticked. Held above the board, for `CardRemoval`'s reason. */
   ticked: boolean;
+  /** While the ticked cards are being moved: the box takes no press, and nor does the card. */
+  disabled: boolean;
   /** A press on the card or its box: it, or with Shift the run from the last one pressed. */
   onPress: (press: SyntheticEvent) => void;
   /** Spread onto the box: Shift with Space read from the key, and Escape leaving the mode. */
@@ -704,7 +706,7 @@ export interface SelectingCardProps {
  * takes the keyboard to the box, as a press on a label does, so Escape and Shift with Space carry
  * on from the card pressed.
  */
-export function SelectingCard({ item, ticked, onPress, onKeyDown }: SelectingCardProps) {
+export function SelectingCard({ item, ticked, disabled, onPress, onKeyDown }: SelectingCardProps) {
   // A store, so the board hears a box ticked in Settings without a reload, as a card does.
   const shows = useCardShows(item.hobby);
   const box = useRef<HTMLInputElement>(null);
@@ -714,7 +716,7 @@ export function SelectingCard({ item, ticked, onPress, onKeyDown }: SelectingCar
       data-selecting=""
       onClick={(event) => {
         // The box's own press is its change, below. Anywhere else on the card is a press on it.
-        if (event.target === box.current) {
+        if (event.target === box.current || disabled) {
           return;
         }
 
@@ -730,6 +732,7 @@ export function SelectingCard({ item, ticked, onPress, onKeyDown }: SelectingCar
           ref={box}
           type="checkbox"
           checked={ticked}
+          disabled={disabled}
           onKeyDown={onKeyDown}
           onChange={onPress}
           aria-label={`Select ${item.title}`}
