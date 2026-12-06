@@ -1,7 +1,6 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import { deleteAccount } from '../api/account';
-import { sessionKey } from '../api/auth';
 
 /** What a finished delete hands the sign-in screen, so it can say so. */
 const ACCOUNT_DELETED = { accountDeleted: true } as const;
@@ -28,21 +27,17 @@ export function wasDeleted(state: unknown): boolean {
  * run whatever is still mounted; the ones given to `mutate` would not.
  */
 export function useDeleteAccount() {
-  const queryClient = useQueryClient();
   const navigate = useNavigate();
 
   return useMutation({
     mutationFn: deleteAccount,
     onSuccess: () => {
       // To the sign-in screen, saying so. Replacing the board's entry, so that Back does not
-      // return to a board nobody owns any more.
+      // return to a board nobody owns any more. Everything this browser held of the account goes
+      // once that screen is drawn, as on signing out, and never sooner: it was forgotten here
+      // until 6 December 2026, safely only because a query emptied from the cache tells nobody
+      // reading it, so the gate never heard. `useForgetSession` says why.
       void navigate('/signin', { replace: true, state: ACCOUNT_DELETED });
-
-      // Everything this browser held of the account goes, as on signing out, so nothing of one
-      // person's board is the first thing the next one sees. Then the session is written as
-      // nobody, which is now true, so a Back press to a board finds the gate already answered.
-      queryClient.clear();
-      queryClient.setQueryData(sessionKey, null);
     },
   });
 }

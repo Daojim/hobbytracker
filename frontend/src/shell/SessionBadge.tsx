@@ -1,7 +1,5 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useNavigate } from 'react-router';
-import { sessionKey, signOut } from '../api/auth';
 import { useSession } from './useSession';
+import { useSignOut } from './useSignOut';
 
 /**
  * Who you are, and the way out.
@@ -16,25 +14,7 @@ import { useSession } from './useSession';
  */
 export function SessionBadge() {
   const { me } = useSession();
-  const queryClient = useQueryClient();
-  const navigate = useNavigate();
-
-  const leave = useMutation({
-    mutationFn: signOut,
-    onSuccess: async () => {
-      // To the sign-in page with no address to come back to, as a delete goes (#34): the gate
-      // hands it the address it turns a visitor away from, and signing out is leaving rather
-      // than being turned away, so signing in again opens the board that opens first. Replacing
-      // the board's entry, as the gate did when it was what moved the app here.
-      void navigate('/signin', { replace: true });
-
-      // Then the session, written before the cache is emptied, so a Back press to a board finds
-      // the gate already answered. Clearing everything else stops one person's board being the
-      // first thing the next one sees.
-      queryClient.setQueryData(sessionKey, null);
-      queryClient.clear();
-    },
-  });
+  const leave = useSignOut();
 
   if (me === null) {
     return null;
