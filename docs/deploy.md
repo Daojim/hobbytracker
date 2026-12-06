@@ -354,7 +354,9 @@ serves the new build, so prove that from outside:
   says nothing, which is right: the page is not behind. **Not on #36's own deploy**, on
   5 December 2026: a page loaded before it runs the build from before, which can neither tell it
   is behind nor catch *Make your own…* failing, so the first deploy a page could be told about was
-  the one after it.
+  the one after it, #131's on 6 December, **and nobody asked for a tab before it.** A session has
+  no sign-in of its own at `<origin>`, so the tab is the maintainer's: ask for one before running
+  the script.
 - **A change to the manifest or the icons is served as what it is.** `curl -I
   <origin>/manifest.webmanifest` says `application/manifest+json`, and `curl -I
   <origin>/icon-512.png` says `image/png`. `text/html` means the file is missing and `try_files`
