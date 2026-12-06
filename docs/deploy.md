@@ -356,7 +356,8 @@ serves the new build, so prove that from outside:
   is behind nor catch *Make your own…* failing, so the first deploy a page could be told about was
   the one after it, #131's on 6 December, **and nobody asked for a tab before it.** A session has
   no sign-in of its own at `<origin>`, so the tab is the maintainer's: ask for one before running
-  the script.
+  the script. **First seen at #133's deploy**, that evening: the maintainer's tab, left open
+  before the script ran and looked away from and back to after it, said *Updated* and *Reload*.
 - **A change to the manifest or the icons is served as what it is.** `curl -I
   <origin>/manifest.webmanifest` says `application/manifest+json`, and `curl -I
   <origin>/icon-512.png` says `image/png`. `text/html` means the file is missing and `try_files`

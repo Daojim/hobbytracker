@@ -662,12 +662,12 @@ also matches *Finished each month*, so it asks with `exact: true`, as `stats.spe
   delete does, so signing in again opens the board that opens first, as `/signin` typed or
   bookmarked does: the workshop's pick, since signing out is leaving rather than being turned
   away. It used to leave the move to the gate, which would now carry the board just left.
-- **Leaving forgets who was signed in only once the sign-in page is drawn** (6 December 2026).
-  Signing out and a delete each go to `/signin` saying so in the router state, `{ signedOut: true }`
-  or `{ accountDeleted: true }`, and the page, reached either way, empties the cache and then
-  writes the session as nobody, so the write survives the emptying (`useForgetSession`, in
-  `shell/useSession.ts`). Reached any other way it forgets nothing, so a visitor the gate turned
-  away from a share's *Make your own* still has the share to go back to.
+- **Leaving forgets who was signed in only once the sign-in page is drawn** (PR #133, deployed
+  6 December 2026). Signing out and a delete each go to `/signin` saying so in the router state,
+  `{ signedOut: true }` or `{ accountDeleted: true }`, and the page, reached either way, empties
+  the cache and then writes the session as nobody, so the write survives the emptying
+  (`useForgetSession`, in `shell/useSession.ts`). Reached any other way it forgets nothing, so a
+  visitor the gate turned away from a share's *Make your own* still has the share to go back to.
 - **Each used to forget it straight after its `navigate`, and that raced.** A navigation here is
   a transition: React Router 8's `BrowserRouter` hands React the new location in
   `startTransition`, and a navigation's `flushSync` is a data router's alone. TanStack tells
