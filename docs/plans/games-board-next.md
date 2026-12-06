@@ -71,7 +71,7 @@ named symbol if a line has moved. Lines were read at `162db83` unless a section 
 | 33 | Month and week views of the release calendar | M | **Planned 25 November 2026**, at the user's request: a month view, and perhaps a week view, as a choice beside the *Coming soon* agenda, with a place for the titles no day fits. A week view only if the user's real calendar has enough exact days, and a phone considered from the start. **Workshopped 29 November 2026 in two rounds, all sixteen picks the recommendation**, after the user's calendar was read from production: 13 titles, 5 with a day, all in January and February 2027, and 10 of the 13 weeks to the last of them empty, so **no week view**. A switch, *Agenda · Month*, at the heading's end in the journal's *Day \| Year* form, kept per board; the month two tracks wide with covers alone, a month window in its strip and every wider window and the undated listed under the grid; arrows from this month to the last holding a day, opening on the first holding a title; Sunday first; on a phone a mark per title, a pressed day listing them. No server change. **Built the same day, tests first**, at the user's word, a commit per step: the month's arithmetic in `board/calendarMonth.ts`, the view kept per board, the journal's switch lifted into `lib/SmallSwitch.tsx`, the month in `board/ComingSoonMonth.tsx` (the plan's `CalendarMonth.tsx` is one file with `calendarMonth.ts` to Vite on this checkout), a phone's marks, a share's month, and the e2e cases. Every fault put back turned its cases red, twenty of them, two end to end in Chromium and in Firefox both. Vitest 1,813 green, the backend 1,229; two full e2e runs each went 296 green with a different one-off red outside the calendar, a TV and a films case that then passed alone. The built month differs from the picked prototype by no pixel in 19 states, once a `relative` the build had dropped went back. **Shipped and deployed 3 December 2026** (PR #121), at about 20:04 Eastern: frontend and docs only, no migration, no variable and no new route; api and caddy both recreated, api first, because `aspnet:10.0` and `sdk:10.0` had moved, 24 seconds; the stylesheet the local build's byte for byte. The first run stopped at its fetch and touched nothing: the server could resolve no name until its resolver was restarted. See its section |
 | 34 | A better sign-in page | S–M | **Planned 25 November 2026**, at the user's request, a workshop first, in renders: the sign-in page saying what the app is before asking anyone to sign in, from the README's shots, and a sentence that no longer says *a game*. The neutral buttons, the full-bleed ground and *Account deleted* stay. **Workshop begun 3 December 2026** on branch `sign-in-page`. **Round one, in words, done 4 December 2026: ten picks, nine the recommendation**: *HobbyTracker* as the heading, the README's first line built from the boards that exist, after a delete the card alone; the README's hero alone, beside the card on a desktop and after it on a phone, Shelf Light's or Shelf Dark's by the theme's `color-scheme` in the page's own frame, and copies in `srcset`, never the GIF; the share's two cards as they are, and signing in landing where you were going, but not after *Sign out*. No credits line, the user's pick over the recommendation. **Round two, in renders, 4 December 2026**: the card beside the picture and first on a phone, as leaned, and the picture on the README's soft backdrop in each theme's colours, a question the eight themes raised, both the recommendation; and **three pictures, the board, the journal and Stats, the user's pick over the hero alone**. A follow-up rendered their arrangement and took the recommendation: the hero beside the card on the first screen, the journal and Stats side by side under them, their tops showing at its foot. **Every pick is in**, fourteen, twelve the recommendation; *The page as picked* in its section is the build's brief, the prototype its reference. **Built 4 December 2026, tests first**, on `sign-in-page`, a commit per step after the workshop record: the README's first line from the built boards' own words, the gate's address carried to both providers and none on signing out, twenty WebP copies imported so Vite fingerprints them, and the page, its pictures the theme's light or dark. **Found at the build: only the games board can be shared**, so the plan's films-share case became a session ending on the films board. Every fault put back turned its cases red, and **the built page differs from the picked prototype by no pixel in 24 states**, all eight themes at both widths. Vitest 1,832 green, the 1,813 before and 19 new; **the full e2e run 306 of 306 in Chromium**, and the sign-in, auth and account specs 28 of 28 in Firefox. At the finish, a case that reads whether each picture drew light or dark, since a folder's name says only which was asked for. **Shipped and deployed 4 December 2026** (PR #125), at about 23:05 Eastern: frontend and docs only, no migration, no variable and no new route; caddy alone recreated, the API keeping its uptime, 13 seconds; the stylesheet the local build's byte for byte, and all twenty pictures the committed files'. One picture's address came back as the page from Cloudflare's edge, cached there by the proof's own request before the deploy, until the maintainer purged it. See its section |
 | 36 | What's new, after a deploy | M | **Planned 3 December 2026**, at the user's request, a workshop first: the app telling whoever is signed in what changed when a new version is deployed, from a changelog it ships with, each entry its own version, a date and a slug, and the newest one a person has seen remembered. Nothing is versioned today. Whether the changelog is made from `docs/history.md`, written beside it or replaces it is the workshop's, with a test holding the two together whichever is picked; so is whether a page left open across a deploy being told to reload belongs here or in an item of its own. Found while planning: the last twelve features' entries in `docs/history.md` run 140 to 219 words, written for a reader of the repository, and a page open across a deploy cannot load a lazy chunk the new image no longer holds. Never on a share. **Picked up 5 December 2026** on branch `whats-new-after-a-deploy`, measured first: **on a page left open across a frontend deploy, *Make your own…* blanks the whole app**, in Chromium and Firefox, because the panel's chunk is renamed by every frontend change, its old name has been a 404 since #127, and nothing catches a failed lazy load; the spreadsheet's writer keeps its name. **Round one, in words, the same day: eleven picks, ten the recommendation**: the reload here as the first step, a page learning it is behind by the bundle's own name after every frontend deploy, and the panel's failed load caught; a changelog beside `history.md`, in the app's voice, seen per account and when opened, an entry for whatever a person notices and a fix in both files, *What's new* in Settings to read them again, and #36's own entry shown once to every account already there. **The last month's twelve features get entries too, the user's pick** over starting at #36's. **Round two, in renders, the same day: five picks, every one the recommendation**: the word *What's new* in the header's top right and the line under the header on a phone, where the header was measured to have no room; a heading and a sentence an entry; *Updated* and *Reload* in the word's place; the reason said in the palette's list; and the row last in *Every board*. **Every pick is in, sixteen, fifteen the recommendation**; *The page as picked* in its section is the build's brief, the prototypes its reference. **Built 5 December 2026, tests first**, a commit per step after the workshop record: the changelog and its test, the twelve past entries in the app's words and #26's missing `history.md` entry found and written; `users.seen_change` with its migration, `PUT /api/account/seen-change` and `seenChange` on `GET /api/auth/me`; the word, its panel and the phone's line; Settings' row and every entry's dialog, reading it decided at the build to count as seeing them; and the reload and the catch, *Make your own…* loading its chunk before drawing it. Every fault put back turned its cases red; the backend suite went 1,255 green and Vitest 1,890. End to end, eight cases in Chromium and in Firefox, and **the full e2e run 314 of 314 in Chromium**, where a first run's one red, a journal whose read was never answered, was found not to be #36's. **The built pieces differ from the picked prototypes by no pixel in 18 states**, and the workshop's measurement, run again against two builds of the branch in Chromium and Firefox, found the page saying *Updated* after the swap and *Make your own…* saying why where it had gone blank. **Shipped and deployed 5 December 2026** (PR #129), at about 22:25 Eastern, the day its slug names: both halves, one migration, `AddSeenChange`, which set every account there to #34's entry, and one route, `PUT /api/account/seen-change`, an empty 404 then a 401; api and caddy both recreated, api first, 16 seconds; the stylesheet the local build's byte for byte. See its section |
-| 37 | Moving several cards at once | M–L | **Planned 3 December 2026**, at the user's request, a workshop first: several cards selected on the board and moved to one column together, which #32 left for later. #32's boxes, Shift and bar in `frontend/src/queue/` are the parts to lift into a shared place. The workshop's: how selecting begins on a card that already drags and opens its journal, #14's question in bulk, whether a move into Completed asks #24's year as the queue's bar does (no board move asks it today: a drag stamps today), where the cards land in a column partly loaded, and a phone's one column. Moves only to start, with removing from the board the one candidate to add. Games first, and never on a share. **Workshop begun 5 December 2026** on branch `moving-several-cards`. **Round one, in words, the same day: twelve picks, every one the recommendation**: moves only; a *Select* mode on one column at a time, a press on a card ticking it and its cards not dragging until *Done*; **every board at once, the recommendation over the plan's games first**; into Completed #24's year asked once in the queue's form, the move route taking a finish; out of Completed #14's question once for the lot; the foot of what is loaded, in My order; *Select the 100 shown*; a card at a time through the drag's route, a failure stopping the run; the mode ending once the lot has moved, the keyboard back on *Select*; and a phone's switch, the year or the sort ending it. Round two, in renders, is next. See its section |
+| 37 | Moving several cards at once | M–L | **Planned 3 December 2026**, at the user's request, a workshop first: several cards selected on the board and moved to one column together, which #32 left for later. #32's boxes, Shift and bar in `frontend/src/queue/` are the parts to lift into a shared place. The workshop's: how selecting begins on a card that already drags and opens its journal, #14's question in bulk, whether a move into Completed asks #24's year as the queue's bar does (no board move asks it today: a drag stamps today), where the cards land in a column partly loaded, and a phone's one column. Moves only to start, with removing from the board the one candidate to add. Games first, and never on a share. **Workshop begun 5 December 2026** on branch `moving-several-cards`. **Round one, in words, the same day: twelve picks, every one the recommendation**: moves only; a *Select* mode on one column at a time, a press on a card ticking it and its cards not dragging until *Done*; **every board at once, the recommendation over the plan's games first**; into Completed #24's year asked once in the queue's form, the move route taking a finish; out of Completed #14's question once for the lot; the foot of what is loaded, in My order; *Select the 100 shown*; a card at a time through the drag's route, a failure stopping the run; the mode ending once the lot has moved, the keyboard back on *Select*; and a phone's switch, the year or the sort ending it. **Round two, in renders, 6 December 2026: six picks, every one the recommendation**: *Select* in the column's header, the bar floating at the window's foot and pinned on a phone with a *Done* of its own, the box before the stripe, the accent's edge on a ticked card, and a line saying a move into Backlog clears their starts. **Every pick is in, eighteen, all the recommendation**; *The page as picked* in its section is the build's brief, the prototype its reference. See its section |
 
 Production runs `e95647a`'s code, which was `main` on 5 December 2026. Deploying is the runbook in
 `docs/deploy.md`.
@@ -9245,7 +9245,7 @@ the merge, and a local `npm run build`, its type check clean, chose the strings 
 
 ---
 
-## 37. Moving several cards at once · planned
+## 37. Moving several cards at once · workshopped
 
 **Planned 3 December 2026**, at the user's request, a workshop first. Lines were read at `2fd1a7f`.
 
@@ -9471,6 +9471,127 @@ Left for round two, in renders at 1440 and 390: where *Select* sits (the column'
 (under the column's heading and pinned to a phone's foot, as the queue's, or across the top of the
 board); a ticked card and a card in the mode, its box and its ⋯ corner; and the bar's words,
 #14's question for the lot and whether a move to Backlog says it clears their starts.
+
+**Round two, in renders, 6 December 2026**, from https://claude.ai/artifact/2bgpRUFg9Kfhmwyt4sniDR.
+The real app on Vite alone (`frontend/workshop.local/moving-several-cards/vite.config.mjs`, port
+5185, a `cacheDir` of its own): BoardPage's `./Column` swapped for `ColumnProto.tsx`, the shipped
+Column's body with the mode drawn on it behind `?sel=`, `?ticked=`, `?place=`, `?bar=`, `?box=`,
+`?look=`, `?to=`, `?state=`, `?warn=`, `?done=` and `?after=`, read once at load. The stage,
+`stage.mjs`, is #33's read of the board with #36's marker answered and a `moved` option; 46 shots
+and what each measured by `shoot.mjs`, the picked combination by `shoot-picked.mjs`, and the page by
+`build-page.mjs`, so no caption was typed. Measured on the way:
+
+- **Select in the header costs a row at some widths and nothing at others.** At 1440 it moves the
+  sort control onto a second row in Playing, On Hold and Dropped, 28px each, where Backlog (with
+  *Pick*) and Completed have two rows already, so the four columns' first cards line up across the
+  board where today they stand at two heights. At 1280 and 1024 nothing moves; at 768 Backlog and
+  Completed gain a row. **On a 390 phone it fits the column's own row**, one row of 24px either way.
+- **The bar under a column's heading wraps in a column 240px wide**: 110px tall to Dropped and 146
+  with #24's year, pushing that column's cards down. Across the top of the board it is one 46px row
+  and moves every column down 58px when the mode starts. **Floating at the window's foot it is one
+  row, 406px wide to Dropped and 698 with the year, and nothing on the board moves.**
+- **A card in the mode has no ⋯ corner**, so the box costs nothing against today: On Hold's first
+  four cards have a text column of 111px and 10 title lines today, 115px and 9 lines with the box
+  before the stripe or in the corner's place, and 139px and 8 lines with it over the cover.
+- **The accent's edge on a ticked card** reads in all four themes rendered: green on Shelf Light
+  and Shelf Dark, red on Ember, amber on Dusk.
+- **The picked combination, shot together before recording**: the foot bar to Backlog with its line
+  is 605 × 70 at 1440, and on a phone 77px to Backlog and 89 with the year; a *Done* of its own
+  makes it 41px wider at 1440, and the phone's year bar 113.
+
+Six choices, asked four, one, and then one the picked combination raised. **All six were the
+recommendation.**
+
+| Choice | Picked | Against |
+|---|---|---|
+| Where *Select* sits | **In the column's header**, after *Pick* on Backlog and before the sort control, *Pick*'s frame with a ticked-box glyph; *Done*, in the accent, in its place while the column selects. At the cost measured above | in a card's ⋯ menu, between *How long for me?* and the moves, starting the mode with that card ticked, two presses and nothing on the board saying the mode exists; both |
+| Where the bar sits | **Floating at the window's foot, centred, at every width from `md`**, *3 selected in On Hold*, the place a phone's is pinned; nothing moves when the mode starts, and the page gains the bar's room at its foot | under the column's heading, as the queue's, three or four rows in a 240px column; across the top of the board, one row moving every column down 58px |
+| Where a card's box sits | **Before the stripe**, at the card's left edge, where the queue's rows have theirs | over the cover's corner, nothing narrowing and the box on the art; in the ⋯ corner's place, at the far edge |
+| A ticked card | **The accent's edge**, as a ticked queue row's, besides the filled box | the box alone |
+| A move into Backlog | **A muted line under the bar's controls**, *Backlog clears their 3 start dates.*, only when a ticked card has a start, counting those | nothing, as a drag into Backlog says nothing |
+| *Done* in the bar | **A quiet *Done* at the bar's end too**, since the bar is the one part of the mode always on screen and a long column scrolls its header away, and a phone has no Escape | the header's *Done* alone, leaving by Escape, scrolling back or a phone's switch |
+
+**Every pick is in: eighteen, all the recommendation.** *The page as picked* below is the build's
+brief, and `ColumnProto.tsx` its reference for every value.
+
+### Found while rendering
+
+- **`@container` does not make a card the containing block of an absolutely positioned child in
+  Chromium**, measured: the box drawn over the cover first landed against the page, until the card
+  was given `relative`. Layout containment would have contained it, so `container-type:
+  inline-size` applies none here, and `Card.tsx`'s comment on `CARD_CLASS`, with **A card's
+  corner** in `docs/board.md`, says `@container` implies `contain: layout` and makes every card a
+  stacking context. The open card's `relative z-10` is right whatever the reason; the stated reason
+  may not be. Not changed on this branch: the build is to check it in Chromium and Firefox before it
+  leans on it, and correct the comment and the doc if it is wrong.
+- **A card's ⋯ menu shows a rule above its moves**, so an item put before *Move to Backlog* reads
+  as the first of them. Nothing is built from it, since the menu gets no item.
+
+### The page as picked
+
+The build's brief. The prototype in `frontend/workshop.local/moving-several-cards/ColumnProto.tsx`
+is its reference for every value, and `page/shots/` its pictures.
+
+- **Select**: a button in every column's header on every board while the column has cards, after
+  *Pick* and before the sort control, in *Pick*'s frame with a ticked-box glyph. While the column
+  selects, *Done* in its place, in the accent. Not on a collapsed column, never on a share, and
+  nothing in a card's menu.
+- **The mode, one column at a time**: its cards keep their face and lose the ⋯ corner and the way
+  into the journal, as a share's card does; they do not drag; a press anywhere on one ticks it, and
+  Shift ticks the run from the last one pressed, Shift read from the key as `QueueList` reads it.
+  Under the header's hours a line, *Select all*, or *Select the 100 shown* when the column holds
+  more than it has loaded. The rest of the board works as today.
+- **A card in the mode**: its box before the stripe, `size-4 accent-accent` in a `h-5` line,
+  labelled *Select* and the title; ticked, the card's edge in the accent, `border-accent` in
+  `border-card-line`'s place; `cursor-pointer`.
+- **The bar**, while anything is ticked: from `md` floating at the window's foot, centred,
+  `fixed inset-x-0 bottom-4`, the queue bar's frame with `shadow-xl` and its content's width; below
+  `md` the queue's bar pinned to the foot. It says *3 selected in On Hold* side by side and
+  *3 selected* on a phone; *Move to* a select of every other column the board draws, then *Move*;
+  for Completed the queue's year form in two groups, *In [year] Move* and *or Today I don't
+  remember*, the box starting at the year added last; a quiet *Done* at its end; and into Backlog,
+  when a ticked card has a start, the muted line *Backlog clears their 3 start dates.*, or *its
+  start date* for one. The page gains the bar's room at its foot while it is up.
+- **#14's question for the lot**, in the bar in place of its controls when the column is
+  Completed: the card question's tinted box, *Did you finish these 3?*, *Yes — start a new pass for
+  each*, *No — move them to* the column, *Cancel*, and under them the muted *No takes back their 3
+  finishes.*
+- **While the moves go**, *Moving 2 of 3…* in a `role="status"` beside the count. **A failure**:
+  *Astlibra Revision was not moved:* and the API's words, over the controls, the rest still ticked.
+- **Afterwards** the mode ends: under the column's heading the queue's line with its tick, *3 moved
+  to Dropped.*, a move into Completed naming its finish as the queue's does (*, in 2019* or *,
+  today*), and the keyboard back on *Select*. The cards land at the foot of what their column has
+  loaded, in the order they had.
+- **What ends it**: *Done* in the header or the bar, Escape, the lot having moved, a phone's switch
+  to another column, and a change of the year or of the column's sort.
+- **The server**: `StatusTransitionRequest` takes `CompletedYear` and `Undated` as the add does,
+  refused away from Completed, and a finish year before the pass's start is refused in the
+  journal's words; every move is a `status_changes` row as today, through tracked entities.
+
+### The build, in order
+
+Tests first, a commit per step, each fault put back:
+
+1. **The queue's selection lifted out** of `QueueList` into a place the board can share: the set,
+   the anchor and the Shift rule, Shift read from the key. The queue's 36 cases in
+   `QueuePage.test.tsx` and its 6 in `queue.spec.ts` hold it as it moves, and it gains cases of its
+   own.
+2. **The move route takes a finish**: `StatusTransitionTests` first, a move into Completed in a
+   year, undated and today, the finish refused for any other column, and a year before the pass's
+   start refused; then `StatusTransitionRequest`, `TransitionAsync`, the client's `transition` and
+   `docs/api.md`.
+3. **The mode on a column**: *Select* and *Done*, a card in the mode, a press ticking it with no
+   journal and no drag, *Select all* and *Select the 100 shown*, Shift's run, and Escape.
+4. **The bar and the moves**: the bar at the foot and pinned on a phone, its column, the year form,
+   the Backlog line and *Done*; `useBoard` moving the lot a card at a time through the route a drag
+   uses, landing at the foot of what is loaded in the order they had, the order written once at the
+   end in My order and everything settled once; #14's question once for the lot; a failure stopping
+   the run; and afterwards the line and the keyboard on *Select*.
+5. **What ends it**: a phone's switch, the year and the column's sort.
+6. **End to end**: in Chromium, and the keyboard and Shift in Firefox; one case on the films board;
+   no way in on a share.
+7. **The docs**: `docs/board.md` and `docs/design.md`, `docs/history.md` with its entry and the
+   app's changelog entry, and CLAUDE.md's **What exists**, **Settled** and **What is next**.
 
 ---
 
