@@ -1,10 +1,11 @@
-import { useRef, useState, type ChangeEvent } from 'react';
+import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Check, Cover } from './parts';
 import { QueueBar, type Adding } from './QueueBar';
 import { addToBoard, type AddedFinish } from '../api/library';
 import { ApiError } from '../api/client';
 import { settleStats } from '../board/settle';
+import { useSelection } from '../lib/useSelection';
 import type { LogStatus } from '../api/types';
 import type { AddColumn, HobbyDefinition, QueueTitle } from '../hobbies';
 import type { Hobby } from '../shell/hobbies';
@@ -35,6 +36,7 @@ function addedWords(definition: HobbyDefinition, count: number, status: LogStatu
 /**
  * The queue (#32): a box on every row, always, with *Select all* and Shift for a run, and the bar
  * under the heading, or pinned to a phone's foot, while anything is selected. The workshop's picks.
+ * The selection is `lib/useSelection.ts`'s since #37, which the board's Select mode shares.
  *
  * **A selection is added one game at a time, last first**, through the route a tile's add uses, so
  * every rule an add has holds and the column, each add landing on its top, reads top to bottom as
@@ -44,13 +46,10 @@ function addedWords(definition: HobbyDefinition, count: number, status: LogStatu
  */
 export function QueueList({ hobby, definition, titles, columns, statusOf, takeOut, narrow }: QueueListProps) {
   const queryClient = useQueryClient();
-  const [selected, setSelected] = useState<ReadonlySet<number>>(new Set());
-  const [anchor, setAnchor] = useState<number | null>(null);
-
-  // Whether the Space that is about to press a box was pressed with Shift. Chromium's click from a
-  // key carries the Shift key and Firefox's carries none, measured in both at the build, so the
-  // key itself says so, and the change that follows reads it once.
-  const spaceWithShift = useRef(false);
+  // The boxes, *Select all* and Shift for a run, Shift read from the key as well as the click,
+  // since Firefox's click from Shift+Space carries none. See useSelection.
+  const selection = useSelection();
+  const selected = selection.selected;
   const [adding, setAdding] = useState<Adding | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
   const [added, setAdded] = useState<string | null>(null);
@@ -61,31 +60,15 @@ export function QueueList({ hobby, definition, titles, columns, statusOf, takeOu
   const count = chosen.length;
   const busy = adding !== null;
 
-  function select(next: Set<number>) {
-    setSelected(next);
+  /** What a change of the selection clears: why the last add stopped, and what went in. */
+  function selectionChanged(next: ReadonlySet<number>) {
     setFailure(null);
     if (next.size > 0) setAdded(null);
   }
 
-  /** A box pressed: that row, or with Shift held the run from the last one pressed, set alike. */
-  function toggle(index: number, event: ChangeEvent<HTMLInputElement>) {
-    const title = titles[index];
-    if (title === undefined) return;
-
-    const on = !selected.has(title.id);
-    const next = new Set(selected);
-    const from = anchor === null ? -1 : titles.findIndex((queued) => queued.id === anchor);
-    const shift = (event.nativeEvent as MouseEvent).shiftKey === true || spaceWithShift.current;
-    spaceWithShift.current = false;
-    const run = shift && from >= 0 ? titles.slice(Math.min(from, index), Math.max(from, index) + 1) : [title];
-
-    for (const each of run) {
-      if (on) next.add(each.id);
-      else next.delete(each.id);
-    }
-
-    setAnchor(title.id);
-    select(next);
+  function select(next: ReadonlySet<number>) {
+    selection.set(next);
+    selectionChanged(next);
   }
 
   const everything = titles.length > 0 && count === titles.length;
@@ -132,7 +115,7 @@ export function QueueList({ hobby, definition, titles, columns, statusOf, takeOu
     void settleStats(queryClient, hobby);
 
     setAdding(null);
-    setSelected(left);
+    selection.set(left);
     setFailure(stopped);
     setReported((now) => [...now, ...there]);
     setAdded(went.length > 0 ? addedWords(definition, went.length, status, finish) : null);
@@ -141,7 +124,7 @@ export function QueueList({ hobby, definition, titles, columns, statusOf, takeOu
   async function takeOutSelected() {
     setFailure(null);
     await Promise.allSettled(chosen.map((title) => takeOut(title.id)));
-    setSelected(new Set());
+    selection.set(new Set());
   }
 
   // Held while the adds go, though the last of the selection leaves it before they are done.
@@ -213,7 +196,7 @@ export function QueueList({ hobby, definition, titles, columns, statusOf, takeOu
               </li>
             );
           })}
-          {titles.map((title, index) => {
+          {titles.map((title) => {
             const on = selected.has(title.id);
             return (
               <li
@@ -224,10 +207,17 @@ export function QueueList({ hobby, definition, titles, columns, statusOf, takeOu
                   type="checkbox"
                   checked={on}
                   disabled={busy}
-                  onKeyDown={(event) => {
-                    if (event.key === ' ') spaceWithShift.current = event.shiftKey;
-                  }}
-                  onChange={(event) => toggle(index, event)}
+                  onKeyDown={selection.onKeyDown}
+                  // That row, or with Shift held the run from the last one pressed, set alike.
+                  onChange={(event) =>
+                    selectionChanged(
+                      selection.toggle(
+                        title.id,
+                        titles.map((queued) => queued.id),
+                        event,
+                      ),
+                    )
+                  }
                   aria-label={`Select ${title.title}`}
                   className="ml-1 size-4 shrink-0 accent-accent"
                 />
