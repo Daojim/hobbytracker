@@ -902,7 +902,7 @@ shuffled.
         anything was built, learns it is behind by the bundle's own name and offers to reload,
         and *Make your own…* on one says why. Workshopped and built tests first on 5 December
         2026, sixteen picks, fifteen the recommendation and the last month's entries the user's
-        (not yet merged)
+        (PR #129, deployed)
       - [ ] moving several cards at once — a workshop first: a selection on the board moved to
         one column in one go, with #32's boxes, Shift and bar lifted out of the queue; #14's
         question in bulk, and whether a move into Completed asks #24's year, which no board move
