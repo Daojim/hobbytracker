@@ -351,7 +351,10 @@ serves the new build, so prove that from outside:
 - **A page open across a frontend deploy says *Updated***, since #36. Leave a signed-in tab on
   `<origin>` before the deploy; after it, look at another tab and come back, and the header says
   *Updated* and *Reload*, or a line does on a phone. A deploy that leaves Caddy's image as it was
-  says nothing, which is right: the page is not behind.
+  says nothing, which is right: the page is not behind. **Not on #36's own deploy**, on
+  5 December 2026: a page loaded before it runs the build from before, which can neither tell it
+  is behind nor catch *Make your own…* failing, so the first deploy a page could be told about was
+  the one after it.
 - **A change to the manifest or the icons is served as what it is.** `curl -I
   <origin>/manifest.webmanifest` says `application/manifest+json`, and `curl -I
   <origin>/icon-512.png` says `image/png`. `text/html` means the file is missing and `try_files`
