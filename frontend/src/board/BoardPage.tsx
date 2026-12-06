@@ -162,8 +162,15 @@ function Board({ hobby }: { hobby: Hobby }) {
   const drawn = sideBySide ? columns : [showing];
   const switching = !sideBySide && columns.length > 1;
 
-  // The column selecting (#37), while it is one the board draws.
+  // The column selecting (#37), while it is one the board draws, and what ends it while the board
+  // renders: the column out of sight, by a phone's switch, Settings or its arrow, or the year or
+  // its sort changed under the ticks. See useSelecting's watch.
   const selectingColumn = drawn.find(({ status }) => status === selecting.column);
+  selecting.watch({
+    year,
+    sort: selecting.column === null ? undefined : sorts[selecting.column],
+    shown: selectingColumn !== undefined && !(sideBySide && collapsed.has(selectingColumn.status)),
+  });
 
   // When the picker closes, back to the button that opened it, by id, as the journal's opener is
   // found and for its reason: see useJournal.
@@ -352,7 +359,7 @@ function Board({ hobby }: { hobby: Hobby }) {
                     // Select, on every column of every board while it has cards: nothing in a
                     // move is one hobby's, so no board says otherwise (#37, round one's pick over
                     // the plan's games first).
-                    select={selecting.forColumn(status)}
+                    select={selecting.forColumn(status, { year, sort: sorts[status] })}
                   />
                 ))}
               </div>

@@ -5,7 +5,15 @@ import { movedWords, type Moving } from './SelectBar';
 import type { ColumnSelect } from './Column';
 import type { ManyMoved, ManyMoves } from './useBoard';
 import type { MoveSaid } from '../api/library';
-import type { LibraryItem, LogStatus } from '../api/types';
+import type { LibraryItem, LibrarySort, LogStatus } from '../api/types';
+
+/** What a column's selection began under: a change of either ends it. */
+export interface SelectedUnder {
+  /** The year the board reads, whichever column: one rule, the workshop's. */
+  year: number | undefined;
+  /** The column's own sort. */
+  sort: LibrarySort;
+}
 
 /** What a column not selecting is handed as ticked: nothing, and the same nothing every time. */
 const NOTHING: ReadonlySet<number> = new Set();
@@ -37,6 +45,7 @@ export interface SelectedMove {
  */
 export function useSelecting({ moveMany }: { moveMany: (moves: ManyMoves) => Promise<ManyMoved> }) {
   const [column, setColumn] = useState<LogStatus | null>(null);
+  const [under, setUnder] = useState<SelectedUnder | null>(null);
   const selection = useSelection();
 
   // The column selecting as it is now, for a run that ends after awaiting its moves: the mode may
@@ -64,8 +73,9 @@ export function useSelecting({ moveMany }: { moveMany: (moves: ManyMoves) => Pro
   }, [handBack]);
 
   /** Select pressed: this column, nothing ticked, the last selection and its line forgotten. */
-  function start(status: LogStatus) {
+  function start(status: LogStatus, startedUnder: SelectedUnder) {
     setColumn(status);
+    setUnder(startedUnder);
     selection.clear();
     setFailure(null);
     setMoved(null);
@@ -82,8 +92,31 @@ export function useSelecting({ moveMany }: { moveMany: (moves: ManyMoves) => Pro
     }
 
     setColumn(null);
+    setUnder(null);
     selection.clear();
     setFailure(null);
+  }
+
+  /**
+   * Ends selecting, the keyboard left where the reader put it, when the column goes out of sight
+   * or changes under the ticks: a phone's switch to another column, so the pinned bar never acts
+   * on cards out of sight, and a change of the year or of the column's sort, since the cards on
+   * screen may no longer be the ones ticked. Round one's picks on 5 December 2026, one rule for
+   * all three. And, decided at the build for the same reason, the column collapsed or taken off
+   * in Settings, which leaves its ticks with no cards to show them on.
+   *
+   * Called while the board renders, React's own way of adjusting state to something that changed
+   * outside it, as the board follows its list of years: an effect would draw the bar once more
+   * over a column that has gone.
+   */
+  function watch({ year, sort, shown }: { year: number | undefined; sort: LibrarySort | undefined; shown: boolean }) {
+    if (column === null || under === null) {
+      return;
+    }
+
+    if (!shown || year !== under.year || sort !== under.sort) {
+      end({ handBack: false });
+    }
   }
 
   /**
@@ -123,6 +156,7 @@ export function useSelecting({ moveMany }: { moveMany: (moves: ManyMoves) => Pro
     if (current.current === from) {
       setHandBack({ status: from });
       setColumn(null);
+      setUnder(null);
       selection.clear();
     }
   }
@@ -136,10 +170,15 @@ export function useSelecting({ moveMany }: { moveMany: (moves: ManyMoves) => Pro
     failure,
     start,
     end,
+    watch,
     move,
 
-    /** What one column is handed: on or off, the presses, and its line once a selection moved. */
-    forColumn(status: LogStatus): ColumnSelect {
+    /**
+     * What one column is handed: on or off, the presses, and its line once a selection moved.
+     * `now` is the year and the column's sort as the board reads them, which a selection begun
+     * by its Select begins under.
+     */
+    forColumn(status: LogStatus, now: SelectedUnder): ColumnSelect {
       const on = column === status;
 
       return {
@@ -147,7 +186,7 @@ export function useSelecting({ moveMany }: { moveMany: (moves: ManyMoves) => Pro
         ticked: on ? selection.selected : NOTHING,
         busy: on && moving !== null,
         moved: moved !== null && moved.status === status ? moved.words : null,
-        onStart: () => start(status),
+        onStart: () => start(status, now),
         onDone: () => end({ handBack: true }),
         onPress: (mediaId, order, press) => {
           selection.toggle(mediaId, order, press);

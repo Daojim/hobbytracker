@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { delay, http, HttpResponse } from 'msw';
 import { BoardPage } from './BoardPage';
-import { hiddenColumnsKey } from './hiddenColumns';
+import { hiddenColumnsKey, setColumnHidden } from './hiddenColumns';
 import { boardServer, libraryItem, manyGames } from '../test/library';
 import { renderWithProviders } from '../test/render';
 import { server } from '../test/server';
@@ -916,5 +916,87 @@ describe('on another board', () => {
       { mediaId: 1201, status: 'Completed' },
       { mediaId: 1202, status: 'Completed' },
     ]);
+  });
+});
+
+describe('what ends it', () => {
+  it('ends on a phone’s switch to another column, so it never acts on cards out of sight', async () => {
+    windowOfWidth(390);
+    board();
+    renderWithProviders(<BoardPage />, BOARD_ROUTE);
+
+    await userEvent.click(await screen.findByRole('radio', { name: /^On Hold/ }));
+    await select(/^On Hold/, 'Astlibra Revision');
+    await tick(WITCH.title);
+
+    await userEvent.click(screen.getByRole('radio', { name: /^Playing/ }));
+    expect(noBar()).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('radio', { name: /^On Hold/ }));
+    const region = await screen.findByRole('region', { name: /^On Hold/ });
+    expect(within(region).queryByRole('checkbox')).not.toBeInTheDocument();
+    expect(within(region).getByRole('button', { name: 'Select' })).toBeInTheDocument();
+  });
+
+  it('ends when the year changes, the keyboard staying where the reader put it', async () => {
+    // On Hold reads no year, and it still ends: one rule, since the cards on screen may no longer
+    // be the ones ticked.
+    boardServer({
+      columns: { OnHold: [WITCH, ZELDA, ASTLIBRA] },
+      years: [2026, 2025],
+    });
+    renderWithProviders(<BoardPage />, BOARD_ROUTE);
+    const region = await select(/^On Hold/, 'Astlibra Revision');
+    await tick(WITCH.title);
+
+    const year = screen.getByRole('combobox', { name: 'Year' });
+    await userEvent.selectOptions(year, '2025');
+
+    expect(within(region).queryByRole('checkbox')).not.toBeInTheDocument();
+    expect(noBar()).not.toBeInTheDocument();
+    expect(year).toHaveFocus();
+  });
+
+  it('ends when its column’s sort changes, and not when another column’s does', async () => {
+    board();
+    renderWithProviders(<BoardPage />, BOARD_ROUTE);
+    const region = await select(/^On Hold/, 'Astlibra Revision');
+    await tick(WITCH.title);
+
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Playing order' }), 'title');
+    expect(box(WITCH.title)).toBeChecked();
+
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'On Hold order' }), 'title');
+    expect(within(region).queryByRole('checkbox')).not.toBeInTheDocument();
+    expect(noBar()).not.toBeInTheDocument();
+  });
+
+  it('ends when its column is collapsed, which leaves no cards to tick', async () => {
+    board();
+    renderWithProviders(<BoardPage />, BOARD_ROUTE);
+    const region = await select(/^On Hold/, 'Astlibra Revision');
+    await tick(WITCH.title);
+
+    await userEvent.click(within(region).getByRole('button', { name: 'Collapse On Hold' }));
+    expect(noBar()).not.toBeInTheDocument();
+
+    await userEvent.click(within(region).getByRole('button', { name: 'Expand On Hold' }));
+    expect(within(region).queryByRole('checkbox')).not.toBeInTheDocument();
+    expect(within(region).getByRole('button', { name: 'Select' })).toBeInTheDocument();
+  });
+
+  it('ends when its column is taken off in Settings', async () => {
+    board();
+    renderWithProviders(<BoardPage />, BOARD_ROUTE);
+    await select(/^On Hold/, 'Astlibra Revision');
+    await tick(WITCH.title);
+
+    act(() => setColumnHidden('games', 'OnHold', true));
+    expect(noBar()).not.toBeInTheDocument();
+
+    act(() => setColumnHidden('games', 'OnHold', false));
+    const region = await screen.findByRole('region', { name: /^On Hold/ });
+    await within(region).findByText(WITCH.title);
+    expect(within(region).queryByRole('checkbox')).not.toBeInTheDocument();
   });
 });
