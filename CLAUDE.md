@@ -916,7 +916,7 @@ shuffled.
         Completed it asks #24's year once, the move route taking a finish now; out of it #14's
         question once for the lot. Moves only, on every board at once, the user's pick over games
         first; workshopped in two rounds on 5 and 6 December 2026 and built tests first on the
-        6th, all eighteen picks the recommendation
+        6th, all eighteen picks the recommendation (PR #131, deployed)
 
       **Noted for the other hobbies and deliberately not planned:** a +1 episode button on
       Watching cards. Importing a MAL list was dropped on 1 November 2026.
