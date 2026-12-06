@@ -1657,6 +1657,18 @@ keyboard where it was.
 one row beside the title, and the panel's 416 lies over the board's right half: looked at in the
 build before anything else, as the plan asked.
 
+**Measured against the picked prototypes, pixel for pixel**, by the gitignored
+`workshop.local/whats-new/compare-built.mjs`: the prototype's Vite on 5181 at the picked forms
+beside the app's own on 5182 with no swap, both answered from the workshop's stage at noon on 5
+December 2026, and the build reached as a person reaches it: the marker its session carries, the
+word or the line pressed, Settings opened, `index.html` answered naming another build, and the
+panel's module told 404. **No pixel differs in any of 18 states**, all at a scale of 2: at 1440
+the word shut in Shelf Light, and in Shelf Light and Shelf Dark the word open, five entries in its
+panel, *Updated*, the palette's notice and Settings with its row; at 390 in Shelf Light the line
+shut, open and with five, *Updated*, the notice and Settings; and every entry's dialog. The only
+errors either page logged were the comparison's own 404s for the panel's module. The script saw
+44,886 pixels differ when the word's panel was planted 4px narrower, so it can see.
+
 **What fails quietly here, each found at the build:**
 
 - **A press that waits for a chunk keeps the list open meanwhile.** *Make your own…* loads the

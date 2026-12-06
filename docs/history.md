@@ -371,7 +371,8 @@
       it is opened, and Settings keeps every entry. A page open across a deploy notices when it is
       looked at again, by the name of the script the server now hands out, and offers to reload
       rather than reloading by itself; *Make your own…* on one says why instead of going blank.
-      The month before it was written up in the app's words too, the user's pick, and fifteen of
-      sixteen choices were the recommendation.
+      The month before it was written up in the app's words too, the user's pick; fifteen of
+      sixteen choices were the recommendation, and the built pieces match the picked renders to the
+      pixel.
       In the app: `2026-12-05-whats-new`
 - [ ] Books and music, on hold — each would be a sibling detail table plus its source integration

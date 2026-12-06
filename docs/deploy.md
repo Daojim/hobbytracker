@@ -161,7 +161,10 @@ else in the suite is quietly running against an origin it never mentioned.
   it names with its own, the bundle's own name (`news/behind.ts`), and the header says *Updated*
   and *Reload*. A deploy of the API alone renames nothing and says nothing. Nothing reloads by
   itself, since a reload loses whatever is unsaved, and *Make your own…* loads its chunk before
-  drawing it and says why in the palette's list when it cannot. **A new `lazy` anywhere needs the
+  drawing it and says why in the palette's list when it cannot. **Measured again with #36 built**,
+  the same night and the same way, against two builds of the branch: before the swap the page says
+  nothing; after it, *Updated* and *Reload*; and *Make your own…* says why in the list, which stays
+  open, with the app still there, in Chromium and Firefox alike. **A new `lazy` anywhere needs the
   same catch**; see `docs/design.md`, **What's new**. Not measured: an image rebuilt only because
   `node:22` moved, which builds the same source again and would rename the script only if the
   build's output changed.

@@ -490,3 +490,11 @@ once, so without it there is no moment to look at the arrow turning. **Reduced m
 `reducedMotion` in `test.use` is not a test option and is ignored without a word: the first run of
 the spec that dims the arrow found the arrow spinning under it.
 
+**A red here once was not HowLongToBeat's.** On 5 December 2026, in one full run,
+*a title HowLongToBeat has never heard of says so rather than showing nothing* failed on its first
+assertion with the journal still on *Loading…*: the journal's `GET /api/games/{id}` was never
+answered, still pending when the trace ended, though the lookup had landed. It passed 5 of 5 alone,
+twice in its whole file and in the next full run; #36's **Built**, in
+`docs/plans/games-board-next.md`, has the rest. If it comes back, read the trace's network log
+before the spec: a request that is never answered is not a lookup that never lands.
+
