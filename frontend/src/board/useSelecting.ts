@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useSelection } from '../lib/useSelection';
 import { selectButtonId } from './SelectButton';
 import { sortControlId } from './SortSelect';
-import { movedWords, type Moving } from './SelectBar';
+import { movedWords, type Moving, type Stopped } from './SelectBar';
 import type { ColumnSelect } from './Column';
 import type { ManyMoved, ManyMoves } from './useBoard';
 import type { MoveSaid } from '../api/library';
@@ -59,7 +59,7 @@ export function useSelecting({ moveMany }: { moveMany: (moves: ManyMoves) => Pro
   // How far a run has got, why it stopped, and the line a column says once its cards have moved:
   // *3 moved to Dropped.*, until selecting begins again anywhere.
   const [moving, setMoving] = useState<Moving | null>(null);
-  const [failure, setFailure] = useState<string | null>(null);
+  const [failure, setFailure] = useState<Stopped | null>(null);
   const [moved, setMoved] = useState<{ status: LogStatus; words: string } | null>(null);
 
   // The column whose Select takes the keyboard once the mode has gone: a new object each time, so
@@ -155,7 +155,7 @@ export function useSelecting({ moveMany }: { moveMany: (moves: ManyMoves) => Pro
     if (stopped !== null) {
       const title = cards.find((card) => card.mediaId === stopped.mediaId)?.title ?? 'A card';
       const why = stopped.error instanceof Error ? stopped.error.message : 'something went wrong.';
-      setFailure(`${title} was not moved: ${why}`);
+      setFailure({ title, why });
       return;
     }
 

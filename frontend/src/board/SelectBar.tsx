@@ -16,6 +16,12 @@ export interface Moving {
   of: number;
 }
 
+/** Why a selection's moves stopped: the card that was not moved, and the API's words. */
+export interface Stopped {
+  title: string;
+  why: string;
+}
+
 /**
  * The line a column says once its selection has moved, the queue's own: *3 moved to Dropped.*,
  * and a move into Completed naming its finish as the queue's does, *, in 2019* or *, today*.
@@ -46,7 +52,7 @@ interface SelectBarProps {
   pinned: boolean;
   moving: Moving | null;
   /** Why the moves stopped, in the API's words, or null. */
-  failure: string | null;
+  failure: Stopped | null;
   /** The cards ticked, in the column's order, to one column, saying what every move says. */
   onMove: (cards: readonly LibraryItem[], to: LogStatus, said: MoveSaid) => void;
   onDone: () => void;
@@ -235,9 +241,11 @@ export function SelectBar({
         <span className="text-sm font-medium">{counted}</span>
         <div className="flex basis-full flex-col gap-1.5 rounded-lg border border-line-soft bg-well p-2 text-xs">
           <p>
-            {one === undefined
-              ? `Did you finish these ${chosen.length}?`
-              : finishQuestion(one.completedAt, one.completedYear)}
+            {one === undefined ? (
+              <>Did you finish these {chosen.length}?</>
+            ) : (
+              finishQuestion(one.completedAt, one.completedYear)
+            )}
           </p>
           <div className="flex flex-wrap gap-1.5">
             <button
@@ -253,7 +261,7 @@ export function SelectBar({
               onClick={() => send({ notFinished: true })}
               className="rounded border border-line bg-surface px-2 py-0.5 text-left font-medium hover:bg-hover"
             >
-              {one === undefined ? `No — move them to ${target.label}` : putBackAnswer(target.label)}
+              {one === undefined ? <>No — move them to {target.label}</> : putBackAnswer(target.label)}
             </button>
             <button
               type="button"
@@ -264,9 +272,11 @@ export function SelectBar({
             </button>
           </div>
           <p className="text-muted">
-            {one === undefined
-              ? `No takes back their ${chosen.length} finishes.`
-              : 'No takes back its finish.'}
+            {one === undefined ? (
+              <>No takes back their {chosen.length} finishes.</>
+            ) : (
+              'No takes back its finish.'
+            )}
           </p>
         </div>
       </div>
@@ -274,7 +284,12 @@ export function SelectBar({
   } else {
     group = (
       <div role="group" aria-label="Move the cards selected" onKeyDown={onKeyDown} className={frame}>
-        {failure !== null && <p className="w-full text-sm text-danger">{failure}</p>}
+        {failure !== null && (
+          <p className="w-full text-sm text-danger">
+            {failure.title}
+            {` was not moved: ${failure.why}`}
+          </p>
+        )}
         <span className="text-sm font-medium">{counted}</span>
         <label className="flex items-center gap-1.5 text-xs text-muted">
           Move to
@@ -346,7 +361,10 @@ export function SelectBar({
         </button>
         {target.status === 'Backlog' && status !== 'Completed' && starts > 0 && (
           <p className="w-full text-xs text-muted">
-            {target.label} clears {starts === 1 ? 'its start date' : `their ${starts} start dates`}.
+            {/* The column and the verb one run of text, as the prototype drew it: split at the
+                label, the line shaped 1/64px wider, and the bar, which takes its width, with it. */}
+            {`${target.label} clears `}
+            {starts === 1 ? 'its start date' : `their ${starts} start dates`}.
           </p>
         )}
         {refused !== null && (
