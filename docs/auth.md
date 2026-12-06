@@ -331,7 +331,9 @@ the first deletes the account. With no session check, that case and only that ca
   opened again mid-delete finds it still going rather than the row. Where it lands needs none of
   that: callbacks given to `useMutation` run whatever is still mounted.
 - **Done, it goes to `/signin` with `{ accountDeleted: true }`**, replacing the board's history
-  entry, then clears the cache and writes the session as null, which is now true. The card reads
+  entry, and the sign-in page, once drawn, clears the cache and writes the session as null, which
+  is now true; the delete did both itself until 6 December 2026, which **The frontend** below
+  says held only by TanStack's internals. The card reads
   *Account deleted* and takes the keyboard, because the board it came from went from under it.
   Router state rides on the history entry, so reloading that page shows the same card (checked in
   a browser on 4 October 2026), and signing out still lands on the ordinary one.
@@ -656,21 +658,40 @@ also matches *Finished each month*, so it asks with `exact: true`, as `stats.spe
   or a Stats page comes back to it. The page takes only a path on this site, what
   `Url.IsLocalUrl` takes on the server, which answers anything else with a 400: `//host` and
   `/\host` are another site to a browser.
-- **Signing out carries no address, on purpose.** `SessionBadge` goes to `/signin` itself, as a
+- **Signing out carries no address, on purpose.** `useSignOut` goes to `/signin` itself, as a
   delete does, so signing in again opens the board that opens first, as `/signin` typed or
   bookmarked does: the workshop's pick, since signing out is leaving rather than being turned
-  away. It used to leave the move to the gate, which would now carry the board just left. It moves
-  before it writes the session as nobody, a delete's order, but that order is a precaution rather
-  than something a test holds: written the other way round, the sign-out case still passed in
-  jsdom.
-- **And the precaution does not always hold: the sign-out case is flaky.** Measured at #37's build
-  on 6 December 2026, `App.test.tsx`'s *is the board that opens first after signing out* run alone
-  was red 14 of 20 on `origin/main`, the board's address carried after all, and it goes red now and
-  then in a full Vitest run. The navigation is a transition, which a render can be put ahead of,
-  and the session written as nobody right after it lets the gate render first on the board's
-  address and turn it away with that address, so signing in again would come back to the board.
-  Not fixed there, as #37 was not about it; a fix would write the session as nobody only once the
-  sign-in page is what is drawn.
+  away. It used to leave the move to the gate, which would now carry the board just left.
+- **Leaving forgets who was signed in only once the sign-in page is drawn** (6 December 2026).
+  Signing out and a delete each go to `/signin` saying so in the router state, `{ signedOut: true }`
+  or `{ accountDeleted: true }`, and the page, reached either way, empties the cache and then
+  writes the session as nobody, so the write survives the emptying (`useForgetSession`, in
+  `shell/useSession.ts`). Reached any other way it forgets nothing, so a visitor the gate turned
+  away from a share's *Make your own* still has the share to go back to.
+- **Each used to forget it straight after its `navigate`, and that raced.** A navigation here is
+  a transition: React Router 8's `BrowserRouter` hands React the new location in
+  `startTransition`, and a navigation's `flushSync` is a data router's alone. TanStack tells
+  whatever reads a query of a write on a `setTimeout` of its own. So signing out's write could
+  reach the gate before the sign-in page was drawn, on the board being left; the cache emptied
+  behind it, the gate asked the server again, and on the answer turned the board away with its
+  address, which signing in would then come back to. `App.test.tsx`'s *is the board that opens
+  first after signing out*, run alone, was red 14 of 20 at #37's build. On 6 December 2026 before
+  the fix it was 0 of 20 on an idle machine and 7 of 20 with 23 of 24 cores busy, and after it
+  0 of 20 under the same load: the odds were the machine's load, and only the order could hold.
+  A delete emptied the cache before it wrote, and a query emptied from the cache tells nobody
+  reading it, so its gate never heard: safe by TanStack's internals rather than by anything
+  here, and held to the same order now.
+- **Two cases hold the order, one for each way of leaving, and a third the condition.**
+  `watchForgetting` in `src/test/auth.ts` asks what is drawn at the moment of the write, which the
+  cache tells its listeners in the same breath, where a component reading it hears on the timer.
+  Both were red against the old order, whose write came before React could draw anything, so
+  neither waits on timing, which no count of runs could have settled. The third has the gate send
+  somebody to sign in, and finds the cache as it was.
+- **No browser was seen meeting it.** The gate's second question had to come back before the
+  sign-in page was drawn, which MSW, answering in the same process, managed under load and a
+  network seldom would, and the end-to-end case for it passed in every full run recorded since
+  #34. It was fixed for being wrong, not for being met, so it has no entry in the app's changelog
+  or in `docs/history.md`.
 - **The workshop's own example cannot happen yet.** It was *Make your own* on a films share landing
   on the films board, but only the games board can be shared (`share` is `null` on every other
   hobby's definition), so a films share made by hand against the API opens the dead link's card,
@@ -755,8 +776,10 @@ the two-user specs expressible.
 of it. `nextSignIn` tells the stub who signs in next without starting the flow. Until then every
 spec went straight to the start route, past the page, so nothing pressed one of its links.
 
-**A component test that signs out needs the session probe to change its answer.** Signing out
-empties the cache, so whatever is still mounted asks `/api/auth/me` again, and a stub that still
-answers somebody signs them straight back in. `signOutServer` in `src/test/auth.ts` answers as the
+**A component test that signs out needs the session probe to change its answer.** The sign-in
+page empties the cache once it is drawn, and the test client keeps nothing nobody is reading, so
+whatever mounts afterwards asks `/api/auth/me` again, and a stub that still answers somebody signs
+them straight back in. Until 6 December 2026 the gate asked in the middle of signing out, which
+was the race under **The frontend**. `signOutServer` in `src/test/auth.ts` answers as the
 server does, somebody until the sign-out and nobody after.
 
