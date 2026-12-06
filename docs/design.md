@@ -504,8 +504,10 @@ titles a header's count leaves out**.
   `h-8 w-6 rounded-sm object-cover` cover with `alt=""` beside the name, clamped to two lines, and
   a `bg-hover` box where a title has no cover.
 - **z-10, not the prototype's z-20**, which is the drawer's layer: z-10 is a card's open menu's,
-  so the list goes under the phone's pinned switcher (z-15) when the page scrolls, as a card does,
-  and a card is a stacking context of its own (`@container`), which z-10 clears.
+  so the list goes under the phone's pinned switcher (z-15) when the page scrolls, as a card does.
+  This also said a card is a stacking context of its own (`@container`), which z-10 clears; #37's
+  build measured that false in Chromium and Firefox (**A card's corner** in `docs/board.md`), and
+  the list clears the cards under it at z-10 either way.
 - **In Dropped the list fades with its column**, at the well's 70%, as a card's `⋯` menu there
   always has: the opacity is on the section, and nothing inside it can escape it. Dropped only
   shows a count for a title with no estimate, and the user's board has none there. Not rendered.
@@ -1337,7 +1339,8 @@ and **Adding straight to a column**; the adds are `docs/board.md`'s.
 - **The quarter is the thirds' button at a quarter's width**, `QueueSymbol` drawn as + ▶ ✓ are, and
   *In your queue* in the control's place is `text-xs text-muted` with the mark before it.
 - **Shift with Space on a box is read from the key as well as the click**, `spaceWithShift` in
-  `QueueList`, because **a click from a key carries Shift in Chromium and none in Firefox**:
+  `lib/useSelection.ts` since #37 lifted the selection out of `QueueList` for the board's Select
+  mode to share, because **a click from a key carries Shift in Chromium and none in Firefox**:
   measured in both at the build, Shift+Space on a box fires a click whose `shiftKey` is true in
   Chromium and false in Firefox. Read from the click alone, a run selected one box in the user's
   browser and the whole run in the e2e suite's, which is Chromium alone, so every case was green
@@ -1347,6 +1350,69 @@ and **Adding straight to a column**; the adds are `docs/board.md`'s.
 - **Not measured against the prototype pixel for pixel**, as #24's and #35's builds were. The build
   drew the prototype's classes, and `QueuePage.test.tsx` and `e2e/queue.spec.ts` hold what each
   state says and where the bar sits, the phone's pinned to the foot at the screen's width.
+
+### Moving several cards at once
+
+**A column's *Select* in its header, a box before each card's stripe, the accent's edge on a
+ticked card, and the bar floating at the window's foot with a *Done* of its own.** Picked at #37's
+workshop in a round of words on 5 December 2026 and a round of renders on the 6th, the real app on
+Vite with `Column` swapped for a prototype drawing the mode behind address switches, on the user's
+board as #33 read it from production: https://claude.ai/artifact/2bgpRUFg9Kfhmwyt4sniDR. **All
+eighteen picks were the recommendation.** What the mode and the moves do is `docs/board.md`'s,
+under **Moving several cards at once**; `ColumnProto.tsx` in the gitignored workshop folder is the
+reference for every value.
+
+| Choice | Picked | Rendered against |
+|---|---|---|
+| Where *Select* sits | **In the column's header, after *Pick* on Backlog and before the sort control**, Pick's frame with a ticked box; *Done* in its place in the accent while the column selects. At 1440 it puts the sort control on a second row in Playing, On Hold and Dropped, 28px each, so the five columns' first cards line up where today they stand at two heights; nothing moves at 1280 and 1024; on a phone it fits the column's own row | in a card's ⋯ menu, two presses and nothing on the board saying the mode exists; both |
+| Where the bar sits | **Floating at the window's foot, centred, from `md`**, one row 406px wide to Dropped and 698 with the year, nothing on the board moving when it comes; pinned to a phone's foot | under the column's heading as the queue's, 110px tall in a 240px column and 146 with the year; across the top of the board, one 46px row that moved every column down 58px |
+| Where a card's box sits | **Before the stripe**, where the queue's rows have theirs: the text column 115px and 9 title lines on On Hold's first four cards, against 111 and 10 today, since the box takes the corner's place | over the cover's corner, 139px and 8 lines; in the ⋯ corner's place |
+| A ticked card | **The accent's edge**, as a ticked queue row's, besides the filled box: green on Shelf Light and Dark, red on Ember, amber on Dusk | the box alone |
+| A move into Backlog | **A muted line under the bar's controls**, *Backlog clears their 3 start dates.*, only when a ticked card has a start | nothing, as a drag into Backlog says nothing |
+| *Done* in the bar | **A quiet *Done* at the bar's end too**, 41px wider at 1440: the bar is the one part of the mode always on screen, a long column scrolls its header away, and a phone has no Escape | the header's *Done* alone |
+
+- ***Select* is Pick's frame**, `HEADER_BUTTON` in `pick/PickButton.tsx` since #37: `flex
+  items-center gap-1 rounded border border-line bg-surface px-1.5 py-0.5 text-xs hover:bg-hover`,
+  `text-fg` with a 14px ticked box drawn in the text's colour; *Done* is `font-medium text-accent`
+  and no glyph. One button, `board/SelectButton.tsx`, so the keyboard on *Done* stays on *Select*.
+- **A card in the mode** is `CARD_CLASS` with `cursor-pointer`, and `border-accent` in
+  `border-card-line`'s place once ticked, never beside it: two border colours on one element are
+  the stylesheet's to order. Its box is `size-4 accent-accent` in a `flex h-5 shrink-0 items-center`
+  line before the stripe, named *Select* and the title. *Select all*, or *Select the 100 shown*, is
+  the queue's, `text-xs text-muted` with an `accent-accent` box, over the cards.
+- **The bar from `md`** is a `pointer-events-none fixed inset-x-0 bottom-4 flex justify-center
+  px-6` layer holding `flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-line
+  bg-surface px-3 py-2 shadow-xl`, the queue bar's frame with a deeper shadow; **below `md`** it is
+  the queue's `fixed inset-x-0 bottom-0 border-t border-line bg-surface px-4 py-3 shadow-xl`
+  sheet. *3 selected in On Hold* side by side, *3 selected* on a phone; *Move to* and its select;
+  for Completed the queue's year form in two groups, *In [year] Move* and *or Today I don't
+  remember*, so a narrow bar breaks between them and never leaves *or* at a line's end; *Done*
+  `ml-auto` in `queue/parts.tsx`'s `QUIET`; and the Backlog line `w-full text-xs text-muted`.
+  #14's question for the lot is the card question's tinted box, `basis-full rounded-lg border
+  border-line-soft bg-well p-2 text-xs`, in place of the controls.
+- **z-10, under the journal.** The prototype's z-30 was a screenshot's: the rest of the board still
+  opens a journal while a column selects, from a search result, the calendar or another column, and
+  the drawer's scrim is z-10 too, later in the page, so it covers the bar as it covers the board.
+- **The page gains the bar's room at its foot while it is up**, measured with a `ResizeObserver`:
+  a spacer as tall as the bar and its 16px off the foot from `md`, or the pinned sheet's height
+  on a phone, so the last thing on the page can always be scrolled clear of it.
+  `e2e/select.spec.ts` measures what is last on the page against the bar's top.
+- **The built mode matches the picked prototype to the pixel in eight states**, measured by the
+  gitignored `workshop.local/moving-several-cards/compare-built.mjs` with both answered from the
+  workshop's stage at noon on 5 December: the picked bar to Backlog in Shelf Light and Shelf Dark
+  and to Completed in a year, both on a phone, #14's question for the lot, a failure, and a
+  column's line afterwards. Three things were found on the way:
+  - **The prototype's bar drew its count and #14's words in the browser's black**, having been
+    portalled to `<body>`, out of `<main>`'s `text-fg`; the build's bar is in the page and takes
+    the theme's ink, as the queue's does, so the comparison gives the prototype's page that ink.
+  - **Where React splits the words into text nodes moves a glyph by a sub-pixel**: split at the
+    column, *Backlog clears their 3 start dates.* shaped 1/64px wider than the prototype's, and the
+    bar, which takes its width, moved *Done* with it. The build writes each line in the
+    prototype's runs of text, the Backlog line's with a comment saying why.
+  - **Chrome paints its own select controls one of two ways after a page has been pressed**: two
+    of the eight differed on a first load by the same 11,175 pixels, all in the header's selects,
+    which the build does not draw differently, and matched on the second. The prototype against a
+    second load of itself, never pressed, matched in all eight.
 
 ### Settings and the palette
 

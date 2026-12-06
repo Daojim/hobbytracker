@@ -789,12 +789,15 @@ export function Card({ item, onMove, removal, leaving, menu, onOpen, draggable }
       // is ambiguous to a screen reader. The focusability the keyboard sensor needs comes from
       // its tabIndex, which survives.
       role="listitem"
-      // Lifted while its menu is open, and it has to be. `@container` on CARD_CLASS implies
-      // `contain: layout`, which makes every card a stacking context — so a panel hanging past
-      // the bottom of one card is painted *under* the card after it, and under the cards of
-      // whichever column sits below at two-across widths. Nothing clips it; it is only painted
-      // behind. z-10 leaves the drawer's z-20 and the settings menu's z-30 above it, which is
-      // the order those three want.
+      // Lifted while its menu is open. This said `@container` on CARD_CLASS implies `contain:
+      // layout` and so makes every card a stacking context, painting a panel that hangs past one
+      // card under the card after it. Measured false at #37's build, in Chromium and Firefox and
+      // against `contain: layout` itself, by a probe in the gitignored workshop folder (A card's
+      // corner, in docs/board.md): `container-type` applies no layout containment, so a card is
+      // neither a stacking context nor the containing block of a positioned child, and the panel,
+      // z-10 from the corner's relative wrapper, paints over the cards after it either way. Kept,
+      // since lifting the open card costs nothing. z-10 leaves the drawer's z-20 and the settings
+      // menu's z-30 above it, which is the order those three want.
       className={`${CARD_CLASS} ${draggable ? 'cursor-grab active:cursor-grabbing' : ''} ${
         isDragging ? 'opacity-40' : ''
       } ${menu.open ? 'relative z-10' : ''}`}

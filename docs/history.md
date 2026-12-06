@@ -375,4 +375,18 @@
       sixteen choices were the recommendation, and the built pieces match the picked renders to the
       pixel.
       In the app: `2026-12-05-whats-new`
+- [x] Moving several cards at once. On the board a card moved one at a time, by a drag or its
+      menu, so tidying a column, a few finished games out of Playing or a shelf of Backlog given
+      up on, was a move a card. *Select* in a column's header now puts a box on each of its
+      cards: a press anywhere on one ticks it, Shift ticks a run, and a bar floating at the
+      window's foot, pinned to a phone's, moves what is ticked to another column together. The
+      cards go one at a time through the route a drag uses, so every rule a move has holds and
+      each is written down, and they land where a menu move lands one, at the foot of what the
+      column has loaded, in the order they had. Into Completed the bar asks once when they were
+      finished, a year, today or none, as the queue does, and the move route learned to take a
+      finish; out of Completed it asks once for the lot whether they were finished at all. A move
+      the server refuses stops there and says why, what moved staying moved. On every board at
+      once, the user's pick over games first; eighteen choices in two rounds, every one the
+      recommendation, and the built mode matches the picked renders to the pixel.
+      In the app: `2026-12-06-moving-several-cards`
 - [ ] Books and music, on hold — each would be a sibling detail table plus its source integration
