@@ -116,7 +116,7 @@ Sign in once and spend the cookie, as below.
 | `GET /api/notes/search?q=&hobby=` | your notes on one board with every word of `q` in them, in any order and any case, newest first. Fifty at most, and it says when there were more |
 | `GET /api/library?hobby=&status=&year=&sort=&page=&pageSize=` | your collection, or one board column, a page of 100 at most, with the hours its header says over the whole column and the titles each of its counts leaves out. Every sort ends on the newest pass first, so tied titles keep one order from page to page |
 | `POST /api/library/{mediaId}` | put a title on your board in a column, dated as a drag into it would date it. An add to Completed can name its finish, `completedYear` or `undated: true`, and `hoursPlayed`. 409 if it is on your board already |
-| `POST /api/library/{mediaId}/status` | move a title between columns — what a drag calls. `notFinished: true` puts a finish back on the pass it was made on |
+| `POST /api/library/{mediaId}/status` | move a title between columns — what a drag calls. `notFinished: true` puts a finish back on the pass it was made on. A move into Completed can name its finish as an add does, `completedYear` or `undated: true`, and a year before the pass's start is a 400 in the journal's words, *Cannot be earlier than Started.* |
 | `DELETE /api/library/{mediaId}` | take a title off the board — every pass of yours against it |
 | `PUT /api/library/order` | store one column's manual ranking: the titles sent first, in the order sent, and every other title in the column after them, in the order it had, since a board sends the pages it has loaded or one year |
 | `GET /api/library/export?hobby=` | everything on your board, every pass and every note, for the spreadsheet. Not paged |

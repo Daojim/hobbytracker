@@ -22,6 +22,21 @@ public enum AddToBoardOutcome
     Added,
 }
 
+/// <summary>What a move came to. See <see cref="ILibraryService.TransitionAsync"/>.</summary>
+public enum TransitionOutcome
+{
+    /// <summary>In the catalogue, or not, but never on your board: there is no pass to move.</summary>
+    NotOnBoard,
+
+    /// <summary>
+    /// A move into Completed named a finish year before the pass's start (#37), which the journal
+    /// says as <see cref="LogEntryRules.OrderRule"/>. Nothing is written.
+    /// </summary>
+    FinishBeforeStart,
+
+    Moved,
+}
+
 public interface ILibraryService
 {
     Task<LibraryPage> ListAsync(
@@ -69,13 +84,19 @@ public interface ILibraryService
     Task<IReadOnlyList<int>> ActivityYearsAsync(string? hobby, CancellationToken cancellationToken);
 
     /// <summary>
-    /// Moves a title to a board column. Null when it has never been logged.
+    /// Moves a title to a board column. The card comes back with
+    /// <see cref="TransitionOutcome.Moved"/> and is null otherwise.
     ///
-    /// <paramref name="notFinished"/> says a finished pass's finish never happened, so leaving
-    /// Completed moves that pass rather than starting a replay. It means nothing otherwise.
+    /// <para>
+    /// <see cref="StatusTransitionRequest.NotFinished"/> says a finished pass's finish never
+    /// happened, so leaving Completed moves that pass rather than starting a replay. It means
+    /// nothing otherwise. A move into Completed may name its finish (#37), a year or none, over
+    /// the today a drag stamps; a year before the pass's start is
+    /// <see cref="TransitionOutcome.FinishBeforeStart"/>, and nothing is written.
+    /// </para>
     /// </summary>
-    Task<LibraryItemDto?> TransitionAsync(
-        int mediaId, LogStatus target, bool notFinished, CancellationToken cancellationToken);
+    Task<(TransitionOutcome Outcome, LibraryItemDto? Item)> TransitionAsync(
+        int mediaId, StatusTransitionRequest move, CancellationToken cancellationToken);
 
     /// <summary>
     /// Puts a title on your board, in a column — what a tile's +, ▶ and ✓ do. The card comes
@@ -807,21 +828,22 @@ public sealed class LibraryService(
             activity.SelectMany(pass => new[] { pass.StartedYear, pass.CompletedYear }));
     }
 
-    public async Task<LibraryItemDto?> TransitionAsync(
-        int mediaId, LogStatus target, bool notFinished, CancellationToken cancellationToken)
+    public async Task<(TransitionOutcome Outcome, LibraryItemDto? Item)> TransitionAsync(
+        int mediaId, StatusTransitionRequest move, CancellationToken cancellationToken)
     {
+        var target = move.Status;
         var latest = await LatestEntryFor(mediaId).FirstOrDefaultAsync(cancellationToken);
         if (latest is null)
         {
             // In the catalog but not on the board — there is no entry to move.
-            return null;
+            return (TransitionOutcome.NotOnBoard, null);
         }
 
         if (latest.Status != target)
         {
             var now = clock.Now;
 
-            if (latest.Status == LogStatus.Completed && !notFinished)
+            if (latest.Status == LogStatus.Completed && !move.NotFinished)
             {
                 // Leaving Completed starts a fresh entry rather than editing the old one, unless
                 // the caller says the finish never happened. This is what protects a 2024
@@ -853,12 +875,37 @@ public sealed class LibraryService(
 
                 latest.Status = target;
                 ApplyTransitionTimestamps(latest, target, now);
+
+                // The finish the board's bar asked about (#37), over the one the drag's rule just
+                // stamped, as an add applies the one the check mark asked about. Saying nothing is
+                // today, that stamp left alone, so a drag and a card's menu move exactly as they
+                // did. A year is kept as the year it is, and none is the state a finish cleared by
+                // hand already has. The request has refused both for any column but Completed.
+                if (target == LogStatus.Completed && move.CompletedYear is { } finishedIn)
+                {
+                    latest.CompletedAt = null;
+                    latest.CompletedYear = finishedIn;
+
+                    // The one refusal an add cannot meet, because an add makes a pass with no
+                    // start: a pass begun in May 2026 cannot be finished in 2025. The journal's
+                    // rule and words, the day's year here through SpanOf where the start is a day,
+                    // and nothing written, so a run of moves stops here and says why.
+                    if (LogEntryRules.OutOfOrder(
+                        latest.StartedAt, latest.StartedYear, latest.CompletedAt, latest.CompletedYear, clock))
+                    {
+                        return (TransitionOutcome.FinishBeforeStart, null);
+                    }
+                }
+                else if (target == LogStatus.Completed && move.Undated)
+                {
+                    latest.CompletedAt = null;
+                }
             }
 
             await db.SaveChangesAsync(cancellationToken);
         }
 
-        return await ItemAsync(mediaId, cancellationToken);
+        return (TransitionOutcome.Moved, await ItemAsync(mediaId, cancellationToken));
     }
 
     public async Task<(AddToBoardOutcome Outcome, LibraryItemDto? Item)> AddToBoardAsync(

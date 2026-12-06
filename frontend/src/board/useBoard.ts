@@ -89,7 +89,7 @@ export function useBoard({ hobby, sorts, year }: BoardView) {
 
   const move = useMutation({
     mutationFn: async ({ mediaId, to, notFinished }: Move) => {
-      await transition(mediaId, to, notFinished);
+      await transition(mediaId, to, { notFinished });
 
       // The transition alone puts the card wherever the server decided, which is the top of the
       // column whenever it had to start a new entry. Storing the order it was actually dropped

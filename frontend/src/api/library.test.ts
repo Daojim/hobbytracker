@@ -114,12 +114,28 @@ describe('transition', () => {
   });
 
   it('says a finish never happened only when it is told so', async () => {
-    // The one thing more a move can say, and only about a finished pass. Every other move is the
+    // One thing more a move can say, and only about a finished pass. Every other move is the
     // request it always was, so the flag is left off rather than sent false.
     const seen = capture('post', '/api/library/14/status', item);
 
-    await transition(14, 'InProgress', true);
+    await transition(14, 'InProgress', { notFinished: true });
     expect(seen.body).toEqual({ status: 'InProgress', notFinished: true });
+  });
+
+  it('names the finish a move into Completed was told, as an add names one', async () => {
+    // #37: the board's bar asks #24's question once for a selection. A year is sent as the year it
+    // is, and saying nothing is today, so the first body above is still what Today sends.
+    const seen = capture('post', '/api/library/14/status', item);
+
+    await transition(14, 'Completed', { finish: { completedYear: 2019 } });
+    expect(seen.body).toEqual({ status: 'Completed', completedYear: 2019 });
+  });
+
+  it('says when a move into Completed has no date to name', async () => {
+    const seen = capture('post', '/api/library/14/status', item);
+
+    await transition(14, 'Completed', { finish: { undated: true } });
+    expect(seen.body).toEqual({ status: 'Completed', undated: true });
   });
 });
 

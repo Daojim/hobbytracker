@@ -101,21 +101,37 @@ export function exportLibrary(hobby: string): Promise<ExportTitle[]> {
  * entry is current, and replaying a game finished in 2024 cannot overwrite that completion by
  * accident.
  *
- * `notFinished` is the one thing more a move can say, and only about a finished pass: the finish
- * never happened, so leaving Completed moves that pass and takes its finish date away rather than
- * starting a new pass beside it. Sent only when it is said, so every other move is the request it
- * always was.
+ * A move can say two things more, each sent only when it is said, so every other move is the
+ * request it always was: `notFinished`, only about a finished pass, that the finish never
+ * happened, so leaving Completed moves that pass and takes its finish date away rather than
+ * starting a new pass beside it (#14); and moving into Completed, its `finish` (#37), a year or
+ * none, as an add names one, which the board's bar asks for a selection. Saying neither is today,
+ * a drag's rule.
  */
 export function transition(
   mediaId: number,
   status: LogStatus,
-  notFinished = false,
+  { notFinished = false, finish = {} }: MoveSaid = {},
 ): Promise<LibraryItem> {
-  return apiJson<LibraryItem>(`/api/library/${mediaId}/status`, {
-    method: 'POST',
-    body: notFinished ? { status, notFinished } : { status },
-  });
+  const body: Record<string, unknown> = { status };
+  if (notFinished) body['notFinished'] = true;
+  if (finish.completedYear !== undefined) body['completedYear'] = finish.completedYear;
+  if (finish.undated === true) body['undated'] = true;
+
+  return apiJson<LibraryItem>(`/api/library/${mediaId}/status`, { method: 'POST', body });
 }
+
+/** What a move says besides its column. See `transition`. */
+export interface MoveSaid {
+  notFinished?: boolean;
+  finish?: NamedFinish;
+}
+
+/**
+ * A finish named for a move into Completed (#37): a year, kept as the year it is, or none, *I
+ * don't remember*. Neither is today. An add's finish less its hours, which a move does not take.
+ */
+export type NamedFinish = Pick<AddedFinish, 'completedYear' | 'undated'>;
 
 /**
  * Puts a title on your board, in a column — what a tile's +, ▶ and ✓ call.

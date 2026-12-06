@@ -205,6 +205,48 @@ internal static class LogEntryRules
     /// </summary>
     public const string OrderRule = "Cannot be earlier than Started.";
 
+    /// <summary>
+    /// A finish named by an add (#24) or a move (#37) into Completed: a year, none, or today by
+    /// saying neither. Only Completed takes one, in the caller's own words; a year or none, never
+    /// both; and a year by the year boxes' rule, a year that has happened here.
+    /// </summary>
+    public static IEnumerable<ValidationResult> NamedFinish(
+        LogStatus status,
+        int? completedYear,
+        bool undated,
+        string onlyCompleted,
+        IJournalClock clock)
+    {
+        if (status != LogStatus.Completed)
+        {
+            if (completedYear is not null)
+            {
+                yield return new ValidationResult(
+                    onlyCompleted, [nameof(AddToBoardRequest.CompletedYear)]);
+            }
+
+            if (undated)
+            {
+                yield return new ValidationResult(onlyCompleted, [nameof(AddToBoardRequest.Undated)]);
+            }
+
+            yield break;
+        }
+
+        if (completedYear is not null && undated)
+        {
+            yield return new ValidationResult(
+                "A finish is a year or none, never both.", [nameof(AddToBoardRequest.Undated)]);
+        }
+
+        var thisYear = clock.Today.Year;
+        if (completedYear is { } year && (year < FirstYear || year > thisYear))
+        {
+            yield return new ValidationResult(
+                YearRule(thisYear), [nameof(AddToBoardRequest.CompletedYear)]);
+        }
+    }
+
     public static IEnumerable<ValidationResult> Dates(
         DateTimeOffset? startedAt,
         int? startedYear,
@@ -273,8 +315,13 @@ internal static class LogEntryRules
     /// year is the day's year here, asked of <see cref="IJournalClock.SpanOf"/>, which is already
     /// where a year meets an instant: a start day after the finish year's last instant, or a finish
     /// day before the start year's first. So the places the zone is applied stay four.
+    ///
+    /// <para>
+    /// The service's too since #37, for a move into Completed that names a finish year: the pass's
+    /// start is in the database, so no request can see it.
+    /// </para>
     /// </summary>
-    private static bool OutOfOrder(
+    public static bool OutOfOrder(
         DateTimeOffset? startedAt,
         int? startedYear,
         DateTimeOffset? completedAt,
