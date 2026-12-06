@@ -8,7 +8,13 @@ import { App } from './App';
 import { BackButton, renderWithProviders } from './test/render';
 import { boardServer, libraryItem } from './test/library';
 import { gameDetail, journalServer } from './test/games';
-import { authServer, seenServer, signOutServer, someoneWhoSaw } from './test/auth';
+import {
+  authServer,
+  seenServer,
+  signOutServer,
+  someoneWhoSaw,
+  watchForgetting,
+} from './test/auth';
 import { windowOfWidth } from './test/media';
 import { CHANGES } from './news/changelog';
 import { TOKEN, sharedServer } from './test/share';
@@ -204,6 +210,44 @@ describe('App', () => {
         '/api/auth/google/start?returnUrl=%2Fboard',
         '/api/auth/discord/start?returnUrl=%2Fboard',
       ]);
+    });
+  });
+
+  describe('forgetting who was signed in', () => {
+    it('waits for the sign-in page to be drawn after signing out', async () => {
+      // The way to the sign-in page is a navigation, which the router hands React as a
+      // transition, and a render can be put ahead of a transition. Forgotten any sooner, the
+      // session reached the gate first, on the board being left, and the gate turned the board
+      // away with its address: the case above, red 14 of 20 run alone at #37's build, and on
+      // 6 December 2026 0 of 20 on an idle machine and 7 of 20 with every core but one busy.
+      // This case holds the order, which no count of runs can.
+      boardServer({ hobby: 'movies', years: [2026] });
+      signOutServer();
+      const { queryClient } = renderWithProviders(<App />, { route: '/board/movies' });
+      const drawnWhenForgotten = watchForgetting(
+        queryClient,
+        () => screen.queryByRole('link', { name: 'Continue with Google' }) !== null,
+      );
+
+      await userEvent.click(await screen.findByRole('button', { name: 'Sign out' }));
+
+      await waitFor(() => expect(drawnWhenForgotten()).toBe(true));
+    });
+
+    it('does not happen when the gate sends somebody to sign in', async () => {
+      // Only leaving says to forget. A visitor that a share's *Make your own* sends through the
+      // gate keeps what the cache holds, the share among it, for a Back press to draw at once.
+      boardServer();
+      authServer(null);
+      const { queryClient } = renderWithProviders(<App />, {
+        route: '/board/games',
+        keepsCache: true,
+      });
+      queryClient.setQueryData(['held', 'meanwhile'], 'kept');
+
+      await screen.findByRole('link', { name: 'Continue with Google' });
+
+      expect(queryClient.getQueryData(['held', 'meanwhile'])).toBe('kept');
     });
   });
 

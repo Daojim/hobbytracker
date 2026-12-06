@@ -15,7 +15,7 @@ import { paceKey, parsePace } from '../lib/pace';
 import { wheelSpinKey } from '../pick/wheelSpin';
 import { DATE_ORDER_KEY, todayHere } from '../lib/time';
 import { sessionKey } from '../api/auth';
-import { seenServer, someoneWhoSaw } from '../test/auth';
+import { seenServer, someoneWhoSaw, watchForgetting } from '../test/auth';
 import { CHANGES } from '../news/changelog';
 import type { Account, ExportTitle } from '../api/types';
 import { SignInPage } from '../shell/SignInPage';
@@ -1024,6 +1024,25 @@ describe('SettingsMenu', () => {
       expect(heading).toHaveFocus();
       expect(queryClient.getQueryData(['library', 'games', 'Backlog'])).toBeUndefined();
       expect(queryClient.getQueryData(sessionKey)).toBeNull();
+    });
+
+    it('forgets the account only once the sign-in screen is drawn, as signing out does', async () => {
+      // Forgotten any sooner, the session could reach the gate before the navigation landed, on
+      // the board being left, and the gate would turn it away with its address and no word of a
+      // delete: what signing out did, which App.test.tsx holds. A delete forgot it first in an
+      // order that only held because a query emptied from the cache tells nobody watching it.
+      counts();
+      deletes();
+      const { queryClient } = renderBoardAndSignIn();
+      const drawnWhenForgotten = watchForgetting(
+        queryClient,
+        () => screen.queryByRole('heading', { name: 'Account deleted' }) !== null,
+      );
+
+      await openWarning();
+      await userEvent.type(field(), 'delete{Enter}');
+
+      await waitFor(() => expect(drawnWhenForgotten()).toBe(true));
     });
 
     it('is still deleting when the panel is shut and opened again, and still lands there', async () => {

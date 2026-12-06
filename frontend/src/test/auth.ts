@@ -1,5 +1,7 @@
 import { http, HttpResponse } from 'msw';
+import { hashKey, type QueryClient } from '@tanstack/react-query';
 import { server } from './server';
+import { sessionKey } from '../api/auth';
 import type { Me } from '../api/types';
 import { CHANGES } from '../news/changelog';
 
@@ -52,8 +54,9 @@ export function authServer(me: Me | null = someone) {
 
 /**
  * Answers *Sign out*, a 204 as `POST /api/auth/logout` gives, and the session probe as the server
- * does on either side of it: signed in until then, and nobody afterwards. Signing out empties the
- * cache, so whatever is still mounted asks again, and the answer has to be the true one.
+ * does on either side of it: signed in until then, and nobody afterwards. The sign-in page empties
+ * the cache once it is drawn, and the test client keeps nothing nobody is reading, so whatever
+ * mounts afterwards asks again, and the answer has to be the true one.
  */
 export function signOutServer(me: Me = someone) {
   let signedIn = true;
@@ -65,4 +68,24 @@ export function signOutServer(me: Me = someone) {
       return new HttpResponse(null, { status: 204 });
     }),
   );
+}
+
+/**
+ * Whether `drawn` held at the moment the session was first written as nobody, and undefined until
+ * it is. Leaving forgets who was signed in only once the sign-in page is drawn, and this is how a
+ * case holds that order rather than its odds: the cache tells its listeners in the same breath as
+ * the write, where the components reading it hear on a timer.
+ */
+export function watchForgetting(queryClient: QueryClient, drawn: () => boolean) {
+  let answer: boolean | undefined;
+
+  queryClient.getQueryCache().subscribe(({ query }) => {
+    const forgotten = query.queryHash === hashKey(sessionKey) && query.state.data === null;
+
+    if (answer === undefined && forgotten) {
+      answer = drawn();
+    }
+  });
+
+  return () => answer;
 }

@@ -8,6 +8,8 @@ import { HOBBIES } from './hobbies';
 import { PROVIDERS } from './providers';
 import { returnAddress } from './returnAddress';
 import { PICTURES, srcSetOf, type PictureName, type Scheme } from './signInPictures';
+import { useForgetSession } from './useSession';
+import { wasSignedOut } from './useSignOut';
 import { whatItIs } from './whatItIs';
 
 /** Every board that is built, in the nav's order: what the page says the app is for. */
@@ -57,6 +59,11 @@ export function SignInPage() {
   const { state } = useLocation();
   const deleted = wasDeleted(state);
   const heading = useRef<HTMLHeadingElement>(null);
+
+  // Leaving, by signing out or by a delete, forgets who was signed in, here, once this page is
+  // drawn and never sooner: see `useForgetSession`. Reached any other way it forgets nothing, so
+  // a visitor the gate turned away from a share's *Make your own* still has the share to go back to.
+  useForgetSession(deleted || wasSignedOut(state));
 
   // Where signing in comes back to: the address the gate turned you away from, or, after signing
   // out, a delete, or /signin typed, nowhere, which opens the board that opens first (#34).
