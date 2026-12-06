@@ -47,6 +47,16 @@ function columnElement(props: ColumnUnderTest) {
       menu={{ mediaId: null, onOpen: vi.fn(), onClose: vi.fn(), columns: columnsFor('games') }}
       onOpen={vi.fn()}
       onOpenLeftOut={vi.fn()}
+      // Not selecting: the mode itself is SelectMode.test.tsx's, through the board that holds it.
+      select={{
+        on: false,
+        ticked: new Set(),
+        onStart: vi.fn(),
+        onDone: vi.fn(),
+        onPress: vi.fn(),
+        onAll: vi.fn(),
+        onKeyDown: vi.fn(),
+      }}
       {...props}
     />
   );

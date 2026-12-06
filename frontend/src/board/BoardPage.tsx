@@ -19,6 +19,7 @@ import { EntryDrawer } from '../journal/EntryDrawer';
 import { useMediaQuery } from '../lib/useMediaQuery';
 import { useOverlayHistory } from '../lib/useOverlayHistory';
 import { useBoard } from './useBoard';
+import { useSelecting } from './useSelecting';
 import { YearPicker } from './YearPicker';
 import { ALL_MANUAL, wholeColumnKey, yearFor, yearsKey } from './keys';
 import { BOARD_GAP, SIDE_BY_SIDE, boardTracks } from './grid';
@@ -99,6 +100,10 @@ function Board({ hobby }: { hobby: Hobby }) {
   // falls out of that, which is what you want anyway: two open menus on one board is two
   // questions nobody asked.
   const [menuFor, setMenuFor] = useState<number | null>(null);
+
+  // Which column is selecting, if any, and what is ticked in it (#37): held here for the reason
+  // the two above are, since a refetch remounts the cards a selection is ticked on.
+  const selecting = useSelecting();
 
   // Whether "What should I play next?" is open: a history entry, as the journal is, so a phone's
   // Back closes it. A pick's name opens the journal on top of it, as a second entry, and Back from
@@ -339,6 +344,10 @@ function Board({ hobby }: { hobby: Hobby }) {
                         <PickButton question={definition.picker.question} onPick={() => openPick(1)} />
                       ) : undefined
                     }
+                    // Select, on every column of every board while it has cards: nothing in a
+                    // move is one hobby's, so no board says otherwise (#37, round one's pick over
+                    // the plan's games first).
+                    select={selecting.forColumn(status)}
                   />
                 ))}
               </div>

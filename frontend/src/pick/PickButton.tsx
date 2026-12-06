@@ -11,6 +11,13 @@
 /** Where the keyboard goes back to when the picker closes, found by id for the journal's reason. */
 export const PICK_BUTTON_ID = 'pick-button';
 
+/**
+ * Pick's frame, which a column's Select wears beside it since #37: a small bordered button on the
+ * card's ground, its words the caller's colour.
+ */
+export const HEADER_BUTTON =
+  'flex items-center gap-1 rounded border border-line bg-surface px-1.5 py-0.5 text-xs hover:bg-hover';
+
 export interface PickButtonProps {
   /** The hobby's question, which describes the button and is its tooltip. */
   question: string;
@@ -26,7 +33,7 @@ export function PickButton({ question, onPick }: PickButtonProps) {
       id={PICK_BUTTON_ID}
       onClick={onPick}
       title={question}
-      className="flex items-center gap-1 rounded border border-line bg-surface px-1.5 py-0.5 text-xs text-fg hover:bg-hover"
+      className={`${HEADER_BUTTON} text-fg`}
     >
       <Die />
       Pick

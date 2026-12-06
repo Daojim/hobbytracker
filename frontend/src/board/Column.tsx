@@ -1,9 +1,19 @@
-import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import {
+  Fragment,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+  type SyntheticEvent,
+} from 'react';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { useDndContext, useDroppable } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { listColumn } from '../api/library';
-import { Card, type OpenJournal } from './Card';
+import { Card, SelectingCard, type OpenJournal } from './Card';
+import { SelectButton } from './SelectButton';
 import { SortSelect } from './SortSelect';
 import { type BoardColumn, hobbyDefinition } from '../hobbies';
 import { COLUMN_PAGE_SIZE, columnKey } from './keys';
@@ -88,6 +98,28 @@ export interface ColumnMenu {
   columns: readonly BoardColumn[];
 }
 
+/**
+ * A column's Select mode (#37), as the column sees it: whether it is the one selecting, what is
+ * ticked, and the presses. Held above the board, for `ColumnRemoval`'s reason: a refetch remounts
+ * cards, and a selection is what the reader ticked, whatever the column is redrawn from.
+ */
+export interface ColumnSelect {
+  /** This column is the one selecting: one column at a time. */
+  on: boolean;
+  /** What is ticked, by id. It may name a card that has left the column; that one is not drawn. */
+  ticked: ReadonlySet<number>;
+  /** *Select* pressed: this column selects, nothing ticked. */
+  onStart: () => void;
+  /** *Done* pressed, here or in the bar: nothing selects, and the keyboard is on *Select*. */
+  onDone: () => void;
+  /** A card or its box pressed, with the column's cards in order for Shift's run. */
+  onPress: (mediaId: number, order: readonly number[], press: SyntheticEvent) => void;
+  /** *Select all*, or with everything ticked, nothing: the cards loaded, never the column. */
+  onAll: (mediaIds: readonly number[]) => void;
+  /** On every box: Shift with Space read from the key (see useSelection), and Escape leaving. */
+  onKeyDown: (event: KeyboardEvent) => void;
+}
+
 export interface ColumnProps {
   hobby: string;
   status: LogStatus;
@@ -133,6 +165,9 @@ export interface ColumnProps {
    * and a share moves nothing.
    */
   action?: ReactNode;
+
+  /** The Select mode, which this column's header offers while it has cards (#37). */
+  select: ColumnSelect;
 }
 
 /** A column of your own board: a drop target, and a stack of cards you can carry and open. */
@@ -153,6 +188,7 @@ export function Column({
   onOpen,
   onOpenLeftOut,
   action,
+  select,
 }: ColumnProps) {
   // The ref goes on the section, and it has to. It used to hang off the card list below, which
   // is not rendered while the column is collapsed — so a closed Dropped column had no rect at
@@ -191,6 +227,25 @@ export function Column({
   // this column and the Backlog line has to hear it then rather than at the next mount.
   const { pace } = usePace(hobby);
 
+  const request = columnQuery(hobby, status, sort, year);
+
+  // Whether the column has cards to tick, from the frame's own pages: the same key, so the same
+  // answer and no second request, as a phone's segment counts its column.
+  const hasCards = cardsOf(useInfiniteQuery(columnPages(request)).data).length > 0;
+
+  // *Select* after *Pick* and before the sort control, while the column has cards and is open: a
+  // collapsed column has none to tick, and stays a place the bar can move cards into. *Done* in
+  // its place while this column selects (#37).
+  const selectButton =
+    select.on || (hasCards && !collapsed) ? (
+      <SelectButton
+        status={status}
+        selecting={select.on}
+        onPress={select.on ? select.onDone : select.onStart}
+        onKeyDown={select.onKeyDown}
+      />
+    ) : null;
+
   return (
     <ColumnFrame
       hobby={hobby}
@@ -201,53 +256,110 @@ export function Column({
       collapsed={collapsed}
       onToggleCollapse={onToggleCollapse}
       namedAbove={namedAbove}
-      request={columnQuery(hobby, status, sort, year)}
+      request={request}
       voice="own"
       pace={pace}
       dropRef={setNodeRef}
       tinted={isOver}
-      action={action}
+      action={
+        action === undefined && selectButton === null ? undefined : (
+          <>
+            {action}
+            {selectButton}
+          </>
+        )
+      }
       onOpenLeftOut={onOpenLeftOut}
     >
-      {(items) => (
-        <SortableContext
-          items={items.map((item) => item.mediaId)}
-          strategy={verticalListSortingStrategy}
-        >
-          <ul className="flex flex-col gap-cardgap">
-            {items.map((item) => (
-              <Card
-                key={item.mediaId}
-                item={item}
-                onMove={onMove}
-                removal={{
-                  confirming: removal.mediaId === item.mediaId,
-                  onAsk: () => removal.onAsk(item.mediaId),
-                  onCancel: removal.onCancel,
-                  onConfirm: () => removal.onConfirm(item.mediaId),
-                }}
-                leaving={{
-                  to: leaving.mediaId === item.mediaId ? leaving.to : null,
-                  onReplay: leaving.onReplay,
-                  onPutBack: leaving.onPutBack,
-                  onStay: leaving.onStay,
-                }}
-                menu={{
-                  open: menu.mediaId === item.mediaId,
-                  onOpen: () => menu.onOpen(item.mediaId),
-                  onClose: menu.onClose,
-                  columns: menu.columns,
-                }}
-                onOpen={onOpen}
-                // Every other mode is a read-only view. Offering a drag there would promise a
-                // ranking the API is not going to store.
-                draggable={sort === 'manual'}
-              />
-            ))}
-          </ul>
-        </SortableContext>
-      )}
+      {(items, total) =>
+        select.on ? (
+          <SelectingCards items={items} total={total} select={select} />
+        ) : (
+          <SortableContext
+            items={items.map((item) => item.mediaId)}
+            strategy={verticalListSortingStrategy}
+          >
+            <ul className="flex flex-col gap-cardgap">
+              {items.map((item) => (
+                <Card
+                  key={item.mediaId}
+                  item={item}
+                  onMove={onMove}
+                  removal={{
+                    confirming: removal.mediaId === item.mediaId,
+                    onAsk: () => removal.onAsk(item.mediaId),
+                    onCancel: removal.onCancel,
+                    onConfirm: () => removal.onConfirm(item.mediaId),
+                  }}
+                  leaving={{
+                    to: leaving.mediaId === item.mediaId ? leaving.to : null,
+                    onReplay: leaving.onReplay,
+                    onPutBack: leaving.onPutBack,
+                    onStay: leaving.onStay,
+                  }}
+                  menu={{
+                    open: menu.mediaId === item.mediaId,
+                    onOpen: () => menu.onOpen(item.mediaId),
+                    onClose: menu.onClose,
+                    columns: menu.columns,
+                  }}
+                  onOpen={onOpen}
+                  // Every other mode is a read-only view. Offering a drag there would promise a
+                  // ranking the API is not going to store.
+                  draggable={sort === 'manual'}
+                />
+              ))}
+            </ul>
+          </SortableContext>
+        )
+      }
     </ColumnFrame>
+  );
+}
+
+/**
+ * A column's cards in the Select mode (#37): *Select all* over them, or *Select the 100 shown*
+ * while the column holds more than it has loaded, since a selection is what is on screen and the
+ * rest is a Load more away; and each card with its box. Not a sortable among them, so nothing
+ * drags, and the column is still a place a card from another can be dropped.
+ */
+function SelectingCards({
+  items,
+  total,
+  select,
+}: {
+  items: LibraryItem[];
+  total: number;
+  select: ColumnSelect;
+}) {
+  const order = items.map((item) => item.mediaId);
+  const everything = items.length > 0 && items.every((item) => select.ticked.has(item.mediaId));
+
+  return (
+    <>
+      <label className="flex items-center gap-2 text-xs text-muted">
+        <input
+          type="checkbox"
+          className="accent-accent"
+          checked={everything}
+          onKeyDown={select.onKeyDown}
+          onChange={() => select.onAll(everything ? [] : order)}
+        />
+        {total > items.length ? `Select the ${items.length} shown` : 'Select all'}
+      </label>
+
+      <ul className="flex flex-col gap-cardgap">
+        {items.map((item) => (
+          <SelectingCard
+            key={item.mediaId}
+            item={item}
+            ticked={select.ticked.has(item.mediaId)}
+            onPress={(press) => select.onPress(item.mediaId, order, press)}
+            onKeyDown={select.onKeyDown}
+          />
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -289,8 +401,11 @@ export interface ColumnFrameProps {
    */
   onOpenLeftOut?: (mediaId: number, list: LeftOutList) => void;
 
-  /** The cards, drawn from every page of the column loaded so far, each title once. */
-  children: (items: LibraryItem[]) => ReactNode;
+  /**
+   * The cards, drawn from every page of the column loaded so far, each title once, and how many
+   * titles the column holds, all of them: *Select the 100 shown* says the two apart (#37).
+   */
+  children: (items: LibraryItem[], total: number) => ReactNode;
 }
 
 /**
@@ -493,7 +608,7 @@ export function ColumnFrame({
             </p>
           )}
 
-          {children(items)}
+          {children(items, total)}
 
           {data !== undefined && items.length === 0 && (
             <p className="text-sm text-muted">Nothing here yet.</p>
