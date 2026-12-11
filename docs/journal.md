@@ -4,6 +4,17 @@
 > tests, the settled decisions, and the index of what fails silently. Its map says which of
 > these files a change needs.
 
+## Settled
+
+Decided with the user. Each is a real decision with a cost that was accepted, not a default. The
+drawer's own, **the pass writes itself and there is no Save button** first, are the Settled list
+under **The journal drawer**.
+
+| | |
+|---|---|
+| How long | **A quiz behind a link under a game's estimates**, not a calculator always open: how much you play, how you will play it, then a date. Remembered per board and per browser, so the next game is one press; a card's `⋯` menu opens it as *How long for me?*. Backlog, Playing and On Hold only. **Backlog's header gains a second line at your pace.** The user's own idea, picked over the recommendation. #4. `docs/design.md` |
+| Pictures in notes | **Kept in Postgres, in two tables with the bytes apart**, on every board at once. In by a paste, a drop or a picker button, **a paste carrying words being words** (Excel puts a picture of the cells beside them), and sent with the words in one request, never ahead. **Shrunk in the browser to a 1920 edge as WebP at 85**, with a small copy for the card. Four to a note, 2 MB a picture, and **1 GB an account unless `users.role` is `admin`**, the user's choice for their own, the column's first reader. A collage under the words, a lightbox Back closes, the edit box taking pictures as the compose box does, a *Pictures* count in the spreadsheet, and pictures counted in the deletion warning. **On a card, the newest note's first picture 28px tall, the user's pick over the words *A picture***. #18. `docs/data-model.md`, `docs/design.md` |
+
 ## The journal drawer
 
 The board moves a title between columns; the drawer is where you say anything *about* it. Click a
@@ -752,6 +763,10 @@ look in `docs/design.md`, and the deploy's one `UPDATE` in `docs/deploy.md`.
 
 ### The things that fail quietly here
 
+- **A read that carries a pass's notes has to `ThenInclude` their pictures**, or every note in it
+  arrives with none and nothing fails: `NoteDto.From` maps what was loaded. Eleven reads do. A new
+  one joins them and the `ReadsThatCarryNotes` list in `NotePicturesEndpointTests`, which proves
+  each brings its pictures and never their bytes.
 - **`MultipartBodyLengthLimit` limits each part of a form, not the request, and the test server
   keeps no `[RequestSizeLimit]` at all.** A backend test of the route's limit therefore passed
   because the service refused the oversized picture too. The limit is proved in
