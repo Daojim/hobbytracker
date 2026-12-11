@@ -11795,3 +11795,40 @@ Re-measured the same day, and still true:
 and `rangeYear` became a `year` list of the same kind. The old body still answered Lies of P byte for
 byte, 5,551 bytes either way. The client follows both anyway, because its rule has always been the
 site's own request shape, and that is the one the site will be last to stop accepting.
+
+### From `docs/anime-mal.md`
+
+**Anime is its own hobby, not a filter on television.** Decided with the user on 7 September
+2026, in their words: *"Anime is a very specific genre that should be separated"*. The
+distinction is in the titles rather than in the mechanics, and the mechanics being identical is
+not an argument for merging them.
+
+**`X-MAL-CLIENT-ID` alone reaches the public catalogue.** Measured on 7 September 2026 against a
+real client id, before any of this was written:
+
+**Kitsu is a real fallback** if MAL withdraws client-ID access — measured working the same day
+with no credential at all, and entry-per-cour like MAL, so the card decision survives the swap
+intact. AniList was 403 and disabled by AniList themselves that day; Jikan 504'd three times over
+ten minutes while MAL's own site answered 200, which is a dependency on a third party's link to a
+third party.
+
+**Reversed on 7 September 2026, the day the hobby shipped, at the user's request**: the heading
+is the English title and the romaji one sits under it. It went in the other way round on the
+argument that `media.title` is the romaji and a row that led with it needed no special case
+anywhere. That argument was about the code rather than about reading a board.
+
+**The plan this hobby was built from left the re-rank's rules open**; they are measured below and
+pinned by the specs.
+
+**The plan expected the palette to be workshopped with the user; it was picked instead, at the
+user's request.**
+
+Its floor is Isekai against Mecha at 0.103, then Iyashikei against Sci-Fi at 0.107. Both cleared
+the 0.087 the games list accepted then, between Strategy and Adventure, and thirteen hues was two
+more than anything else here had had to fit. **Since the games list was repainted in October 2026,
+Isekai against Mecha is the tightest pair in any list**, so it is the floor `palette.test.ts` holds
+every list to: an anime colour moved closer than that fails the suite.
+
+**There was no migration step.** The user had no anime logged on the TV board on 7 September
+2026, confirmed. The rule only has to keep anime out from here on. If that turns out to be wrong,
+the move is: re-add from MAL, re-log by hand.

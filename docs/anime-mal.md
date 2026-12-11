@@ -27,10 +27,9 @@ Decided with the user. Each is a real decision with a cost that was accepted, no
 
 ## The decision this whole file follows from
 
-**Anime is its own hobby, not a filter on television.** Decided with the user on 7 September
-2026, in their words: *"Anime is a very specific genre that should be separated"*. The
-distinction is in the titles rather than in the mechanics, and the mechanics being identical is
-not an argument for merging them.
+**Anime is its own hobby, not a filter on television.** Decided with the user, in their words:
+*"Anime is a very specific genre that should be separated"*. The distinction is in the titles rather
+than in the mechanics, and the mechanics being identical is not an argument for merging them.
 
 **One card per cour.** `Sousou no Frieren` and `Sousou no Frieren 2nd Season` are two MAL ids and
 therefore two cards. Also the user's call: *"I would rather have different seasons be different
@@ -50,8 +49,7 @@ Everything else here falls out of those two:
 
 ## The provider works in a way MAL does not document
 
-**`X-MAL-CLIENT-ID` alone reaches the public catalogue.** Measured on 7 September 2026 against a
-real client id, before any of this was written:
+**`X-MAL-CLIENT-ID` alone reaches the public catalogue.** Measured against a real client id:
 
 ```
 GET https://api.myanimelist.net/v2/anime?q=frieren&limit=3&fields=… → 200
@@ -67,16 +65,15 @@ client in `Program.cs`, no handshake, no expiry, no refresh. The TMDB static-tok
 than the IGDB one, and the e2e stub refuses a request without the header so that wiring is proved
 rather than assumed.
 
-**The client secret is deliberately not stored.** It signs the OAuth token exchange this app
-never performs. "Import my MAL list", the one feature that would have needed it, was dropped on
-1 November 2026; MAL shows the secret again on the app's configuration page should anything ever
-need it.
+**The client secret is deliberately not stored.** It signs the OAuth token exchange this app never
+performs. "Import my MAL list", the one feature that would have needed it, was dropped by the user;
+MAL shows the secret again on the app's configuration page should anything ever need it.
 
-**Kitsu is a real fallback** if MAL withdraws client-ID access — measured working the same day
-with no credential at all, and entry-per-cour like MAL, so the card decision survives the swap
-intact. AniList was 403 and disabled by AniList themselves that day; Jikan 504'd three times over
-ten minutes while MAL's own site answered 200, which is a dependency on a third party's link to a
-third party.
+**Kitsu is a real fallback** if MAL withdraws client-ID access — measured working with no credential
+at all, and entry-per-cour like MAL, so the card decision survives the swap intact. The other two
+were ruled out by asking them: AniList answered 403, disabled by AniList themselves, and Jikan 504'd
+three times over ten minutes while MAL's own site answered 200, which is a dependency on a third
+party's link to a third party.
 
 ## `mal` is a fifth source row, and it is the same trap a third time
 
@@ -209,14 +206,14 @@ everything else, in **both terminal projections and nowhere near `BoardQuery`**.
 
 ### The English name leads, and it did not at first
 
-**Reversed on 7 September 2026, the day the hobby shipped, at the user's request**: the heading
-is the English title and the romaji one sits under it. It went in the other way round on the
-argument that `media.title` is the romaji and a row that led with it needed no special case
-anywhere. That argument was about the code rather than about reading a board.
+**The heading is the English title and the romaji one sits under it, the user's pick**, reversing
+how the hobby shipped. It went in the other way round on the argument that `media.title` is the
+romaji and a row that led with it needed no special case anywhere. That argument was about the code
+rather than about reading a board.
 
-The reversal is **presentation only, and `media.title` is untouched.** A MAL search matches on
-romaji, the catalogue endpoints answer with it, and `seed` in the e2e specs still finds a title
-by it — which is why those specs seed under one name and assert under another.
+It is **presentation only, and `media.title` is untouched.** A MAL search matches on romaji, the
+catalogue endpoints answer with it, and `seed` in the e2e specs still finds a title by it — which is
+why those specs seed under one name and assert under another.
 
 **Where the choice is made depends on who is answering**, and there are two answers rather than
 one because a board row and a catalogue response are different shapes:
@@ -248,8 +245,8 @@ Compared case-insensitively and trimmed, and **never any looser than that**: `Fr
 
 **The rule is stated twice on purpose.** `Card.tsx` holds it over the row's own pair — the
 platform's copy, which has to keep working for a hobby that has not been written yet — and
-`titleLines` holds it over MAL's pair for the drawer and the search tile. The search tile printed
-the name twice until the reversal, because only the card had ever had the rule.
+`titleLines` holds it over MAL's pair for the drawer and the search tile. With the rule on the card
+alone, the search tile printed the name twice.
 
 ## The drawer's facts band, and the row that leaves the app
 
@@ -257,13 +254,12 @@ Six rows where a show has three: **Run · Airing · Episode · Rating · Source 
 `animeFacts` and dropped individually wherever MAL has nothing to say. The last one is the only
 thing in the drawer that leaves the app.
 
-- **`Rating` is MAL's mean score**, and it was labelled `MAL` until 7 September 2026. It is out
-  of ten, which is the scale a pass's own rating uses, so the two sit beside each other with no
-  footnote. The label moved because the link below wants the word more than the number does: a
-  row reading `MAL — View on MyAnimeList` explains itself, where `MAL — 9.25` needs the reader
-  to already know. **The pass form's own `Rating` field is a few inches below it**, and what
-  keeps the two apart is the band each sits in — everything above the rule is what the provider
-  says about the title, everything below it is what you recorded.
+- **`Rating` is MAL's mean score**, out of ten, which is the scale a pass's own rating uses, so the
+  two sit beside each other with no footnote. It is not labelled `MAL` because the link below wants
+  the word more than the number does: a row reading `MAL — View on MyAnimeList` explains itself,
+  where `MAL — 9.25` needs the reader to already know. **The pass form's own `Rating` field is a few
+  inches below it**, and what keeps the two apart is the band each sits in — everything above the
+  rule is what the provider says about the title, everything below it is what you recorded.
 - **The URL is written out on the client**, in `hobbies/anime.ts`, exactly as `HltbPin` writes
   out howlongtobeat.com. It is **not** `source_lu.base_url`, which is
   `https://api.myanimelist.net/v2/` — the API host rather than the site, and threading a
@@ -280,14 +276,11 @@ thing in the drawer that leaves the app.
 
 ## `MalRelevance`: MAL's order is wrong for a person
 
-**The plan this hobby was built from left the re-rank's rules open**; they are measured below and
-pinned by the specs.
-
 MAL prefix-matches, which is why `MalClient` asks one question where `IgdbClient` asks two — `frier`,
 `attack on t` and `cowboy bebo` all find the right title, and `fma` finds Fullmetal Alchemist
 through a synonym. That whole problem is absent here.
 
-The **ordering** is not. Measured live on 7 September 2026:
+The **ordering** is not. Measured live, and pinned by the specs:
 
 | Search | What MAL answers first | What it should be |
 |---|---|---|
@@ -316,8 +309,7 @@ it is a rule nobody can check.
 
 ## Genres: MAL flattens three taxonomies into one array
 
-**The plan expected the palette to be workshopped with the user; it was picked instead, at the
-user's request.**
+**The palette was picked without a workshop, at the user's request.**
 
 This is the good news of the provider. `genres` carries genres, themes **and** demographics
 together — Frieren comes back as *Adventure, Award Winning, Drama, Fantasy, Shounen*: two genres,
@@ -332,20 +324,19 @@ no merging step. `hobbies/anime.ts` names thirteen:
 - **The top four are MAL *themes* rather than genres**, and that is the point of the ordering:
   they say what an evening is *like* where the broad words say what it is about. Visual Novel's
   placement argument, on a catalogue that has far more of them.
-- **Thirteen, where games had eleven at the time and the two TMDB lists have ten.** Anime genuinely carries
-  more axes that mean different evenings, and cutting to ten would have to lose one of Sci-Fi or
-  Fantasy, which between them cover most of the catalogue.
+- **Thirteen, where the two TMDB lists have ten.** Anime genuinely carries more axes that mean
+  different evenings, and cutting to ten would have to lose one of Sci-Fi or Fantasy, which between
+  them cover most of the catalogue.
 - **Demographics are deliberately unpainted.** Shounen, Seinen, Shoujo and Josei say who a thing
   was published for rather than what watching it is like, and a title carrying nothing else then
   paints as nothing — which is honest.
-- **Six hues are the films list's**, on television's shared-vocabulary argument exactly: a horror
-  is the same evening on either board, so it wears the same colour on both. Only the seven words anime owns outright are minted in `index.css`.
+- **Six hues are the films list's**, on television's shared-vocabulary argument exactly: a horror is
+  the same evening on either board, so it wears the same colour on both. Only the seven words anime
+  owns outright are minted in `index.css`.
 
-Its floor is Isekai against Mecha at 0.103, then Iyashikei against Sci-Fi at 0.107. Both cleared
-the 0.087 the games list accepted then, between Strategy and Adventure, and thirteen hues was two
-more than anything else here had had to fit. **Since the games list was repainted in October 2026,
-Isekai against Mecha is the tightest pair in any list**, so it is the floor `palette.test.ts` holds
-every list to: an anime colour moved closer than that fails the suite.
+Its floor is Isekai against Mecha at 0.103, then Iyashikei against Sci-Fi at 0.107. **Isekai against
+Mecha is the tightest pair in any list**, so it is the floor `palette.test.ts` holds every list to:
+an anime colour moved closer than that fails the suite.
 
 ## Keeping anime off the television board
 
@@ -355,12 +346,11 @@ Asked for directly: *"I would rather not have anime results when searching in th
 `TmdbClient.SearchTvAsync`. Both halves are needed: Japanese live-action is not animation and
 stays, Western animation is not Japanese and stays.
 
-**It cannot be a query**, which is the opposite of what [`games-igdb.md`](games-igdb.md) says to
-do and is not a choice. TMDB's `/search/tv` accepts only `query`, `first_air_date_year`,
-`include_adult`, `language`, `page` and `year` — checked against the parameter table on
-7 September 2026. So it is applied to the response, **before `Take(limit)`**: TMDB pages at
-twenty, so cutting what is left of a page it already sent costs nothing, where filtering after
-the cut would ask for five and show none.
+**It cannot be a query**, which is the opposite of what [`games-igdb.md`](games-igdb.md) says to do
+and is not a choice. TMDB's `/search/tv` accepts only `query`, `first_air_date_year`,
+`include_adult`, `language`, `page` and `year`, by its parameter table. So it is applied to the
+response, **before `Take(limit)`**: TMDB pages at twenty, so cutting what is left of a page it
+already sent costs nothing, where filtering after the cut would ask for five and show none.
 
 It lives in the client rather than in `TvCatalogService` because genre 16 and an ISO 639-1 code
 are TMDB's vocabulary rather than the app's, and wire facts stay inside `Integrations/Tmdb/`.
@@ -376,9 +366,8 @@ stays findable on Movies *as well as* Anime: a film is self-contained and reads 
 boards, and it is a series with episode progress on two boards that this closes. Do not "fix" it
 into consistency.
 
-**There was no migration step.** The user had no anime logged on the TV board on 7 September
-2026, confirmed. The rule only has to keep anime out from here on. If that turns out to be wrong,
-the move is: re-add from MAL, re-log by hand.
+**The rule keeps anime out from here on and moves nothing.** A cour already logged on the TV board,
+and the user had none, would be re-added from MAL and re-logged by hand.
 
 ## Testing it
 
@@ -400,12 +389,11 @@ the list above testable end to end. Its catalogue is chosen so nothing passes fo
 cause: two cours of Frieren plus the unaired third with `num_episodes: 0`, a title with no
 English name, a film, and one nobody has timed.
 
-**The stub's English titles are load-bearing now, in a way they were not.** Since the heading is
-the English name, `openJournal` and the search tile's *Add* button are named for it while `seed`
-still finds a title by the romaji one — so a spec that seeds *Sousou no Frieren* opens
-*Frieren: Beyond Journey's End*. That reads like a mistake and is the feature. *Cowboy Bebop* is
-in the catalogue with an English title identical to its romaji one, which is what keeps the
-same-name rule exercised end to end.
+**The stub's English titles are load-bearing.** Because the heading is the English name,
+`openJournal` and the search tile's *Add* button are named for it while `seed` finds a title by the
+romaji one — so a spec that seeds *Sousou no Frieren* opens *Frieren: Beyond Journey's End*. That
+reads like a mistake and is the feature. *Cowboy Bebop* is in the catalogue with an English title
+identical to its romaji one, which is what keeps the same-name rule exercised end to end.
 
 **It returns catalogue order rather than MAL's**, deliberately. Mirroring MAL's would be testing
 the stub; mirroring the *fixed* order would let the re-rank be deleted with every spec still
@@ -423,7 +411,6 @@ where the disagreement itself is pinned against the real figures.
   client-side debounce. `HltbThrottle` exists because HowLongToBeat is a *scrape* of a site with a
   history of blocking unofficial clients. **If MAL ever starts refusing, a floor between requests
   on `HltbThrottle`'s shape is the fix**, not a retry.
-- **No "import my MAL list", and it was dropped on 1 November 2026, by the user's choice.** It
-  was the one thing that would have needed the OAuth flow and therefore the client secret. The
-  app registration's redirect URL was shaped for it —
-  `https://hobbytracker.daojim.me/api/auth/mal/callback` — and nothing calls it now.
+- **No "import my MAL list", dropped by the user's choice.** It was the one thing that would have
+  needed the OAuth flow and therefore the client secret. The app registration's redirect URL was
+  shaped for it, `<origin>/api/auth/mal/callback`, and nothing calls it.
