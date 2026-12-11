@@ -11748,3 +11748,50 @@ shown on the same page so the pick was made seeing them.
   from before 5 December 2026, and only a purge in Cloudflare's dashboard clears it.
 
 | `Could not resolve host: github.com`, at that pull | The server's own DNS is failing, not its clone: `getent hosts github.com` there answers nothing | Nothing was touched. The app's containers resolve through the same resolver, so their provider lookups are failing too, and the tunnel's own lookups fail while the connections it already has keep the site up. The fix is on the host, as root, which is the maintainer's: ask. Then check that names resolve on the host and in the API's container, and run it again from the top. #33's deploy met it on 3 December 2026 |
+
+### From `docs/games-hltb.md`
+
+**The access shape**, established by spike in August 2026 and re-measured on 6 October 2026. All of
+it is rediscovered at runtime rather than configured, because all of it moves:
+
+##### The handshake stopped handing out a pair, and insisting on one broke it all again
+
+On **23 September 2026, between 14:17 and 17:57 Eastern**, HowLongToBeat stopped handing out
+`hpKey` and `hpVal`. The handshake answers `{"token":...}` alone, the token no longer carries them,
+and the site's own search sends `x-auth-token` and nothing else: no `x-hp-*` headers, no property
+named by a key. `HltbSession` refused a handshake without the pair as malformed — *"did not carry the
+expected values"* — so every automatic lookup failed at the handshake, before a search was sent.
+
+**It ran for thirteen days**, found on 6 October when Lies of P came back with no hours and no id.
+The production log held 28 of those exceptions over the 25 hours it went back, and nothing else from
+the worker; 57 titles on boards had never been answered. The database dates it exactly: first-time
+adds were stamped within seconds of being added until 14:17 that day, Resident Evil 2 through Grand
+Theft Auto V: Special Edition, and from Resident Evil Veronica at 17:57 none was. Every stamp after
+that was a fetch by id — a title that already held one, or one pinned by hand. The symptom was the
+slash's sentence word for word, **with a second half that looked like rate limiting**: a title
+already holding an id still filled in when it was added again, because fetching by id needs no
+handshake. It was not — the log held no 429.
+
+**The rule now: the handshake decides what the search carries.** A token is still required, because
+the search is refused without one. The pair is passed on whole when the handshake hands one out and
+not at all when it does not, so its coming back needs no release, and the log line that opens a
+session says which it got. `Takes_a_handshake_that_hands_out_a_token_and_nothing_else` is the
+regression; `Passes_on_a_key_and_value_when_the_handshake_hands_them_out` and
+`Still_refuses_a_handshake_with_no_token` keep the loosening from going further than it should.
+Against the old code, every session test that reached the handshake failed with the production log's
+own sentence.
+
+Re-measured the same day, and still true:
+
+| sent | answer |
+|---|---|
+| the handshake without a `Referer` | **403** `{"error":"Access Denied"}` |
+| a search under a User-Agent other than the token's | **403** `{"error":"Session expired or invalid fingerprint"}` |
+| a search with no token at all | **403**, the same body |
+
+**The same change made two more moves, and neither is what broke.** The handshake is asked for with
+`?t=<ms>` rather than `?<ms>`. And the search's filters became include-lists — `platform`,
+`perspective`, `flow` and `genre` went from `""` to `{"mode":"include","values":[]}`, `difficulty` went,
+and `rangeYear` became a `year` list of the same kind. The old body still answered Lies of P byte for
+byte, 5,551 bytes either way. The client follows both anyway, because its rule has always been the
+site's own request shape, and that is the one the site will be last to stop accepting.
