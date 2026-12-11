@@ -1348,6 +1348,48 @@ delete row is under **Deleting your account**.
   the build, and the workshop measured the prototype at 876 with the warning open, inside the
   window; the warning scrolls itself into view within the dialog's own column.
 
+### As `docs/export.md` told it until 11 December 2026
+
+Moved here word for word when `docs/export.md` was cut to what is true now and why: the doc keeps
+the rules, the reasons, the traps and the picks, and this keeps how they were reached. Its own
+headings sit under this one, and its "this file" is `docs/export.md`.
+
+**Everything on a board, as an Excel workbook you keep**, from one row in Settings. Built on
+4 October 2026 for #7 in `docs/plans/games-board-next.md`, on the games board only, and deployed
+the same day (PR #61).
+
+Every row of that table was decided with the user on 4 October 2026, in two rounds, the second
+from a private page of renders of the real panel: https://claude.ai/artifact/DGc5UdVXGsyeDNBgbSsxSU.
+Every choice was the recommendation but one: *All genres* and the HowLongToBeat link joined the
+Games sheet over it. `docs/design.md`, **Your data**, has what the row looks like and what it was
+picked over.
+
+Both specs were red first against `main`'s Settings panel, which has no row to press. **The
+reader's types call a date cell's value the `Date` constructor**, where it hands back an instance,
+so the spec checks for one before it reads the minute.
+
+#### What the plan got wrong, or left out
+
+- **"`data-model.md`'s count of places the zone is applied is updated."** The count stays four.
+  The export applies the zone in `lib/time.ts`, which is the third place, the UI, exactly as the
+  Stats page's months are. `data-model.md` now says so beside them.
+- **"The row is disabled."** It is, to anything that reads ARIA and to a press, and it looks it.
+  It is not the `disabled` attribute, for the focus reason under **The row**.
+- **"The tier names in the headers are `hltbTiers`' own."** They are, but not through
+  `hltbTiers`, which drops missing figures and leads with All play styles. The names moved into
+  `HLTB_TIER_LABELS`, which both read, and the address into `hltbGameUrl`, which `HltbPin` builds
+  its link from now.
+- **The columns follow the hobby.** The plan listed the games sheet's columns, which is what the
+  games board gets. The hours, platform and HowLongToBeat columns follow `PassFields` and
+  `setHltbId`, so the next hobby's block brings its own words and no game's columns, by the rule
+  that games-only behaviour follows the data.
+- **"Its browser build compresses in a `blob:` worker."** Only a part of the file over 160,000
+  bytes; anything smaller is deflated in place. Either way nothing refuses it.
+- **The order of a title's passes is one more site.** The plan did not count it. The grep
+  `docs/board.md` asks for found seven sites before it, where CLAUDE.md said six:
+  `HltbService.DetailAsync` had been left off that count. There are eight now, and `docs/board.md`
+  names them.
+
 ---
 
 ## 8. Delete my account · built
@@ -6001,6 +6043,18 @@ under **The ✓ asks when it was finished**, and the switch's is `docs/journal.m
   with days, a finish year, both years and the order rule, and in Shelf Dark; and the Stats page's
   year group at 1440 and 390 and in Shelf Dark, a year with no days at 1440 and 390, and All years
   at 1440, 1024 and 390. Where the keyboard was and what the year box had selected agreed in each.
+
+### As `docs/export.md` told it until 11 December 2026
+
+Moved here word for word when `docs/export.md` was cut to what is true now and why: the doc keeps
+the rules, the reasons, the traps and the picks, and this keeps how they were reached. Its own
+headings sit under this one, and its "this file" is `docs/export.md`.
+
+  only and sorts as one, and a year column sorts every pass by year. Round three's pick over three
+  others. The year as text in the date cell sorted after every date, so a 2016 game followed 2026,
+  and Excel drew its green *number stored as text* triangle on it at either alignment, as it does
+  on the Released column's year-only releases. A number there sorted before every date, since Excel
+  reads 2019 as a day in 1905. The workshop's renders are in `docs/plans/games-board-next.md`, #24.
 
 ---
 
