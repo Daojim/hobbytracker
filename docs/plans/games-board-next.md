@@ -1,5 +1,10 @@
 # The games board, before the other hobbies
 
+> **The archive.** Every feature planned here shipped, #37 the last, on 6 December 2026, and nothing
+> loads this file: each section is how its feature was decided, the renders, the picks and the
+> measurements as they were taken. Read it for history only. The rules a new plan follows are
+> `docs/plans/rules.md`, and what is true now is the `docs/` file for each area.
+
 Written 1 October 2026 at the user's request. A feature is built on the **games board first** and
 taken to the other hobbies afterwards. The ten below are planned so a session can pick up **any
 one, in any order**, when the user names it. An eleventh, a bug in the release calendar, was added
