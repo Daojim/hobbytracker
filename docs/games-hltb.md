@@ -17,7 +17,8 @@ numbers beside how long *you* took.
 | Matching | Auto-accept above a threshold *and* a margin; below either, **write nothing** |
 | Correcting | **In the drawer, by pinning an id.** Not psql, and not typed-in hours |
 | Fetching | Queued on add to the board, plus a backfill for what is already there, **which runs once a day by itself** |
-| Asking again | **An arrow beside the pin, on every game**, for a title matched before its times arrived. There and then, as the pin is |
+| Asking again | **A circular arrow between the pin's box and its link, on every game, the user's pick over *Check now* in the no-estimate line**, for a title matched before its times arrived. There and then, as the pin is, and the title back; **a 409 naming an id HowLongToBeat no longer has**, because its old figures are kept. It turns in place while it checks and dims under reduced motion. ***Last checked Sep 11* under the row on a game with no figures, the user's pick over every game**, and *Checked just now* after a press, nothing more, until the drawer closes. #19 |
+| The backfill's rule | **Once a day by its own 30-day rule, the user's pick over nightly for a release's first three months**, off in Development and in both test harnesses |
 
 ### HLTB is not an API, and that is the whole design problem
 
@@ -176,6 +177,13 @@ number that is on the payload, under a different name, and is not the one the pa
 over every submission. **Do not compute this.**
 
 ### Two deviations from the IGDB mirror, both forced
+
+**The plan this was built from, since swept, got three things wrong, and this file is the
+correction**: it had an `HltbSessionHandler` mirroring `IgdbAuthHandler`, which the credential
+riding in the body makes impossible (below); it assumed fetching by id needs the same handshake,
+which needs none (**Fetching a pinned id needs no handshake at all**, above); and it argued
+`release_year` was needed to stop remasters being matched by a coin flip, where the ambiguity
+margin already refuses those safely (**Matching is the work; fetching is not**).
 
 `HltbSession` is `TwitchTokenProvider`'s shape exactly — singleton, one refresh however many callers
 arrive at once, invalidated from outside. Nothing expires it on a timer: the token's lifetime is
