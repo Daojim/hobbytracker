@@ -19,11 +19,21 @@ reason.** Docs only, over more than one session: no deploy and no changelog entr
 | 8. `docs/games-igdb.md` | done: 112,413 → 108,194 characters, ceiling 120,000. What the archive lacked went there word for word: #11's and #17's to their sections, and the add control's and the Discover page's render tables and the genre palette's workshop, which no numbered section holds, to a new last section, *Outside the numbered features* |
 | 9. `docs/journal.md` | done: 68,092 → 67,106 characters, ceiling 74,000. Rules and traps already; only the dates and *since #N* went, and nothing the archive lacked |
 | 10. `docs/auth.md` | done: 63,748 → 63,023 characters, ceiling 70,000. The dates and PR numbers, which the archive's table has; nothing it lacked |
-| 11. The rest, largest first: deploy, data-model, stats, games-hltb, anime-mal, export, games-reviews, movies-tmdb, tv-tmdb | |
+| 11. The rest, largest first: deploy, data-model, stats, games-hltb, anime-mal, export, games-reviews, movies-tmdb, tv-tmdb | deploy done: 40,684 → 38,944 characters, ceiling 43,000; one-off records of past deploys to the archive's *Outside* section, every instruction kept. **Next: data-model**, then the other seven |
 | 12. The plan file's note at its top, and `docs/plans/rules.md` | done |
 | 13. Vitest, typecheck, the backend built for the `.cs` comments; the PR | |
 
 ## Where it stands
+
+**Second session, 10–11 December 2026: design, board, games-igdb, journal, auth and deploy done**,
+a commit each with its ceiling. The method, for the rest: cut the dates, *since #N*, PR numbers,
+render tables and build-against-prototype measurements, keeping every rule, reason, trap, fault
+table and *the user's pick*; then check by script that every link, number, date and code span of
+the old doc, and every paragraph and table row, is in the new doc, the archive or the code; move
+what is not, word for word from `git show HEAD:<doc>`, to its feature's section of the archive
+under *As `<doc>` told it until 10 December 2026*, or to *Outside the numbered features* at the
+archive's end. Most of these docs were rules already, so most trims are small. A ceiling over a
+doc already under it is shown red by planting growth past it. Step 13 is still to run.
 
 Branch `trimming-the-docs`, from `origin/main` at #134's merge, **not pushed**. Steps 1 to 5 and
 12 are done, a commit per file; Vitest (92 files, 2,016 tests) and the typecheck were green at

@@ -11630,3 +11630,72 @@ by width rather than by option so four forms of one control could be compared at
 Loading and a failed page were decided by what the app already does rather than rendered as
 choices — *Loading…* as a tile's add then said *Adding…*, and the page's own red line — and were
 shown on the same page so the pick was made seeing them.
+
+### From `docs/deploy.md`
+
+- **`POST /api/games/refresh`, once, after the deploy that carries #32.** It carries two
+  migrations, `AddQueuedTitles` and `AddPlatformShortNames`, and the second gives every game kept
+  before it `'{}'` for `platform_short_names`, so the queue names those games' platforms in full
+  until each is next searched or seen on Discover. The refresh asks IGDB about every title on a
+  board at once, CLAUDE.md's rule for a column a provider owns. It is behind a session, so the
+  user runs it from the browser's console while signed in, as CLAUDE.md's **Start here** shows.
+  **#32's routes prove themselves anonymously**: `GET /api/games/queue` and `GET
+  /api/games/match` answer an empty 404 before the deploy, since `{id:int}` matches neither word,
+  and 401 after. **#32 was deployed on 28 November 2026**, and the refresh went to the user once
+  the deploy was proved and both timers had run, so it would not ask IGDB beside the release sweep.
+  It answered `{ refreshed: 172 }`, and every game on a board then had short names but the one
+  IGDB lists with no platforms.
+
+- **Only a container whose image changed is recreated.** On 1 October 2026 a frontend-only change
+  recreated Caddy, and the API kept the uptime it had. Later that day a backend-only one recreated
+  the API and left Caddy running.
+- **An image can change when nothing of its own has.** The build checks every `FROM` tag against
+  its registry, so when Microsoft has published new `aspnet:10.0` and `sdk:10.0` images, the API is
+  rebuilt on them and recreated. #48 changed only the frontend on 2 October 2026, and the log
+  showed both base images downloaded and *api Recreated*. That is a .NET patch arriving
+  unannounced, which is usually what you want. It also means a frontend-only deploy is not
+  promised to leave the API's uptime alone.
+- **A change to both recreates the API first.** `caddy` has `depends_on: [api]`, and #46's log
+  read *api Recreated, caddy Recreated, api Started, caddy Started*. So a bundle that reads
+  something new from the API never meets the API from before it. The only mix is the other way
+  round: a page loaded before the deploy talks to the new API until it is reloaded. That is safe
+  while a change only adds to a response, and not when it renames or removes something.
+
+- **`<origin>/` names new `/assets/index-*` files.** Vite fingerprints them, so a new build has
+  new names, and `index.html` is never cached, so this is what a browser is handed.
+- **The string recorded beforehand is in them now.** Count it with `grep -F`, never a regex. An
+  escaped `\:` in a class name once matched nothing, and nothing matched looks exactly like
+  absent. **Choose the strings from a local build**, which shows which ones survive minification
+  whole. A local build does not predict the bundle's name, though: from the same source, #58 was
+  `index-NyjNnfbD.js` locally and `index-DHeXtV3C.js` on the server. **A chunk built from a
+  dependency alone did keep its name**: #61's lazily loaded writer was `browser-CRI6s8R1.js` in
+  both, so a new chunk can be asked for by name, and it should come back as JavaScript, not as
+  `try_files`' page. **So did the stylesheet**: #63's was `index-DKBUuydD.css` locally and on the
+  server, where its script was `index-SogCWbbF.js` locally and `index-5RGySfEW.js` served, and
+  #65's was `index-JCQtRzc9.css` in both while its script went `index-T4_-6EBh.js` and
+  `index-CG2bcehz.js`. A CSS change can be counted in the stylesheet the origin names, as #63's
+  `html{background-color:var(--sunken)}` was, 0 then 1, and #65's `padding-top:12vh`.
+
+- **A page open across a frontend deploy says *Updated***, since #36. Leave a signed-in tab on
+  `<origin>` before the deploy; after it, look at another tab and come back, and the header says
+  *Updated* and *Reload*, or a line does on a phone. A deploy that leaves Caddy's image as it was
+  says nothing, which is right: the page is not behind. **Not on #36's own deploy**, on
+  5 December 2026: a page loaded before it runs the build from before, which can neither tell it
+  is behind nor catch *Make your own…* failing, so the first deploy a page could be told about was
+  the one after it, #131's on 6 December, **and nobody asked for a tab before it.** A session has
+  no sign-in of its own at `<origin>`, so the tab is the maintainer's: ask for one before running
+  the script. **First seen at #133's deploy**, that evening: the maintainer's tab, left open
+  before the script ran and looked away from and back to after it, said *Updated* and *Reload*.
+
+  Before #56 all six hashed as the previous commit's files, and after it as the new ones. Read the
+  blob with `git show` rather than the working copy, where Git on Windows may have rewritten an
+  SVG's line endings.
+- **A new file under `/assets/` is proved by its bytes too, and asked for only after the
+  deploy.** Its fingerprinted address is in the new bundle, so read it from there and ask for it
+  by name: it should come back as what it is, `image/webp` for #34's pictures, and hash equal to
+  the committed file read with `git show`. All twenty of #34's did, once the one asked for early
+  had been purged at Cloudflare. A 404 says the build has no such file. **`text/html` with
+  `cf-cache-status: HIT`** where the server itself answers the file is an edge copy of the page
+  from before 5 December 2026, and only a purge in Cloudflare's dashboard clears it.
+
+| `Could not resolve host: github.com`, at that pull | The server's own DNS is failing, not its clone: `getent hosts github.com` there answers nothing | Nothing was touched. The app's containers resolve through the same resolver, so their provider lookups are failing too, and the tunnel's own lookups fail while the connections it already has keep the site up. The fix is on the host, as root, which is the maintainer's: ask. Then check that names resolve on the host and in the API's container, and run it again from the top. #33's deploy met it on 3 December 2026 |
