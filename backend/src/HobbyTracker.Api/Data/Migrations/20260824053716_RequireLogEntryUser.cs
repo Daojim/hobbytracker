@@ -22,7 +22,8 @@ namespace HobbyTracker.Api.Data.Migrations
             // only after writing.
             //
             // Without it this is a bare SET NOT NULL, which fails immediately and says so if any
-            // row still has no owner. Clear them first; see CLAUDE.md under Auth.
+            // row still has no owner. Clear them first; see
+            // **`user_id` is `NOT NULL`, and what that cost** in docs/auth.md.
             migrationBuilder.AlterColumn<int>(
                 name: "user_id",
                 table: "log_entries",

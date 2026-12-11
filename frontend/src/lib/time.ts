@@ -7,7 +7,7 @@
  *
  * So the zone is pinned here rather than left to the browser. A journal kept in Eastern reads the
  * same on a laptop in Tokyo; nothing about the record changes because of where it is being looked
- * at. This mirrors `Journal:TimeZone` on the server — see **Time** in CLAUDE.md.
+ * at. This mirrors `Journal:TimeZone` on the server — see **Time** in docs/data-model.md.
  */
 import { preferenceStore } from './preferenceStore';
 
