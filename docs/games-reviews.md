@@ -15,12 +15,12 @@ behind them, are #22's section in `docs/plans/games-board-next.md`.
 
 | | |
 |---|---|
-| What shows | **Both verdicts and both links**: `85 · Mighty · 91% recommend` beside *View on OpenCritic*, `Very Positive · 94%` beside *View on Steam* |
-| Where | **The journal's top band**, two rows under HowLongToBeat's, **on every column** |
+| What shows | **Both verdicts and both links**: `85 · Mighty · 91% recommend` beside *View on OpenCritic*, `Very Positive · 94%` beside *View on Steam*, each opening in a new tab. OpenCritic's top critics rounded, its tier and the share who recommend it, **the user's pick** over score and tier alone, knowing it takes two lines in the drawer and three on a phone; Steam's word with the share positive, English and all time, the store page's line. ***Not out yet* before release and *Too few reviews* after** where OpenCritic has no score, and `…` while asked |
+| Where | **The journal's top band**, two rows under HowLongToBeat's, **on every column**. **No Steam row for a game with no page of its own there**, collections included |
 | Finding Steam's page | **From IGDB**: the `websites` row of Steam's type first, then a lone `external_games` row of Steam's source |
-| Finding OpenCritic's | **From Wikidata, by IGDB's slug**, with no matching; several ids are decided by OpenCritic's names |
-| Correcting | **An *OpenCritic ID* box on every game**, taking the number or a whole OpenCritic address. Steam's has none |
-| Stored or asked | **The pages kept on `games` once found**; **the verdicts asked when a journal opens and kept a day** under each provider's own id |
+| Finding OpenCritic's | **From Wikidata, by IGDB's slug**, with no matching, and the plan's OpenCritic search not taken; several ids are decided by OpenCritic's names |
+| Correcting | **An *OpenCritic ID* box on every game**, taking the number or a whole OpenCritic address, checked against OpenCritic when there is a key. Steam's has none |
+| Stored or asked | **The pages kept on `games` once found**; **the verdicts asked when a journal opens and kept a day** under each provider's own id, never a person's |
 | OpenCritic's key | **Optional.** Without it OpenCritic's row is its link alone and nothing is asked; nothing refuses to boot |
 | A game with no page of its own on Steam | **No Steam row**, even where Steam sells it inside a collection |
 
