@@ -2012,6 +2012,15 @@ for byte, compared afterwards. Frontend faults ran the two Vitest files, and bac
 - **Begun includes the first day**, and on that day the row said *today*. A test pins it now.
 - **A cancelled title was the same fault in another shape**, and the same rule fixes it.
 
+### As `docs/games-igdb.md` told it until 10 December 2026
+
+Moved here word for word when `docs/games-igdb.md` was cut to what is true now and why: the doc keeps
+the rules, the reasons, the traps and the picks, and this keeps how they were reached. Its own
+headings sit under this one, and its "this file" is `docs/games-igdb.md`.
+
+Every choice was picked from renders of the real calendar on 23 October 2026, and every pick was
+the recommendation. The choices and the page are in `docs/plans/games-board-next.md`, #11.
+
 ---
 
 ## 12. The journal from a search result · shipped
@@ -3237,6 +3246,62 @@ and 390 light and dark, with the same reason on all 48 tiles and none cut.
 - **The prototype and the look's scripts are in `frontend/workshop.local/discover/`**, which git
   ignores, beside `compare-built.mjs`, which shot the build against the prototype, and
   `built.json`, the list the API built from the live API.
+
+### As `docs/games-igdb.md` told it until 10 December 2026
+
+Moved here word for word when `docs/games-igdb.md` was cut to what is true now and why: the doc keeps
+the rules, the reasons, the traps and the picks, and this keeps how they were reached. Its own
+headings sit under this one, and its "this file" is `docs/games-igdb.md`.
+
+**And what it has for a list made from your ratings**, measured on 7 November 2026 for #17's
+look, over the 63 rated games on the user's board as production held it on 3 November:
+
+- **`similar_games` is always ten**: never fewer on any of the 63, and every one a main game, so
+  the Discover filter took nothing off the 403 they named. It is fixed for a game, where PopScore
+  is recalculated daily, so a list made from it moves only when a rating does.
+- **A version of a game is filed under an id of its own, naming the game it comes from as its
+  `parent_game`** — ports, remasters, remakes, expansions, expanded games and standalone
+  expansions alike. 30 of the 91 titles on the board were one. **`version_parent` was empty on all
+  30**, so it is not the field, whatever its name suggests.
+- **A version's own ten is often the worse list.** For the 19 rated versions, their own lists held
+  66 games fifty or more people had rated and their originals' held 124: the remake of *Paper
+  Mario: The Thousand-Year Door* went from 0 to 10 and *Symphony of the Night*'s from 0 to 9, the
+  remake's ten mostly online and mobile games. Four went the other way, *Ghost Trick* 5 to 2.
+- **IGDB links neither Metacritic nor OpenCritic**: its external sources are stores and sites,
+  Steam, GOG, the PlayStation Store, GiantBomb and the like. Its critics' average,
+  `aggregated_rating`, rested on a median of five reviews a game on that list. **PopScore's Steam
+  "reviews", types 6 to 8, are popularity values and not counts**, so dividing positive by total
+  gives *Hollow Knight* 84% where Steam says Overwhelmingly Positive. Which is why no list here
+  rests on a score; an outside one is #22 in the plan.
+
+**On the page**, every choice picked at the #17 workshop from renders of the real Discover page
+around a prototype tile, at 1440, 768 and 390 in Shelf Light and Dark
+(https://claude.ai/artifact/EFhjUeA7jfruGrjG9QxG6a):
+
+| choice | picked | against |
+|---|---|---|
+| the tile | **a reason under the name**, *Because you rated* and the seed rated highest in the text colour, its rating, and *and 3 more* only past one, the user's pick | *Like Wuchang: Fallen Feathers and 3 more*, the recommendation; nothing, as today |
+| how far it runs | **three lines at most**, `line-clamp-3`, a ceiling and not a target | two, which cut the rating and the count on 21 of 48 tiles at 1440 |
+| the tab | ***From your ratings*, last**, so Discover still opens on New releases | *For you*, *Like your favourites*, *Because you rated* |
+| the line under the tabs | ***Games like the ones you finished and rated 8 or more. Those like several of them come first.*** | the first sentence alone |
+| nothing rated 8 or more | **a line of its own** | the page's *Nothing on this list right now.* |
+
+- **A list of yours is asked for afresh each time it is opened** — `yours` on its `DiscoverList`,
+  and `gcTime: 0` on its query. The other lists are kept for five minutes after they are left, and
+  kept that way this one went on saying nothing was rated after a rating given in the journal.
+  While it is open it is never refreshed, by the wall's `staleTime: Infinity`, so an add leaves
+  the title on the wall with its column on the cover rather than taking it from under the pointer.
+- **The built page differs from the picked prototype by no pixel**, measured at 1440 light and
+  dark, 768, and 390 light and dark, with the same reason on all 48 tiles and none cut.
+- **The tabs wrap to three rows at 390px**, the fifth alone on the third: 106px where two rows were
+  68px. Nothing scrolls, and `layout.spec.ts` checks every tab is whole and on the screen.
+
+**Measured against the live API through the client, before it shipped.** The real API, with the
+real IGDB client put back in place of the fake, over the user's board as the workshop saved it:
+every page of both questions answered, and the list was the workshop's — the same 220 titles, the
+same 38 seeds, the same reason on every tile and the same first eight, *Horizon Zero Dawn, Scarlet
+Nexus, Ravenswatch*. 187 of the 220 stood in the same place, and the rest were exact ties in both
+keys, which the build breaks by IGDB's id where the workshop's staging kept the order it found.
 
 ---
 
@@ -11473,3 +11538,95 @@ user's choice on 1 October 2026, and asked for the other hobbies' suggestions to
 - **Two things would not.** *Developers* is the API's `developers`, a game's, so a films sheet
   would want the directors there, which the export does not send yet. And a TV or anime pass says
   where you are, its season and episode, which no column holds yet.
+
+---
+
+## Outside the numbered features, as the area docs told it until 10 December 2026
+
+What the area docs held of the workshops and measurements that no numbered section above
+covers, most of it from before the plan began, moved here word for word when each doc was cut to
+what is true now and why. One section a doc, in the order the docs were cut.
+
+### From `docs/games-igdb.md`
+
+**Picked from rendered comparisons**, on one private Artifact made the way the Discover page's was:
+the app's real `index.css` through Tailwind's compiler, the tiles copied class for class, real
+covers from the dev catalogue, light and dark at 1440, 1280 and 390, plus Ember and Blood Red for
+the hover.
+
+| choice | picked | against |
+|---|---|---|
+| shape | one bordered control, split by hairlines | three bordered buttons with a gap, which read as three buttons — the thing this was asked not to be |
+| symbols | drawn, as inline SVG in `currentColor` | the font's ▶ and ✓, which Windows draws from a fallback font as a heavy triangle and a thin √ that do not match |
+| the Backlog third | a drawn **+**, the user's own change | the word *Add*, which was the recommendation |
+| widths | equal thirds: 42px on the strip, 46 to 54px on the wall | *Add* wide with 28px or 36px symbols — at 36px the strip's *Add* was 52px and cut *Adding…* off |
+| ink | muted at rest, the theme's accent on hover | muted then body text (the recommendation, and what the ⋯ corner does); body text throughout |
+| on your board | the column, *✓ Completed* | *On your board*, which with three ways on no longer said which one a title took |
+
+On the boards as they stood, the new order changed three cards and all three became Tactical:
+Radiant Dawn and Fortune's Weave, whose journals had already picked a genre with no colour, and 13
+Sentinels, from Strategy.
+
+**The palette is settled**, repainted by the user against a live board — the set it replaced had three
+pairs under 0.10 apart in OKLab, which at a 4px stripe is the same colour twice. **Measure before
+changing one**: the arithmetic is written down beside the values in `index.css`, and the pair a person
+notices is rarely the closest pair. The floor was Strategy against Adventure at 0.087, known and
+accepted, until October 2026. **Visual Novel was measured before it was added**, as that rule asks:
+`oklch(0.64 0.19 328)` sits 0.150 from Fighting and 0.152 from Racing, both in the comfortable band.
+The magenta corner was the only room left — a cyan around hue 200 lands 0.091 from Shooter, which is
+the same colour twice at stripe width.
+
+**On 28 October 2026 it grew to nineteen, and two of the eleven moved a shade to make room.**
+Strategy went darker and redder and Platform lighter, each by under 0.05, which ended this list's two
+tightest pairs: Strategy and Adventure went from 0.087 to 0.136, and Platform and Fighting from 0.116
+to 0.138. An optimiser placed the eight new colours with every pair at least 0.128 apart and no
+stripe fainter than the list's own faintest, Beat 'em up on Dusk at 1.61:1. The user then picked
+between two finished palettes, rendered on the real `CardFace` in all eight themes beside today's: the
+three rarest new genres in colour (closest pair 0.116), or as quiet near-greys (0.128). Quiet won,
+because the coloured three put two more pinks beside Visual Novel's magenta and an ochre among the
+golds. **Tactical took teal** over blue-violet, as the one new colour that is not a purple, a red or a
+green, and the only new one on a card that day. Both picks were the recommendation. The workshop
+page is private: https://claude.ai/artifact/AQT8WQc6Nyc2mYajVDxKJR.
+
+#### What IGDB has, measured
+
+IGDB's **PopScore** is `/v4/popularity_primitives`: one row per game per kind of popularity,
+carrying a game id and a score and nothing about the game. It is recalculated daily — the Playing
+list changed between two queries on the evening it was measured. Eleven kinds, read off
+`/v4/popularity_types`, and every one was measured against the live API on 23 September 2026
+before anything was chosen:
+
+| id | list | source | verdict |
+|---|---|---|---|
+| 1 | Visits | IGDB | ✗ **11 of its top 60 tagged Erotic**, and noise like *Dream League Soccer 2019* |
+| 2 | Want to Play | IGDB | clean — *Cyberpunk 2077, GTA VI, RDR2, Elden Ring* — and not picked |
+| 3 | Playing | IGDB | **Popular now.** Perennials — *Roblox, Minecraft, RDR2, Genshin Impact* — and all of its top 60 pass the filters |
+| 4 | Played | IGDB | the same games as `sort total_rating_count desc` in 14 of the top 15, which is one request rather than two |
+| 5–8 | 24hr Peak Players; Positive, Negative, Total Reviews | Steam | ✗ PC live-service games — *CS2, PUBG, Rust, Apex* |
+| 9 | Global Top Sellers | Steam | ✗ sales: bundles, DLC packs and remasters at the top |
+| 10 | Most Wishlisted Upcoming | Steam | clean but Steam-only; hype says the same across every platform in one request |
+| 34 | 24hr Hours Watched | Twitch | ✗ last calculated 16 September, a week stale, and odd — *Warcraft III*, *Tibia* |
+
+#### The page, picked from renders
+
+One private Artifact of rendered comparisons: the app's real `index.css` through Tailwind's own
+compiler, the markup copied class for class from the components it borrows from, the real covers
+IGDB answered with that evening, light and dark at 1440, 768 and 390px, measured in the browser.
+
+| choice | picked | against |
+|---|---|---|
+| layout | a wall with tabs, one list at a time | shelves: every list at once, in sideways rows that are clumsy with a mouse |
+| tile | cover-first — the cover, the name, one button | the search strip's tile, whose platforms-and-developers line was cut off on 20 of 48 lines at wall width |
+| across at 1440 | 8: sixteen covers above the fold, each 160 × 224 | 6: one row of six |
+| tabs | pills | underline, as the hobby nav has it: read as a second level of that menu, and at 390px scrolled *Most played* off the screen |
+| tab words | *New releases, Popular now, Most anticipated, Most played* | *Coming soon* for the third, which is already the calendar's heading |
+| the way in | a sentence under the empty box, its link in the accent colour | a link beside the box, which saved 28px and read as something to miss |
+| on your board | a ✓ chip on the cover | the strip's text where the button was. Picked knowing those tiles lose their bottom row |
+| Load more | the tile's own Add button at its own width, centred: 119 × 36 at every width | a full-width bar, 1392px at 1440 in the fill and border of the Add buttons right above it; the same button on a rule; an accent link, 69 × 20 and the easiest to miss |
+| a list's end | a muted line where the button was: *That's everything on this list right now.* | nothing, which looks the same as a page that stopped loading |
+
+The last two were picked on 24 September 2026 from a second Artifact made the same way, laid out
+by width rather than by option so four forms of one control could be compared at one scale.
+Loading and a failed page were decided by what the app already does rather than rendered as
+choices — *Loading…* as a tile's add then said *Adding…*, and the page's own red line — and were
+shown on the same page so the pick was made seeing them.
