@@ -15,7 +15,7 @@ reason.** Docs only, over more than one session: no deploy and no changelog entr
 | 4. `frontend/src/docs.test.ts` red, then green, each fault put back | done |
 | 5. `.claude/rules/`, nineteen rules | done |
 | 6. `docs/design.md` | done: 181,881 → 127,379 characters, ceiling 141,000; 27 old sections moved word for word to their features in the archive |
-| 7. `docs/board.md` | |
+| 7. `docs/board.md` | done: 135,622 → 133,219 characters, ceiling 147,000. Little workshop record: dates and feature history in the prose. The fault tables stay, as the tests that hold each rule |
 | 8. `docs/games-igdb.md` | |
 | 9. `docs/journal.md` | |
 | 10. `docs/auth.md` | |

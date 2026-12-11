@@ -29,6 +29,7 @@ const tracked = execFileSync('git', ['ls-files'], { cwd: REPO, encoding: 'utf8' 
  */
 const CEILINGS: Record<string, number> = {
   'CLAUDE.md': 25_000,
+  'docs/board.md': 147_000,
   'docs/design.md': 141_000,
 };
 
