@@ -17,8 +17,8 @@ person who wrote it.
 | Accounts | **Anyone can sign up.** Real multi-user, one board each |
 | Scoping | **An injected `ICurrentUser`**, not an EF global query filter |
 | Existing data | **Discarded** when `user_id` became `NOT NULL`. The catalogue rows stayed |
-| Deleting | **`DELETE /api/account` deletes one `users` row and the database cascades the rest.** Every other device is signed out at its next request, because the session is checked against the account on every one. See **Deleting an account** |
-| Sharing | **One read-only link per board, read by nobody.** `SharedController` is the one anonymous controller besides sign-in, and every read it makes names the token's owner rather than asking the session. See **Sharing a board** |
+| Deleting | **A tinted row under *Your data* on every board, opening into a warning that asks for the word *delete***, in any case, before its filled button works. It names the sign-in, counts each board in the hobby's own word, and says the nightly backups keep a copy for about two weeks. **`DELETE /api/account` deletes one `users` row and the database cascades the rest**; `SessionValidator` checks every cookie against its account, so every other device is signed out at its next request rather than left as a user with no row. Afterwards the sign-in card reads *Account deleted*. #8. See **Deleting an account** |
+| Sharing | **One revocable read-only link per board, read by nobody, from a Sharing row in Settings that opens a dialog.** Every part but Backlog is a box (Playing, On Hold, Completed, Dropped, Coming soon, Stats), **stored as the list shown**, so anything added to the app later stays off existing shares; the owner's name is a box, off until ticked; **notes never**. A share is the board, its calendar and its Stats page, read-only, under a banner, the user's own pick over a heading, in words written to nobody, and **Stats is whole**. Unknown, stopped and switched off are **one 404**, and a share's years come only from the columns it shows. The token is plain text, so Settings can show it again, and stopping deletes the row. **Scoping stays at the call site**: `SharedController` is the one anonymous controller besides sign-in, and every read it makes names the token's owner; `ICurrentUser` is never swapped for one. #9. See **Sharing a board** |
 
 ### A provider is a config block
 
@@ -741,6 +741,37 @@ search away. Two things had to change with the column:
   `UPDATE` turning every unowned pass into user 0 *and* left a `DEFAULT 0` behind, so an insert
   omitting the owner would silently claim to be somebody. Without it the migration is a bare
   `SET NOT NULL` that fails immediately and says why. Checked with `ef migrations script`.
+
+### Not built yet
+
+Named so they are not rediscovered.
+
+- **Linking a second provider to an existing account.** The schema has been ready since the first
+  migration — `auth_identities` is unique on `(provider, provider_user_id)` and many rows may point at
+  one user — and a test pins that two identities give one board. What does not exist is the deliberate
+  act. Until it does, **the same person at two providers is two accounts**, which is correct rather
+  than a gap. **Email is informational and never a login key**, because providers reuse addresses and
+  trusting one to merge accounts would let anybody who can get an address at either walk into the
+  other's journal.
+- **`Auth:AllowNewAccounts` does not exist, and sign-up is wide open.** Correct while this ran on
+  localhost; on a public hostname it means anybody who finds the address gets an account. The
+  *scoping* is sound — nineteen tests, each checked red — so nobody reads anybody else's journal.
+  The exposure is resources: unbounded rows into `media`, the IGDB quota against a 4 req/s limit,
+  TMDB's against roughly 40 req/s, and unbounded HowLongToBeat lookups **from whatever address the
+  app is deployed on**, at a site with a documented history of blocking unofficial clients. That
+  last one is the real risk. **Since #18 the disk is one too**: pictures are capped at 1 GB an
+  account, which bounds one account and not how many get made, and every nightly dump holds them
+  again. Sign-up was kept open when that was weighed at the #18 pickup. Until the setting exists
+  the gate belongs *in front of* the app rather than in it. Design when it is wanted: a bool on
+  `AuthOptions`, checked in `AuthService.SignInAsync` **before creating a user** so existing
+  accounts keep working while it is off, and flippable by environment variable without a rebuild.
+  One wrinkle — throwing inside `OnCreatingTicket` surfaces as a 500, and a refusal wants a real
+  error path. It is first in `docs/plans/open-items.md`.
+- **`users.role` has one reader, the cap on an account's pictures**, which `admin` does not have
+  (#18). It defaults to `"user"`, and nothing in the app grants `admin`: it is one `UPDATE`, in
+  `docs/deploy.md`. **Any signed-in account can still call the five refresh routes.** The IGDB and
+  TMDB refreshes re-fetch every title *anybody* has logged. With sign-up open, that is the same
+  exposure as `Auth:AllowNewAccounts` above. The same role checked on those routes would close it.
 
 ### The test harnesses
 
