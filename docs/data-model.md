@@ -4,6 +4,44 @@
 > tests, the settled decisions, and the index of what fails silently. Its map says which of
 > these files a change needs.
 
+## Settled
+
+Decided with the user. Each is a real decision with a cost that was accepted, not a default.
+CLAUDE.md keeps a line for each, because every area reads a date.
+
+| | |
+|---|---|
+| Timezone | `America/New_York`, server-configured, DST-following |
+| Timestamps | `started_at` / `completed_at` / `logged_at` are instants, not dates |
+| A date kept as a year | **`started_year` and `completed_year` beside the two instants, read where the instant is empty, and never both for one date**: the user's pick over a precision beside the instant, because a reader that forgets a year shows less than the truth, where one that forgets a precision prints *Dec 31, 2019*. **Years only, on every pass in every column, on every board.** The ✓ on a tile asks *When did you finish it?* (*watch* on a film) in a panel over the tile, a year, *Today* or *I don't remember*, with optional hours, its box starting at the year added last on that board for the visit; the journal's dates each take a Day \| Year switch. A card prints *2019*, a word runs on *in 2019*, the Stats page files a year's undated finishes after December behind a rule and draws All years a row per year, and the spreadsheet has *Started in* and *Finished in*. **No fifth place for the zone.** Its workshop is #24 in `docs/plans/games-board-next.md`. `docs/games-igdb.md`, `docs/journal.md`, `docs/stats.md`, `docs/design.md` |
+
+## Schema
+
+The tables and their columns. **Why they are shaped this way** — Table-Per-Type and the one line
+that makes EF choose it, the decisions that will look arbitrary later, and the Eastern journal
+clock — is the rest of this file.
+
+| Table | Columns |
+|---|---|
+| `hobby_lu` | `id`, `name` — games, movies, tv, anime, books, music |
+| `source_lu` | `id`, `name`, `base_url` (null for `manual`) |
+| `media` | `id`, `hobby_id`, `source_id`, `title`, `external_id`, `cover_url`, `release_date`, `release_end`, `release_precision`, `release_status`. **The four release columns are here rather than on `games` deliberately** — the board *filters* on them, and a TPT downcast in a filter position empties it with no error |
+| `games` | `media_id` (PK **and** FK to media), `platforms`, `platform_short_names` (**IGDB's, in IGDB's order**, `'{}'` until next asked), `developers`, `genres`, `primary_genre`, `release_year`, `hltb_all_styles_hours`, `hltb_main_story_hours`, `hltb_main_extra_hours`, `hltb_completionist_hours`, `hltb_id`, `hltb_checked_at`, `steam_app_id`, `steam_looked_for_at`, `opencritic_id`, `opencritic_looked_for_at`. **A look writes the two ids only into an empty slot**, in the statement's own `WHERE`, which is what keeps a pinned `opencritic_id` from being overwritten |
+| `movies` | `media_id` (PK **and** FK to media), `release_year`, `runtime_minutes`, `genres`, `primary_genre`, `directors` |
+| `tv_shows` | `media_id` (PK **and** FK to media), `first_air_year`, `last_air_year`, `air_status`, `number_of_seasons`, `number_of_episodes`, `episode_runtime_minutes`, `total_runtime_minutes` (**generated**), `genres`, `primary_genre`, `creators` |
+| `tv_seasons` | `media_id` + `season_number` (composite PK), `name`, `episode_count`, `air_date` |
+| `anime` | `media_id` (PK **and** FK to media), `english_title`, `media_type`, `episode_count`, `episode_runtime_seconds` (**MAL's own unit**), `total_runtime_minutes` (**generated**, and it converts), `start_season`, `start_year`, `air_status`, `source_material`, `genres`, `primary_genre`, `studios`, `mean_score`. **No seasons table** — a cour is its own MAL entry |
+| `log_entries` | `id`, `user_id` (**NOT NULL**), `media_id`, `status`, `position`, `rating`, `platform`, `hours_played`, `season_number`, `episode_number`, `started_at`, `completed_at`, `started_year`, `completed_year` (**a date kept as a year, never beside its instant, checked**), `logged_at` |
+| `notes` | `id`, `log_entry_id`, `body` (**empty, never null, on a note that is a picture alone**), `written_at` |
+| `note_pictures` | `id`, `note_id` (**cascades**), `position` (unique in its note), `content_type` (**JPEG, PNG or WebP, checked**), `width`, `height`, `byte_count` (the picture and its thumbnail). What the drawer draws, and **no bytes**: every read that carries notes reads this |
+| `note_picture_bytes` | `picture_id` (key, **cascades**), `bytes`, `thumbnail`, `thumbnail_type`. Read by the two picture routes and nothing else; a picture has no navigation to it |
+| `status_changes` | `id`, `log_entry_id`, `from_status` (**null when the pass was made**), `to_status`, `changed_at`. Written by `StatusHistoryRecorder` during the save, never by a service; a shuffle inside ten minutes folds away |
+| `users` | `id`, `display_name`, `role`, `created_at`, `seen_change` (**the newest entry of the app's changelog seen, by its slug**; null is an account shown nothing yet, and every account there at #36's deploy was set to #34's) |
+| `auth_identities` | `id`, `user_id`, `provider`, `provider_user_id`, `email` |
+| `board_shares` | `id`, `user_id` (**cascades**), `hobby_id`, `token` (**unique, plain text**), `parts` (`text[]` of **what it shows**), `shows_name`, `created_at`. One per board: unique on `(user_id, hobby_id)` |
+| `discover_hides` | `user_id` (**cascades**) + `media_id` (**cascades**) (composite PK), `hidden_at`. A game you hid from Discover: one row per person per title, read by the lists as the title's IGDB id |
+| `queued_titles` | `user_id` (**cascades**) + `media_id` (**cascades**) (composite PK), `position`. A title waiting in your queue to go on your board: one row per person per title, a board's queue its titles of that hobby, in `position` order |
+
 ## Table-Per-Type for Media/Games
 
 **`builder.ToTable("games", …)` in `GameConfiguration` is the entire mechanism** — mapping a
