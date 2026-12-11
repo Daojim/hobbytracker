@@ -3,8 +3,8 @@
 **What could be improved, from a review of the whole project on 10 December 2026**, weighed for
 one developer who is also nearly the only user. The site is still public with sign-up open, which
 is why the security items stay on the list. Nothing here is planned yet. Each item gives a rough
-time, what it gains, and whether it is worth doing. CLAUDE.md's *Small things* holds the rest of
-what is open.
+time, what it gains, and whether it is worth doing. `docs/auth.md`'s *Not built yet* and the
+last paragraph but one of CLAUDE.md hold the rest of what is open.
 
 The times include writing the tests first and running the suites. Every figure is from that day,
 so re-measure before acting on one.
@@ -14,7 +14,7 @@ so re-measure before acting on one.
 1. **Close sign-up: `Auth:AllowNewAccounts`.** 2–3 hours. Strangers can no longer make accounts,
    existing ones keep working, and an environment variable switches it back without a rebuild.
    While you are the only user it also stands in for rate limiting and for role-checking the five
-   refresh routes. Its design is already in CLAUDE.md's *Small things*, and a share link is how
+   refresh routes. Its design is already in `docs/auth.md`'s *Not built yet*, and a share link is how
    anybody else sees a board. A feature like any other: workshop what a refused sign-in says,
    then build and deploy.
 2. **Patch and minor updates, with `react-router`'s advisory.** 30–60 minutes and a full run.
@@ -28,8 +28,8 @@ so re-measure before acting on one.
    EF Core, Npgsql and EFCore.NamingConventions 11 (.NET 10 is the long-term release), MSW 3,
    jsdom 29, TypeScript 7 and jest-dom 8.
 3. **One `LatestFirst()` helper for a title's passes.** 30–60 minutes. `logged_at DESC, id DESC`
-   is written out at ten call sites that must agree, with no helper (CLAUDE.md, *Two things are
-   still true of the platform*). One helper ends the counting, and an eleventh copy that differs
+   is written out at ten call sites that must agree, with no helper (`docs/board.md`, *Library is not
+   the catalog*). One helper ends the counting, and an eleventh copy that differs
    could no longer fail quietly.
 4. **Firefox in the e2e suite, a few specs first.** 15 minutes to add the project; fixing what it
    finds is unknown. Firefox is the browser the app is used in, and two of CLAUDE.md's traps were
@@ -51,7 +51,7 @@ so re-measure before acting on one.
    dragged back to the backlog stays there* fails every time its file runs alone; the likely cause
    is a reload before the move's request finishes, so wait for that request before reloading.
    *Clicking away from the drawer closes it* fails now and then, unexplained. Worth it once they
-   cost a run. CLAUDE.md's *Tests* has the measurements.
+   cost a run. `docs/testing.md` has the measurements.
 
 ## Only worth it for the portfolio
 
