@@ -10,6 +10,7 @@ reason.** Docs only, over more than one session: no deploy and no changelog entr
 |---|---|
 | 1. Branch `trimming-the-docs` from `origin/main` (99f022c, #134) | done |
 | 2. This inventory, and the open decisions asked | done; answers in **Decided** |
+| 2b. Every destination holds what CLAUDE.md is about to cut | done |
 | 3. CLAUDE.md rewritten | |
 | 4. `frontend/src/docs.test.ts` red, then green, each fault put back | |
 | 5. `.claude/rules/`, if adopted | |
@@ -24,16 +25,32 @@ reason.** Docs only, over more than one session: no deploy and no changelog entr
 
 ## Where it stands
 
-Branch `trimming-the-docs`, from `origin/main` at #134's merge. The inventory is written and every
-open decision answered (**Decided**). `docs/plans/open-items.md`, written by the review session
-earlier the same day, is committed here as the review left it; its CLAUDE.md citations change
-with CLAUDE.md.
+Branch `trimming-the-docs`, from `origin/main` at #134's merge, not pushed.
 
-**The order from here.** `docs.test.ts` first, red. Then every destination receives what CLAUDE.md
-holds, a commit per file: the three new docs, the schema, and each area doc's Settled table and
-any trap or small thing it lacks, each grepped for afterwards. Then CLAUDE.md is rewritten in one
-commit, the citations are updated, and the test goes green. The rules files follow, then the area
-docs' own trims.
+**Done, a commit per file:** the inventory and the decisions; `docs/plans/open-items.md` committed
+as the review left it; `docs/testing.md`, `docs/setup.md` and `docs/adding-a-hobby.md` made from
+CLAUDE.md word for word; the schema and the time decisions in `docs/data-model.md`; a Settled table
+in board, games-igdb, journal and anime-mal, and CLAUDE.md's fuller rows merged into the tables
+design, auth, stats, games-reviews, export and games-hltb already had; auth.md's *Not built yet*
+takes the small things about accounts, and `docs/deploy.md` cites it; the `ThenInclude` trap told
+in `docs/journal.md`, which never had it; the swept HowLongToBeat and anime plans' corrections in
+their docs; `docs/plans/rules.md`, and the archive's note at its top.
+
+**Checked by script before CLAUDE.md is cut** (`traps.mjs`, `exists.mjs` in the session's
+scratchpad, rebuilt easily): every What fails silently row is told in full in a doc but the plans
+sweep, which stays in CLAUDE.md; all 47 facts of *What exists*, of the four phases `history.md`
+lacks and of the anime plan are in a doc or the README. Workshop record cut from a row is in its
+feature's section of the archive; a row older than the archive keeps its record in git, as
+`git show 99f022c:CLAUDE.md`.
+
+**`frontend/src/docs.test.ts` is written and red, and not committed**: CLAUDE.md at 136,178
+against 25,000, and two broken citations, `lib/time.ts` and `HltbBackfillWorker.cs`.
+
+**Next**: CLAUDE.md rewritten in one commit; the citations (`lib/time.ts`,
+`HltbBackfillWorker.cs`, the migration, `.http`, `.csproj`, `LibraryEndpointTests.cs`,
+`tmdb-stub.mjs`, every area doc's header, `open-items.md`, the memory note
+`hobbytracker-phase-plan.md`); the test green and each fault put back; then the rules files,
+then the area docs' trims, each with its ceiling.
 
 ## The three tiers
 
