@@ -1,8 +1,8 @@
 # The spreadsheet
 
-> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — boot, layout,
-> tests, the settled decisions, and the index of what fails silently. Its map says which of
-> these files a change needs.
+> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — how to work here, the
+> boot traps, the map, and the decisions and traps that cross areas. Its map says which of these
+> files a change needs.
 
 **Everything on a board, as an Excel workbook you keep**, from one row in Settings. Built on
 4 October 2026 for #7 in `docs/plans/games-board-next.md`, on the games board only, and deployed
@@ -271,5 +271,5 @@ so the spec checks for one before it reads the minute.
   bytes; anything smaller is deflated in place. Either way nothing refuses it.
 - **The order of a title's passes is one more site.** The plan did not count it. The grep
   `docs/board.md` asks for found seven sites before it, where CLAUDE.md said six:
-  `HltbService.DetailAsync` had been left off that count. There are eight now, and CLAUDE.md names
-  them.
+  `HltbService.DetailAsync` had been left off that count. There are eight now, and `docs/board.md`
+  names them.

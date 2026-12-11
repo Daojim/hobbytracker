@@ -1,8 +1,8 @@
 # Anime: MyAnimeList, one card per cour, and an episode with no season
 
-> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — boot, layout,
-> tests, the settled decisions, and the index of what fails silently. Its map says which of
-> these files a change needs.
+> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — how to work here, the
+> boot traps, the map, and the decisions and traps that cross areas. Its map says which of these
+> files a change needs.
 
 This is [`tv-tmdb.md`](tv-tmdb.md)'s sibling in the sense that both hobbies are episodic, and it
 is **not** its sibling in the way that file is `movies-tmdb.md`'s: the provider is different, the

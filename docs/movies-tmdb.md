@@ -1,8 +1,8 @@
 # Films: TMDB, search and genres
 
-> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — boot, layout,
-> tests, the settled decisions, and the index of what fails silently. Its map says which of
-> these files a change needs.
+> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — how to work here, the
+> boot traps, the map, and the decisions and traps that cross areas. Its map says which of these
+> files a change needs.
 
 This is [`games-igdb.md`](games-igdb.md)'s sibling, and it is worth reading beside it: almost
 every difference below is a difference between the two providers rather than between two ways of
@@ -267,8 +267,8 @@ refuses to boot and *every* endpoint test fails, not only the film ones — the 
 trap in `docs/auth.md` about options captured from `builder.Configuration`.
 
 **The e2e stub serves both endpoints, and enforces the bearer.** Both, because a stub that mirrors
-only today's shape cannot warn you about tomorrow's — CLAUDE.md records what that cost with
-HowLongToBeat. The bearer, because `e2e/support/tmdb-stub.mjs` is the **only** place the token
+only today's shape cannot warn you about tomorrow's — `docs/games-hltb.md` records what that cost
+with HowLongToBeat. The bearer, because `e2e/support/tmdb-stub.mjs` is the **only** place the token
 wiring is exercised end to end: remove the `Authorization` header from the typed client and a spec
 goes red instead of nothing happening.
 
