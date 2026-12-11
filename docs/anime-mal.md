@@ -280,6 +280,9 @@ thing in the drawer that leaves the app.
 
 ## `MalRelevance`: MAL's order is wrong for a person
 
+**The plan this hobby was built from left the re-rank's rules open**; they are measured below and
+pinned by the specs.
+
 MAL prefix-matches, which is why `MalClient` asks one question where `IgdbClient` asks two — `frier`,
 `attack on t` and `cowboy bebo` all find the right title, and `fma` finds Fullmetal Alchemist
 through a synonym. That whole problem is absent here.
@@ -312,6 +315,9 @@ second — above *Monster Musume* and one place below the Urasawa series it is p
 it is a rule nobody can check.
 
 ## Genres: MAL flattens three taxonomies into one array
+
+**The plan expected the palette to be workshopped with the user; it was picked instead, at the
+user's request.**
 
 This is the good news of the provider. `genres` carries genres, themes **and** demographics
 together — Frieren comes back as *Adventure, Award Winning, Drama, Fantasy, Shounen*: two genres,
