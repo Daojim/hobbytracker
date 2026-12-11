@@ -518,7 +518,7 @@ found:
 ### Still open
 
 **Nothing in front of the app limits who can sign up.** No Cloudflare Access allowlist is set up,
-and `Auth:AllowNewAccounts` is not built (CLAUDE.md, **Small things**). The risk is resources
+and `Auth:AllowNewAccounts` is not built (`docs/auth.md`, **Not built yet**). The risk is resources
 rather than privacy: the provider quotas, and HowLongToBeat lookups from the server's own
 address.
 
