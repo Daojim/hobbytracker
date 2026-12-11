@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { matchesGlob, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /**
@@ -123,5 +123,45 @@ describe('a section cited from code or a doc', () => {
       .map(({ source, doc, cited }) => `${source} cites "${cited}" in ${doc}`);
 
     expect(broken).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// The rules in .claude/rules. Claude Code loads a rule when a file its `paths` names is read or
+// edited, so a rule is where a tripwire meets the file its mistake would be typed in. Both ways a
+// rule fails are silent: frontmatter that does not parse loads the rule in every session, as if it
+// had no paths, and a glob that matches nothing loads it never.
+
+const RULES = tracked.filter((file) => /^\.claude\/rules\/.+\.md$/.test(file));
+
+/** A rule's globs, written the one way this repo writes them: a YAML list of quoted strings. */
+function globsOf(rule: string): string[] | undefined {
+  const front = /^---\n(paths:\n(?: {2}- "[^"\n]+"\n)+)---\n/.exec(read(rule));
+  return front?.[1]
+    ?.split('\n')
+    .slice(1)
+    .filter(Boolean)
+    .map((line) => line.slice('  - "'.length, -1));
+}
+
+describe('a rule in .claude/rules', () => {
+  it('is there for every area the map sends a reader to', () => {
+    // Nineteen on 10 December 2026: each map row with paths, and testing, contracts and a hobby.
+    expect(RULES.length).toBeGreaterThanOrEqual(19);
+  });
+
+  it.each(RULES)('%s scopes itself with a list of paths', (rule) => {
+    expect(globsOf(rule)?.length).toBeGreaterThan(0);
+  });
+
+  it.each(RULES)('%s names only files there are', (rule) => {
+    for (const glob of globsOf(rule) ?? []) expect(tracked.some((file) => matchesGlob(file, glob)), glob).toBe(true);
+  });
+
+  it.each(RULES)('%s sends its reader to docs there are', (rule) => {
+    const named = [...read(rule).matchAll(/docs\/[\w/.-]+\.md/g)].map(([doc]) => doc);
+
+    expect(named.length).toBeGreaterThan(0);
+    for (const doc of named) expect(existsSync(resolve(REPO, doc)), doc).toBe(true);
   });
 });
