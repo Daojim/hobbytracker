@@ -32,6 +32,7 @@ const CEILINGS: Record<string, number> = {
   'docs/board.md': 147_000,
   'docs/design.md': 141_000,
   'docs/games-igdb.md': 120_000,
+  'docs/journal.md': 74_000,
 };
 
 describe('the docs a session reads', () => {
