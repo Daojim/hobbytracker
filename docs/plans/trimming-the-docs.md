@@ -14,7 +14,7 @@ reason.** Docs only, over more than one session: no deploy and no changelog entr
 | 3. CLAUDE.md rewritten | done: 136,178 → 22,072 characters |
 | 4. `frontend/src/docs.test.ts` red, then green, each fault put back | done |
 | 5. `.claude/rules/`, nineteen rules | done |
-| 6. `docs/design.md` | |
+| 6. `docs/design.md` | done: 181,881 → 127,379 characters, ceiling 141,000; 27 old sections moved word for word to their features in the archive |
 | 7. `docs/board.md` | |
 | 8. `docs/games-igdb.md` | |
 | 9. `docs/journal.md` | |
