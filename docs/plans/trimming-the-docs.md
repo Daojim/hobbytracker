@@ -18,7 +18,7 @@ reason.** Docs only, over more than one session: no deploy and no changelog entr
 | 7. `docs/board.md` | done: 135,622 → 133,219 characters, ceiling 147,000. Little workshop record: dates and feature history in the prose. The fault tables stay, as the tests that hold each rule |
 | 8. `docs/games-igdb.md` | done: 112,413 → 108,194 characters, ceiling 120,000. What the archive lacked went there word for word: #11's and #17's to their sections, and the add control's and the Discover page's render tables and the genre palette's workshop, which no numbered section holds, to a new last section, *Outside the numbered features* |
 | 9. `docs/journal.md` | done: 68,092 → 67,106 characters, ceiling 74,000. Rules and traps already; only the dates and *since #N* went, and nothing the archive lacked |
-| 10. `docs/auth.md` | |
+| 10. `docs/auth.md` | done: 63,748 → 63,023 characters, ceiling 70,000. The dates and PR numbers, which the archive's table has; nothing it lacked |
 | 11. The rest, largest first: deploy, data-model, stats, games-hltb, anime-mal, export, games-reviews, movies-tmdb, tv-tmdb | |
 | 12. The plan file's note at its top, and `docs/plans/rules.md` | done |
 | 13. Vitest, typecheck, the backend built for the `.cs` comments; the PR | |

@@ -74,14 +74,14 @@ dropped; `Url.IsLocalUrl` catches `//evil.example`, which passes a naive leading
 half a setting.** It limits the ticket *inside* the cookie. The cookie itself goes out with no
 expiry unless the sign-in is persistent, and a browser keeps a cookie with no expiry only until it
 restarts. For the app's first five weeks in production the thirty days were real on the server and
-invisible to every browser, until #54 was deployed on 3 October 2026.
+invisible to every browser.
 
 - **A desktop hides it.** The browser stays open for days, and desktop Chrome brings dateless
   cookies back when it is set to continue where you left off.
 - **A phone shows it at random.** Chrome on Android never brings them back: at startup it loads
   only the cookies with an expiry and deletes the rest, and Android restarts it whenever it wants
   the memory, whenever Chrome updates and whenever the phone does. The home-screen app runs inside
-  Chrome, so it is the same. Read in Chromium's source on 3 October 2026:
+  Chrome, so it is the same. Read in Chromium's source:
   `ProfileImpl::ShouldRestoreOldSessionCookies` takes Android's *default* startup type, which is
   not *continue where you left off*.
 - **Deploys took the blame, and were innocent.** A deploy is when you pick the phone up to look,
@@ -113,7 +113,7 @@ injection lets a path that needs no user simply never ask.
 `[Authorize]`, so reaching it anonymously is a wiring mistake, and a 500 naming it beats a board
 quietly scoped to nobody. `IsSignedIn` exists for the background paths.
 
-**Since the share link, the board's and the Stats page's reads take their owner as a parameter.**
+**The board's and the Stats page's reads take their owner as a parameter.**
 `LibraryService.BoardQuery(ownerId)` and `StatsService.Passes(ownerId, hobby)` no longer read the
 session inside, and every signed-in method passes `user.Id` at its call site, where a reviewer
 reads it. That is the query-filter argument above carried one step further: a share passes its
@@ -139,13 +139,13 @@ Sixteen sites, of which three were subtler than the rest:
   land.
 
 **Deleting a pass reads the title's other passes, and that read needs both halves of the scope**
-(#15, 9 October 2026). It finds the pass that keeps the deleted one's notes. Without the user,
+(#15). It finds the pass that keeps the deleted one's notes. Without the user,
 somebody else's pass of the same game could be that pass, and your notes would be written into
 their journal. Without the title, a pass of yours on another game could. `DeletingAPassTests` has
 a case for each, and each went red with its predicate taken out.
 
 **A picture has no owner of its own either, and is reached through its note and the note's pass**
-(#18, 30 October 2026). A picture id is a number anybody can count up to, so the two picture
+(#18). A picture id is a number anybody can count up to, so the two picture
 routes read `stored.Picture.Note.LogEntry.UserId`, and somebody else's picture is the same 404 as
 one that does not exist. **A rewrite's kept ids are the one place a request names a stored
 picture**, so they are checked against the note being rewritten: a rewrite of your own note
@@ -163,13 +163,13 @@ cookie on a top-level navigation and never on a cross-site POST, so it arrives a
 cookie `None` would open it.
 
 **Searching your notes reads every note of yours on a board, and needs both halves of its scope
-too** (#6, 9 October 2026). Without the user, somebody else's note about the same game would be a
+too** (#6). Without the user, somebody else's note about the same game would be a
 result, with its words, in your strip. Without the board, a note about a film would be a result on
 the games board, opening a drawer that cannot open a film. `NoteSearchTests` has a case for each,
 and each went red alone with its predicate taken out.
 
 **Discover's From your ratings is the first Discover list that reads a board, and reads
-`log_entries` twice, each needing the user** (#17, 8 November 2026). `BoardOfAsync` takes the
+`log_entries` twice, each needing the user** (#17). `BoardOfAsync` takes the
 owner as a parameter and `DiscoverAsync` passes `user.Id` at its call site. Without the user on
 which titles are on the board, a title on somebody else's board would be left off your list.
 Without it on the latest finish's rating, their 10 on a game you both finished would be your seed.
@@ -180,7 +180,7 @@ the ids IGDB was asked about instead, so no key names a person. See **From your 
 `docs/games-igdb.md`.
 
 **A hide from Discover is yours on a title that is everybody's, and three reads and a delete each
-need the user** (#23, 13 November 2026). The lists leave out what you hid: `HiddenFromAsync` takes
+need the user** (#23). The lists leave out what you hid: `HiddenFromAsync` takes
 the owner as a parameter and `DiscoverAsync` passes `user.Id` at its call site, for the four lists
 and for From your ratings. Without the user there, somebody else's hide would take a game off your
 lists. The list of hides reads `discover_hides` by the user, and *Show again* deletes by the user
@@ -191,7 +191,7 @@ question or the key, so the four lists still ask IGDB once a day for everybody. 
 game** in `docs/games-igdb.md`.
 
 **Your queue is yours on titles that are everybody's, as a hide is, and its four queries each name
-the user** (#32, 28 November 2026). `QueueService` reads the list, asks whether a game is *queued
+the user** (#32). `QueueService` reads the list, asks whether a game is *queued
 already*, finds the place a game goes, and takes one out, each by `user.Id` where it asks. Without
 the user on the list, somebody else's queue would be in yours. On *queued already*, the first
 person to queue a game would stop the next, who would be told it was queued and find nothing
@@ -231,9 +231,7 @@ exception, six reads and no writes: see **Sharing a board**.
 
 ### Deleting an account
 
-Built for #8 in `docs/plans/games-board-next.md` and deployed on 4 October 2026 (PR #63). What
-the warning looks like
-is `docs/design.md`'s, under **Your data**.
+From #8. What the warning looks like is `docs/design.md`'s, under **Your data**.
 
 | Route | |
 |---|---|
@@ -246,9 +244,9 @@ a delete there would reach `ICurrentUser` with nobody signed in: a 500 where it 
 
 **One statement, and the database takes the rest.** `AccountService.DeleteAsync` is an
 `ExecuteDelete` on the `users` row, and the cascades do everything else: `users` to
-`auth_identities` and `log_entries`, `log_entries` to `notes` and `status_changes`, and since #18
-`notes` to `note_pictures` and those to `note_picture_bytes`; `users` to `discover_hides` since #23
-and to `queued_titles` since #32, neither counted by the warning. Nothing is loaded into memory, and
+`auth_identities` and `log_entries`, `log_entries` to `notes` and `status_changes`, `notes` to
+`note_pictures` and those to `note_picture_bytes`; and `users` to `discover_hides` and to
+`queued_titles`, neither counted by the warning. Nothing is loaded into memory, and
 no list kept in the service can miss a table: the pictures needed no line in it, and
 `SchemaTests.Deleting_an_account_takes_its_pictures_and_nobody_elses` holds the chain. The catalogue stays, a
 HowLongToBeat id somebody pinned included, because it is everybody's. `ExecuteDelete` passes the
@@ -257,9 +255,9 @@ change tracker by, and `StatusHistoryRecorder` with it, which is `docs/data-mode
 
 **A title counts once, however many passes it has had.** The warning says what you would lose as
 the board shows it, so the count is `COUNT(DISTINCT media_id)` per board rather than passes.
-**The pictures are counted apart from the notes they are in**, since #18, because a note that is
-a picture alone is still one note: *…41 notes and 12 pictures*, the words picked at that
-workshop, and left out when there are none. The
+**The pictures are counted apart from the notes they are in**, because a note that is a picture
+alone is still one note: *…41 notes and 12 pictures*, the words picked at #18's workshop, and left
+out when there are none. The
 providers come in the order they were linked, and they are on this contract rather than on
 `MeDto` because the warning is the one thing that reads them. The same person at Google and at
 Discord is two accounts, and the provider is what tells them apart.
@@ -332,11 +330,10 @@ the first deletes the account. With no session check, that case and only that ca
   that: callbacks given to `useMutation` run whatever is still mounted.
 - **Done, it goes to `/signin` with `{ accountDeleted: true }`**, replacing the board's history
   entry, and the sign-in page, once drawn, clears the cache and writes the session as null, which
-  is now true; the delete did both itself until 6 December 2026, which **The frontend** below
-  says held only by TanStack's internals. The card reads
-  *Account deleted* and takes the keyboard, because the board it came from went from under it.
-  Router state rides on the history entry, so reloading that page shows the same card (checked in
-  a browser on 4 October 2026), and signing out still lands on the ordinary one.
+  is now true; the delete once did both itself, which **The frontend** below says held only by
+  TanStack's internals. The card reads *Account deleted* and takes the keyboard, because the board
+  it came from went from under it. Router state rides on the history entry, so reloading that page
+  shows the same card (checked in a browser), and signing out still lands on the ordinary one.
 - **The field is read-only and the buttons are held by `aria-disabled`** while it works, for the
   spreadsheet's measured reason: a real browser takes focus off a control the moment it is
   disabled.
@@ -368,12 +365,12 @@ Checked the same way, against `account/warning.test.ts` (10 cases), the 14 in
 
 ### What's new, kept on the account
 
-Built for #36 in `docs/plans/games-board-next.md` on 5 December 2026. What the app shows is
+From #36. What the app shows is
 `docs/design.md`'s, under **What's new**, and a page left open across a deploy is
 `docs/deploy.md`'s.
 
 **`users.seen_change` is the newest entry of the app's changelog the account has seen**, by its
-slug, `2026-12-05-whats-new`. **Per account rather than per browser**, the workshop's pick: an
+slug, `2026-12-05-whats-new`. **Per account rather than per browser**, the user's pick: an
 entry read on the desktop is not news again on the phone. The changelog is the app's,
 `frontend/src/news/changelog.ts`, shipped in its bundle, so the server keeps a slug and knows
 nothing of what it names; what is newer, and what a marker naming no entry means, are the app's.
@@ -392,7 +389,7 @@ nothing of what it names; what is newer, and what a marker naming no entry means
 - **Null is an account the app has shown nothing yet.** Its first visit writes the newest slug and
   shows nothing, since everything the app ever gained is not news to somebody who just arrived.
   **Every account there when the column came was set by its migration**, `AddSeenChange`, to the
-  entry before #36's, so each is shown #36's once, the workshop's pick. Left null they would all
+  entry before #36's, so each is shown #36's once, the user's pick. Left null they would all
   have read as new and been told nothing, with no error, which is why
   `SeenChangeMigrationTests` runs the migration over a database holding an account, in a database
   of its own, and holds the slug to the changelog's file.
@@ -412,8 +409,8 @@ nothing of what it names; what is newer, and what a marker naming no entry means
 
 ### Sharing a board
 
-Built for #9 in `docs/plans/games-board-next.md` and deployed on 5 October 2026 (PR #65).
-What the banner and the dialog look like is `docs/design.md`'s, under **Sharing a board**. The
+From #9. What the banner and the dialog look like is `docs/design.md`'s, under **Sharing a
+board**. The
 read-only columns and what a share's years are counted from are `docs/board.md`'s, and Stats on a
 share is `docs/stats.md`'s.
 
@@ -474,7 +471,7 @@ gives the same JSON. So `Infrastructure/SqlRecorder.cs` records every command a 
 route a share reaches reads a note* asserts on the commands, after first proving on the owner's own
 board that the recorder can see a note being read.
 
-**Nor a picture, since #18.** A share's cards fill all three of the note's slots with constants,
+**Nor a picture.** A share's cards fill all three of the note's slots with constants,
 so its SQL names neither `notes` nor `note_pictures`, and the same test, now *…reads a note or a
 picture*, proves it over a board with a picture in every note, after seeing the owner's board read
 `note_pictures`. The picture routes are `[Authorize]`d like every route but a share's reads, so
@@ -500,7 +497,7 @@ them and gets 405.
 **Deleting the account kills the share**, through the cascade from `users`, as it takes every pass.
 
 **Checked by putting each fault back**, one at a time against the finished feature.
-`ShareEndpointTests` has 16 cases and `SharedBoardTests` 16, the sixteenth added for #20. Each row
+`ShareEndpointTests` has 16 cases and `SharedBoardTests` 16. Each row
 turned red exactly the tests named, out of those 32; a row that says *then* is two forms planted in
 turn:
 
@@ -512,8 +509,8 @@ turn:
 | Its Stats read as whoever is signed in | *shows its owner's board*, *Stats … whichever columns*, and three anonymous |
 | Its Stats years read as whoever is signed in | *Stats … whichever columns*, and three anonymous |
 | The owner's note on a share's cards | *the owner's column less the note*, *no route a share reaches reads a note* |
-| The header's titles named on a share, added for #20 | *the owner's column less the note and the titles left out*, *counts what a header leaves out and names none of it* |
-| The Stats page's comparison naming its finishes, added for #20 | *counts what a header leaves out and names none of it*, on its Stats half |
+| The header's titles named on a share | *the owner's column less the note and the titles left out*, *counts what a header leaves out and names none of it* |
+| The Stats page's comparison naming its finishes | *counts what a header leaves out and names none of it*, on its Stats half |
 | The note behind a condition on a captured flag | nothing, and correctly: EF 10 evaluates the flag and prunes the branch before writing any SQL. A probe showed no `notes` in the query |
 | The note behind a condition on the row | *no route … reads a note*, on the SQL alone. Every answer was identical |
 | The owner's note on the calendar | *no route … reads a note* |
@@ -578,7 +575,7 @@ Checked the same way, against `share/ShareDialog.test.tsx` (22), `share/SharedBo
 (21) and `share/SharedStatsPage.test.tsx` (9), the share cases added to `SortSelect.test.tsx` (1),
 `columnHours.test.ts` (2), `stats.test.ts` (1), `ComingSoon.test.tsx` (3) and `App.test.tsx` (1),
 and two rows a palette in `index.css.test.ts`. The first sixteen were written after the code, for
-four states rendered and picked on 5 October 2026, so each was checked red by planting the
+four states rendered and picked once it was built, so each was checked red by planting the
 alternative that was not picked, or the fault, rather than by deleting code:
 
 | Fault planted | Red |
@@ -650,9 +647,9 @@ also matches *Finished each month*, so it asks with `exact: true`, as `stats.spe
   flashes the sign-in screen at a signed-in person on every reload; removing the guard fails three
   tests, not one.
 - **It hands the sign-in page the address it turned away, and signing in comes back to it**
-  (#34). What the page says and shows since then, and how it was picked, is `docs/design.md`'s,
-  under **The sign-in page**. Signing in always came back to `/board`, the board that opens
-  first, wherever the session had ended. Now the gate's redirect carries `{ returnTo }` as router
+  (#34). What the page says and shows is `docs/design.md`'s, under **The sign-in page**. Signing in
+  once always came back to `/board`, the board that opens first, wherever the session had ended.
+  Now the gate's redirect carries `{ returnTo }` as router
   state, the way a delete carries `accountDeleted` (`shell/returnAddress.ts` owns the shape), and
   both providers' links send it as `returnUrl`, encoded, so a session that ended on the films board
   or a Stats page comes back to it. The page takes only a path on this site, what
@@ -660,10 +657,9 @@ also matches *Finished each month*, so it asks with `exact: true`, as `stats.spe
   `/\host` are another site to a browser.
 - **Signing out carries no address, on purpose.** `useSignOut` goes to `/signin` itself, as a
   delete does, so signing in again opens the board that opens first, as `/signin` typed or
-  bookmarked does: the workshop's pick, since signing out is leaving rather than being turned
-  away. It used to leave the move to the gate, which would now carry the board just left.
-- **Leaving forgets who was signed in only once the sign-in page is drawn** (PR #133, deployed
-  6 December 2026). Signing out and a delete each go to `/signin` saying so in the router state,
+  bookmarked does: the user's pick, since signing out is leaving rather than being turned away. It used to leave the move to the gate, which would now carry the board just left.
+- **Leaving forgets who was signed in only once the sign-in page is drawn.** Signing out and a
+  delete each go to `/signin` saying so in the router state,
   `{ signedOut: true }` or `{ accountDeleted: true }`, and the page, reached either way, empties
   the cache and then writes the session as nobody, so the write survives the emptying
   (`useForgetSession`, in `shell/useSession.ts`). Reached any other way it forgets nothing, so a
@@ -675,9 +671,9 @@ also matches *Finished each month*, so it asks with `exact: true`, as `stats.spe
   reach the gate before the sign-in page was drawn, on the board being left; the cache emptied
   behind it, the gate asked the server again, and on the answer turned the board away with its
   address, which signing in would then come back to. `App.test.tsx`'s *is the board that opens
-  first after signing out*, run alone, was red 14 of 20 at #37's build. On 6 December 2026 before
-  the fix it was 0 of 20 on an idle machine and 7 of 20 with 23 of 24 cores busy, and after it
-  0 of 20 under the same load: the odds were the machine's load, and only the order could hold.
+  first after signing out*, run alone, was once red 14 of 20; before the fix it was 0 of 20 on an
+  idle machine and 7 of 20 with 23 of 24 cores busy, and after it 0 of 20 under the same load: the
+  odds were the machine's load, and only the order could hold.
   A delete emptied the cache before it wrote, and a query emptied from the cache tells nobody
   reading it, so its gate never heard: safe by TanStack's internals rather than by anything
   here, and held to the same order now.
@@ -689,8 +685,8 @@ also matches *Finished each month*, so it asks with `exact: true`, as `stats.spe
   somebody to sign in, and finds the cache as it was.
 - **No browser was seen meeting it.** The gate's second question had to come back before the
   sign-in page was drawn, which MSW, answering in the same process, managed under load and a
-  network seldom would, and the end-to-end case for it passed in every full run recorded since
-  #34. It was fixed for being wrong, not for being met, so it has no entry in the app's changelog
+  network seldom would, and the end-to-end case for it passed in every full run recorded. It was
+  fixed for being wrong, not for being met, so it has no entry in the app's changelog
   or in `docs/history.md`.
 - **The workshop's own example cannot happen yet.** It was *Make your own* on a films share landing
   on the films board, but only the games board can be shared (`share` is `null` on every other
@@ -698,7 +694,7 @@ also matches *Finished each month*, so it asks with `exact: true`, as `stats.spe
   whose *Make your own board* goes to `/`. *Make your own* on a games share lands on the games
   board, where it always landed for a stranger. The return address is there for the day a second
   board can be shared, and for every session that ends somewhere other than the first board.
-- **The sign-in page's heading is *HobbyTracker* since #34, as the board's header is.** A test that
+- **The sign-in page's heading is *HobbyTracker*, as the board's header is.** A test that
   finds the sign-in screen by its heading finds the board as well, and one asserting the screen is
   absent passes for nothing; `App.test.tsx` finds it by a provider's link.
 - **A probe that fails reads as signed out, which is a known gap rather than a decision.**
@@ -759,9 +755,9 @@ Named so they are not rediscovered.
   The exposure is resources: unbounded rows into `media`, the IGDB quota against a 4 req/s limit,
   TMDB's against roughly 40 req/s, and unbounded HowLongToBeat lookups **from whatever address the
   app is deployed on**, at a site with a documented history of blocking unofficial clients. That
-  last one is the real risk. **Since #18 the disk is one too**: pictures are capped at 1 GB an
-  account, which bounds one account and not how many get made, and every nightly dump holds them
-  again. Sign-up was kept open when that was weighed at the #18 pickup. Until the setting exists
+  last one is the real risk. **The disk is one too**: pictures are capped at 1 GB an account, which
+  bounds one account and not how many get made, and every nightly dump holds them again. Sign-up
+  was kept open when that was weighed, at #18. Until the setting exists
   the gate belongs *in front of* the app rather than in it. Design when it is wanted: a bool on
   `AuthOptions`, checked in `AuthService.SignInAsync` **before creating a user** so existing
   accounts keep working while it is off, and flippable by environment variable without a rebuild.
@@ -802,7 +798,7 @@ the two-user specs expressible.
 **Every spec signs in in its `beforeEach`, and seeds through `page.request`.** Playwright's standalone
 `request` fixture keeps its own cookie jar, so signing the page in leaves the seeding anonymous.
 
-**Three specs press a provider on the sign-in page itself** (#34, in `auth.spec.ts`): one from
+**Three specs press a provider on the sign-in page itself**, in `auth.spec.ts`: one from
 `/signin` with no address, one after a session ends on the films board, and one after signing out
 of it. `nextSignIn` tells the stub who signs in next without starting the flow. Until then every
 spec went straight to the start route, past the page, so nothing pressed one of its links.
@@ -810,7 +806,7 @@ spec went straight to the start route, past the page, so nothing pressed one of 
 **A component test that signs out needs the session probe to change its answer.** The sign-in
 page empties the cache once it is drawn, and the test client keeps nothing nobody is reading, so
 whatever mounts afterwards asks `/api/auth/me` again, and a stub that still answers somebody signs
-them straight back in. Until 6 December 2026 the gate asked in the middle of signing out, which
-was the race under **The frontend**. `signOutServer` in `src/test/auth.ts` answers as the
+them straight back in. The gate once asked in the middle of signing out, which was the race under
+**The frontend**. `signOutServer` in `src/test/auth.ts` answers as the
 server does, somebody until the sign-out and nobody after.
 
