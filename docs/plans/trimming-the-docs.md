@@ -11,46 +11,56 @@ reason.** Docs only, over more than one session: no deploy and no changelog entr
 | 1. Branch `trimming-the-docs` from `origin/main` (99f022c, #134) | done |
 | 2. This inventory, and the open decisions asked | done; answers in **Decided** |
 | 2b. Every destination holds what CLAUDE.md is about to cut | done |
-| 3. CLAUDE.md rewritten | |
-| 4. `frontend/src/docs.test.ts` red, then green, each fault put back | |
-| 5. `.claude/rules/`, if adopted | |
+| 3. CLAUDE.md rewritten | done: 136,178 → 22,072 characters |
+| 4. `frontend/src/docs.test.ts` red, then green, each fault put back | done |
+| 5. `.claude/rules/`, nineteen rules | done |
 | 6. `docs/design.md` | |
 | 7. `docs/board.md` | |
 | 8. `docs/games-igdb.md` | |
 | 9. `docs/journal.md` | |
 | 10. `docs/auth.md` | |
 | 11. The rest, largest first: deploy, data-model, stats, games-hltb, anime-mal, export, games-reviews, movies-tmdb, tv-tmdb | |
-| 12. The plan file's note at its top, and `docs/plans/rules.md` | |
+| 12. The plan file's note at its top, and `docs/plans/rules.md` | done |
 | 13. Vitest, typecheck, the backend built for the `.cs` comments; the PR | |
 
 ## Where it stands
 
-Branch `trimming-the-docs`, from `origin/main` at #134's merge, not pushed.
+Branch `trimming-the-docs`, from `origin/main` at #134's merge, **not pushed**. Steps 1 to 5 and
+12 are done, a commit per file; Vitest (92 files, 2,016 tests) and the typecheck were green at
+the end of the first session, and the backend built clean after the `.cs` comments changed.
 
-**Done, a commit per file:** the inventory and the decisions; `docs/plans/open-items.md` committed
-as the review left it; `docs/testing.md`, `docs/setup.md` and `docs/adding-a-hobby.md` made from
-CLAUDE.md word for word; the schema and the time decisions in `docs/data-model.md`; a Settled table
-in board, games-igdb, journal and anime-mal, and CLAUDE.md's fuller rows merged into the tables
-design, auth, stats, games-reviews, export and games-hltb already had; auth.md's *Not built yet*
-takes the small things about accounts, and `docs/deploy.md` cites it; the `ThenInclude` trap told
-in `docs/journal.md`, which never had it; the swept HowLongToBeat and anime plans' corrections in
-their docs; `docs/plans/rules.md`, and the archive's note at its top.
-
-**Checked by script before CLAUDE.md is cut** (`traps.mjs`, `exists.mjs` in the session's
-scratchpad, rebuilt easily): every What fails silently row is told in full in a doc but the plans
-sweep, which stays in CLAUDE.md; all 47 facts of *What exists*, of the four phases `history.md`
-lacks and of the anime plan are in a doc or the README. Workshop record cut from a row is in its
-feature's section of the archive; a row older than the archive keeps its record in git, as
+**CLAUDE.md is 22,072 characters**, under the ceiling of 25,000. Every destination was given what
+CLAUDE.md held before it was cut, and checked by script: 43 traps told in full in their docs but
+the plans sweep, which CLAUDE.md keeps; 47 facts of *What exists*, of the four phases
+`docs/history.md` lacks and of the anime plan. Two things no doc had went into one:
+`docs/journal.md` now tells the `ThenInclude` trap, and `docs/games-hltb.md` and
+`docs/anime-mal.md` keep their swept plans' corrections. The phase list CLAUDE.md kept is
 `git show 99f022c:CLAUDE.md`.
 
-**`frontend/src/docs.test.ts` is written and red, and not committed**: CLAUDE.md at 136,178
-against 25,000, and two broken citations, `lib/time.ts` and `HltbBackfillWorker.cs`.
+**`frontend/src/docs.test.ts`**: CLAUDE.md's ceiling and a `CEILINGS` map for the docs to join;
+every doc CLAUDE.md names exists; every section cited in bold, four Markdown forms and the C#
+`<b>`/`<c>` one, names a heading or bold lead-in (the archive is not scanned; an example of a
+form writes `docs/….md`, which no scan reads as a file); and the rules' paths parse as a quoted
+list, match tracked files, and name docs there are. Faults put back, each red alone: CLAUDE.md past
+25,000; either old broken citation; a cited heading renamed; the map naming a doc there is not; the
+scan's commonest form unread; a glob matching nothing; paths as one string; a rule's doc there is
+not; and no rules at all.
 
-**Next**: CLAUDE.md rewritten in one commit; the citations (`lib/time.ts`,
-`HltbBackfillWorker.cs`, the migration, `.http`, `.csproj`, `LibraryEndpointTests.cs`,
-`tmdb-stub.mjs`, every area doc's header, `open-items.md`, the memory note
-`hobbytracker-phase-plan.md`); the test green and each fault put back; then the rules files,
-then the area docs' trims, each with its ceiling.
+**The rules work.** Claude Code loaded `.claude/rules/testing.md` alone, mid-session, the moment
+`docs.test.ts` was read: the CRLF frontmatter parses and the scope holds.
+
+**Next, steps 6 to 11: the area docs**, largest and most read first — design, board, games-igdb,
+journal, auth, then deploy, data-model, stats, games-hltb, anime-mal, export, games-reviews,
+movies-tmdb, tv-tmdb. For each: what is true now and why stays, with the traps, the tests that
+hold them, the Settled table at its top and every *the user's pick*; the workshop record (renders,
+picks, dates, PR numbers, measurements as taken) goes, once grepped for in the feature's section
+of the archive, and is added there if it is missing, since the archive is added to but never
+trimmed. A measurement that is a reason stays, as its number. A heading something cites stays,
+or every citation is updated, which `docs.test.ts` catches. **One commit per doc, adding its
+ceiling to `CEILINGS` at its trimmed size plus 10%, rounded up to the thousand.** `design.md`'s
+icon section, which opens with a quarter of workshop record before its rules, is the example the
+user gave. Then step 13: Vitest, typecheck, the backend built if a `.cs` comment changed, and the
+PR, docs only: no deploy and no changelog entry.
 
 ## The three tiers
 
