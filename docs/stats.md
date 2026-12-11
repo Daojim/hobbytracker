@@ -5,10 +5,8 @@
 > files a change needs.
 
 **What a year of a hobby added up to**, on a page of its own under the board:
-`/board/:hobby/stats/:year`, or `/all` for every year. Built on 2 October 2026 for #5 in
-`docs/plans/games-board-next.md`, on the games board only, and deployed on the 3rd (PR #52). **It is
-the year in review as well**: on 1 November 2026 the user chose it for that role over a page of
-its own.
+`/board/:hobby/stats/:year`, or `/all` for every year. From #5, on the games board only. **It is the
+year in review as well**, the user's pick over a page of its own.
 
 | | |
 |---|---|
@@ -16,15 +14,13 @@ its own.
 | The way in | **"Stats for 2026 →" on the board's year row**, carrying the year the board is showing, or `/all` under All years. On a phone too, where the row already is |
 | The tiles | Finished · Completion · Vs HowLongToBeat · Rating, four across from 1280px |
 | The panels | Finished each month (covers) · Ratings (a column per point, **each opening the finishes rated there**) · You and HowLongToBeat (a bar per game) · Backlog (oldest first), two across from 1024px, in the board's wells |
-| A rating's finishes | **Each rated column of the Ratings chart is a button**, its count in the accent and a tab under it when open, **opening the finishes rated at that point in the panel, two across**: a cover, a name and the exact rating a row, the user's pick, highest first. A game finished twice at the point is two rows, each with its day, the user's pick. **One filing for a column and its list**, so a count is its list's length. A press elsewhere leaves it open, since closing it would move what is under the pointer. **A share's chart is the picture it was.** #21. See **The finishes behind a rating** |
+| A rating's finishes | **Each rated column of the Ratings chart is a button**, its count in the accent and a tab under it when open, **opening the finishes rated at that point in the panel, two across**: a cover, a name and the exact rating a row, the user's pick, highest first. A game finished twice at the point is two rows, each with its day, the user's pick. **One filing for a column and its list**, so a count is its list's length. A press elsewhere leaves it open, since closing it would move what is under the pointer. **A share's chart is a picture.** #21. See **The finishes behind a rating** |
 | A finish's journal | **Its cover and its row in a rating's list open its game's journal, current pass first, over the page: the board's drawer, whole, moves included**, which reversed #21's *nothing opened from a row*. A move made there lands last in its new column, where the board's own journal lands it. **Every write that can change a finish settles the page**, from the drawer over it and from the board, because the app keeps an answer 30 seconds and a move was missing from the page on the way back. A cover rings in the accent under the pointer, a row is a button with its name in the accent, and a phone keeps its 32px covers. **Not on a share**, which `Dashboard`'s type holds. The hours chart's rows and the backlog's were offered and left alone. #25. See **The journal from the page** |
 | Hobbies | **Games only**, from `HobbyDefinition.stats`. The API answers for every hobby |
 | On a share | **The owner's page, whole**, when the share shows Stats: `/share/:token/stats/:year?`, under the share's banner, in words written to nobody. See **On a share** |
 
-Every row of that table was decided with the user on 2 October 2026: the first four questions
-before anything was drawn, the rest from a private page of renders,
-https://claude.ai/artifact/Cb1T1pYGFvdi35ULXn3Pq2. All twelve recommendations were taken.
-`docs/design.md`, **Stats**, has what each looks like and what it was picked over.
+Every row of that table was decided with the user. `docs/design.md`, **Stats**, has what each looks
+like.
 
 ## The two routes
 
@@ -36,10 +32,10 @@ https://claude.ai/artifact/Cb1T1pYGFvdi35ULXn3Pq2. All twelve recommendations we
 `StatsDto` carries four things, and its doc comment says why each is the shape it is:
 
 - **`finished`**: every pass in Completed whose finish is in the year, oldest first, each with its
-  title, cover, the instant it was finished, its rating, your hours and the title's length. With
-  no year, every pass in Completed, a finish with its date cleared included and sorted last. Since
-  #24 a finish can be kept as a year, `completedYear` beside a null `completedAt`, and it is in its
-  year as it is, after the year's dated finishes.
+  title, cover, the instant it was finished, its rating, your hours and the title's length. With no
+  year, every pass in Completed, a finish with its date cleared included and sorted last. A finish
+  can be kept as a year (#24), `completedYear` beside a null `completedAt`, and it is in its year as
+  it is, after the year's dated finishes.
 - **`hours`**: a `ColumnHours`, over those finishes, by the column header's rules.
 - **`completion`**: `{ finished, going, dropped }` over the passes started in the year.
 - **`backlog`**: the Backlog column as the board draws it, oldest first, each with when its pass was
@@ -47,11 +43,10 @@ https://claude.ai/artifact/Cb1T1pYGFvdi35ULXn3Pq2. All twelve recommendations we
 
 ## Every playthrough, not every title
 
-**The board is about where things are now, so it shows a title once, by its latest pass. Stats
-are about what happened, so every pass counts for what it did.** Decided with the user before
-anything was drawn. A game finished in March and replayed in June is still a March finish, and
-a game finished twice is two finishes. A year's numbers never change because of something done
-later, which is what a year in review needs.
+**The board is about where things are now, so it shows a title once, by its latest pass. Stats are
+about what happened, so every pass counts for what it did.** Decided with the user. A game finished
+in March and replayed in June is still a March finish, and a game finished twice is two finishes. A
+year's numbers never change because of something done later, which is what a year in review needs.
 
 **The cost, accepted when it was chosen: the Completed column and the Stats page can disagree
 about the same year.** The column counts titles whose latest pass is a finish in that year, so a
@@ -75,18 +70,17 @@ stops counting in every year by the same write, with nothing here to change;
 
 **Completion** is the share of the passes *started* in the year that are finished, beside how many
 are still going (Playing and On Hold) and how many were dropped. Decided with the user over the
-share of what was settled in the year, which would have needed a drop date that has only been
-recorded since 1 October 2026, and over an all-time share with the backlog in it. Three rules sit
-under it:
+share of what was settled in the year, which needs the day of each drop, known only since the column
+history began, and over an all-time share with the backlog in it. Three rules sit under it:
 
 - **Started is the start, or the finish when there is no start.** Adding a title straight to
   Completed stamps a finish and nothing else, and a finish began no later than it ended. **Each
   of either kind** (#24): a start kept as 2018 beside a finish on a day in 2019 is a 2018 start,
   and a finish kept as a year with no start of either kind starts in that year.
 - **A pass in Backlog has not started**, whatever date it carries: the move into Backlog clears
-  both, so a date there is left over from an edit. It is in none of the three counts. That is
-  the one place this is decided. The query used to filter Backlog out *as well*, and the
-  test could not tell which of the two held the rule. See **Checked by putting each fault back**.
+  both, so a date there is left over from an edit. It is in none of the three counts. **That is the
+  one place this is decided**: with the query filtering Backlog out *as well*, the test could not
+  tell which of the two held the rule. See **Checked by putting each fault back**.
 - **With nothing started there is no rate**, and the tile says *Nothing started in 2026* rather
   than 0%, which would say you finished none of it. The client works the share out, because it
   is the one that has to say that.
@@ -124,16 +118,15 @@ it does not.** The user's own words for the ask were *"X was added to your backl
   than recording it and its undoing; see **A pass's history** in `docs/data-model.md`. Two rows
   would have read *0 days*. `A_title_finished_by_mistake_and_put_back_has_waited_all_along`.
 - **Otherwise the pass's `logged_at`, labelled *added***. A pass with no rows was made before
-  recording began on 1 October 2026 and has not moved since. When it was made is when it went on
-  your board, which for a title moved back since is *earlier* than its wait began. So the word
-  claims only that.
-- **A note under the list says what *added* means, and only while a title says it.** On the day it
-  shipped that was nearly every title, and in time it will be none.
+  recording began and has not moved since. When it was made is when it went on your board, which for
+  a title moved back since is *earlier* than its wait began. So the word claims only that.
+- **A note under the list says what *added* means, and only while a title says it**, which in time
+  will be none.
 - **The days are counted here**, from the instant's day in the journal zone to `todayHere()`, so
   11:30pm yesterday is one day ago rather than today.
 
-No age on Backlog cards, for now. It was rendered and not picked: at 1440 it added a line to every
-Backlog card, and a card would need a date the board row does not carry.
+**No age on Backlog cards, for now**, the user's pick: at 1440 it added a line to every Backlog
+card, and a card would need a date the board row does not carry.
 
 ## The server sends facts, and the client files them
 
@@ -152,12 +145,11 @@ exactly at that end is the next year's first instant. So a year's undated finish
 dated ones in this list and in every list the page makes of it, and under All years each sits with
 its own year. The year's span is the first place the zone is applied, so this adds none.
 
-**The year meets an instant on the clock, in both directions.** `IJournalClock.SpanOf(year)`
-turns a year asked for into the instants it covers, and `IJournalClock.YearsOf(instants)` turns
-stored instants into years. Both moved there from `LibraryService` when a second service needed
-them, so the board's `?year=` and the Stats page's, and the board's years and the Stats page's,
-are each one implementation rather than two. That is what keeps the two pages agreeing about which
-year 8pm on New Year's Eve belongs to. `JournalClockTests` holds both.
+**The year meets an instant on the clock, in both directions.** `IJournalClock.SpanOf(year)` turns a
+year asked for into the instants it covers, and `IJournalClock.YearsOf(instants)` turns stored
+instants into years. So the board's `?year=` and the Stats page's, and the board's years and the
+Stats page's, are each one implementation rather than two, which is what keeps the two pages
+agreeing about which year 8pm on New Year's Eve belongs to. `JournalClockTests` holds both.
 
 **Two things do come added up**, each because it has a home on the server already: `hours`, by
 the column header's rules, and `completion`, which is over passes that are mostly not finishes and
@@ -167,14 +159,13 @@ counted twice, and they cannot disagree.
 
 ## One set of rules for hours
 
-**`HoursTally.Of` is where the rules for adding up hours live**, moved out of
-`LibraryService.HoursOfAsync` when the Stats page needed them too: a title with no figure is left
-out and counted, never added as nought, and the comparison is over the titles that have both. The
-board's headers call it over a column's titles, and the Stats page over a year's finishes.
-**Since #20 it can name what each count leaves out**, which a board column asks it to and the
-Stats page does not: a year's finishes are passes, so a game finished twice would be named twice,
-and a share's Stats page is the owner's, where which finishes have no hours logged, title by title,
-is more than a share shows. The page's comparison is in words, as it was.
+**`HoursTally.Of` is where the rules for adding up hours live**: a title with no figure is left out
+and counted, never added as nought, and the comparison is over the titles that have both. The
+board's headers call it over a column's titles, and the Stats page over a year's finishes. **It can
+name what each count leaves out**, which a board column asks it to and the Stats page does not: a
+year's finishes are passes, so a game finished twice would be named twice, and a share's Stats page
+is the owner's, where which finishes have no hours logged, title by title, is more than a share
+shows.
 
 **And the words are the header's too.** The panel's two lines are `columnHoursLines(definition,
 'Completed', …)` handed the year's finishes, so *221 h played vs ~212 h to beat · over 8 games ·
@@ -200,44 +191,40 @@ goes by title.
 
 - **Nothing is fetched until the year is known.** The bare address waits for the years and then
   replaces itself with the latest, so the whole history is never fetched and painted on the way.
-  There is no year control while it waits, for the board's reason: it would say *All years* about
-  a page that is about to open on this one. The first version had one, and the component test
-  that waits for the control caught it reading *All years*.
+  There is no year control while it waits, for the board's reason: it would say *All years* about a
+  page that is about to open on this one.
 - **The year control is the board's own `YearPicker`**, so a year it keeps on offer when the list
   has not got it — an address naming a year before the list arrives — is kept here too. Changing
   it replaces the address, so Back returns to the board rather than through every year tried.
-- **Every finish is a cover, however busy the month.** A month stopped at six covers and said
-  "+2" until 29 October 2026. A stack starts with the month's first finish, so the cap kept the
-  oldest six and hid the newest, and October 2026's "+1" was a game finished the night before.
-  The tile took the slot the seventh cover fills, so showing all seven cost the panel nothing.
-  Picked from renders over four ways of opening the rest; see **Stats** in `docs/design.md`.
-  A busy year's chart still shows the six quickest and six slowest with *Show all*, and the
-  backlog six with *Show all 14*, the wording the renders had.
+- **Every finish is a cover, however busy the month**, the user's pick over four ways of opening the
+  rest. A month once stopped at six covers and a "+2", and a stack starts with the month's first
+  finish, so the cap kept the oldest six and hid the newest. The tile took the slot the seventh
+  cover fills, so showing all seven costs the panel nothing. See **Stats** in `docs/design.md`. A
+  busy year's chart still shows the six quickest and six slowest with *Show all*, and the backlog
+  six with *Show all 14*.
 - **The months reflow rather than swap.** One list: across on a wide screen, a stack per month
   with the first finish at the bottom; a row per month on a phone, where the months still to come
   are left off. A screen reader and a test meet one of each.
-- **A year's kept finishes are a group after December** (#24), set apart by a rule and labelled
-  with the year, and named *2024, no month* aloud: round three's picks over a group before
-  January, no rule, and *No month*, which took two lines even at 1440 and lifted its stack. On a
-  phone the group is a row after December's with no rule. **A year with no day in it at all is
-  that group alone**, piled four across, rather than twelve empty months beside it: 199px tall at
-  1440 where the months made it 255.
-- **Under All years each year is a row, at every width** (#24), the phone's layout: round three's
-  pick, once a board filled backwards has many years. Ten year piles side by side made each one
-  cover wide and 2025's 28 finishes a tower, the panel 1,755px tall at 1440; a row a year is 660px.
+- **A year's kept finishes are a group after December** (#24), set apart by a rule and labelled with
+  the year, and named *2024, no month* aloud: the user's picks over a group before January, no rule,
+  and *No month*, which took two lines even at 1440 and lifted its stack. On a phone the group is a
+  row after December's with no rule. **A year with no day in it at all is that group alone**, piled
+  four across, rather than twelve empty months beside it: 199px tall at 1440 where the months made
+  it 255.
+- **Under All years each year is a row, at every width** (#24), the phone's layout: the user's pick,
+  since a board filled backwards has many years. Ten year piles side by side made each one cover
+  wide and a year of 28 finishes a tower, the panel 1,755px tall at 1440; a row a year is 660px.
   **The covers keep the phone's `w-8` at every width**: given a stack's `sm:w-full`, a cover in a
-  row is as wide as the panel, and the renders measured that page 15,764px tall. It replaced a pile
-  four covers across per year.
-- **The months still to come are not dimmed**, which the renders showed with an opacity. A month's
-  label is `text-muted`, held at 4.5:1 on every theme, and an opacity takes it under — the rule
-  the hobby nav's *Soon* is written down for in `docs/design.md`.
+  row is as wide as the panel, and that page was measured 15,764px tall.
+- **The months still to come are not dimmed.** A month's label is `text-muted`, held at 4.5:1 on
+  every theme, and an opacity takes it under — the rule the hobby nav's *Soon* is written down for
+  in `docs/design.md`.
 - **Every chart is drawn for the eye and said in full to a screen reader.** The covers are images
-  named for their titles in a list named for its month, and on your page each is a button named
-  by its cover, since #25. Each bar of the comparison is a list item
-  that says *18% quicker: 10.5 hours played against about 12.76 hours to beat*, and shows the hours
-  on hover and on keyboard focus. The ratings are a button for each point that has any, *22 rated
-  8*, and on a share, where nothing opens, a list of the same words. See **The finishes behind a
-  rating**.
+  named for their titles in a list named for its month, and on your page each is a button named by
+  its cover. Each bar of the comparison is a list item that says *18% quicker: 10.5 hours played
+  against about 12.76 hours to beat*, and shows the hours on hover and on keyboard focus. The
+  ratings are a button for each point that has any, *22 rated 8*, and on a share, where nothing
+  opens, a list of the same words. See **The finishes behind a rating**.
 - **A hobby with no `stats` block has no page and no way in.** Its address goes to its board, as
   Discover's does. Turning it on for another hobby is that block in its file, and the comparison
   also needs the pass to record hours and the hobby's `columnHours` words, so films would get
@@ -246,8 +233,7 @@ goes by title.
 ## The finishes behind a rating
 
 **On your page, each rated column of the Ratings chart opens the finishes rated at that point.**
-Built on 7 November 2026 for #21 in `docs/plans/games-board-next.md`, which has both rounds of
-choices, from renders of the user's own finishes; the look is `docs/design.md`'s, under **Stats**.
+From #21; the look is `docs/design.md`'s, under **Stats**.
 
 - **One filing for a column and its list.** `ratingLists` in `stats/stats.ts` files every rated
   finish under the whole point below its rating to the tenth, so a 9.5 is a 9 and only a 10.0 is a
@@ -257,22 +243,19 @@ choices, from renders of the user's own finishes; the look is `docs/design.md`'s
 - **Every playthrough is a row**, as every playthrough is a finish: a list is as long as the count
   over its column. A game finished twice at one point is two rows, and **only those two say which
   finish each is**, *finished Sep 15, 2025*, by the day `formatJournalDate` writes rather than the
-  month, which would read the same for two finishes in one month. The user picked dated rows over
-  two plain ones. None of their 61 finishes was a replay when it was built. A finish kept as a year
-  says *finished in 2019* (#24), round three's pick, through `passDateAfterWord` in
-  `lib/passDate.ts`.
+  month, which would read the same for two finishes in one month. Dated rows are the user's pick
+  over two plain ones. A finish kept as a year says *finished in 2019* (#24), the user's pick,
+  through `passDateAfterWord` in `lib/passDate.ts`.
 - **Highest first, then the order sent**, which is the order finished: under 8, the 8.5s lead and
   the 8.0s follow oldest first. `Array.prototype.sort` is stable, which is what keeps the second
   half of that.
 - **A row is a cover, a name and the exact rating**, `★ 8.5`, coloured and read aloud as a card's
-  is, because a point holds a 9.0 and a 9.5 alike. **It opened nothing until #25**, because the
-  journal was the board's, and opening it here would have mounted the drawer on a page with none
-  of the board's moves. Since 20 November 2026 the whole row is a button that opens that game's
-  journal, its name in the accent: see **The journal from the page**.
+  is, because a point holds a 9.0 and a 9.5 alike. **The whole row is a button that opens that
+  game's journal**, its name in the accent: see **The journal from the page**.
 - **The list is part of the panel, two across from `sm`**, down the first column and then the
-  second. It covers nothing, so nothing pressed elsewhere closes it: shutting it on such a press,
-  as #20's list over the cards shuts, would move whatever is under the pointer. **The column again,
-  another column, or Escape** closes or swaps it, one list at a time.
+  second. It covers nothing, so nothing pressed elsewhere closes it: shutting it on such a press, as
+  a header's list over the cards shuts, would move whatever is under the pointer. **The column
+  again, another column, or Escape** closes or swaps it, one list at a time.
 - **A change of year closes it**, because `Dashboard` keys the chart by the year. Without the key a
   year fetched before comes from the cache, the page is not rebuilt on the way there, and the list
   would stay open on the new year's finishes when a year that had to load closed it.
@@ -282,11 +265,11 @@ choices, from renders of the user's own finishes; the look is `docs/design.md`'s
   named by it. Nothing in the list takes the keyboard, so it stays on the column, where Escape
   finds it. A point with nothing rated is not a button.
 
-**On a share the chart is the picture it always was.** A share's Stats page names no rating
-title by title, and a list per point would name every one. So its columns press nothing, its
-counts stay muted, and a screen reader is given the counts as a list. **The voice is what tells
-the two apart**: `RatingSpread` opens lists exactly when its words are said to the owner, which
-is what `voice="own"` means, so a share cannot be handed lists by a second flag left set.
+**On a share the chart is a picture.** A share's Stats page names no rating title by title, and a
+list per point would name every one. So its columns press nothing, its counts stay muted, and a
+screen reader is given the counts as a list. **The voice is what tells the two apart**:
+`RatingSpread` opens lists exactly when its words are said to the owner, which is what `voice="own"`
+means, so a share cannot be handed lists by a second flag left set.
 
 **Checked by putting each fault back**, one at a time, against the finished feature, with a
 script that restored the file after each run:
@@ -322,38 +305,34 @@ turned the desktop case red rather than the phone's.
 ## The journal from the page
 
 **On your page a finish opens its game's journal**: every cover in Finished each month, and under
-All years in Finished each year, and every row in a rating's list. Built on 20 November 2026 for
-#25 in `docs/plans/games-board-next.md`, which has both rounds of choices, every one the
-recommendation; the look is `docs/design.md`'s, under **Stats**. Each game's row in the hours chart
-and each title in the Backlog panel were offered too, and stay as they are.
+All years in Finished each year, and every row in a rating's list. From #25; the look is
+`docs/design.md`'s, under **Stats**. Each game's row in the hours chart and each title in the
+Backlog panel were offered too, and stay as they are.
 
-- **The drawer is the board's, whole.** The same `EntryDrawer`, opened and closed by `useJournal`,
-  which was lifted out of `BoardPage` for it, so Back closes it, the keyboard goes back to the
-  cover or row that opened it, and a reload comes back to it. The year and an open rating list are
-  as they were when it closes, because the history entry carries the same path and the page is not
-  rebuilt.
+- **The drawer is the board's, whole.** The same `EntryDrawer`, opened and closed by `useJournal` as
+  the board's is, so Back closes it, the keyboard goes back to the cover or row that opened it, and
+  a reload comes back to it. The year and an open rating list are as they were when it closes,
+  because the history entry carries the same path and the page is not rebuilt.
 - **It opens the title, current pass first**, as every other door does, so a game finished in 2023
   and replayed since opens on the replay, the finish under Earlier passes. Opening at the finish
-  pressed was offered and not picked; none of the user's 61 finishes was a replay when it was.
+  pressed was offered and not picked.
 - **Moves included, and they land where the board's journal lands them.** The pass's heading
   offers the columns the board draws, less any taken off in Settings, and a move goes through
   `useOffBoardMoves`: the board's route and the board's `settleMove`, then the new column read
   whole and its order written with the title last. Left to the server, a replay would land on top
   of its column and a finish put back would keep the place number it had in Completed.
-- **Every write the drawer makes settles the page behind it**: a move, a rating, a date, your
-  hours, a HowLongToBeat figure, a pass deleted. The plan named moves alone; a finish's rating or
-  day is as much the page's as its column is. `useJournalEntry`'s `refresh` calls `settleStats`
-  beside the board's keys, so a rating changed moves the game between the chart's columns while
-  the drawer is still open.
-- **And every write anywhere that can change a finish settles it too**, which fixed a bug found at
-  pickup. `statsKey`'s comment said a page mounting refetches anything stale, *at the default stale
-  time of nought*, so nothing on the board need settle it. The app's stale time is 30 seconds: a
-  move or a rating made within 30 seconds of leaving the page was missing from it on the way back,
-  until a reload, and for the five minutes an unwatched answer is kept, the old numbers were drawn
-  first. `settleStats` drops the page's answers where nothing shows them and asks again where
-  something does, from a move, a title taken off, an add and a write in the journal. **The test
-  client's stale time is nought**, so no page test could see the first half of that; the board's
-  four cases read what the cache is left holding instead.
+- **Every write the drawer makes settles the page behind it**: a move, a rating, a date, your hours,
+  a HowLongToBeat figure, a pass deleted, because a finish's rating or day is as much the page's as
+  its column is. `useJournalEntry`'s `refresh` calls `settleStats` beside the board's keys, so a
+  rating changed moves the game between the chart's columns while the drawer is still open.
+- **And every write anywhere that can change a finish settles it too.** The app's stale time is 30
+  seconds, not TanStack's default of nought, so without it a move or a rating made within 30 seconds
+  of leaving the page is missing from it on the way back, until a reload, and for the five minutes
+  an unwatched answer is kept, the old numbers are drawn first. `settleStats` drops the page's
+  answers where nothing shows them and asks again where something does, from a move, a title taken
+  off, an add and a write in the journal. **The test client's stale time is nought**, so no page
+  test could see the first half of that; the board's four cases read what the cache is left holding
+  instead.
 - **Never on a share.** A share shows the Stats page and never a note, so its covers stay pictures
   and it has no lists to open. `Dashboard` takes the way in only with the owner's voice, by its
   type, as #21 tied the lists to the voice so that no second flag left set could hand a share
@@ -380,9 +359,9 @@ with a script that restored the file after each run. Every fault turned red exac
 
 ## On a share
 
-**A share that shows Stats shows the owner's page, whole.** Decided at the #9 workshop on 4 October
-2026: every finish, and what was dropped counted as a number with no titles, whichever columns the
-share shows. So the only thing a share decides about Stats is whether they are on it. The page is
+**A share that shows Stats shows the owner's page, whole**, the user's pick (#9): every finish, and
+what was dropped counted as a number with no titles, whichever columns the share shows. So the only
+thing a share decides about Stats is whether they are on it. The page is
 `/share/:token/stats/:year?`, reached by *Stats for 2026 →* on the share's year row, and a share
 without Stats sends that address to the share's board, as a hobby with no Stats page sends its own
 to its board. What a share is, and why its anonymous routes are safe, are `docs/auth.md`'s, under
@@ -398,12 +377,11 @@ to its board. What a share is, and why its anonymous routes are safe, are `docs/
   the columns it shows.
 - **It is the board's own `Dashboard` and `StatsHeading`, handed `voice="shared"`.** The phrases
   this page writes to its owner, *of the games you started*, *You and HowLongToBeat*, *in your
-  backlog*, *Back to your board* and the rest, the column header's *without your hours* among
-  them, each have a second form side by side with the first. The table of all twelve, on the
-  board and this page, is in `docs/design.md`, under **Sharing a board**.
-- **The note on *added* is the twelfth phrase**, which the workshop's table of eleven missed and
-  the renders of the built page found. On a share it reads *"Added" is the day a title went on the
-  board…* and *"in the backlog"*, picked on 5 October 2026 over leaving the note off a share.
+  backlog*, *Back to your board* and the rest, the column header's *without your hours* among them,
+  each have a second form side by side with the first. `docs/design.md` says which, under **Sharing
+  a board**, and the table of all twelve is #9's in the archive.
+- **The note on *added* is one of them.** On a share it reads *"Added" is the day a title went on
+  the board…* and *"in the backlog"*, the user's pick over leaving the note off a share.
 
 ## Checked by putting each fault back
 
@@ -411,7 +389,7 @@ Every guard was checked by planting its fault, one at a time, against the finish
 fault turned red exactly the tests named. The share's faults, its Stats among them, are in
 `docs/auth.md`, under **Sharing a board**.
 
-**Backend**, `StatsEndpointTests` (28) and the two new `JournalClockTests`:
+**Backend**, `StatsEndpointTests` and two of `JournalClockTests`:
 
 | Fault planted | Red |
 |---|---|
@@ -440,10 +418,8 @@ going*. The completion query filtered Backlog out before counting, *and* the cou
 so taking either away changed nothing and the test could not say which held the rule. The filter
 went, and the counts are the rule.
 
-**Frontend**: `stats/stats.test.ts` (20), `stats/StatsPage.test.tsx` (26), one each in
-`lib/time.test.ts` and `lib/rating.test.ts`, and three in `board/BoardPage.test.tsx`. End to end,
-`e2e/stats.spec.ts` has 4, one of them at 390px. The last five rows were planted on 29 October
-2026, when the cap went.
+**Frontend**: `stats/stats.test.ts`, `stats/StatsPage.test.tsx`, one each in `lib/time.test.ts` and
+`lib/rating.test.ts`, and three in `board/BoardPage.test.tsx`:
 
 | Fault planted | Red |
 |---|---|
@@ -469,32 +445,8 @@ went, and the counts are the rule.
 | The way in without the year | both of the board's *offers the stats* cases |
 | A month capped at six again | *shows every cover a busy month has, the newest included* |
 | A year capped at six under All years | *shows every finish of a busy year under All years* |
-| A year stacked rather than piled | end to end, *piles a year at most four covers across under All years* |
-| A pile with no ceiling of four | the same, where a year on its own put all five in one row |
-| A pile filled from the top | the same, with the fifth below the first four rather than above |
 
 **One fault was planted badly and is worth knowing about.** *The month helper in UTC* was first
 written as formatting the instant's UTC date in the journal zone, which happens to give the right
 month for an evening at the end of a month — so it turned only one test red. Planted as what it
 claims to be, a UTC month, it turns three.
-
-## What the plan got wrong, or left out
-
-- **"Aggregates scoped to the user."** Two are; the rest are facts the client counts. The months
-  forced it — the server would have had to ask the journal zone which month an instant is in —
-  and once the finishes are on the wire, counting them there too would be the same list in two
-  shapes that could disagree.
-- **"Use completed passes that have both figures."** Every *finished* pass, which with *every
-  playthrough* decided is not the header's set. The two agree on the rules and not on the passes,
-  and that is the difference *every playthrough* was chosen for.
-- **"Older passes fall back to the pass's `logged_at`."** Right, and it is not a lower bound on
-  the wait but the day the title went on your board, which is why it is worded *added*. And the
-  arrival is the latest row only if that row is into Backlog, which the plan did not consider.
-- **The years.** The plan's endpoint had no years of its own. The board's would have left a year
-  whose only finish has been replayed off the page entirely.
-- **The year's span on the clock.** `LibraryService.SpanOf` was private; a second caller moved it,
-  and the list of years with it, rather than copying either.
-- **The year out of range.** `?year=0` would have been a 500 from `DateTime`'s constructor. The
-  Stats route is bounded. The board's `?year=` is not, and has the same hole — measured by taking
-  the attribute off this route, which answered 500 for both. Noted in `docs/board.md` rather than
-  fixed here.

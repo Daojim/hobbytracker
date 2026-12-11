@@ -894,6 +894,55 @@ were the recommendation.
   the Ratings panel beside it is 205px. A month of ten would make the panel 675px. Nothing stops it
   growing, and nothing in the user's history comes near.
 
+### As `docs/stats.md` told it until 11 December 2026
+
+Moved here word for word when `docs/stats.md` was cut to what is true now and why: the doc keeps
+the rules, the reasons, the traps and the picks, and this keeps how they were reached. Its own
+headings sit under this one, and its "this file" is `docs/stats.md`.
+
+**What a year of a hobby added up to**, on a page of its own under the board:
+`/board/:hobby/stats/:year`, or `/all` for every year. Built on 2 October 2026 for #5 in
+`docs/plans/games-board-next.md`, on the games board only, and deployed on the 3rd (PR #52). **It is
+the year in review as well**: on 1 November 2026 the user chose it for that role over a page of
+its own.
+
+Every row of that table was decided with the user on 2 October 2026: the first four questions
+before anything was drawn, the rest from a private page of renders,
+https://claude.ai/artifact/Cb1T1pYGFvdi35ULXn3Pq2. All twelve recommendations were taken.
+`docs/design.md`, **Stats**, has what each looks like and what it was picked over.
+
+**Frontend**: `stats/stats.test.ts` (20), `stats/StatsPage.test.tsx` (26), one each in
+`lib/time.test.ts` and `lib/rating.test.ts`, and three in `board/BoardPage.test.tsx`. End to end,
+`e2e/stats.spec.ts` has 4, one of them at 390px. The last five rows were planted on 29 October
+2026, when the cap went.
+
+| Fault planted | Red |
+|---|---|
+| A year stacked rather than piled | end to end, *piles a year at most four covers across under All years* |
+| A pile with no ceiling of four | the same, where a year on its own put all five in one row |
+| A pile filled from the top | the same, with the fifth below the first four rather than above |
+
+#### What the plan got wrong, or left out
+
+- **"Aggregates scoped to the user."** Two are; the rest are facts the client counts. The months
+  forced it — the server would have had to ask the journal zone which month an instant is in —
+  and once the finishes are on the wire, counting them there too would be the same list in two
+  shapes that could disagree.
+- **"Use completed passes that have both figures."** Every *finished* pass, which with *every
+  playthrough* decided is not the header's set. The two agree on the rules and not on the passes,
+  and that is the difference *every playthrough* was chosen for.
+- **"Older passes fall back to the pass's `logged_at`."** Right, and it is not a lower bound on
+  the wait but the day the title went on your board, which is why it is worded *added*. And the
+  arrival is the latest row only if that row is into Backlog, which the plan did not consider.
+- **The years.** The plan's endpoint had no years of its own. The board's would have left a year
+  whose only finish has been replayed off the page entirely.
+- **The year's span on the clock.** `LibraryService.SpanOf` was private; a second caller moved it,
+  and the list of years with it, rather than copying either.
+- **The year out of range.** `?year=0` would have been a 500 from `DateTime`'s constructor. The
+  Stats route is bounded. The board's `?year=` is not, and has the same hole — measured by taking
+  the attribute off this route, which answered 500 for both. Noted in `docs/board.md` rather than
+  fixed here.
+
 ---
 
 ## 6. Search your notes · shipped
