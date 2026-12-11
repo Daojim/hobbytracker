@@ -13,7 +13,17 @@ hobby had. Anime stretched the same two seams further and in the other direction
 carries an **episode with no season**, which a check constraint refused outright, and its card
 carries a **second title**, which no board row had a field for. Both went in as additions to the
 contract for *every* hobby rather than as branches on the slug — which is the checklist in
-CLAUDE.md working rather than the checklist being wrong.
+`docs/adding-a-hobby.md` working rather than the checklist being wrong.
+
+## Settled
+
+Decided with the user. Each is a real decision with a cost that was accepted, not a default.
+
+| | |
+|---|---|
+| Anime | **Its own hobby, from MAL, and one card per cour** — Frieren and Frieren 2nd Season are two cards because they are two MAL ids. Anime does not appear in a TV search; **the Movies board is deliberately left alone**, and that asymmetry is intended. A film reads fine on two boards; a series with episode progress on two boards is the confusing case |
+| An anime's name | **The English title leads and the romaji one sits under it** — card, drawer and search tile alike, and `sort=title` files it under the name on screen. It shipped the other way round and was reversed the same day, so the code-shaped argument for romaji-first is a temptation rather than a finding: `media.title` still holds the romaji, because that is what a MAL search matches on. Presentation only, and nothing is stored twice |
+| Where you are | The season-and-episode pair is **television's**; anime has the episode alone, because the cour *is* the entry. `PassFields.progress` is `false \| 'episode' \| 'season-episode'`, and **the database no longer holds the rule** — `ck_log_entries_episode_needs_season` is gone, and each hobby's form holds it instead |
 
 ## The decision this whole file follows from
 
@@ -77,7 +87,7 @@ MAL anime 1 and TMDB film 1 both exist — and `media` has one unique index on
 Under a shared source those two are **one row**, and it would not even error: `UpsertAsync`'s
 `23505` recovery re-reads and hands back whichever got there first. An anime that is silently a
 film. This is the third statement of one fact — IGDB was the first, `tmdb-tv` the second — and it
-is in CLAUDE.md's **What fails silently** for that reason.
+is a line of `docs/adding-a-hobby.md` for that reason.
 
 `SeedData.Sources.NameFor` gains its arm in the same commit as the row. A source added to `Apply`
 and not to `NameFor` answers `"unknown"` on every DTO that names it, and nothing errors.
