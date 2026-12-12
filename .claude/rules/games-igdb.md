@@ -1,7 +1,10 @@
 ---
 paths:
   - "backend/src/HobbyTracker.Api/Integrations/Igdb/**"
+  - "backend/src/HobbyTracker.Api/Domain/Release*.cs"
+  - "backend/src/HobbyTracker.Api/Infrastructure/ReleaseRefresh*.cs"
   - "backend/src/HobbyTracker.Api/Services/GameCatalogService.cs"
+  - "backend/src/HobbyTracker.Api/Services/IgdbRelease.cs"
   - "backend/src/HobbyTracker.Api/Services/IgdbRelevance.cs"
   - "backend/src/HobbyTracker.Api/Services/DiscoverHideService.cs"
   - "backend/src/HobbyTracker.Api/Services/PasteMatcher.cs"

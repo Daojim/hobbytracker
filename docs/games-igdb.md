@@ -16,7 +16,7 @@ section 17); what came before the plan's numbers is at the archive's end.
 | Searching notes | **A *Titles \| Notes* switch beside the search box: one box, and never both at once**, starting on Titles at every load. **Every word in any order, each matched as the characters it is by `ILIKE`** — not full-text search, because notes are written in Japanese — over one board's notes, newest first, fifty at most. A card per title with its cover, and a note found opens the journal **at that note**: scrolled to, a bar beside it, its words marked and the keyboard on it. **The words wear the accent at 25%, the user's pick over bold, which puts red behind text on Ember.** #6. `docs/journal.md`, `docs/design.md` |
 | A queue | **A page of its own at `/board/:hobby/queue`, games first and kept per account**, the box a list is pasted into beside the queue at 1440 and above it on a phone. **A line is matched on the server by its name or one of IGDB's other names, then by the part after a colon only when no name is close, with `HltbMatcher`'s checks; a tie is *Which one?*, never a guess**, and a year in brackets breaks a tie and does nothing else. A line found goes in at once with *Not this one* beside it, every line stays in the box until *Paste more*, and a title on your board or not out is never queued. **A box on every row, *Select all* and Shift; the bar under the heading, pinned to a phone's foot**: one column, and for Completed a year, *Today* or *I don't remember*, the year box starting at the year added last, by the bar or the ✓. **Added a game at a time through the tile's own route, last first**, so the column reads as the queue did; a 409 kept on its row, any other failure stopping the run. One line every 700ms at most, for everybody. #32. `docs/board.md`, `docs/design.md` |
 | Coming soon | **A view of Backlog, under the board — not a status and not a column of its own.** An unreleased title is a real Backlog entry, so release day needs no job: the same row starts answering the other question. Shown at the precision a publisher announced, never a day nobody named. **Only a day counts down**, in words and in a bar, and never for a cancelled title; **each title sits at the last day it could come out, with a quarter under a heading of its own**, so no heading repeats. And it is **two of the board's tracks wide** rather than the whole of it — laid out on the board's own grid, so it follows the column count. **It shows a month at a time too, from *Agenda · Month* at its heading's end** in the journal's *Day \| Year* form, the agenda the default, kept per board and per browser and on a share for the visit: still two tracks, covers alone; a month window in its strip, and every wider window and the undated listed under every month's grid; arrows from this month to the last holding a day, opening on the first holding a title; Sunday first; on a phone a mark per title, a pressed day listing them. **No week view**: 10 of the 13 weeks on the user's calendar were empty. Games only, because IGDB is the only provider asked for a release window — and that is a fact about providers, not a branch on the slug. #11, #33. `docs/design.md` |
-| What counts as coming | **Asked a provider and got no date at all is *TBA* on the calendar**, whatever shape the nothing arrived in — that is *Stellar Blade: Blood Rain*, which read as released until it was fixed. **A title the provider calls a rumour is not**, because it was never announced, and it stays in the Backlog column. Measured both ways round under **A rumour is not an announcement** |
+| What counts as coming | **Asked a provider and got no date at all is *TBA* on the calendar**, whatever shape the nothing arrived in — that is *Stellar Blade: Blood Rain*, which read as released until it was fixed. **A title the provider calls a rumour is not**, because it was never announced, and it stays in the Backlog column. Measured both ways round under **A rumour is not an announcement**. **A game in alpha or beta is coming while its release is still to come, the user's rule**: that is *Monster Hunter Wilds: Ascendance*, in beta and due in 2027. Once its window passes, or where it has no date at all, it is out, as *Deadlock* is; and Early Access is out whatever its date. **One expression owns "released"** has the whole rule |
 | Discover | **A page of its own, a wall with tabs, one list at a time**, offered by a sentence under the empty search box — for finding what to add, where search is for adding what you have in mind. Four lists the same for everybody and a fifth made from your board, **48 covers a page, with a Load more that asks for the next page from the place the server said the last one stopped — never by page number**, because two lists drop titles after IGDB answers. **Browsing upserts, as search does**, and **every list carries `themes != (42)` and leaves DLC, seasons and updates off, which search deliberately does not.** Games only, and that is a fact about providers. The page's looks are under **The page, picked from renders** |
 | From your ratings | **A fifth Discover tab, last, of what IGDB calls like the games whose latest finish you rated 8 or more**, ordered by how many of those name a game and then by how many people rated it. **A version asks about its original; your board and every board title's original are left out, from any column; nothing fewer than ten people rated is offered**, because the user would not rest it on IGDB's scores. **Its two IGDB questions are cached under the ids each asked about, never under the list and the day**, which would hand one person's list to the next. Each tile says *Because you rated Hollow Knight 9 and 2 more* in up to three lines, the user's pick over *Like …*, and with nothing rated 8 or more the tab says so in a line of its own. #17 |
 | Hiding from Discover | **That one IGDB entry, never its series or its versions, the user's picks, off all five lists and never out of a search; kept per account.** An eye struck through on the cover's top-right corner, **the user's pick**, shown under the pointer, with the keyboard in the tile and always on a phone, **the user's pick over always**. A hide made on this visit is **a plain card with Undo in its tile's place until the page is left**; *1 hidden* by the way back to the board opens the list, newest first, *Show again* on each, **and so does a row in Settings** (#27), which counts them. A title on your board offers no hide, and the deletion warning does not count them. **Applied after IGDB's answer is kept, never in the shared question or key**, and so **every list asks IGDB for twice the wall**, the user's pick when the build asked, so a page with hides on it still holds 48. #23. `docs/design.md` |
@@ -613,13 +613,36 @@ Backlog column is its exact complement. Two of the statuses it excludes are not 
 a title nobody has asked a provider about — and both belong in the column anyway. See **A rumour is
 not an announcement** below.
 
+What it answers for a title a provider has been asked about, by the provider's word and by whether
+the last day of its window is still to come:
+
+| the provider's word | still to come | passed | no date at all |
+|---|---|---|---|
+| none | calendar | column | calendar |
+| *Alpha*, *Beta* | calendar | column | **column** |
+| *Released*, *Early Access*, *Offline*, *Delisted*, *Rumored* | column | column | column |
+| *Cancelled* | calendar | calendar | calendar |
+
+**An alpha or a beta goes by its date while it has one, and by its word when it has none.** A game
+is tested before it is released, so the word says nothing against a release still to come. Read as
+playable whatever the date, it took *Monster Hunter Wilds: Ascendance* off the calendar after an
+open beta and put the add buttons on its tile in place of *Add to calendar*. And the sweep would
+never have asked about it again, since it asks about the calendar's titles alone, so a date that
+slipped would never have arrived. With no date there is no release to wait for, and what the word
+says is that people are playing: *Deadlock*, *Dwarf Fortress*. Early Access is a different word,
+because a game sold in it has come out.
+
 Written out three times it would drift, and **the drift is invisible** — a title in both the column
 and the calendar, or in neither, with nothing erroring. So:
 
 - The column and the calendar are literally `p` and `Not(p)`, negated as an expression rather than
   restated. `A board row is on exactly one side of the release line` seeds one title of every shape
   and asserts the two sides partition them — which is the test that would catch a three-valued-logic
-  hole, the kind that bit `ck_media_release_window` during its first draft.
+  hole, the kind that bit `ck_media_release_window` during its first draft. **Its undated beta is the
+  title such a hole would take**: it reaches the comparison with today with no `release_end`, which
+  SQL answers with `NULL`, and a plain `NOT` of that leaves it on neither side. EF Core writes the
+  column's half as a `CASE`, which does answer, and a column written out by hand with that shape
+  forgotten turned the test red.
 - `NotOutOn<T>(today, row => row.Media)` re-points the same expression at a shape that *has* a
   media rather than being one, because EF Core cannot translate an `Invoke`.
 - `ReleaseWindow.IsOut(media, today)` is the in-memory form, compiled from the same expression and
@@ -735,8 +758,9 @@ announced** — the calendar is where you find out it is dead, and the alternati
 claims it shipped. **A rumour was never announced by anybody who would know**, and *Half-Life 3* on
 a list of what is coming makes the whole list mean less.
 
-So `Rumored` moved into `NeverUpcoming` beside the six playable statuses, and a rumour stays in
-Backlog with the ordinary titles. Two things follow that are worth stating:
+So `Rumored` moved into `NeverUpcoming` beside the statuses that are out whatever their date —
+*Released*, *Early Access*, *Offline* and *Delisted* — and a rumour stays in Backlog with the
+ordinary titles. Two things follow that are worth stating:
 
 - **This was already happening to ten titles**, before any of the above. IGDB marks 21 undated
   games `Rumored`, and 10 more `Rumored` games carry a `TBD` row — *Injustice 3*, *Banjo-Threeie*,
@@ -1000,19 +1024,19 @@ ran out of hype at #552, and it now ends there.
 *Most anticipated* asks IGDB for what is not out: no release date yet, or a future one. The app's
 word for that is `ReleaseWindow.NotOutOn`, and the two disagree in both directions that matter:
 
-- **A game in alpha, beta or early access** has no release date, and people are playing it. The
-  board calls it out.
+- **A game in early access, or an alpha or beta with no date**, is one people are playing, and the
+  board calls it out. An alpha or beta with its release still to come is not out by either.
 - **A rumour** has hype and no date — *Half-Life 3* was 32nd, on 94 — and the calendar keeps it off,
   because nobody announced it.
 
-**9 of the live top 60 were one or the other**, and 12 of 96 when measured again. Left alone, those
-tiles would say *Add to calendar* and land in Backlog. So the service keeps only what
-`ReleaseWindow.IsOut` says is not out, judged before the upsert on the window and status
-`IgdbRelease` maps — put on a `Game` that is never stored — and asks IGDB for twice the wall so what
-is left still fills it. `Most_anticipated_holds_only_what_the_calendar_would_call_upcoming` pins it,
-and dropping the filter fails it and nothing else. Popular now asks for twice as well, because its
-filter can only go on the second question, after PopScore's limit — and every list does, for your
-hides.
+**9 of the live top 60 were one or the other**, and 12 of 96 when measured again, both counted while
+a dated alpha or beta was called out too. Left alone, those tiles would say *Add to calendar* and
+land in Backlog. So the service keeps only what `ReleaseWindow.IsOut` says is not out, judged before
+the upsert on the window and status `IgdbRelease` maps — put on a `Game` that is never stored — and
+asks IGDB for twice the wall so what is left still fills it.
+`Most_anticipated_holds_only_what_the_calendar_would_call_upcoming` pins it, and dropping the filter
+fails it and nothing else. Popular now asks for twice as well, because its filter can only go on the
+second question, after PopScore's limit — and every list does, for your hides.
 
 **And nothing cancelled, which is where this list and the calendar part company.** The calendar
 keeps a cancelled title somebody already tracks — `NotOnItsDate` — because that is where they find
@@ -1081,9 +1105,9 @@ real games further than anyone will click.
 back as `from`. **Not `?page=2` and not a `PagedResult`**, because two of the four lists drop
 titles after IGDB has answered: Most anticipated when the calendar's rule does, and Popular now
 when the question describing PopScore's ranking declines a game. Nine of the live top 48 of Most
-anticipated were in alpha, beta or early access or a rumour, so page one already reaches past
-IGDB's 48th place to fill itself, and a page two starting at 48 shows titles twice. No total
-either, because it would cost IGDB another question for a number nobody reads.
+anticipated went that way when this was built, so page one already reaches past IGDB's 48th place
+to fill itself, and a page two starting at 48 shows titles twice. No total either, because it would
+cost IGDB another question for a number nobody reads.
 
 - **`next` is the place of the first title a page kept back** — or, with none kept back, the
   place after everything it asked about, unless the ordering ended inside that, which is

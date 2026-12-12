@@ -81,15 +81,14 @@ public readonly record struct ReleaseWindow(
 
     /// <summary>
     /// Statuses that keep a title off the calendar whatever day its window names, for the two
-    /// unrelated reasons below.
+    /// unrelated reasons below. Alpha and Beta are pointedly not among them, because a date still
+    /// to come outranks both: see <see cref="OutWithNoDate"/>.
     /// </summary>
     private static readonly ReleaseStatus?[] NeverUpcoming =
     [
         // Playable now. A game IGDB still lists only as "2026" would otherwise sit in the
         // calendar until New Year's Eve, months after it shipped.
         ReleaseStatus.Released,
-        ReleaseStatus.Alpha,
-        ReleaseStatus.Beta,
         ReleaseStatus.EarlyAccess,
         ReleaseStatus.Offline,
         ReleaseStatus.Delisted,
@@ -119,6 +118,24 @@ public readonly record struct ReleaseWindow(
     ];
 
     /// <summary>
+    /// Statuses that make a title with no date out, where any other undated title is not. One with
+    /// a date is left to its window, as a title with no status is.
+    ///
+    /// <para>
+    /// A game is tested before it is released, so one in beta with its release still to come is not
+    /// out: Monster Hunter Wilds: Ascendance, due in 2027, which IGDB marked Beta after an open beta
+    /// in December 2026. With no date there is no release to wait for, and what the status says is
+    /// that people are playing it: Deadlock, Dwarf Fortress. Early Access is not one of these,
+    /// because a game sold in it has come out whatever date is beside it.
+    /// </para>
+    /// </summary>
+    private static readonly ReleaseStatus?[] OutWithNoDate =
+    [
+        ReleaseStatus.Alpha,
+        ReleaseStatus.Beta,
+    ];
+
+    /// <summary>
     /// Not out yet, as one expression — <b>the single definition of that word in this app.</b>
     ///
     /// <para>
@@ -142,6 +159,14 @@ public readonly record struct ReleaseWindow(
     /// </para>
     ///
     /// <para>
+    /// <b>An alpha or beta with no date reaches that comparison with no end to compare</b>, and in
+    /// SQL the answer is then neither true nor false, so a plain <c>NOT</c> of this would put it on
+    /// neither side. EF Core writes the column's half as a <c>CASE</c>, which does answer, and
+    /// anything that restates this in SQL of its own has to do the same. The undated beta in
+    /// <c>A_board_row_is_on_exactly_one_side_of_the_release_line</c> is there for it.
+    /// </para>
+    ///
+    /// <para>
     /// <b>Two of the statuses in <see cref="NeverUpcoming"/> make this read <i>out</i> about a
     /// title that is not, and that is deliberate.</b> A rumour is not out and neither is a title
     /// nobody has asked about, but both belong in the Backlog column rather than on a list of
@@ -153,7 +178,7 @@ public readonly record struct ReleaseWindow(
         media.ReleasePrecision != null
         && !NeverUpcoming.Contains(media.ReleaseStatus)
         && (NotOnItsDate.Contains(media.ReleaseStatus)
-            || media.ReleaseEnd == null
+            || (media.ReleaseEnd == null && !OutWithNoDate.Contains(media.ReleaseStatus))
             || media.ReleaseEnd > today);
 
     /// <summary>

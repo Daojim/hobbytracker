@@ -51,7 +51,7 @@ tripwires; a rule whose frontmatter does not parse loads in every session instea
 | Setting up a machine, the credentials, a stand-in sign-in provider, **or where something lives** | `docs/setup.md` |
 | **Planning a feature** | `docs/plans/rules.md`, then the area's own file |
 | **Adding a hobby**, or `frontend/src/hobbies/` as a whole | `docs/adding-a-hobby.md` |
-| `Integrations/Igdb/`, `GameCatalogService`, `IgdbRelevance`, `DiscoverHideService`, `PasteMatcher`, `QueueService`, `frontend/src/search/`, `frontend/src/discover/`, `frontend/src/queue/`, `hobbies/games.ts` | `docs/games-igdb.md` — and for the queue's adds `docs/board.md`, for its look `docs/design.md` |
+| `Integrations/Igdb/`, `Domain/Release*.cs`, `Infrastructure/ReleaseRefresh*`, `GameCatalogService`, `IgdbRelease`, `IgdbRelevance`, `DiscoverHideService`, `PasteMatcher`, `QueueService`, `frontend/src/search/`, `frontend/src/discover/`, `frontend/src/queue/`, `hobbies/games.ts` | `docs/games-igdb.md` — and for the queue's adds `docs/board.md`, for its look `docs/design.md` |
 | `Integrations/Hltb/`, `Services/Hltb*`, `Services/TitleComparison`, `Infrastructure/Hltb*`, `board/estimates.ts`, `journal/HltbPin.tsx` | `docs/games-hltb.md` |
 | `Integrations/OpenCritic/`, `Integrations/Steam/`, `Integrations/Wikidata/`, `GameReviewService`, `IgdbSteam`, `journal/ReviewRows.tsx`, `journal/useReviews.ts` | `docs/games-reviews.md` |
 | `Integrations/Tmdb/`, `MovieCatalogService`, `TmdbOnMediaAdded`, `MoviesController`, `hobbies/movies.ts` | `docs/movies-tmdb.md` |

@@ -194,9 +194,9 @@ public sealed record LibraryItemDto(
     ReleasePrecision? ReleasePrecision,
 
     /// <summary>
-    /// What the provider says about the title's life, which outranks the window above. Mostly
-    /// null, and the calendar only prints it when it says something a date cannot —
-    /// <see cref="Domain.ReleaseStatus.Cancelled"/> above all.
+    /// What the provider says about the title's life, which outranks the window above unless it is
+    /// Alpha or Beta. Mostly null, and the calendar only prints it when it says something a date
+    /// cannot — <see cref="Domain.ReleaseStatus.Cancelled"/> above all.
     /// </summary>
     ReleaseStatus? ReleaseStatus,
 

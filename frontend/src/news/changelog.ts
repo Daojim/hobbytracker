@@ -131,4 +131,11 @@ export const CHANGES: readonly Change[] = [
       '*Select* in a column’s header puts a box on each of its cards, and the bar along the bottom moves the ones you tick to another column together.',
     history: 'Moving several cards at once.',
   },
+  {
+    slug: '2026-12-12-beta-before-release',
+    heading: 'A game in beta waits for its release',
+    sentence:
+      'A game in alpha or beta with its release still to come now stays on *Coming soon*, and a search offers *Add to calendar* for it.',
+    history: 'A beta before its release.',
+  },
 ];

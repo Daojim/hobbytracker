@@ -356,9 +356,9 @@ public sealed class IgdbClient(HttpClient httpClient, ILogger<IgdbClient> logger
     /// </para>
     ///
     /// <para>
-    /// This is IGDB's idea of "not out", and it is not the app's: a game in alpha or early access
-    /// has no release date and people are playing it. The caller holds the answer to that, with
-    /// the same expression the calendar is drawn by.
+    /// This is IGDB's idea of "not out", and it is not the app's: it takes in games in early access,
+    /// and alphas and betas with no date, and people are playing those. The caller holds the answer
+    /// to that, with the same expression the calendar is drawn by.
     /// </para>
     /// </summary>
     public Task<IgdbSlice> GetAnticipatedAsync(

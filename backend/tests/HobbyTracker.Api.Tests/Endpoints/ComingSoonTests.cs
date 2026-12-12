@@ -141,6 +141,54 @@ public sealed class ComingSoonTests(PostgresFixture postgres) : DatabaseTestBase
         (await UpcomingAsync()).ShouldBeEmpty();
     }
 
+    [Theory]
+    [InlineData(ReleaseStatus.Alpha)]
+    [InlineData(ReleaseStatus.Beta)]
+    public async Task A_title_in_alpha_or_beta_is_not_out_while_its_release_is_still_to_come(ReleaseStatus status)
+    {
+        // The two words that do not outrank the window, because a game is tested before it is
+        // released. Monster Hunter Wilds: Ascendance is due in 2027, and IGDB marked it Beta after
+        // its open beta on 10 December 2026. Read as already playable, it left the calendar for
+        // Backlog with its release still to come.
+        var mediaId = await GivenGameAsync("Monster Hunter Wilds: Ascendance");
+        await GivenLogEntryAsync(mediaId, LogStatus.Backlog);
+        await GivenReleaseWindowAsync(mediaId, new DateOnly(2027, 12, 31), ReleasePrecision.Year, status);
+
+        (await BacklogAsync()).Items.ShouldBeEmpty();
+        (await UpcomingAsync()).ShouldHaveSingleItem().MediaId.ShouldBe(mediaId);
+    }
+
+    [Theory]
+    [InlineData(ReleaseStatus.Alpha)]
+    [InlineData(ReleaseStatus.Beta)]
+    public async Task A_title_in_alpha_or_beta_that_nobody_has_dated_is_out(ReleaseStatus status)
+    {
+        // With no release to wait for, the status is all there is to go on, and what it says is
+        // that people are playing: Deadlock and Dwarf Fortress are both this. Every other undated
+        // title goes the other way, onto the calendar.
+        var mediaId = await GivenGameAsync("Deadlock");
+        await GivenLogEntryAsync(mediaId, LogStatus.Backlog);
+        await GivenReleaseWindowAsync(mediaId, null, ReleasePrecision.Unknown, status);
+
+        (await BacklogAsync()).Items.ShouldHaveSingleItem().MediaId.ShouldBe(mediaId);
+        (await UpcomingAsync()).ShouldBeEmpty();
+    }
+
+    [Theory]
+    [InlineData(ReleaseStatus.Alpha)]
+    [InlineData(ReleaseStatus.Beta)]
+    public async Task A_title_still_marked_alpha_or_beta_once_its_date_has_passed_is_out(ReleaseStatus status)
+    {
+        // An entry nobody has moved on from its beta. The date decides, as it does for a title with
+        // no status at all, so release day needs nothing from IGDB.
+        var mediaId = await GivenGameAsync("Out, And Still Marked Beta");
+        await GivenLogEntryAsync(mediaId, LogStatus.Backlog);
+        await GivenReleaseWindowAsync(mediaId, new DateOnly(2026, 9, 14), ReleasePrecision.Day, status);
+
+        (await BacklogAsync()).Items.ShouldHaveSingleItem().MediaId.ShouldBe(mediaId);
+        (await UpcomingAsync()).ShouldBeEmpty();
+    }
+
     [Fact]
     public async Task A_cancelled_title_stays_on_the_calendar_however_its_date_reads()
     {
@@ -297,10 +345,11 @@ public sealed class ComingSoonTests(PostgresFixture postgres) : DatabaseTestBase
         // not announce itself: the check constraint on these same columns first shipped as an OR
         // of three conjunctions, and a row that satisfied none of them evaluated to NULL — which
         // Postgres accepts. A predicate with a NULL hole here loses titles from both sides at
-        // once, and every single-case test above would still pass.
+        // once, and a single-case test above notices only the shape it was written for.
         //
-        // One title per shape the columns can take, including the two where the status and the
-        // window disagree.
+        // One title per shape the columns can take, including those where the status and the window
+        // disagree. The undated beta is the one compared with today with no end to compare, so it
+        // is the one a NULL hole would lose.
         var all = new[]
         {
             await GivenReadyToShipAsync("Never Asked", "1", null, precision: null),
@@ -315,6 +364,10 @@ public sealed class ComingSoonTests(PostgresFixture postgres) : DatabaseTestBase
                 ReleasePrecision.Year, ReleaseStatus.Cancelled),
             await GivenReadyToShipAsync("Only A Rumour", "9", null,
                 ReleasePrecision.Unknown, ReleaseStatus.Rumored),
+            await GivenReadyToShipAsync("In Beta, Out Next Year", "10", new DateOnly(2027, 4, 1),
+                ReleasePrecision.Day, ReleaseStatus.Beta),
+            await GivenReadyToShipAsync("In Beta, No Date", "11", null,
+                ReleasePrecision.Unknown, ReleaseStatus.Beta),
         };
 
         var inColumn = (await BacklogAsync()).Items.Select(item => item.MediaId).ToList();

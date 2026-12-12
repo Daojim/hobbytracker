@@ -189,6 +189,24 @@ public sealed class DiscoverEndpointTests(PostgresFixture postgres) : DatabaseTe
     }
 
     [Fact]
+    public async Task Most_anticipated_keeps_an_alpha_whose_release_is_still_to_come()
+    {
+        // Ill, in alpha and due in 2027: ninth on the live list, and left off it while an alpha was
+        // read as playable whatever its date. Deadlock above is the other half, a beta with no date,
+        // and still off.
+        Igdb.Anticipated =
+        [
+            FakeIgdbClient.Game(
+                1, "Ill", releaseDate: new DateOnly(2027, 12, 31), dateFormat: "YYYY", gameStatus: "Alpha"),
+        ];
+
+        var tile = (await DiscoverAsync("most-anticipated")).ShouldHaveSingleItem();
+
+        tile.Title.ShouldBe("Ill");
+        tile.Released.ShouldBeFalse();
+    }
+
+    [Fact]
     public async Task Most_anticipated_leaves_off_what_was_cancelled()
     {
         Igdb.Anticipated =

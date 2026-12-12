@@ -317,9 +317,10 @@ public sealed class GameCatalogService(
     /// IGDB's. Only Most anticipated has one.
     ///
     /// <para>
-    /// It keeps only what the calendar would call upcoming. IGDB's "no release date" includes games
-    /// in alpha or early access, which the board calls out, and rumours, which it keeps off the
-    /// calendar — so without this a tile there would say "Add to calendar" and land in Backlog.
+    /// It keeps only what the calendar would call upcoming. IGDB's "no release date" includes
+    /// undated alphas and betas and games in early access, which the board calls out, and rumours,
+    /// which it keeps off the calendar — so without this a tile there would say "Add to calendar"
+    /// and land in Backlog. An alpha or beta with its release still to come is upcoming, and stays.
     /// The same expression the calendar is drawn by decides.
     /// </para>
     ///

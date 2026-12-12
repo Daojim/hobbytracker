@@ -71,7 +71,7 @@ public class Media
 
     /// <summary>
     /// What the provider says about the title's life, which outranks the window when it says
-    /// anything at all. Null is ordinary: most released games carry no status.
+    /// anything but Alpha or Beta. Null is ordinary: most released games carry no status.
     /// </summary>
     public ReleaseStatus? ReleaseStatus { get; set; }
 
