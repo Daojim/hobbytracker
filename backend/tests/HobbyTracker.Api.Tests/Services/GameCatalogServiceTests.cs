@@ -454,6 +454,23 @@ public sealed class GameCatalogServiceTests(PostgresFixture postgres) : Database
         found.ReleasePrecision.ShouldBe(ReleasePrecision.Unknown);
     }
 
+    [Fact]
+    public async Task A_search_result_in_beta_ahead_of_its_release_reads_as_not_out()
+    {
+        // Monster Hunter Wilds: Ascendance as IGDB answers for it: 2027, sent as the year's last
+        // day, and Beta since its open beta. Read as out, its tile offered the four places to add a
+        // game that is out, and never the calendar.
+        Igdb.SetResults("ascendance", FakeIgdbClient.Game(
+            404709, "Monster Hunter Wilds: Ascendance",
+            releaseDate: new DateOnly(2027, 12, 31), dateFormat: "YYYY", gameStatus: "Beta"));
+
+        var results = await SearchAsync("ascendance");
+
+        var found = results.ShouldHaveSingleItem();
+        found.Released.ShouldBeFalse();
+        found.ReleasePrecision.ShouldBe(ReleasePrecision.Year);
+    }
+
     private async Task<IReadOnlyList<Api.Contracts.GameDto>> SearchAsync(string search, int? limit = null)
     {
         await using var db = Postgres.CreateDbContext();

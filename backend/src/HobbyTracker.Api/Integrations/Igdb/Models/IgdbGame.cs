@@ -39,7 +39,7 @@ public sealed class IgdbGame
     public List<IgdbReleaseDate>? ReleaseDates { get; set; }
 
     /// <summary>
-    /// Where the title is in its life, which outranks any date when it says anything at all.
+    /// Where the title is in its life, which outranks any date unless it is Alpha or Beta.
     /// Absent for most games — neither <i>Grand Theft Auto VI</i> nor <i>The Elder Scrolls VI</i>
     /// carries one — so null here is ordinary rather than a failure.
     ///

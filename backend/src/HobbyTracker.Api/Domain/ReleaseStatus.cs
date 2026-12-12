@@ -10,6 +10,13 @@ namespace HobbyTracker.Api.Domain;
 /// is silent.
 ///
 /// <para>
+/// <b><see cref="Alpha"/> and <see cref="Beta"/> are the two that do not settle it</b>, because
+/// they say a game is being tested rather than that it is out. The window decides for those, and
+/// the word only where there is no date at all. See
+/// <see cref="ReleaseWindow.NotOutOn(System.DateOnly)"/>.
+/// </para>
+///
+/// <para>
 /// The vocabulary is IGDB's, mapped from the string its <c>game_statuses</c> endpoint answers
 /// rather than from the integer of the deprecated <c>status</c> enum — see <b>The release
 /// calendar</b> in <c>docs/games-igdb.md</c>. Null means the provider said nothing, which is

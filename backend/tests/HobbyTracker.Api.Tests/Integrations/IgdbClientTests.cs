@@ -75,7 +75,7 @@ public sealed class IgdbClientTests
         body.ShouldContain("release_dates.date");
         body.ShouldContain("release_dates.date_format.format");
 
-        // What the title's own life says, which outranks the window whenever it says anything.
+        // What the title's own life says, which outranks the window unless it is Alpha or Beta.
         body.ShouldContain("game_status.status");
     }
 

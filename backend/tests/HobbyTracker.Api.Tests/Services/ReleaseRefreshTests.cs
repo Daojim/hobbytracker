@@ -123,6 +123,42 @@ public sealed class ReleaseRefreshTests(PostgresFixture postgres) : DatabaseTest
     }
 
     [Fact]
+    public async Task A_title_that_goes_into_beta_before_its_release_is_still_swept()
+    {
+        // Only the calendar's titles are asked about, so one that leaves it early keeps whatever it
+        // was last told. Read as out, a title took the word Beta from one sweep and no later one
+        // asked again, so a date that slipped, or was sharpened from 2027 to a day, never arrived.
+        await GivenGameWithWindowAsync(
+            "Monster Hunter Wilds: Ascendance", "404709", new DateOnly(2027, 12, 31), ReleasePrecision.Year);
+
+        Igdb.SetGames(FakeIgdbClient.Game(
+            404709, "Monster Hunter Wilds: Ascendance",
+            releaseDate: new DateOnly(2027, 12, 31), dateFormat: "YYYY", gameStatus: "Beta"));
+
+        await RefreshUnreleasedAsync();
+        Igdb.IdLookups.Clear();
+
+        await RefreshUnreleasedAsync();
+
+        Igdb.IdLookups.ShouldHaveSingleItem().ShouldBe([404709]);
+    }
+
+    [Theory]
+    [InlineData(ReleaseStatus.Alpha)]
+    [InlineData(ReleaseStatus.Beta)]
+    public async Task An_alpha_or_beta_nobody_has_dated_is_not_swept(ReleaseStatus status)
+    {
+        // Out, and in the column, so there is nothing to keep honest. Swept, it would be asked
+        // about every night for as long as its beta ran: the non-termination the first case here is
+        // about, arriving by a third shape.
+        await GivenGameWithWindowAsync("Deadlock", "600", null, ReleasePrecision.Unknown, status);
+
+        await RefreshUnreleasedAsync();
+
+        Igdb.IdLookups.ShouldBeEmpty();
+    }
+
+    [Fact]
     public async Task A_title_IGDB_no_longer_answers_for_keeps_what_was_last_known()
     {
         var mediaId = await GivenGameWithWindowAsync(
