@@ -1,12 +1,12 @@
 # Games: HowLongToBeat
 
-> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — boot, layout,
-> tests, the settled decisions, and the index of what fails silently. Its map says which of
-> these files a change needs.
+> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — how to work here, the
+> boot traps, the map, and the decisions and traps that cross areas. Its map says which of these
+> files a change needs.
 
 ## HowLongToBeat
 
-Every card carries how long the game takes, and the drawer carries all three of HowLongToBeat's
+Every card carries how long the game takes, and the drawer carries all four of HowLongToBeat's
 numbers beside how long *you* took.
 
 | | |
@@ -17,7 +17,8 @@ numbers beside how long *you* took.
 | Matching | Auto-accept above a threshold *and* a margin; below either, **write nothing** |
 | Correcting | **In the drawer, by pinning an id.** Not psql, and not typed-in hours |
 | Fetching | Queued on add to the board, plus a backfill for what is already there, **which runs once a day by itself** |
-| Asking again | **An arrow beside the pin, on every game**, for a title matched before its times arrived. There and then, as the pin is |
+| Asking again | **A circular arrow between the pin's box and its link, on every game, the user's pick over *Check now* in the no-estimate line**, for a title matched before its times arrived. There and then, as the pin is, and the title back; **a 409 naming an id HowLongToBeat no longer has**, because its old figures are kept. It turns in place while it checks and dims under reduced motion. ***Last checked Sep 11* under the row on a game with no figures, the user's pick over every game**, and *Checked just now* after a press, nothing more, until the drawer closes. #19 |
+| The backfill's rule | **Once a day by its own 30-day rule, the user's pick over nightly for a release's first three months**, off in Development and in both test harnesses |
 
 ### HLTB is not an API, and that is the whole design problem
 
@@ -26,8 +27,8 @@ that unofficial clients wrap and that has broken those clients for months at a s
 break as expected**: stored numbers persist, a title added during an outage shows nothing, and
 `Hltb:Enabled` turns the worker off without a release.
 
-**The access shape**, established by spike in August 2026 and re-measured on 6 October 2026. All of
-it is rediscovered at runtime rather than configured, because all of it moves:
+**The access shape**, established by spike and re-measured since. All of it is rediscovered at
+runtime rather than configured, because all of it moves:
 
 1. `GET /` → the Next.js bundles under `/_next/static/chunks/*.js`.
 2. **The pair rule**: the search endpoint is whichever `/api/X` is *also* referenced as
@@ -37,9 +38,9 @@ it is rediscovered at runtime rather than configured, because all of it moves:
    a wrong rule. `Hltb:FallbackSearchPath` is where to correct the next rename without a release, and
    it has to be **kept current to be worth anything**.
 3. `GET /api/{X}/init?t=<epoch-ms>` → `{"token":...}`. The token decodes to
-   `<ms>::<your-ip>|<your-user-agent>.<hmac>`. **Until 23 September 2026 it also handed out
-   `"hpKey":"ign_..."` and `"hpVal":...`**, both baked into the token as well — see **The handshake
-   stopped handing out a pair** below.
+   `<ms>::<your-ip>|<your-user-agent>.<hmac>`. **It once also handed out `"hpKey":"ign_..."` and
+   `"hpVal":...`**, both baked into the token as well — see **The handshake stopped handing out a
+   pair** below.
 4. `POST /api/{X}` with `x-auth-token` — and, **whenever the handshake hands out a key and value**,
    `x-hp-key`, `x-hp-val` and a body property whose *name* is the hpKey. Without that property the
    endpoint answered 404, not 403, so a failed anti-bot check looked exactly like a wrong URL. A 403
@@ -65,11 +66,11 @@ times arrive in **seconds**; `0` means nobody has submitted one, not that the ga
 
 #### X may have slashes in it, and assuming otherwise broke the whole feature
 
-`bleed` became **`search/site`** — two segments. Every name the site had used until then was a single
+`bleed` became **`search/site`** — two segments. Every name the site had used before was a single
 word, so the pair rule refused any candidate with a slash in it, on no evidence beyond the three
-examples in front of it. Discovery then found nothing, fell back to `Hltb:FallbackSearchPath` — which
-still said `bleed`, a name already retired — and that answered 404. **Two ways of being wrong, one
-behind the other**, and the log line naming the fallback was the only clue.
+examples in front of it. Discovery then found nothing, fell back to `Hltb:FallbackSearchPath` —
+which still said `bleed`, a name already retired — and that answered 404. **Two ways of being wrong,
+one behind the other**, and the log line naming the fallback was the only clue.
 
 **What made it expensive to notice is that it takes out exactly half the feature.** Pinning an id
 needs no handshake and never goes near discovery, so the correction path went on working while every
@@ -86,32 +87,26 @@ that mirrors only today's shape cannot warn you about tomorrow's.**
 
 #### The handshake stopped handing out a pair, and insisting on one broke it all again
 
-On **23 September 2026, between 14:17 and 17:57 Eastern**, HowLongToBeat stopped handing out
-`hpKey` and `hpVal`. The handshake answers `{"token":...}` alone, the token no longer carries them,
-and the site's own search sends `x-auth-token` and nothing else: no `x-hp-*` headers, no property
-named by a key. `HltbSession` refused a handshake without the pair as malformed — *"did not carry the
-expected values"* — so every automatic lookup failed at the handshake, before a search was sent.
+HowLongToBeat stopped handing out `hpKey` and `hpVal` one afternoon, with nothing to say so. The
+handshake answers `{"token":...}` alone, the token no longer carries them, and the site's own search
+sends `x-auth-token` and nothing else: no `x-hp-*` headers, no property named by a key.
+`HltbSession` refused a handshake without the pair as malformed — *"did not carry the expected
+values"* — so every automatic lookup failed at the handshake, before a search was sent.
 
-**It ran for thirteen days**, found on 6 October when Lies of P came back with no hours and no id.
-The production log held 28 of those exceptions over the 25 hours it went back, and nothing else from
-the worker; 57 titles on boards had never been answered. The database dates it exactly: first-time
-adds were stamped within seconds of being added until 14:17 that day, Resident Evil 2 through Grand
-Theft Auto V: Special Edition, and from Resident Evil Veronica at 17:57 none was. Every stamp after
-that was a fetch by id — a title that already held one, or one pinned by hand. The symptom was the
-slash's sentence word for word, **with a second half that looked like rate limiting**: a title
-already holding an id still filled in when it was added again, because fetching by id needs no
-handshake. It was not — the log held no 429.
+**It ran for thirteen days before anybody noticed**, in a worker that logs and swallows. The symptom
+was the slash's sentence word for word, **with a second half that looked like rate limiting**: a
+title already holding an id still filled in when it was added again, because fetching by id needs no
+handshake. It was not — the log held no 429. **What dated it was the database**: every first-time
+add was stamped within seconds until the change, and after it every stamp was a fetch by id.
 
-**The rule now: the handshake decides what the search carries.** A token is still required, because
-the search is refused without one. The pair is passed on whole when the handshake hands one out and
-not at all when it does not, so its coming back needs no release, and the log line that opens a
-session says which it got. `Takes_a_handshake_that_hands_out_a_token_and_nothing_else` is the
-regression; `Passes_on_a_key_and_value_when_the_handshake_hands_them_out` and
+**The rule: the handshake decides what the search carries.** A token is still required, because the
+search is refused without one. The pair is passed on whole when the handshake hands one out and not
+at all when it does not, so its coming back needs no release, and the log line that opens a session
+says which it got. `Takes_a_handshake_that_hands_out_a_token_and_nothing_else` is the regression;
+`Passes_on_a_key_and_value_when_the_handshake_hands_them_out` and
 `Still_refuses_a_handshake_with_no_token` keep the loosening from going further than it should.
-Against the old code, every session test that reached the handshake failed with the production log's
-own sentence.
 
-Re-measured the same day, and still true:
+Measured since, and still true:
 
 | sent | answer |
 |---|---|
@@ -119,23 +114,21 @@ Re-measured the same day, and still true:
 | a search under a User-Agent other than the token's | **403** `{"error":"Session expired or invalid fingerprint"}` |
 | a search with no token at all | **403**, the same body |
 
-**The same change made two more moves, and neither is what broke.** The handshake is asked for with
-`?t=<ms>` rather than `?<ms>`. And the search's filters became include-lists — `platform`,
-`perspective`, `flow` and `genre` went from `""` to `{"mode":"include","values":[]}`, `difficulty` went,
-and `rangeYear` became a `year` list of the same kind. The old body still answered Lies of P byte for
-byte, 5,551 bytes either way. The client follows both anyway, because its rule has always been the
-site's own request shape, and that is the one the site will be last to stop accepting.
+**The client sends the site's own request shape, whatever older shape is still answered**, because
+that is the one the site will be last to stop accepting. So the handshake is asked for with
+`?t=<ms>` rather than `?<ms>`, and the search's filters are include-lists: `platform`,
+`perspective`, `flow`, `genre` and `year` as `{"mode":"include","values":[]}`.
 
-**The site's own search now handles a 429** — *"Too many searches, please wait a minute and try
-again."* — and did not before. None was seen here, and nothing publishes the limit. A 429 is a failure
-like any other, so the title keeps its null stamp and the next backfill finds it again. **After a
-large backfill, look in the log for 429s** before concluding that every title was asked.
+**The site's own search handles a 429** — *"Too many searches, please wait a minute and try again."*
+None was seen here, and nothing publishes the limit. A 429 is a failure like any other, so the title
+keeps its null stamp and the next backfill finds it again. **After a large backfill, look in the log
+for 429s** before concluding that every title was asked.
 
 #### A colon can empty the search, so the terms are cleaned first
 
-`SearchAsync` split the title on spaces and sent the pieces as they were. **HowLongToBeat matches
-each term against its own title literally**, so punctuation the two sites disagree about does not
-cost you a worse result — it costs you every result:
+**HowLongToBeat matches each term against its own title literally**, so with a title split on spaces
+and sent as it is, punctuation the two sites disagree about does not cost you a worse result — it
+costs you every result:
 
 | sent | candidates |
 |---|---|
@@ -177,14 +170,21 @@ over every submission. **Do not compute this.**
 
 ### Two deviations from the IGDB mirror, both forced
 
+**The plan this was built from, since swept, got three things wrong, and this file is the
+correction**: it had an `HltbSessionHandler` mirroring `IgdbAuthHandler`, which the credential
+riding in the body makes impossible (below); it assumed fetching by id needs the same handshake,
+which needs none (**Fetching a pinned id needs no handshake at all**, above); and it argued
+`release_year` was needed to stop remasters being matched by a coin flip, where the ambiguity
+margin already refuses those safely (**Matching is the work; fetching is not**).
+
 `HltbSession` is `TwitchTokenProvider`'s shape exactly — singleton, one refresh however many callers
 arrive at once, invalidated from outside. Nothing expires it on a timer: the token's lifetime is
 HLTB's to know, so any guess fails either by refusing a good token or keeping a stale one. But:
 
-- **The 403 retry lives in `HltbClient`, not in a `DelegatingHandler`.** The credential can be partly
-  in the request *body* — it was until 23 September 2026, and is whenever a handshake hands out a key —
-  so a handler replaying a 403 would resend the stale one and fail the very check it was retrying
-  for. **Identity is stamped per request** for the same family of reasons.
+- **The 403 retry lives in `HltbClient`, not in a `DelegatingHandler`.** The credential is partly in
+  the request *body* whenever a handshake hands out a key, so a handler replaying a 403 would resend
+  the stale one and fail the very check it was retrying for. **Identity is stamped per request** for
+  the same family of reasons.
 - **The throttle does stay a handler**, rate limiting being a transport concern — but **its state is a
   singleton beside it**, since `IHttpClientFactory` rebuilds the chain every couple of minutes and a
   timestamp on the handler would reset on a schedule nothing in that file controls. Politeness, not
@@ -204,7 +204,7 @@ ways of refusing, because there are two ways of being wrong:
 - **The winner must beat the runner-up by `AmbiguityMargin`**, or the two "Resident Evil 4" entries —
   same title, 2005 and 2023, both scoring 1.0 — are settled by a coin flip that looks from outside
   exactly like a confident match.
-- **The year is a tie-breaker and only that — it can never refuse a lone candidate.** It used to,
+- **The year is a tie-breaker and only that — it can never refuse a lone candidate.** It once did,
   and the failure was invisible from the outside: HowLongToBeat files a re-release under the entry
   for the *original* and dates that entry from the original's release, so "Paper Mario: The
   Thousand-Year Door" came back as a single candidate dated 2004 against IGDB's 2024, scored **1.0**
@@ -223,37 +223,36 @@ mapping. **That refusal is correct, and it is exactly what the pin is for.** Nor
 conservative: diacritics folded, punctuation flattened, a leading "The" dropped. Stripping subtitles
 or the word "edition" is how a matcher becomes confident about the wrong game.
 
-**The checks are `Services/TitleComparison` since #32, shared with `PasteMatcher`**, the matcher
-for a line pasted into the queue's box (**A pasted list, matched** in `docs/games-igdb.md`).
-`Normalise`, `NumeralsIn`, `Similarity` and `PenalisedForYear` moved there unchanged, and
-`HltbMatcherTests`' 14 stayed green. The threshold and the margin stay this file's options in
-`HltbOptions`, and the paste's are constants starting at the same values: two matchers starting at
-one number is not one setting. **Where the paste differs, and why it can**: a person's line is
-matched against IGDB's other names as well as the name, since that is where their shorthand lives;
-the part after a colon is tried, but only when no name is close, because a person writing *a link
-between worlds* wrote the subtitle, where HowLongToBeat's candidates are a provider's names for a
-title IGDB already named; and a year in brackets speaks only among the tied, never refusing a lone
+**The checks are `Services/TitleComparison`, shared with `PasteMatcher`**, the matcher for a line
+pasted into the queue's box (**A pasted list, matched** in `docs/games-igdb.md`): `Normalise`,
+`NumeralsIn`, `Similarity` and `PenalisedForYear`. The threshold and the margin are this matcher's
+options in `HltbOptions`, and the paste's are constants starting at the same values: two matchers
+starting at one number is not one setting. **Where the paste differs, and why it can**: a person's
+line is matched against IGDB's other names as well as the name, since that is where their shorthand
+lives; the part after a colon is tried, but only when no name is close, because a person writing *a
+link between worlds* wrote the subtitle, where HowLongToBeat's candidates are a provider's names for
+a title IGDB already named; and a year in brackets speaks only among the tied, never refusing a lone
 candidate, which is this section's own rule reached by another road.
 
 ### Nothing a person does waits on HowLongToBeat
 
 Adding a title writes its log entry, drops the id in a bounded `Channel`, and replies.
-`POST /api/games/hltb/refresh` does the same for the whole library, as `HltbBackfillWorker` does once
-a day, and answers **202** with a count of what was **queued** — a `QueuedResult`, deliberately not `RefreshResult`, because `Refreshed` counts
-rows the IGDB upsert touched where this counts work not yet begun. `HltbWorker` drains the queue, a
-DI scope per title, logging and swallowing every failure; a title that fails keeps its null
-`hltb_checked_at` so the next backfill finds it, and the queue drops the newest when full, because it
-is a convenience rather than a ledger.
+`POST /api/games/hltb/refresh` does the same for the whole library, as `HltbBackfillWorker` does
+once a day, and answers **202** with a count of what was **queued** — a `QueuedResult`, deliberately
+not `RefreshResult`, because `Refreshed` counts rows the IGDB upsert touched where this counts work
+not yet begun. `HltbWorker` drains the queue, a DI scope per title, logging and swallowing every
+failure; a title that fails keeps its null `hltb_checked_at` so the next backfill finds it, and the
+queue drops the newest when full, because it is a convenience rather than a ledger.
 
 **`HltbService` is deliberately not part of `GameCatalogService`, and never goes through its
 `ApplyMetadata`**, whose contract — its own comment, and two tests — is that an IGDB refresh cannot
 touch the `hltb_*` columns.
 
-**Storing the matched id is load-bearing, and was missed on the first pass.** A confident match writes
-`hltb_id`, and every later refresh fetches *that id* instead of searching and matching again; without
-it every backfill quietly becomes a full re-match, and the numbers can drift onto a different game
-because a title was edited or the rules were tightened. It pointedly does **not** write the title
-back — HLTB's name for a game is often not IGDB's, so that would let a lookup rename a card.
+**Storing the matched id is load-bearing.** A confident match writes `hltb_id`, and every later
+refresh fetches *that id* instead of searching and matching again; without it every backfill quietly
+becomes a full re-match, and the numbers can drift onto a different game because a title was edited
+or the rules were tightened. It pointedly does **not** write the title back — HLTB's name for a game
+is often not IGDB's, so that would let a lookup rename a card.
 
 ### The card waits for its own estimate
 
@@ -271,8 +270,7 @@ unmatchable title, and a real library has several.
 - **The projection is `row.Media is Game && …`, not `(row.Media as Game) != null && …`.** EF elides
   the second as always true, so every film comes back pending and the movies board polls for an
   answer nobody is bringing. `is Game` becomes the TPT join's own null check. Pinned by
-  `A_board_row_for_a_hobby_with_no_detail_table_is_never_waiting`, which films' arrival renamed
-  from `…for_something_that_is_not_a_game…`, and for films themselves by
+  `A_board_row_for_a_hobby_with_no_detail_table_is_never_waiting`, and for films by
   `A_film_is_never_waiting_on_HowLongToBeat`.
 - **It is in both terminal DTO projections.** A transition answers with the row it just wrote and the
   board caches that, so a disagreement would tell the board to stop waiting for a live lookup.
@@ -283,23 +281,20 @@ unmatchable title, and a real library has several.
   is off or the site is refusing us, so "still pending" is not by itself a promise that the waiting
   ends. It restarts whenever the set of waiting titles changes.
 
-**Not covered, and deliberately:** the drawer's three tiers do not refresh while it is open. The pin
-and the arrow beside it write synchronously and refetch, so the paths a person waits on are
-already immediate.
+**Not covered, and deliberately:** the drawer's figures do not refresh while it is open. The pin and
+the arrow beside it write synchronously and refetch, so the paths a person waits on are already
+immediate.
 
 ### The backfill runs once a day, and is still a thing you can run
 
 **`HltbBackfillWorker` queues what `BackfillAsync` selects, once a day, from five minutes after
-start** — library titles whose `hltb_checked_at` is null or older than `Hltb:RecheckAfterDays` (30).
-Built on 3 November 2026 as half of #19, after it had bitten three times. Twice by a column:
-`media` rows are only ever written by a search, so a column added to the schema was empty on the
-library you already had until something asked, and the only thing that asked was the route below,
-which nobody would think to run. Adding `hltb_all_styles_hours` took every card's estimate away
-until it was run by hand. **The third was a release**: HowLongToBeat lists a game before it is out,
-with no times on it, and the matcher compares names and never times, so a title added from the
-calendar was matched, kept its id, and had nothing to show for as long as nobody pressed anything.
-Fifteen titles on the user's board were in that state on 3 November, every one matched before its
-release.
+start** (#19) — library titles whose `hltb_checked_at` is null or older than `Hltb:RecheckAfterDays`
+(30). Two things need it. **A column**: `media` rows are only ever written by a search, so a column
+added to the schema is empty on the library you already have until something asks, and adding
+`hltb_all_styles_hours` once took every card's estimate away until the route below was run by hand.
+**And a release**: HowLongToBeat lists a game before it is out, with no times on it, and the matcher
+compares names and never times, so a title added from the calendar is matched, keeps its id, and has
+nothing to show for as long as nothing asks again.
 
 **Daily, by the backfill's own rule, the user's pick** over every night for a release's first three
 months. Each title comes due thirty days after its own last ask, so the load spreads out instead of
@@ -321,11 +316,10 @@ journal's arrow is for (below).
 - **It must not re-ask on every restart.** What it selects is chosen by the stamp each ask leaves,
   and a miss is stamped like a match, so a restart queues only what was already due.
 
-**It queues and never asks**, so `HltbWorker` stays the only thing that talks to HowLongToBeat, behind
-the throttle. Its tests drive the real worker with no startup delay: a run queues exactly the never
-asked and the 31-day-old and not yesterday's, and with either switch off the worker finishes on its
-own, which one that had started its timer never does. Every one was red against a worker missing
-what it pins.
+**It queues and never asks**, so `HltbWorker` stays the only thing that talks to HowLongToBeat,
+behind the throttle. Its tests drive the real worker with no startup delay: a run queues exactly the
+never asked and the 31-day-old and not yesterday's, and with either switch off the worker finishes
+on its own, which one that had started its timer never does.
 
 **The route is still worth knowing**, for not waiting until tomorrow — after a migration that clears
 `hltb_checked_at`, say. One line from the browser console while signed in:
@@ -342,16 +336,16 @@ unlike typed-in hours it survives the next backfill, because a stored id is what
 fetches. It fetches **there and then** rather than queueing, because the point of typing an id is to
 learn whether it was right, so an id HLTB does not know is a **400 naming it** rather than a stored
 pin that silently answers nothing; it and the arrow beside it are the two routes anybody waits on,
-and so the only two `HltbExceptionHandler`'s 502 can reach. The *View on HowLongToBeat* link beside it is how you check
-the numbers belong to the game you meant — which is why no column stores the matched title.
-**Clearing a pin resets the title to never-having-been-asked**, not to asked-and-found-nothing:
-leaving a stamp behind would stop the backfill ever looking again. **And then it queues a lookup**,
-since #19, so the title is matched by name at once: before, the card polled for its ninety seconds
-with nothing on the way, and the title waited for somebody to run the backfill.
+and so the only two `HltbExceptionHandler`'s 502 can reach. The *View on HowLongToBeat* link beside
+it is how you check the numbers belong to the game you meant — which is why no column stores the
+matched title. **Clearing a pin resets the title to never-having-been-asked**, not to
+asked-and-found-nothing: leaving a stamp behind would stop the backfill ever looking again. **And
+then it queues a lookup**, so the title is matched by name at once. Without it the card polls for
+its ninety seconds with nothing on the way, and the title waits for the backfill.
 
 `HltbPin` sits in the drawer header beside the genre select; `setHltbId` in `useJournalEntry.ts`
-invalidates `['library', hobby]` as well as `mediaKey(hobby, mediaId)`, because the card carries that figure
-and *Time to beat* orders on it. Three things about it are deliberate:
+invalidates `['library', hobby]` as well as `mediaKey(hobby, mediaId)`, because the card carries
+that figure and *Time to beat* orders on it. Three things about it are deliberate:
 
 - **It is a text box, not a number input.** An id is an identifier rather than a quantity, so a
   spinner that nudges it by one lands on an unrelated game — but the real reason is worse: **a number
@@ -375,28 +369,26 @@ what it needs free: a refused pin leaves the stored id alone, so what was typed 
 ### The arrow asks again, for a title matched before its times
 
 **A circular arrow between the ID box and *View on HowLongToBeat*, on every game**, which asks
-HowLongToBeat about the title there and then. #19, built 3 November 2026. It is for a third way of
-being wrong that the pin cannot fix, which is being early: the id is right and the figures are
-empty because nobody had finished the game when it was matched, and release day is not an event —
-the calendar is a view of Backlog, and no job runs then. The user's way round it was to pin another
-id and then the right one, because the box will not re-send an unchanged id. Their first idea was a
-refresh button in exactly this place, and it was their pick from renders over the recommendation,
-*Check now* in the line that says there is no estimate. The look is `docs/design.md`'s.
+HowLongToBeat about the title there and then (#19). It is for a third way of being wrong that the
+pin cannot fix, which is being early: the id is right and the figures are empty because nobody had
+finished the game when it was matched, and release day is not an event — the calendar is a view of
+Backlog, and no job runs then. Nor can the box ask again, since it will not re-send an unchanged id.
+**The user's own idea, and their pick over *Check now*** in the line that says there is no estimate.
+The look is `docs/design.md`'s.
 
-**`POST /api/games/{mediaId}/hltb/refresh` runs `UpdateAsync` and answers with the detail**, as
-the pin does: a stored id fetched, no id searched for and matched, exactly as the worker does it,
-and the shared row written, so the figure is everybody's — they are HowLongToBeat's, not anybody's
+**`POST /api/games/{mediaId}/hltb/refresh` runs `UpdateAsync` and answers with the detail**, as the
+pin does: a stored id fetched, no id searched for and matched, exactly as the worker does it, and
+the shared row written, so the figure is everybody's — they are HowLongToBeat's, not anybody's
 opinion. 404 for a media id that is not a game, and the 502 when the site cannot be read, with
 nothing stamped. **One outcome has words of its own: an id HowLongToBeat no longer has is a 409**,
 *HowLongToBeat no longer has game 555.* `UpdateAsync` keeps the old figures there, as the worker
 should, so a 200 would put *Checked just now* over numbers nobody had checked. A conflict rather
 than the pin's 400, because nothing in the request was wrong and pinning another id is how it is
 resolved; it stamps the title as asked all the same, so the drawer refetches after it as after a
-success. **`UpdateAsync` answers a `HltbLookupOutcome` rather than the bool it was**, because a bool
-could not tell that case from a check that found nothing; the worker ignores the difference.
+success. **`UpdateAsync` answers a `HltbLookupOutcome` rather than a bool**, because a bool cannot
+tell that case from a check that found nothing; the worker ignores the difference.
 
-**The detail carries `hltbCheckedAt` now**, which nothing on the wire did before, because the
-journal says when HowLongToBeat was last asked:
+**The detail carries `hltbCheckedAt`**, because the journal says when HowLongToBeat was last asked:
 
 - ***Last checked Sep 11* under the row, on a game with no figures**, the user's pick over every
   game: there, the day of the ask is the reason to press. Nothing on a game with figures, and
@@ -442,46 +434,43 @@ page, two bundles, the handshake, the search and the game page, with the real `H
 `HltbClient` running against it unmodified. `Hltb:BaseUrl` is the only thing pointed at it. Six
 choices, each of which stops a spec passing for the wrong reason:
 
-- **Its search endpoint is `warble/site`, pointedly not whatever `Hltb:FallbackSearchPath` holds**, or
-  the fallback quietly covers for a pair rule that has stopped working. Checked by breaking it: strip
-  the `/init` reference out of the bundle and **all eight specs fail**.
+- **Its search endpoint is `warble/site`, pointedly not whatever `Hltb:FallbackSearchPath` holds**,
+  or the fallback quietly covers for a pair rule that has stopped working. Checked by breaking it:
+  with the `/init` reference stripped out of the bundle, **every spec in `hltb.spec.ts` failed**.
 - **The bundle carries a decoy.** `/api/game` is referenced from a POST fetch and is the first one a
   reader meets — what the community clients take, and what answers 404 on the real site. It is there
   so "take the first POST fetch" fails this suite rather than passing it.
 - **The identity checks are enforced, not decorative.** No User-Agent or no Referer is a 403, and a
   search under a different User-Agent than the token was issued to is a 403.
-- **Its handshake is today's: a token and nothing else.** It used to hand out the pair the site
-  did, which is why it stayed green through the thirteen days the site's pair was missing. Checked by
-  putting the old rule back — a session that insists on the pair — and **all eleven specs in
-  `hltb.spec.ts` fail**, each waiting for a lookup that never lands. The hpKey-named property and its
-  404 are `HltbClientTests`' to pin now, against the day the pair comes back.
-- **The search takes a moment** — `SEARCH_DELAY_MS` 600ms on the search alone, the by-id fetch still
-  instant. It answered instantly once, which let the refetch that follows an add win a race it always
-  loses in production, so the spec asserting the card fills itself in passed whether or not the board
-  ever looked again. With the delay, removing the poll fails the spec.
+- **Its handshake is today's: a token and nothing else.** It once handed out the pair the site did,
+  which is why it stayed green through the thirteen days the site's pair was missing. Checked by
+  putting the old rule back — a session that insists on the pair — and **every spec failed**, each
+  waiting for a lookup that never landed. The hpKey-named property and its 404 are
+  `HltbClientTests`' to pin, against the day the pair comes back.
+- **The search takes a moment** — `SEARCH_DELAY_MS` 600ms on the search alone, the by-id fetch
+  instant. Answering instantly lets the refetch that follows an add win a race it always loses in
+  production, so the spec asserting the card fills itself in passes whether or not the board ever
+  looks again. With the delay, removing the poll fails the spec.
 - **It has a late game, *Tunic II***, out ten days before the run as the IGDB stub has it, and the
-  case the arrow is for: **its search result has no times, and its page has them.** Adding it matches
-  it and keeps id 9106 with nothing to show, as Phantom Blade Zero was in production, and only a
-  fetch by that id brings the times. Split between the two routes rather than kept as a count of
-  fetches, which would need resetting between specs this process outlives — and the split is the
-  stricter: checked by making a check search again instead of fetching its id, and the spec that
-  presses the arrow fails with no times.
+  case the arrow is for: **its search result has no times, and its page has them.** Adding it
+  matches it and keeps id 9106 with nothing to show, and only a fetch by that id brings the times.
+  Split between the two routes rather than kept as a count of fetches, which would need resetting
+  between specs this process outlives — and the split is the stricter: checked by making a check
+  search again instead of fetching its id, and the spec that presses the arrow fails with no times.
 
-The stub's catalogue disagrees with IGDB's on purpose: Stardew Valley is missing, and Anthem is filed
-as "Anthem: Legion of Dawn", which scores about 0.29 against IGDB's bare "Anthem" and is correctly
-refused — which makes the pin's specs about something real. **Adding a title already queues a
-lookup**, so most specs need only wait; `awaitEstimate` and `awaitChecked` in `e2e/support/hltb.ts`
-are that wait. **`estimate(page, tier)` beside them is how a spec names one of the four numbers**,
-and it is there because the alternative scattered: the tiers used to be spans reading
-`Main story: 8 h`, so nine assertions across `hltb.spec.ts` and `journal.spec.ts` each hard-coded
-that string, and turning them into label-and-value pairs broke all nine at once. Worse, it broke
-them *silently for a commit* — the change came with a new `layout.spec.ts` case and running that
-file alone proved nothing about the two that actually named tiers. **After changing markup the
-drawer shares, run the whole e2e suite rather than the spec that looks related.** The backfill spec blanks the columns in psql first, because a title predating the
-feature is a state the app cannot reach, and `awaitChecked` reads `hltb_checked_at` straight out of
-Postgres, since a refused match changes no other field. The journal's read carries the column too
-since #19, but the board's rows do not, and the specs that wait on it should not lean on a read some
-of them are testing.
+The stub's catalogue disagrees with IGDB's on purpose: Stardew Valley is missing, and Anthem is
+filed as "Anthem: Legion of Dawn", which scores about 0.29 against IGDB's bare "Anthem" and is
+correctly refused — which makes the pin's specs about something real. **Adding a title already
+queues a lookup**, so most specs need only wait; `awaitEstimate` and `awaitChecked` in
+`e2e/support/hltb.ts` are that wait. **`estimate(page, tier)` beside them is how a spec names one of
+the four numbers**, so that a change to how the drawer prints them is one edit: nine assertions
+across two specs once hard-coded the string, and a change of markup broke all nine *silently for a
+commit*, because the one spec that was run was the one that looked related. **After changing markup
+the drawer shares, run the whole e2e suite.** The backfill spec blanks the columns in psql first,
+because a title predating the feature is a state the app cannot reach, and `awaitChecked` reads
+`hltb_checked_at` straight out of Postgres, since a refused match changes no other field. The
+journal's read carries the column too, but the board's rows do not, and the specs that wait on it
+should not lean on a read some of them are testing.
 
 **`holdChecks(page)` holds the arrow's check at the network** until the function it hands back is
 called, then lets it through to the real API: a check is a fetch by id, which the stub answers at
@@ -490,11 +479,9 @@ once, so without it there is no moment to look at the arrow turning. **Reduced m
 `reducedMotion` in `test.use` is not a test option and is ignored without a word: the first run of
 the spec that dims the arrow found the arrow spinning under it.
 
-**A red here once was not HowLongToBeat's.** On 5 December 2026, in one full run,
-*a title HowLongToBeat has never heard of says so rather than showing nothing* failed on its first
-assertion with the journal still on *Loading…*: the journal's `GET /api/games/{id}` was never
-answered, still pending when the trace ended, though the lookup had landed. It passed 5 of 5 alone,
-twice in its whole file and in the next full run; #36's **Built**, in
-`docs/plans/games-board-next.md`, has the rest. If it comes back, read the trace's network log
-before the spec: a request that is never answered is not a lookup that never lands.
+**A red here once was not HowLongToBeat's.** In one full run, *a title HowLongToBeat has never heard
+of says so rather than showing nothing* failed on its first assertion with the journal still on
+*Loading…*: the journal's `GET /api/games/{id}` was never answered, though the lookup had landed,
+and it passed every run after (#36's **Built**, in the archive). If it comes back, read the trace's
+network log before the spec: a request that is never answered is not a lookup that never lands.
 

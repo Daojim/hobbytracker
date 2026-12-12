@@ -1,8 +1,25 @@
 # Games: IGDB, search and genres
 
-> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — boot, layout,
-> tests, the settled decisions, and the index of what fails silently. Its map says which of
-> these files a change needs.
+> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — how to work here, the
+> boot traps, the map, and the decisions and traps that cross areas. Its map says which of these
+> files a change needs.
+
+## Settled
+
+Decided with the user. Each is a real decision with a cost that was accepted, not a default. How
+each was decided — the workshop, the renders, the dates — is its feature's section of
+`docs/plans/games-board-next.md`, the archive, which this file names by number (#17 is its
+section 17); what came before the plan's numbers is at the archive's end.
+
+| | |
+|---|---|
+| Searching notes | **A *Titles \| Notes* switch beside the search box: one box, and never both at once**, starting on Titles at every load. **Every word in any order, each matched as the characters it is by `ILIKE`** — not full-text search, because notes are written in Japanese — over one board's notes, newest first, fifty at most. A card per title with its cover, and a note found opens the journal **at that note**: scrolled to, a bar beside it, its words marked and the keyboard on it. **The words wear the accent at 25%, the user's pick over bold, which puts red behind text on Ember.** #6. `docs/journal.md`, `docs/design.md` |
+| A queue | **A page of its own at `/board/:hobby/queue`, games first and kept per account**, the box a list is pasted into beside the queue at 1440 and above it on a phone. **A line is matched on the server by its name or one of IGDB's other names, then by the part after a colon only when no name is close, with `HltbMatcher`'s checks; a tie is *Which one?*, never a guess**, and a year in brackets breaks a tie and does nothing else. A line found goes in at once with *Not this one* beside it, every line stays in the box until *Paste more*, and a title on your board or not out is never queued. **A box on every row, *Select all* and Shift; the bar under the heading, pinned to a phone's foot**: one column, and for Completed a year, *Today* or *I don't remember*, the year box starting at the year added last, by the bar or the ✓. **Added a game at a time through the tile's own route, last first**, so the column reads as the queue did; a 409 kept on its row, any other failure stopping the run. One line every 700ms at most, for everybody. #32. `docs/board.md`, `docs/design.md` |
+| Coming soon | **A view of Backlog, under the board — not a status and not a column of its own.** An unreleased title is a real Backlog entry, so release day needs no job: the same row starts answering the other question. Shown at the precision a publisher announced, never a day nobody named. **Only a day counts down**, in words and in a bar, and never for a cancelled title; **each title sits at the last day it could come out, with a quarter under a heading of its own**, so no heading repeats. And it is **two of the board's tracks wide** rather than the whole of it — laid out on the board's own grid, so it follows the column count. **It shows a month at a time too, from *Agenda · Month* at its heading's end** in the journal's *Day \| Year* form, the agenda the default, kept per board and per browser and on a share for the visit: still two tracks, covers alone; a month window in its strip, and every wider window and the undated listed under every month's grid; arrows from this month to the last holding a day, opening on the first holding a title; Sunday first; on a phone a mark per title, a pressed day listing them. **No week view**: 10 of the 13 weeks on the user's calendar were empty. Games only, because IGDB is the only provider asked for a release window — and that is a fact about providers, not a branch on the slug. #11, #33. `docs/design.md` |
+| What counts as coming | **Asked a provider and got no date at all is *TBA* on the calendar**, whatever shape the nothing arrived in — that is *Stellar Blade: Blood Rain*, which read as released until it was fixed. **A title the provider calls a rumour is not**, because it was never announced, and it stays in the Backlog column. Measured both ways round under **A rumour is not an announcement** |
+| Discover | **A page of its own, a wall with tabs, one list at a time**, offered by a sentence under the empty search box — for finding what to add, where search is for adding what you have in mind. Four lists the same for everybody and a fifth made from your board, **48 covers a page, with a Load more that asks for the next page from the place the server said the last one stopped — never by page number**, because two lists drop titles after IGDB answers. **Browsing upserts, as search does**, and **every list carries `themes != (42)` and leaves DLC, seasons and updates off, which search deliberately does not.** Games only, and that is a fact about providers. The page's looks are under **The page, picked from renders** |
+| From your ratings | **A fifth Discover tab, last, of what IGDB calls like the games whose latest finish you rated 8 or more**, ordered by how many of those name a game and then by how many people rated it. **A version asks about its original; your board and every board title's original are left out, from any column; nothing fewer than ten people rated is offered**, because the user would not rest it on IGDB's scores. **Its two IGDB questions are cached under the ids each asked about, never under the list and the day**, which would hand one person's list to the next. Each tile says *Because you rated Hollow Knight 9 and 2 more* in up to three lines, the user's pick over *Like …*, and with nothing rated 8 or more the tab says so in a line of its own. #17 |
+| Hiding from Discover | **That one IGDB entry, never its series or its versions, the user's picks, off all five lists and never out of a search; kept per account.** An eye struck through on the cover's top-right corner, **the user's pick**, shown under the pointer, with the keyboard in the tile and always on a phone, **the user's pick over always**. A hide made on this visit is **a plain card with Undo in its tile's place until the page is left**; *1 hidden* by the way back to the board opens the list, newest first, *Show again* on each, **and so does a row in Settings** (#27), which counts them. A title on your board offers no hide, and the deletion warning does not count them. **Applied after IGDB's answer is kept, never in the shared question or key**, and so **every list asks IGDB for twice the wall**, the user's pick when the build asked, so a page with hides on it still holds 48. #23. `docs/design.md` |
 
 ## IGDB and search
 
@@ -41,7 +58,7 @@ above the game itself.
 - **`category` is not the field, and writing the filter against it would fail silently.** It is
   deprecated in favour of `game_type` and **no longer populated at all**, so `where category !=
   (3,5)` excludes nothing while looking right. The ids came from `/v4/game_types`, not the old enum.
-  **The trap's third outing is #22's question for a game's slug and Steam page**: `websites` and
+  **The trap's third outing is the question for a game's slug and Steam page**: `websites` and
   `external_games` each carried a `category` before `type` and `external_game_source`, so a Steam
   page looked for by it is never found. `GetStoreLinksAsync`, in `docs/games-reviews.md`.
 - **It is in the query, not over the results.** IGDB applies `where` before `limit`, so a filter
@@ -149,12 +166,12 @@ would offer to add your hundred-and-first title twice. How a title is added is *
 a column**, below.
 
 **A result on your board opens its journal from its name**, as a card's name does. It is the third
-door into the drawer, beside a card and a calendar row, built on 7 October 2026 (#12 in
-`docs/plans/games-board-next.md`) so that a title just found can be written about without going to
-find its card. A name not on your board stays text, because there is no pass to open. The strip
-learns that a title is on the board from the list that names its column, and only once the server
-has answered an add, so a name cannot open a journal before its pass exists. The Discover wall does
-not do this: its page has no drawer, and it was left for later the same day.
+door into the drawer, beside a card and a calendar row (#12), so that a title just found can be
+written about without going to find its card. A name not on your board stays text, because there is
+no pass to open. The strip learns that a title is on the board from the list that names its column,
+and only once the server has answered an add, so a name cannot open a journal before its pass
+exists. The Discover wall does not do this: its page has no drawer, and it was left for later the
+same day.
 
 - **The name that opens is in the accent**, where a card's name is plain until the pointer is on
   it. The strip mixes names that open with names that do not, and the accent is what the board's
@@ -185,9 +202,8 @@ not do this: its page has no drawer, and it was left for later the same day.
 
   An open menu stays open when `/` leaves it, as it does when Tab leaves it. One consequence:
   with Settings open, an Escape pressed in the box clears the search **and** closes Settings,
-  because Settings catches Escape at the document. That was measured and is not fixed here. #10 in
-  `docs/plans/games-board-next.md` lists the faults planted and the cases left out. It reached
-  production on 4 October 2026, in #58.
+  because Settings catches Escape at the document. That was measured and is not fixed here. #10
+  lists the faults planted and the cases left out.
 - **The clear × is a sibling of the `<label>`, never a child of it.** A wrapping label takes its text
   content as the input's accessible name, so a button inside makes the box announce itself as *Search
   games Clear search*, and the specs that locate it by name stop finding it.
@@ -224,28 +240,25 @@ not do this: its page has no drawer, and it was left for later the same day.
   note rewritten in the journal reading the new way in the results behind it.
 
 **The bar searches your notes too**, from a *Titles | Notes* switch beside the box: what you
-wrote on this board rather than what there is to add. Built on 9 October 2026 for #6 in
-`docs/plans/games-board-next.md`. The server's half, and the journal opening at the note, are
-**Searching your notes** in `docs/journal.md`.
+wrote on this board rather than what there is to add (#6). The server's half, and the journal
+opening at the note, are **Searching your notes** in `docs/journal.md`.
 
-- **One box with a switch, and never both at once.** Picked at the #6 workshop over a box of its
-  own and over one box searching both, which sends a phrase from a note to IGDB and answers it
-  with a strip of games nobody asked about. The words stay when the switch flips, so a search that
-  found nothing on one side is one press from the other. Every board has it, because `BoardSearch`
-  is every hobby's.
+- **One box with a switch, and never both at once.** Picked over a box of its own and over one box
+  searching both, which sends a phrase from a note to IGDB and answers it with a strip of games
+  nobody asked about. The words stay when the switch flips, so a search that found nothing on one
+  side is one press from the other. Every board has it, because `BoardSearch` is every hobby's.
 - **The switch sits beside the box**, a radio group named *Search in*, in the column switcher's
-  look in small: the same well, the chosen half raised, 60 × 28. Picked from renders over tabs
-  above the box, 30px taller everywhere and reading as a second row of hobbies, and over the switch
-  inside the box, whose halves were 24px tall in 12px type. **Its cost is the box's width**: 530px
-  at 1440 where it was 576, and 216 at 390, where the placeholder's examples are cut short. The
-  row is `max-w-2xl`, and `e2e/search.spec.ts` holds it inside the phone's gutter.
+  look in small: the same well, the chosen half raised. Tabs above the box read as a second row of
+  hobbies. **Its cost is the box's width**: 530px at 1440 where it was 576, and 216 at 390, where
+  the placeholder's examples are cut short. The row is `max-w-2xl`, and `e2e/search.spec.ts` holds
+  it inside the phone's gutter.
 - **It starts on Titles every time the board loads**, and is not remembered. The bar's first job
   is adding titles, and a board that opened on Notes would send the next game's name to your
   notes. The page's key on the hobby starts each board there.
 - **In Notes the box is named *Search your notes***, with *Search your notes…* inside it, the same
-  on every board, so a screen reader hears the switch flip. Discover's line hides, because it
-  offers titles, and since #32 so does the queue's, *Adding a lot at once? Open your queue*. A search that finds nothing says *Nothing in your notes matched “x”.*, the strip's
-  own sentence.
+  on every board, so a screen reader hears the switch flip. Discover's line hides, because it offers
+  titles, and so does the queue's, *Adding a lot at once? Open your queue*. A search that finds
+  nothing says *Nothing in your notes matched “x”.*, the strip's own sentence.
 - **The two searches are two queries, and only the switch's is enabled**, so a search of your
   notes never reaches IGDB's quota. The strip is shown for whichever is.
 - **The results are a card per title, with its cover, in a grid**: three across at 1440, two from
@@ -254,8 +267,8 @@ wrote on this board rather than what there is to add. Built on 9 October 2026 fo
   before the first word found, two lines at most: `snippetOf` in `lib/match.ts` keeps a note whole
   when the first match is within sixty characters and starts at a word about forty before it when
   it is further in, never between the two halves of an emoji. Past fifty: *The 50 most recent.
-  Another word narrows it.* Picked from renders over one column of text with no covers, and over
-  the title strip's sideways cards, which gave a note about thirty-two characters a line.
+  Another word narrows it.* The title strip's sideways cards gave a note about thirty-two
+  characters a line.
 - **The words found are marked with the accent at 25% behind them**, in the results and in the
   note the journal opens at: `MATCH_MARK` in `lib/Marked.tsx`. The user's pick over bold, which
   was the recommendation, with its cost on the page: on Ember that is red behind text. See
@@ -272,8 +285,8 @@ so did the bare `/board` it used to redirect to, which now redirects in turn.
 
 ### Adding straight to a column
 
-**Built 24 September 2026**, the other half of the feedback the Discover page answered: a friend
-filling a board wanted a game to go somewhere other than Backlog. Every tile — the strip's and the
+The other half of the feedback the Discover page answered: a friend filling a board wanted a game
+to go somewhere other than Backlog. Every tile — the strip's and the
 wall's, and every hobby's — carries one control in three equal thirds: **+** for Backlog, **▶** for
 Playing, **✓** for Completed. What the server does with the press, and why it is a route of its
 own, is **Adding straight to a column** in `docs/board.md`; this is the tile.
@@ -291,19 +304,18 @@ own, is **Adding straight to a column** in `docs/board.md`; this is the tile.
   The Backlog button kept the exact name the old one had, `Add … to backlog`, lower case and all,
   which is why every spec that ever added a title still finds it.
 
-**Picked from rendered comparisons**, on one private Artifact made the way the Discover page's was:
-the app's real `index.css` through Tailwind's compiler, the tiles copied class for class, real
-covers from the dev catalogue, light and dark at 1440, 1280 and 390, plus Ember and Blood Red for
-the hover.
+**Picked from rendered comparisons**:
 
-| choice | picked | against |
-|---|---|---|
-| shape | one bordered control, split by hairlines | three bordered buttons with a gap, which read as three buttons — the thing this was asked not to be |
-| symbols | drawn, as inline SVG in `currentColor` | the font's ▶ and ✓, which Windows draws from a fallback font as a heavy triangle and a thin √ that do not match |
-| the Backlog third | a drawn **+**, the user's own change | the word *Add*, which was the recommendation |
-| widths | equal thirds: 42px on the strip, 46 to 54px on the wall | *Add* wide with 28px or 36px symbols — at 36px the strip's *Add* was 52px and cut *Adding…* off |
-| ink | muted at rest, the theme's accent on hover | muted then body text (the recommendation, and what the ⋯ corner does); body text throughout |
-| on your board | the column, *✓ Completed* | *On your board*, which with three ways on no longer said which one a title took |
+- **One bordered control, split by hairlines**, never three buttons with a gap, which read as three
+  buttons — the thing this was asked not to be.
+- **The symbols are drawn**, inline SVG in `currentColor`: the font's ▶ and ✓ are drawn on Windows
+  from a fallback font as a heavy triangle and a thin √ that do not match.
+- **The Backlog third is a drawn +, the user's own change** over the word *Add*.
+- **Equal thirds**, 42px on the strip and 46 to 54px on the wall.
+- **Muted at rest and the theme's accent on hover, the user's pick** over body text on hover, which
+  is what the ⋯ corner does.
+- **On your board, the column**, *✓ Completed*: *On your board* no longer said which of three ways
+  a title took.
 
 **The chip names the column**, on the wall's cover and in the strip where the control was. A
 screen reader hears *On your board: Completed*, because *Completed* alone under a game's name could
@@ -321,11 +333,11 @@ reads every row of the library anyway and used to throw the column away.
 - **No `overflow-hidden`**, the usual way to round the end thirds' hover fill. It clips a focused
   button's outline at the control's edge, leaving the keyboard two short bars; the end thirds round
   their own inner corners instead, the border's 4px less its 1px width.
-- **Since #32 a board with a queue has quarters for thirds**: the queue's mark
+- **A board with a queue has quarters for thirds** (#32): the queue's mark
   (`queue/QueueSymbol`, three lines of a list and a plus, drawn as the others are) after + ▶ ✓, on
   every search result and Discover tile, putting the title in your queue and not on the board. Named
   *Put Hollow Knight in your queue* aloud and *Put in your queue* under a resting pointer; 31px on
-  the strip where a third is 42, and 40 on the wall at 1440, round two's pick over a button of its
+  the strip where a third is 42, and 40 on the wall at 1440, the user's pick over a button of its
   own beside the control. **A title queued says *In your queue* in the control's place**, with the
   mark, as a title on your board says its column, and it comes back out on the queue's page. **Never
   on a title not out**, which offers the calendar alone, since a history is of games that are out;
@@ -336,9 +348,9 @@ reads every row of the library anyway and used to throw the column away.
 
 #### The ✓ asks when it was finished
 
-**Since #24, the ✓ asks *When did you finish it?* before anything is added**, in a panel over the
-tile: built on 14 November 2026, the day it was workshopped in three rounds, for a game finished
-long ago that somebody remembers by its year. Three answers, round one's picks. **A year**, typed
+**The ✓ asks *When did you finish it?* before anything is added** (#24), in a panel over the
+tile, for a game finished long ago that somebody remembers by its year. Three answers, the user's
+picks. **A year**, typed
 after *In*, kept as the year it is. ***Today***, the drag's own stamp and what the ✓ did before.
 ***I don't remember***, a finish with no date, which belongs to no year. Beside the year, an
 optional ***Hours played*** box where a pass keeps hours, from `PassFields.hoursPlayed`, sent with
@@ -349,7 +361,7 @@ answer on, and the server's half is **Adding straight to a column** in `docs/boa
 `search/WhenFinished.tsx` is the panel; the look and its measurements are `docs/design.md`'s.
 
 - **The year added last is already in the box, and selected**, so filling a board backwards is a
-  press and an Enter a game, and typing replaces it: round two's pick over a button beside an
+  press and an Enter a game, and typing replaces it: the user's pick over a button beside an
   empty box. **Per board, for the visit**: a map in memory, `search/lastYear.ts`, which the strip
   and the Discover wall share and a reload empties. Set only by an *Add* the year rule takes, so
   a year typed and not added, a refused year, *Today* and *I don't remember* leave it as it was.
@@ -361,7 +373,7 @@ answer on, and the server's half is **Adding straight to a column** in `docs/boa
   checks again. *Today* and *I don't remember* name no year, so whatever the year box holds is not
   theirs to refuse.
 - **The keyboard goes to the year box once the panel is placed, and never before.** The panel is
-  drawn hidden to be measured, and a hidden box cannot be focused, which round two's first shots
+  drawn hidden to be measured, and a hidden box cannot be focused, which the workshop's first shots
   showed. Focused in the same pass as the measuring, the year box stayed unfocused in a browser and
   ten specs went red, while Vitest stayed green, since jsdom has no idea of visibility.
 - **Tab goes round inside it**, the user's pick at the build: the panel is at the end of the page,
@@ -391,7 +403,7 @@ answer on, and the server's half is **Adding straight to a column** in `docs/boa
   `search.spec.ts`'s *follows its ✓ as the strip and the page scroll* tries each check after a
   scroll until it holds: measured once, it went red three times deep in a full run, never alone.
 - **`position: fixed` is what keeps the strip from cutting the panel off, and the portal is what
-  keeps that true.** Round two's renders found the strip clipping whatever hung over its edge,
+  keeps that true.** The workshop's renders found the strip clipping whatever hung over its edge,
   and the portal was the answer then. Moved back into the tile, the fixed panel was still whole
   and no spec went red, because nothing between it and the window makes a containing block. A
   card's `@container` would, and so would a transform, so the portal stays, with no test of where
@@ -399,7 +411,7 @@ answer on, and the server's half is **Adding straight to a column** in `docs/boa
 
 ### A pasted list, matched
 
-**Built 28 November 2026** (#32), the day after its workshop, for the queue: a list kept apart from
+**For the queue** (#32): a list kept apart from
 the board, filled from a tile's quarter (above) or from a list of names pasted into a box on the
 queue's page, `/board/:hobby/queue`. The page is `docs/design.md`'s and its adds are
 `docs/board.md`'s; this is how a line becomes a title. The plan's section holds the workshop's
@@ -461,7 +473,7 @@ measurements and every fault table.
   games sets it, and the queue's routes are the games board's, under `/api/games`, as Discover's
   are.
 
-**The stub knows other names and short names since #32.** `alternative_names` is served only to a
+**The stub knows other names and short names.** `alternative_names` is served only to a
 question whose `fields` names `alternative_names.name`, as IGDB answers only what is asked, so a
 search and a refresh answer as before; and `matchesTerm` reads a game's other names as well as its
 name, as IGDB's search does, so *MGSV* finds *Metal Gear Solid V: The Phantom Pain*.
@@ -480,8 +492,8 @@ token in `index.css`. **The ordering lives on the client on purpose**: a priorit
 plus a palette here would be two orderings that must agree, which is the failure this codebase has
 already paid for once over which pass the board calls current.
 
-Ordered **specific before generic**. **Nineteen of IGDB's twenty-three since 28 October 2026**,
-picked by the user from the whole list with how common each genre is beside it. Indie,
+Ordered **specific before generic**. **Nineteen of IGDB's twenty-three**, picked by the user from
+the whole list with how common each genre is beside it. Indie,
 Point-and-click, MOBA and Pinball were left out, and Indie in particular says nothing about what an
 evening with the game is like. Nineteen hues is far past what anyone with common colour-vision
 deficiency can separate, which is why **the card prints the genre's name as well as painting it**
@@ -495,7 +507,7 @@ and covers Skyrim, Diablo and Disco Elysium alike. A title carrying both is usua
 with battles in it. **One line in `GENRES` to move**, and the drawer's genre select overrides it per
 title regardless.
 
-**Where the eight added in October go was measured, not reasoned.** IGDB's 9,900 best-known main
+**Where the last eight added go was measured, not reasoned.** IGDB's 9,900 best-known main
 games (ten ratings or more) were run through each candidate order, and so was every card on every
 board in production, so each placement could say which cards it would change. IGDB tags noisily,
 and that noise is what decided the order:
@@ -507,10 +519,6 @@ and that noise is what decided the order:
 | Sport **below Racing**, above Simulator | Above Racing, 208 games move to Sport, Forza Horizon and Need for Speed among them | Rocket League reads Racing |
 | Quiz/Trivia **just above Adventure** | IGDB tags Banjo-Kazooie Quiz/Trivia for its quiz, and Platform has to win that | — |
 | Arcade **last** | There it colours 67 games nothing else described: Pac-Man, WarioWare, Fruit Ninja. Above Puzzle it takes Peggle and Tetris 99 | — |
-
-On the boards as they stood, the new order changed three cards and all three became Tactical:
-Radiant Dawn and Fortune's Weave, whose journals had already picked a genre with no colour, and 13
-Sentinels, from Strategy.
 
 **The journal says which genres paint nothing.** The drawer's Genre select lists a title's coloured
 genres first and the rest under a *No colour* heading. Picking one is still allowed, since a value
@@ -538,23 +546,19 @@ violated it. Widened rather than worked around.
 **The palette is settled**, repainted by the user against a live board — the set it replaced had three
 pairs under 0.10 apart in OKLab, which at a 4px stripe is the same colour twice. **Measure before
 changing one**: the arithmetic is written down beside the values in `index.css`, and the pair a person
-notices is rarely the closest pair. The floor was Strategy against Adventure at 0.087, known and
-accepted, until October 2026. **Visual Novel was measured before it was added**, as that rule asks:
-`oklch(0.64 0.19 328)` sits 0.150 from Fighting and 0.152 from Racing, both in the comfortable band.
-The magenta corner was the only room left — a cyan around hue 200 lands 0.091 from Shooter, which is
-the same colour twice at stripe width.
+notices is rarely the closest pair. **Visual Novel was measured before it was added**, as that rule
+asks: `oklch(0.64 0.19 328)` sits 0.150 from Fighting and 0.152 from Racing, both in the comfortable
+band. The magenta corner was the only room left — a cyan around hue 200 lands 0.091 from Shooter,
+which is the same colour twice at stripe width.
 
-**On 28 October 2026 it grew to nineteen, and two of the eleven moved a shade to make room.**
-Strategy went darker and redder and Platform lighter, each by under 0.05, which ended this list's two
-tightest pairs: Strategy and Adventure went from 0.087 to 0.136, and Platform and Fighting from 0.116
-to 0.138. An optimiser placed the eight new colours with every pair at least 0.128 apart and no
-stripe fainter than the list's own faintest, Beat 'em up on Dusk at 1.61:1. The user then picked
-between two finished palettes, rendered on the real `CardFace` in all eight themes beside today's: the
-three rarest new genres in colour (closest pair 0.116), or as quiet near-greys (0.128). Quiet won,
-because the coloured three put two more pinks beside Visual Novel's magenta and an ochre among the
-golds. **Tactical took teal** over blue-violet, as the one new colour that is not a purple, a red or a
-green, and the only new one on a card that day. Both picks were the recommendation. The workshop
-page is private: https://claude.ai/artifact/AQT8WQc6Nyc2mYajVDxKJR.
+**Going to nineteen moved two of the eleven a shade to make room**: Strategy darker and redder and
+Platform lighter, each by under 0.05, which ended this list's two tightest pairs, Strategy and
+Adventure at 0.136 and Platform and Fighting at 0.138. An optimiser placed the eight new colours
+with every pair at least 0.128 apart and no stripe fainter than the list's own faintest, Beat 'em up
+on Dusk at 1.61:1. **The three rarest new genres are quiet near-greys, the user's pick** over
+colour, which put two more pinks beside Visual Novel's magenta and an ochre among the golds; and
+**Tactical is teal, the user's pick** over blue-violet, as the one new colour that is not a purple,
+a red or a green.
 
 **`POST /api/games/refresh` is the IGDB backfill**, and it has no UI — a maintenance action of the
 same tier as fixing a bad `hltb_id` in psql. It re-fetches every IGDB-sourced title **in the library**
@@ -573,9 +577,8 @@ count of what was queued.
 ## The release calendar
 
 **A "Coming soon" agenda under the board, holding the Backlog entries whose title is not out yet,
-and since #33 the same titles a month at a time.** Built September 2026, and it is half of what
-**Discovery** below was written to describe; the Discover page is the other half, built the same
-month. The month is **A month at a time**, below.
+and the same titles a month at a time.** It is half of what **Discovery** below was written to
+describe; the Discover page is the other half. The month is **A month at a time**, below.
 
 ### It is a view of Backlog, not a fifth column
 
@@ -640,15 +643,15 @@ and the two halves are one commit, or a hobby's unreleased titles leave Backlog 
 ### What IGDB had to be asked for, measured
 
 `SearchFields` gained `release_dates.date`, `release_dates.date_format.format` and
-`game_status.status`. Four things about that, all measured against the live API on 11 September
-2026 rather than read off a doc page.
+`game_status.status`. Four things about that, all measured against the live API rather than read
+off a doc page.
 
 - **`release_dates.category` is deprecated in favour of `date_format`, and `game.status` in favour
   of `game_status`. This is the `game_type` trap a second time** — see **Game types** above, which
   records the first. A deprecated twin here stops being *populated* rather than erroring, so a
   mapping written against `category` comes back absent on every row, defaults to 0, and calls every
-  game day-precision while reading as perfectly correct. `Does_not_read_the_deprecated_release_date_category`
-  asserts the query does not mention either.
+  game day-precision while reading as perfectly correct.
+  `Does_not_read_the_deprecated_release_date_category` asserts the query does not mention either.
 - **Both replacements are reference endpoints whose integer ids are published nowhere**, so the
   string is what gets mapped. `/v4/date_formats` answers `YYYYMMDD`, `YYYYMM`, `YYYY`, `YYYYQ1`
   through `YYYYQ4`, `TBD` — note the spelling, which the deprecated enum documents as `YYYYMMMMDD`
@@ -679,7 +682,7 @@ null or a nought, which is what lets the matching walk over them.
 | no `first_release_date`, whatever the rows say | asked, and IGDB has no date | the *No date yet* bucket |
 | a date, with no row to explain it | rows pruned from an old entry | read as a day |
 
-**`ReleaseWindow.None` does not appear in that table, and after 12 September 2026 it cannot.** No
+**`ReleaseWindow.None` does not appear in that table, and it cannot.** No
 provider mapping produces it; it is the state a row is created in and stays in until a search or a
 refresh writes over it. Null precision therefore means exactly one thing — *nobody has asked* —
 which is what its own doc comment always claimed.
@@ -689,7 +692,7 @@ which is what its own doc comment always claimed.
 Worth recording, because the argument for the split was good and it took a second measurement to
 see past it.
 
-Until 12 September 2026 a game with **no `release_dates` rows at all** answered `None` and stayed
+A game with **no `release_dates` rows at all** once answered `None` and stayed
 in Backlog, while one carrying explicit `TBD` rows answered `Unknown` and reached the calendar. The
 reason: a query for games with no `first_release_date` comes back full of *Wubble Bubbles*, *Soccer
 Cup 2022* and *Flashy Maze*, and filling the calendar with shovelware nobody is waiting for would
@@ -752,8 +755,8 @@ match, only when a day was announced and the title is not cancelled. That is `co
 cancelled title prints its date and *Cancelled*.
 
 It used to count every dated row from `release_date`, which for a window is its **first** day.
-Found on 4 October 2026 as *Witchbrook · 2026 · 276 days ago* with a full bar, and rendered from
-the local catalogue on 23 October as four more faults of the same kind:
+Found as *Witchbrook · 2026 · 276 days ago* with a full bar, and rendered from the local catalogue
+as four more faults of the same kind:
 
 - *2027 · in 2 months*, on seven titles in October, about a whole year.
 - *Q4 2026 · today* on 1 October, the day the window opened.
@@ -774,8 +777,7 @@ months out. Further out it joins its year with the months it covers. A year was 
 heading.
 
 The two halves are one decision, because the order is what keeps the headings from repeating.
-Ordered on the first day, as the calendar was until 23 October 2026, and with a quarter filed
-under its year:
+Ordered on the first day, as the calendar once was, and with a quarter filed under its year:
 
 | what was on the list | what the headings read |
 |---|---|
@@ -798,35 +800,34 @@ to stay green on the corrected shape before any new one was written. They did. I
 trap in `docs/games-hltb.md` arriving from a test's own fixture: a shape the API never sends
 proves nothing about the shape it does.
 
-Every choice was picked from renders of the real calendar on 23 October 2026, and every pick was
-the recommendation. The choices and the page are in `docs/plans/games-board-next.md`, #11.
+Every choice was picked from renders of the real calendar, every pick the recommendation; #11 has
+the choices and the page.
 
 ### A month at a time
 
 **A switch at the end of the heading, *Agenda · Month*, draws the same titles a month at a time on
-a grid.** Built on 29 November 2026 for #33 in `docs/plans/games-board-next.md`, which has both
-rounds of its workshop and every pick; the look is `docs/design.md`'s, under **The calendar's
-month**, and where the choice is kept is `docs/board.md`'s. **There is no week view**, and that
-was measured rather than guessed: the user's calendar, read from production that morning, held 13
-titles, 5 with a day, and from that week to the last of them 10 of the 13 weeks were empty.
+a grid.** #33 has both rounds of its workshop and every pick; the look is `docs/design.md`'s,
+under **The calendar's month**, and where the choice is kept is `docs/board.md`'s. **There is no
+week view**, and that was measured rather than guessed: the user's calendar held 13 titles, 5 with a
+day, and from that week to the last of them 10 of the 13 weeks were empty.
 
 - **Where each title goes is `board/calendarMonth.ts`, pure, and the precision decides, never the
   dates.** A day is on its square. A month window is in a strip over its month's grid, as the
   agenda's row. Everything wider, a quarter, a year and a title with no date, is in one list under
   the grid with the agenda's headings, **the same under every month**, so all of the calendar is on
-  every month's page. That was round one's pick over the plan's, a quarter in the strip of the
+  every month's page. That was the user's pick over the plan's, a quarter in the strip of the
   month it closes on and the rest left to the agenda, which showed 6 of the 13 and put *Kingdom
-  Hearts IV* in December 2027's strip, thirteen months on.
-- **Never a day nobody named** (#11), now on a grid: a window arrives as two real days, and a
+  Hearts IV* in a strip thirteen months on.
+- **Never a day nobody named**, on a grid too: a window arrives as two real days, and a
   square that took its first would print one. *never puts a title on a square unless it was
   announced to the day* hands the month every precision with each window's first day inside the
   months shown, and the plan's fault, a window drawn on its first day, turns it and six more red.
 - **A cancelled title is on its square while its month can be shown**, its word under the cover
   and in its name, and in the list once its day has gone, where the agenda says it.
 - **The arrows run from this month to the last month holding a day or a month window, and the
-  month opens on the first of those holding a title**: November 2026 to February 2027 on the 29th,
-  opening on January. Opening on this month would have shown two empty grids first, and running on
-  to where the years close, December 2028, two dozen grids with nothing on a day. The month shown
+  month opens on the first of those holding a title**: on the user's calendar, November to
+  February, opening on January. Opening on this month would have shown two empty grids first, and
+  running on to where the years close, two dozen grids with nothing on a day. The month shown
   is page state; the view is kept.
 - **Today's square is `todayHere()`'s day**, the countdown's, handed down from the section so the
   two cannot disagree: at 11pm in New York on 30 November, already 1 December in UTC, it is the
@@ -857,7 +858,7 @@ migration adds a provider-owned column — this one just has a visible symptom.
 
 **Changing what a window *means* needs the same run, and that is the less obvious half.** No
 migration is involved, so nothing prompts you: the rows on the board still hold whatever the
-mapping said when they were last written. The 12 September 2026 change is the standing example —
+mapping said when they were last written. Reading no date at all as *TBA* is the standing example —
 until the refresh runs, *Stellar Blade: Blood Rain* keeps the null precision it was stored with and
 goes on reading as released, and the fix looks as though it did not work. A **search** for the
 title fixes that one row, because a search upserts; the board's other titles need the refresh.
@@ -887,7 +888,7 @@ the stub asserted a shape the real API never produces. It cost one round to noti
 One fixture is deliberately *without* a precision: IGDB prunes `release_dates` from older entries
 while keeping `first_release_date`, and that shape has to read as a day.
 
-**The last two were added on 12 September 2026 and the stub had been quietly missing their shape.**
+**The last two were added later, and the stub had been quietly missing their shape.**
 A game with no `first_release_date` *and* no `release_dates` array is what the live API really sends
 for an announced, undated title, and it is the shape a stub is most likely to tidy away into a TBD
 row — which is the *"a stub that mirrors only today's shape"* trap in `docs/games-hltb.md`, arriving
@@ -900,8 +901,8 @@ Name the tile by its heading, or search something unambiguous.
 
 ## Discovery: a wall of what is popular
 
-**Built 23 September 2026**, because a friend using the app asked for a wall of games to add from
-without having to know what to search for. It is the second half of *filling the board without
+**Built because a friend using the app asked for a wall of games to add from without having to
+know what to search for.** It is the second half of *filling the board without
 searching*; the release calendar above was the first. A search box asks you to already know what
 you want, and filling a board — especially filling one backwards — is mostly the other problem.
 
@@ -919,8 +920,8 @@ and anime. TMDB and MAL both have lists of their own and nothing asks them yet, 
 IGDB's **PopScore** is `/v4/popularity_primitives`: one row per game per kind of popularity,
 carrying a game id and a score and nothing about the game. It is recalculated daily — the Playing
 list changed between two queries on the evening it was measured. Eleven kinds, read off
-`/v4/popularity_types`, and every one was measured against the live API on 23 September 2026
-before anything was chosen:
+`/v4/popularity_types`, and every one was measured against the live API before anything was
+chosen:
 
 | id | list | source | verdict |
 |---|---|---|---|
@@ -931,7 +932,7 @@ before anything was chosen:
 | 5–8 | 24hr Peak Players; Positive, Negative, Total Reviews | Steam | ✗ PC live-service games — *CS2, PUBG, Rust, Apex* |
 | 9 | Global Top Sellers | Steam | ✗ sales: bundles, DLC packs and remasters at the top |
 | 10 | Most Wishlisted Upcoming | Steam | clean but Steam-only; hype says the same across every platform in one request |
-| 34 | 24hr Hours Watched | Twitch | ✗ last calculated 16 September, a week stale, and odd — *Warcraft III*, *Tibia* |
+| 34 | 24hr Hours Watched | Twitch | ✗ a week stale when measured, and odd — *Warcraft III*, *Tibia* |
 
 So three of the four tabs are plain `/games` questions rather than PopScore's:
 
@@ -942,8 +943,8 @@ So three of the four tabs are plain `/games` questions rather than PopScore's:
 | Most anticipated | `most-anticipated` | `hypes != null & (first_release_date > now \| first_release_date = null)`, `sort hypes desc` — then the calendar's rule and nothing cancelled, in the service |
 | Most played | `most-played` | `total_rating_count != null`, `sort total_rating_count desc` — the list for filling a board backwards |
 
-**And what it has for a list made from your ratings**, measured on 7 November 2026 for #17's
-look, over the 63 rated games on the user's board as production held it on 3 November:
+**And what it has for a list made from your ratings**, measured for #17 over the 63 rated games
+on the user's board:
 
 - **`similar_games` is always ten**: never fewer on any of the 63, and every one a main game, so
   the Discover filter took nothing off the 403 they named. It is fixed for a game, where PopScore
@@ -961,7 +962,7 @@ look, over the 63 rated games on the user's board as production held it on 3 Nov
   `aggregated_rating`, rested on a median of five reviews a game on that list. **PopScore's Steam
   "reviews", types 6 to 8, are popularity values and not counts**, so dividing positive by total
   gives *Hollow Knight* 84% where Steam says Overwhelmingly Positive. Which is why no list here
-  rests on a score; an outside one is #22 in the plan.
+  rests on a score; an outside one is `docs/games-reviews.md`'s.
 
 ### The filter every list carries, and search does not
 
@@ -978,12 +979,12 @@ the whole difference.
 
 **DLC, seasons and updates are off every list too** — `game_type != (1,3,5,7,14)`, where search
 has `(3,5)` — and that took two measurements to earn. This section used to predict that `Season`
-would bite hard here, since seasons are what a coming-soon list fills with. Measured on 23
-September, it did not: no DLC, season, episode or edition in the top 40 to 60 of any list, so a
-rule would have been speculative. Load more goes further than that, and on 24 September 8 of New
-releases' first 500 were one of the three — *Medieval Dynasty: Hunting Pack*, *Core Keeper: Riders
-of the Underground* — from page three on; none of the other lists had one in 500. Ids read off
-`/v4/game_types` that day: DLC 1, Season 7, Update 14. **Search still keeps them**, because a
+would bite hard here, since seasons are what a coming-soon list fills with. Measured, it did not:
+no DLC, season, episode or edition in the top 40 to 60 of any list, so a rule would have been
+speculative. Load more goes further than that, and 8 of New releases' first 500 were one of the
+three — *Medieval Dynasty: Hunting Pack*, *Core Keeper: Riders of the Underground* — from page
+three on; none of the other lists had one in 500. Ids read off `/v4/game_types`: DLC 1, Season 7,
+Update 14. **Search still keeps them**, because a
 person searching for *Shadow of the Erdtree* wants the DLC.
 `Keeps_add_ons_off_every_discover_list` and `Leaves_a_search_to_find_whatever_was_asked_for` pin
 the two halves; Episode, Pack and the editions stay in, because nothing measured needed them out.
@@ -1010,8 +1011,8 @@ tiles would say *Add to calendar* and land in Backlog. So the service keeps only
 `IgdbRelease` maps — put on a `Game` that is never stored — and asks IGDB for twice the wall so what
 is left still fills it. `Most_anticipated_holds_only_what_the_calendar_would_call_upcoming` pins it,
 and dropping the filter fails it and nothing else. Popular now asks for twice as well, because its
-filter can only go on the second question, after PopScore's limit — and since #23 every list does,
-for your hides.
+filter can only go on the second question, after PopScore's limit — and every list does, for your
+hides.
 
 **And nothing cancelled, which is where this list and the calendar part company.** The calendar
 keeps a cancelled title somebody already tracks — `NotOnItsDate` — because that is where they find
@@ -1030,16 +1031,17 @@ for — "the two should probably agree". A tile is a `GameDto` with a media id, 
 person could have seen and never by views.
 
 **The app's first `IMemoryCache`**, because the lists change daily and every view would otherwise
-re-ask IGDB and rewrite 48 rows. Keyed on the list, the journal day and the place the page starts
-at — see **Load more** for what leaving that last one out does — and expiring after
+re-ask IGDB and rewrite 48 rows. Keyed on the list, the journal day and the place the page starts at
+— see **Load more** for what leaving that last one out does — and expiring after
 `Igdb:DiscoverCacheHours` (6). **From your ratings is the exception, and must be**: keyed that way
-it would hand one person's list to the next, so its two questions are kept under the ids each
-asked about — see its section. **What it holds is IGDB's answer and never the rows**: the upsert runs
-on every view, idempotent and almost always writing nothing. **That is the load-bearing half.** The
-e2e suite truncates `media` with `RESTART IDENTITY` between specs while the API process lives on, so
-a cached media id would name a row that is gone — or, once the sequence came round, a different
-title, and the wrong game would be added with no error. `A_cached_list_still_hands_out_media_ids_that_exist`
-truncates mid-test; caching the DTOs instead fails it and nothing else. A failed fetch is not kept.
+it would hand one person's list to the next, so its two questions are kept under the ids each asked
+about — see its section. **What it holds is IGDB's answer and never the rows**: the upsert runs on
+every view, idempotent and almost always writing nothing. **That is the load-bearing half.** The e2e
+suite truncates `media` with `RESTART IDENTITY` between specs while the API process lives on, so a
+cached media id would name a row that is gone — or, once the sequence came round, a different title,
+and the wrong game would be added with no error.
+`A_cached_list_still_hands_out_media_ids_that_exist` truncates mid-test; caching the DTOs instead
+fails it and nothing else. A failed fetch is not kept.
 
 - **No rate limiter.** Tabs load one list at a time and Load more one page at a time, so a view or
   a click costs at most two IGDB requests — which holds only because a loaded wall is never
@@ -1054,8 +1056,8 @@ truncates mid-test; caching the DTOs instead fails it and nothing else. A failed
 
 ### Load more, and how far down each list goes
 
-**Added 24 September 2026**: a *Load more* under the wall brings the next 48 of the same list. The
-button was the small part. Every claim above about a list being clean was measured on its first 48
+**A *Load more* under the wall brings the next 48 of the same list.** The button was the small
+part. Every claim above about a list being clean was measured on its first 48
 to 60 titles, and Load more is precisely a way past them — so each list was read 500 deep from the
 live API, in pages of 48, with the client's own clauses, before anything was built:
 
@@ -1092,12 +1094,12 @@ either, because it would cost IGDB another question for a number nobody reads.
   `A_filtered_list_carries_on_from_the_first_title_it_did_not_show` and
   `Popular_now_carries_on_from_a_place_in_popscore_rather_than_a_count_of_titles`, and nothing
   else — the plain lists are exactly where the two agree.
-- **Every list asks about twice the wall**, since #23 on 13 November 2026. Your hides are left out
-  after IGDB answers, so every list can lose titles there, and two of them lose more besides. New
-  releases and Most played asked about one place past the wall until then, their own filters being
-  inside the question: enough to say whether there was a next page, and one hide a page could be
-  absorbed, but a page with two on it came up short. The user picked twice the wall for them, as
-  Popular now and Most anticipated already asked. It is still one request a page; only the answer
+- **Every list asks about twice the wall.** Your hides are left out after IGDB answers, so every
+  list can lose titles there, and two of them lose more besides. New releases and Most played once
+  asked about one place past the wall, their own filters being inside the question: enough to say
+  whether there was a next page, and one hide a page could be absorbed, but a page with two on it
+  came up short. **The user picked twice the wall for them**, as Popular now and Most anticipated
+  already asked. It is still one request a page; only the answer
   kept is longer. A list that fills its last page exactly still offers no Load more, because the
   places asked about past it come back empty and the slice has ended.
 - **The cache is keyed on the place as well.** Keyed on the list alone, page two is answered with
@@ -1134,27 +1136,24 @@ either, because it would cost IGDB another question for a number nobody reads.
 
 ### The page, picked from renders
 
-One private Artifact of rendered comparisons: the app's real `index.css` through Tailwind's own
-compiler, the markup copied class for class from the components it borrows from, the real covers
-IGDB answered with that evening, light and dark at 1440, 768 and 390px, measured in the browser.
+Every choice was picked from rendered comparisons:
 
-| choice | picked | against |
-|---|---|---|
-| layout | a wall with tabs, one list at a time | shelves: every list at once, in sideways rows that are clumsy with a mouse |
-| tile | cover-first — the cover, the name, one button | the search strip's tile, whose platforms-and-developers line was cut off on 20 of 48 lines at wall width |
-| across at 1440 | 8: sixteen covers above the fold, each 160 × 224 | 6: one row of six |
-| tabs | pills | underline, as the hobby nav has it: read as a second level of that menu, and at 390px scrolled *Most played* off the screen |
-| tab words | *New releases, Popular now, Most anticipated, Most played* | *Coming soon* for the third, which is already the calendar's heading |
-| the way in | a sentence under the empty box, its link in the accent colour | a link beside the box, which saved 28px and read as something to miss |
-| on your board | a ✓ chip on the cover | the strip's text where the button was. Picked knowing those tiles lose their bottom row |
-| Load more | the tile's own Add button at its own width, centred: 119 × 36 at every width | a full-width bar, 1392px at 1440 in the fill and border of the Add buttons right above it; the same button on a rule; an accent link, 69 × 20 and the easiest to miss |
-| a list's end | a muted line where the button was: *That's everything on this list right now.* | nothing, which looks the same as a page that stopped loading |
-
-The last two were picked on 24 September 2026 from a second Artifact made the same way, laid out
-by width rather than by option so four forms of one control could be compared at one scale.
-Loading and a failed page were decided by what the app already does rather than rendered as
-choices — *Loading…* as a tile's add then said *Adding…*, and the page's own red line — and were
-shown on the same page so the pick was made seeing them.
+- **A wall with tabs, one list at a time**, never shelves of every list at once, sideways rows that
+  are clumsy with a mouse.
+- **Cover-first tiles**, the cover, the name and one button: the search strip's tile cut its
+  platforms-and-developers line on 20 of 48 at wall width.
+- **Eight across at 1440**, sixteen covers above the fold.
+- **The tabs are pills**: an underline, as the hobby nav has it, read as a second level of that
+  menu, and at 390px scrolled *Most played* off the screen.
+- **The third tab is *Most anticipated***, since *Coming soon* is the calendar's heading.
+- **The way in is a sentence under the empty box**, its link in the accent: a link beside the box
+  read as something to miss.
+- **A title on your board wears a ✓ chip on its cover**, picked knowing those tiles lose their
+  bottom row.
+- **Load more is the tile's own Add button at its own width, centred**, at every width; **a list's
+  end is a muted line where the button was**, *That's everything on this list right now.*, since
+  nothing would look the same as a page that stopped loading. Loading and a failed page are what
+  the app already does: *Loading…*, and the page's own red line.
 
 - **Under the board's own address**, because it is a page of that board. `AppHeader`'s `NavLink`
   lost its `end` so Games stays current there — `end` came in with the nav while `/board` was the
@@ -1178,9 +1177,9 @@ shown on the same page so the pick was made seeing them.
 
 ### From your ratings, the list made from your board
 
-**Built 8 November 2026** (#17), the day after a look at the user's real ratings said to build it
-and a workshop picked every rule and the look from what each made on screen. The plan's section
-holds both rounds' tables. A fifth tab, last, whose list is yours: what IGDB calls like the games
+**A look at the user's real ratings said to build it** (#17), and its workshop picked every rule
+and the look from what each made on screen; the archive holds both rounds' tables. A fifth tab,
+last, whose list is yours: what IGDB calls like the games
 you finished and rated 8 or more, less what is on your board, each tile saying why it is there —
 *Because you rated Hollow Knight 9 and 2 more*.
 
@@ -1224,34 +1223,31 @@ right now.*, because telling somebody with games rated 9 to go and rate one woul
 and then by name: a map beside the titles rather than a field on `GameDto`, because a title is the
 same `GameDto` every list and search answers with.
 
-**On the page**, every choice picked at the #17 workshop from renders of the real Discover page
-around a prototype tile, at 1440, 768 and 390 in Shelf Light and Dark
-(https://claude.ai/artifact/EFhjUeA7jfruGrjG9QxG6a):
+**On the page**, every choice picked from renders of the real Discover page around a prototype
+tile:
 
-| choice | picked | against |
-|---|---|---|
-| the tile | **a reason under the name**, *Because you rated* and the seed rated highest in the text colour, its rating, and *and 3 more* only past one, the user's pick | *Like Wuchang: Fallen Feathers and 3 more*, the recommendation; nothing, as today |
-| how far it runs | **three lines at most**, `line-clamp-3`, a ceiling and not a target | two, which cut the rating and the count on 21 of 48 tiles at 1440 |
-| the tab | ***From your ratings*, last**, so Discover still opens on New releases | *For you*, *Like your favourites*, *Because you rated* |
-| the line under the tabs | ***Games like the ones you finished and rated 8 or more. Those like several of them come first.*** | the first sentence alone |
-| nothing rated 8 or more | **a line of its own** | the page's *Nothing on this list right now.* |
+- **The tile gives a reason under the name, the user's pick** over *Like …*, which was the
+  recommendation: *Because you rated*, the seed rated highest in the text colour, its rating, and
+  *and 3 more* only past one.
+- **Three lines at most**, `line-clamp-3`, a ceiling and not a target: two cut the rating and the
+  count on 21 of 48 tiles at 1440.
+- **The tab is *From your ratings*, last**, so Discover still opens on New releases.
+- **The line under the tabs**: *Games like the ones you finished and rated 8 or more. Those like
+  several of them come first.*
+- **With nothing rated 8 or more, a line of its own**, rather than the page's *Nothing on this list
+  right now.*
 
 - **A list of yours is asked for afresh each time it is opened** — `yours` on its `DiscoverList`,
   and `gcTime: 0` on its query. The other lists are kept for five minutes after they are left, and
   kept that way this one went on saying nothing was rated after a rating given in the journal.
   While it is open it is never refreshed, by the wall's `staleTime: Infinity`, so an add leaves
   the title on the wall with its column on the cover rather than taking it from under the pointer.
-- **The built page differs from the picked prototype by no pixel**, measured at 1440 light and
-  dark, 768, and 390 light and dark, with the same reason on all 48 tiles and none cut.
-- **The tabs wrap to three rows at 390px**, the fifth alone on the third: 106px where two rows were
-  68px. Nothing scrolls, and `layout.spec.ts` checks every tab is whole and on the screen.
+- **The tabs wrap to three rows at 390px**, the fifth alone on the third. Nothing scrolls, and
+  `layout.spec.ts` checks every tab is whole and on the screen.
 
-**Measured against the live API through the client, before it shipped.** The real API, with the
-real IGDB client put back in place of the fake, over the user's board as the workshop saved it:
-every page of both questions answered, and the list was the workshop's — the same 220 titles, the
-same 38 seeds, the same reason on every tile and the same first eight, *Horizon Zero Dawn, Scarlet
-Nexus, Ravenswatch*. 187 of the 220 stood in the same place, and the rest were exact ties in both
-keys, which the build breaks by IGDB's id where the workshop's staging kept the order it found.
+**Measured against the live API through the client before it shipped**, the real IGDB client over
+the user's board: the list was the workshop's, title for title, but for exact ties in both keys,
+which the build breaks by IGDB's id.
 
 What fails quietly here:
 
@@ -1274,11 +1270,10 @@ What fails quietly here:
 
 ### Hiding a game
 
-**Built 13 November 2026** (#23), the day it was workshopped over the user's own list, at their
-request: *"I do not like the Horizon series, so I don't want to see it as well as do some of my own
-filtering that way."* An eye struck through on
-a tile's cover hides that title from every Discover list, for you, until you take it back. The plan's
-section holds both rounds' tables, and the renders are https://claude.ai/artifact/Fc8pVFbsoZRm8uQ7dVwy7A.
+**At the user's request** (#23): *"I do not like the Horizon series, so I don't want to see it as
+well as do some of my own filtering that way."* An eye struck through on a tile's cover hides that
+title from every Discover list, for you, until you take it back. The archive holds both rounds'
+tables and the renders.
 
 - **That one IGDB entry, never its series and never its versions**, both the user's picks over the
   recommendation. Hiding *Horizon Zero Dawn* leaves its Remastered, and *Horizon Forbidden West*,
@@ -1311,9 +1306,9 @@ section holds both rounds' tables, and the renders are https://claude.ai/artifac
 - **A hide outlives an add.** A game hidden and then added from a search stays off the four
   lists, which is what the card promised, and From your ratings leaves it out as a board title
   anyway. The list of hides still offers *Show again*.
-- **Settings counts them and opens their list too, since #27**: *Hidden from Discover…* under a
-  Discover heading, where the board has Discover, which reverses #23's pick of the page alone; the
-  reason then, *Your data* under a 900px fold, does not hold in a dialog. It reads the list under
+- **Settings counts them and opens their list too** (#27): *Hidden from Discover…* under a
+  Discover heading, where the board has Discover, which reverses the user's pick of the page alone;
+  the reason then, *Your data* under a 900px fold, does not hold in a dialog. It reads the list under
   the page's own `hiddenKey`, and *Show again* leaves it through `forgetHidden` in
   `discover/HiddenDialog.tsx`, which both doors call, so a hide made on the page is counted in
   Settings and a game shown again from Settings leaves the page's list.
@@ -1364,7 +1359,7 @@ whole. Filters run before the offset and the limit, as IGDB applies them.
 - ***Half-Life 3* has hype**, as the live one does, so it is IGDB's "not out" and only the API's
   rule keeps it off Most anticipated.
 
-**From your ratings added three things, on 8 November 2026.** `similar_games` and `parent_game`
+**From your ratings added three things.** `similar_games` and `parent_game`
 are served **only to a question whose `fields` names them**, as IGDB answers only what is asked,
 so a search and a refresh answer exactly as before; `parent_game` comes expanded with the
 original's own ten when the fields say `parent_game.similar_games`, and is absent on a game that is

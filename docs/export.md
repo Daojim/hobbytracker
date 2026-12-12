@@ -1,26 +1,24 @@
 # The spreadsheet
 
-> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — boot, layout,
-> tests, the settled decisions, and the index of what fails silently. Its map says which of
-> these files a change needs.
+> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — how to work here, the
+> boot traps, the map, and the decisions and traps that cross areas. Its map says which of these
+> files a change needs.
 
-**Everything on a board, as an Excel workbook you keep**, from one row in Settings. Built on
-4 October 2026 for #7 in `docs/plans/games-board-next.md`, on the games board only, and deployed
-the same day (PR #61).
+**Everything on a board, as an Excel workbook you keep**, from one row in Settings. From #7, on the
+games board only.
 
 | | |
 |---|---|
-| Where | **A row in a *Your data* group after Columns** in Settings, and after Sharing on a board that can be shared: a download glyph, *Download a spreadsheet*, and what the file holds under it |
+| Where | **A row in the *Your data* group across the foot of Settings**: a download glyph, *Download a spreadsheet*, and what the file holds under it |
 | What | **Three sheets.** Games has a row per title, as its card shows it. Playthroughs has a row per pass, and Notes a row per note, newest first |
 | Which titles | **Everything on the board**: every column, those taken off in Settings included, every year, and the calendar's titles. The year control and Settings decide what you see, not what you have |
-| The file | `hobbytracker-games-2026-10-04.xlsx`, named for the board and the day it was made here |
+| The file | `hobbytracker-games-2026-10-04.xlsx`, named for the board and the day it was made here. **Real dates as date cells, numbers as numbers, nothing a formula**, and the HowLongToBeat link a plain address |
+| The words | **The server sends facts and the client writes the words**, through write-excel-file, loaded only when the row is pressed |
 | Hobbies | **Games only**, from `HobbyDefinition.export`. The API answers for every hobby |
 
-Every row of that table was decided with the user on 4 October 2026, in two rounds, the second
-from a private page of renders of the real panel: https://claude.ai/artifact/DGc5UdVXGsyeDNBgbSsxSU.
-Every choice was the recommendation but one: *All genres* and the HowLongToBeat link joined the
-Games sheet over it. `docs/design.md`, **Your data**, has what the row looks like and what it was
-picked over.
+Every row of that table was decided with the user, and *All genres* and the HowLongToBeat link are
+on the Games sheet by their pick over the recommendation. `docs/design.md`, **Your data**, has what
+the row looks like.
 
 ## The route
 
@@ -53,9 +51,10 @@ picked over.
   null for a title of any other hobby. All of it is TPT downcasts, so terminal and nowhere near
   `BoardQuery`.
 
-**Before the route existed, a request to it answered 405, not 404.** ASP.NET's method policy turns
-a GET away from the `{mediaId:int}` POST and DELETE templates at that address before their `int`
-constraint is tried. A literal segment outranks them once it is there.
+**Before the route existed, a request to it answered 405, not 404**, and so will the next one added
+beside it, until its deploy. ASP.NET's method policy turns a GET away from the `{mediaId:int}` POST
+and DELETE templates at that address before their `int` constraint is tried. A literal segment
+outranks them once it is there.
 
 ## The server sends facts, and the client writes words
 
@@ -93,13 +92,13 @@ is the API's `developers`, which only a game has.
   the first run did; that run is on the next sheet.
 - **A date kept as a year has columns of its own** (#24): *Started in* and *Finished in* after
   *Finished*, on Games and on Playthroughs, each a number, width 12 as *Hours played* is. Every
-  start and finish has its year there: a day's year here, through `journalYear`, and a kept year
-  as it was kept. **A kept year leaves its date cell empty**, so a date column holds days
-  only and sorts as one, and a year column sorts every pass by year. Round three's pick over three
-  others. The year as text in the date cell sorted after every date, so a 2016 game followed 2026,
-  and Excel drew its green *number stored as text* triangle on it at either alignment, as it does
-  on the Released column's year-only releases. A number there sorted before every date, since Excel
-  reads 2019 as a day in 1905. The workshop's renders are in `docs/plans/games-board-next.md`, #24.
+  start and finish has its year there: a day's year here, through `journalYear`, and a kept year as
+  it was kept. **A kept year leaves its date cell empty**, so a date column holds days only and
+  sorts as one, and a year column sorts every pass by year: the user's pick over three others. The
+  year as text in the date cell sorts after every date, so a 2016 game follows 2026, and Excel draws
+  its green *number stored as text* triangle on it at either alignment, as it does on the Released
+  column's year-only releases. A number there sorts before every date, since Excel reads 2019 as a
+  day in 1905.
 - **Released is a date cell when the precision is `Day`**, and the calendar's words otherwise
   (`Sep 2026`, `Q1 2027`, `2026`, `TBA`), right-aligned so the column reads as one. **Blank for a
   null precision.** See the traps.
@@ -110,19 +109,18 @@ is the API's `developers`, which only a game has.
 - **Notes are newest first across the whole board**, two written in one instant told apart by id,
   as the card's latest note is. *Latest note* on the Games sheet is that same newest note, across
   every pass and whole. A card's is cut to 200 characters on the wire and two lines on screen.
-- **A note's pictures are counted, and stay out of the file**, since #18 on 30 October 2026. The
-  Notes sheet's *Pictures* column says how many each note has, so a note that is a picture alone
-  is not a blank row, and its *Note* cell is empty because no words were written. When the newest
-  note has no words, *Latest note* says *A picture* or *2 pictures*, the words a screen reader
-  hears for the card's thumbnail, from `picturesInWords` in `lib/pictures.ts`. **This bends
-  *everything you have*, decided at the #18 pickup**: a cell holds text, and a download of the
-  pictures themselves would be a feature of its own. The count comes from the pictures each note
-  already carries in `LogEntryDto`, so the route needed nothing but the `ThenInclude` every read
-  that carries notes got.
-- **The header row is bold and frozen, the Title column is frozen, and every column has the
-  workshop's width.** Every cell is top-aligned, so a wrapped note does not leave its row's other
-  cells floating in the middle. Only *Note* wraps. *Pictures* sits before it, so the one column
-  wide enough to scroll past is the last.
+- **A note's pictures are counted, and stay out of the file** (#18). The Notes sheet's *Pictures*
+  column says how many each note has, so a note that is a picture alone is not a blank row, and its
+  *Note* cell is empty because no words were written. When the newest note has no words, *Latest
+  note* says *A picture* or *2 pictures*, the words a screen reader hears for the card's thumbnail,
+  from `picturesInWords` in `lib/pictures.ts`. **This bends *everything you have*, as decided with
+  the user**: a cell holds text, and a download of the pictures themselves would be a feature of its
+  own. The count comes from the pictures each note already carries in `LogEntryDto`, so the route
+  needs nothing but the `ThenInclude` every read that carries notes has.
+- **The header row is bold and frozen, the Title column is frozen, and every column has its picked
+  width.** Every cell is top-aligned, so a wrapped note does not leave its row's other cells
+  floating in the middle. Only *Note* wraps. *Pictures* sits before it, so the one column wide
+  enough to scroll past is the last.
 - **The tier names are HowLongToBeat's own**, from `HLTB_TIER_LABELS` in `journal/fields.ts`, which
   `hltbTiers` reads too. `hltbTiers` itself could not be reused: it drops the figures nobody has
   submitted, and the sheet wants every column on every row. The address is `hltbGameUrl` beside it,
@@ -156,18 +154,17 @@ is the API's `developers`, which only a game has.
 
 ## The row
 
-`SettingsMenu`'s *Your data* group. The row is rendered only for a hobby with an `export` block.
-The group itself is on every board since #8 put *Delete my account…* under the row, because an
-account is every board's (`docs/auth.md`, **Deleting an account**). The look is
-`docs/design.md`'s.
+`SettingsMenu`'s *Your data* group. The row is rendered only for a hobby with an `export` block. The
+group itself is on every board, because it holds *Delete my account…* as well and an account is
+every board's (`docs/auth.md`, **Deleting an account**). The look is `docs/design.md`'s.
 
 - **A `useMutation`, held by the menu rather than the panel**, so closing the panel while the file
   is being made loses neither the file nor the state the row comes back to.
 - **It reads *Preparing…* and is held still by `aria-disabled`, not `disabled`.** A real browser
-  takes focus off a control the moment it is disabled, which would leave the keyboard at the top
-  of the page with the file still coming. `docs/games-hltb.md` had already measured that, and that
-  jsdom does not. A press while it works is simply not acted on. *The keyboard stays on the row* in
-  `export.spec.ts` is the test, and planting `disabled` turns it red.
+  takes focus off a control the moment it is disabled, which would leave the keyboard at the top of
+  the page with the file still coming, and jsdom does not (`docs/games-hltb.md`). A press while it
+  works is simply not acted on. *The keyboard stays on the row* in `export.spec.ts` is the test, and
+  planting `disabled` turns it red.
 - **The line under the row becomes the alert when it fails**, in `text-danger` with
   `role="alert"`, rather than a second line beside it. It is a new element, keyed, so it is
   announced as it arrives, and the row's description goes with it. A failed request and a writer
@@ -186,13 +183,13 @@ account is every board's (`docs/auth.md`, **Deleting an account**). The look is
 Every guard was checked by planting its fault, one at a time, against the finished feature, and
 each turned red exactly the tests named.
 
-**Backend**, `LibraryExportTests` (11):
+**Backend**, `LibraryExportTests`:
 
 | Fault planted | Red |
 |---|---|
 | Passes not scoped to you | *nothing of anybody else's comes back* |
 | Paged as a column is | *more than a page of titles all come back* |
-| The board's year applied | *every column, every year and the calendar*, and every case whose passes carry no date in this year, which is nine of the eleven |
+| The board's year applied | *every column, every year and the calendar*, and every case whose passes carry no date in this year |
 | The calendar's titles left on the calendar | *every column, every year and the calendar* |
 | Ordered by title rather than by hand | *titles come in the order the board ranks them by hand* |
 | Passes ordered by id alone | *a title's first pass is the one its card shows* |
@@ -206,8 +203,8 @@ each turned red exactly the tests named.
 | No check on the hobby | *an unknown hobby is refused* |
 | Open to anybody | *nobody signed in gets a 401*, which got a 500 from `ICurrentUser` |
 
-**Frontend**: `export/sheets.test.ts` (16), six new in `theme/SettingsMenu.test.tsx`, and two in
-`lib/time.test.ts`:
+**Frontend**: `export/sheets.test.ts`, and the row's cases in `theme/SettingsMenu.test.tsx` and the
+minute's in `lib/time.test.ts`:
 
 | Fault planted | Red |
 |---|---|
@@ -238,7 +235,7 @@ each turned red exactly the tests named.
 | A clock that runs 1 to 24 | *starts the day at nought* |
 | The minute read in UTC | both `journalMinute` cases, and the sheets' evening case |
 
-**End to end**, `e2e/export.spec.ts` (2), which reads the downloaded file with read-excel-file:
+**End to end**, `e2e/export.spec.ts`, which reads the downloaded file with read-excel-file:
 
 | Fault planted | Red |
 |---|---|
@@ -247,28 +244,5 @@ each turned red exactly the tests named.
 | A day cell holding the instant | the same |
 | *Written* holding the instant | the same |
 
-Both specs were red first against `main`'s Settings panel, which has no row to press. **The
-reader's types call a date cell's value the `Date` constructor**, where it hands back an instance,
-so the spec checks for one before it reads the minute.
-
-## What the plan got wrong, or left out
-
-- **"`data-model.md`'s count of places the zone is applied is updated."** The count stays four.
-  The export applies the zone in `lib/time.ts`, which is the third place, the UI, exactly as the
-  Stats page's months are. `data-model.md` now says so beside them.
-- **"The row is disabled."** It is, to anything that reads ARIA and to a press, and it looks it.
-  It is not the `disabled` attribute, for the focus reason under **The row**.
-- **"The tier names in the headers are `hltbTiers`' own."** They are, but not through
-  `hltbTiers`, which drops missing figures and leads with All play styles. The names moved into
-  `HLTB_TIER_LABELS`, which both read, and the address into `hltbGameUrl`, which `HltbPin` builds
-  its link from now.
-- **The columns follow the hobby.** The plan listed the games sheet's columns, which is what the
-  games board gets. The hours, platform and HowLongToBeat columns follow `PassFields` and
-  `setHltbId`, so the next hobby's block brings its own words and no game's columns, by the rule
-  that games-only behaviour follows the data.
-- **"Its browser build compresses in a `blob:` worker."** Only a part of the file over 160,000
-  bytes; anything smaller is deflated in place. Either way nothing refuses it.
-- **The order of a title's passes is one more site.** The plan did not count it. The grep
-  `docs/board.md` asks for found seven sites before it, where CLAUDE.md said six:
-  `HltbService.DetailAsync` had been left off that count. There are eight now, and CLAUDE.md names
-  them.
+**The reader's types call a date cell's value the `Date` constructor**, where it hands back an
+instance, so the spec checks for one before it reads the minute.

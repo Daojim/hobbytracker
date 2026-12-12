@@ -2,7 +2,7 @@
 
 ### Search IGDB for games by title.
 # Hits IGDB, upserts every result into media + games, returns them in relevance order.
-# Run it twice and the row count will not change — see the upsert note in CLAUDE.md.
+# Run it twice and the row count will not change — see the upsert's natural key in docs/data-model.md.
 GET {{HobbyTracker.Api_HostAddress}}/api/games?search=halo
 Accept: application/json
 

@@ -1,8 +1,8 @@
 # Television: TMDB again, seasons, and where you are
 
-> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — boot, layout,
-> tests, the settled decisions, and the index of what fails silently. Its map says which of
-> these files a change needs.
+> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — how to work here, the
+> boot traps, the map, and the decisions and traps that cross areas. Its map says which of these
+> files a change needs.
 
 This is [`movies-tmdb.md`](movies-tmdb.md)'s sibling and it assumes you have read it. **The
 provider is the same, the client is the same class, and the attribution already covers this** —
@@ -44,8 +44,8 @@ Verified the way this repo verifies a rule: by putting the collision back and wa
 `23505 … ix_media_source_id_external_id`.
 
 **A second provider for the same hobby would be additive, not a rewrite.** `tv_shows` is keyed on
-`media_id`, so a TVmaze row would be a fifth `source_lu` id writing the same columns. The one
-thing that has to hold for that is the next section.
+`media_id`, so a TVmaze row would be one more `source_lu` id writing the same columns. The one thing
+that has to hold for that is the next section.
 
 ## `TvOnMediaAdded` declines by source as well as by hobby
 
@@ -157,10 +157,11 @@ most documentaries and most non-US productions.
 ### The two dropdowns
 
 `PassFields.progress` and `HobbyDefinition.progress` are **two halves of one fact** and
-`journal.test.ts` pins the pairing: `fields.progress` is true if and only if `progress !== null`.
-That is `setHltbId` ↔ `hltb`'s rule applied to the second half-and-half thing a hobby has. Wiring
-the control without the formatter puts `S3 E7` nowhere; wiring the formatter without the control
-promises a badge no pass can reach.
+`journal.test.ts` pins the pairing: `fields.progress` is `false` if and only if `progress` is null,
+and `'season-episode'` here (`docs/anime-mal.md` has the third value). That is `setHltbId` ↔
+`hltb`'s rule applied to the second half-and-half thing a hobby has. Wiring the control without the
+formatter puts `S3 E7` nowhere; wiring the formatter without the control promises a badge no pass
+can reach.
 
 Four things about the pair the existing code dictates:
 
@@ -170,15 +171,16 @@ Four things about the pair the existing code dictates:
 - **Changing the season clears the episode.** S1 E13 and then a switch to Specials leaves a value
   the dropdown cannot show; clamping to the last episode of the new season would invent a claim
   nobody made.
-- **The episode list is empty until a season is chosen.** Not disabled — an empty list says the
-  same thing and needs no second rule — and it is what keeps the pair the API refuses out of
-  reach through the UI at all.
+- **The episode list is empty until a season is chosen.** Not disabled — an empty list says the same
+  thing and needs no second rule — and it is what keeps an episode with no season out of reach
+  through the UI at all.
 - **A stored season the show has stopped listing survives**, on the platform select's rule: a
   value that was true when it was chosen has to outlive the list it came from.
 
-**`ck_log_entries_episode_needs_season` states it in the database too**, and the form checks it
-before sending, beside the completed-before-started rule and for its reason: the reader would
-rather know now, and the server states it before a check constraint can turn it into a 500.
+**`EntryForm` states it once more before sending, and nothing behind it does.** The database's check
+went when anime arrived, because a cour's episode has no season and a `CHECK` cannot ask which hobby
+a row is (`docs/anime-mal.md`). So a pass that somehow arrived in that shape is something you can
+save your way out of.
 
 **Progress lives on the pass, not on the show.** Two nullable ints on `log_entries`, so a rewatch
 begins again — as a replay does. `passValues` includes both, because that is what the form
@@ -214,20 +216,17 @@ Ten of sixteen are named, specific before generic:
 Kids, Family, News, Soap, Talk and Western are left out — rare on one person's board, or saying
 little about the evening.
 
-**Seven of the ten hues are the films palette's, deliberately.** A documentary is the same evening
-on either board, so it wears the same colour on both. This once also pointed at a year-in-review
-page, the one screen that would have put two hobbies together; it was dropped on 1 November 2026,
-the Stats page taking its role one hobby at a time. Only `reality`, `mystery` and `war-politics` are new tokens;
-Sci-Fi & Fantasy points at `bg-genre-science-fiction` and Action & Adventure at `bg-genre-action`.
-`mystery` deliberately carries the same values as `thriller`: a board is one hobby, so the two are
-never read against each other.
+**Seven of the ten hues are the films palette's, the user's pick.** A documentary is the same
+evening on either board, so it wears the same colour on both. Only `reality`, `mystery` and
+`war-politics` are tokens of television's own; Sci-Fi & Fantasy points at `bg-genre-science-fiction`
+and Action & Adventure at `bg-genre-action`. `mystery` deliberately carries the same values as
+`thriller`: a board is one hobby, so the two are never read against each other.
 
-**The finding worth keeping from the workshop.** The first pass of *all three* candidate palettes
-failed, on the same pair. War & Politics reads naturally as olive, which puts a **third**
-near-neutral between Documentary and Drama — and ten hues have room for two, not three. TMDB's
-television genres have no Horror, so the deep-red corner was unclaimed; War & Politics took it and
-every option then cleared the floor. The chosen one measures 0.1144; the two that measure better
-are in the plan archive with what they cost in meaning.
+**Ten hues have room for two near-neutrals, not three.** War & Politics reads naturally as olive,
+which puts a third between Documentary and Drama, and *all three* candidate palettes failed on that
+pair. TMDB's television genres have no Horror, so the deep-red corner was unclaimed; War & Politics
+took it and every option then cleared the floor. The picked one's floor is War & Politics against
+Action & Adventure, at 0.1144.
 
 ## The refresh route
 
@@ -235,16 +234,15 @@ are in the plan archive with what they cost in meaning.
 request per title because TMDB has no batch-by-id endpoint, a `RefreshCeiling` of 5,000 bounding
 the work, not scoped to the signed-in user because it writes only shared columns, and **no UI**.
 
-`media` rows are only ever written by a search, so a column added by a migration stays empty on
-the library you already have until something asks. This has now caught people twice.
+`media` rows are only ever written by a search, so a column added by a migration stays empty on the
+library you already have until something asks. This has caught people twice.
 
 ## Testing it
 
-`FakeTmdbClient` gained `SearchTvAsync` and `GetTvAsync` on its existing shape, and `ApiFactory`
-needed nothing new — the access token was already there for films, which is the first dividend of
-one client rather than two.
+`FakeTmdbClient` has `SearchTvAsync` and `GetTvAsync` on the films' shape, and `ApiFactory` needs no
+line for them — the access token is the films', the dividend of one client rather than two.
 
-**The e2e stub grew a TV catalogue and two routes rather than a seventh server.** There is one
+**The e2e stub has a TV catalogue and two routes rather than a server of its own.** There is one
 `Tmdb:BaseUrl` and one bearer, so a second port would be unreachable: films and shows are the same
 host to the same client. `/3/tv/(\d+)$` is **anchored**, as the film route is —
 `/3/tv/5003/season/1` is a real TMDB endpoint this app does not call, and an unanchored pattern
@@ -267,21 +265,17 @@ deliberate second copy of the app's, so a rename shows up as a locator finding n
 as a spec agreeing with the app because it *is* the app.
 
 **One TV spec needs a gate the films one does not.** The drag test waits for the start date to
-appear on the card between the two gestures. The API having the transition is not the DOM having
-it, and a gesture begun against an element React is about to remount is lost with no error — the
-same re-render race `journal.spec.ts` records, reached here through a slow first request rather
-than through a click. It failed once cold and passed on every repeat; four in a row with the gate.
+appear on the card between the two gestures. The API having the transition is not the DOM having it,
+and a gesture begun against an element React is about to remount is lost with no error — the same
+re-render race `journal.spec.ts` records, reached here through a slow first request rather than
+through a click. Without the gate it failed once, cold, and passed on every repeat.
 
-## Two judgement calls, recorded because they will look odd
+## A judgement call that will look odd
 
-- **`CreateLogEntryRequest` and `UpdateLogEntryRequest` default their two new parameters to
-  `null`, and they are the only defaulted parameters on those records.** They are meaningless for
-  two of the three hobbies, and the alternative was nine positional nulls at 38 call sites. It
-  changes nothing on the wire: an absent JSON field binds to null either way, which is what PUT
-  means by cleared.
-- **The schema landed as one commit rather than two.** The EF model snapshot is cumulative, so
-  splitting `tv_shows` from the `log_entries` columns would have left an intermediate commit whose
-  snapshot disagreed with its own migrations.
+**`CreateLogEntryRequest` and `UpdateLogEntryRequest` default their season and episode to `null`**,
+as they do the two kept years, and nothing else on those records has a default. They are meaningless
+for most hobbies, and the alternative is positional nulls at every call site. It changes nothing on
+the wire: an absent JSON field binds to null either way, which is what PUT means by cleared.
 
 ## What was not built, and why
 

@@ -1,26 +1,25 @@
 # Games: OpenCritic and Steam
 
-> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — boot, layout,
-> tests, the settled decisions, and the index of what fails silently. Its map says which of
-> these files a change needs.
+> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — how to work here, the
+> boot traps, the map, and the decisions and traps that cross areas. Its map says which of these
+> files a change needs.
 
 ## What critics and players say
 
 A game's journal carries two rows under HowLongToBeat's, in the band about the title: what
-OpenCritic's critics say and what Steam's players say, each beside a link to its page. Built for #22
-on 12 November 2026, from the user's words: *"if I had a game in my backlog and I wanted to quickly
-take a look at the game's OpenCritic or Steam page to see what people are saying about the game."*
-Not Metacritic, which the user does not read. The workshop's two rounds, with every measurement
-behind them, are #22's section in `docs/plans/games-board-next.md`.
+OpenCritic's critics say and what Steam's players say, each beside a link to its page. From #22, and
+the user's words: *"if I had a game in my backlog and I wanted to quickly take a look at the game's
+OpenCritic or Steam page to see what people are saying about the game."* Not Metacritic, which the
+user does not read.
 
 | | |
 |---|---|
-| What shows | **Both verdicts and both links**: `85 · Mighty · 91% recommend` beside *View on OpenCritic*, `Very Positive · 94%` beside *View on Steam* |
-| Where | **The journal's top band**, two rows under HowLongToBeat's, **on every column** |
+| What shows | **Both verdicts and both links**: `85 · Mighty · 91% recommend` beside *View on OpenCritic*, `Very Positive · 94%` beside *View on Steam*, each opening in a new tab. OpenCritic's top critics rounded, its tier and the share who recommend it, **the user's pick** over score and tier alone, knowing it takes two lines in the drawer and three on a phone; Steam's word with the share positive, English and all time, the store page's line. ***Not out yet* before release and *Too few reviews* after** where OpenCritic has no score, and `…` while asked |
+| Where | **The journal's top band**, two rows under HowLongToBeat's, **on every column**. **No Steam row for a game with no page of its own there**, collections included |
 | Finding Steam's page | **From IGDB**: the `websites` row of Steam's type first, then a lone `external_games` row of Steam's source |
-| Finding OpenCritic's | **From Wikidata, by IGDB's slug**, with no matching; several ids are decided by OpenCritic's names |
-| Correcting | **An *OpenCritic ID* box on every game**, taking the number or a whole OpenCritic address. Steam's has none |
-| Stored or asked | **The pages kept on `games` once found**; **the verdicts asked when a journal opens and kept a day** under each provider's own id |
+| Finding OpenCritic's | **From Wikidata, by IGDB's slug**, with no matching, over OpenCritic's own search; several ids are decided by OpenCritic's names |
+| Correcting | **An *OpenCritic ID* box on every game**, taking the number or a whole OpenCritic address, checked against OpenCritic when there is a key. Steam's has none |
+| Stored or asked | **The pages kept on `games` once found**; **the verdicts asked when a journal opens and kept a day** under each provider's own id, never a person's |
 | OpenCritic's key | **Optional.** Without it OpenCritic's row is its link alone and nothing is asked; nothing refuses to boot |
 | A game with no page of its own on Steam | **No Steam row**, even where Steam sells it inside a collection |
 
@@ -29,11 +28,9 @@ through RapidAPI with a key; and **Wikidata**, keyless, which finds OpenCritic's
 one more question too. `Services/GameReviewService` does the finding, the asking and the keeping,
 and `GET /api/games/{id}/reviews` and `PUT /api/games/{id}/opencritic` are its two routes.
 
-### Measured before anything was built
+### What each provider allows
 
-The plan named a Steam route, a way to find OpenCritic's page and an OpenCritic API. **All three
-changed when they were measured**, on 12 November 2026, over the user's board as #19's workshop
-saved it (91 titles):
+Measured over the user's board of 91 titles, and why each client asks what it does:
 
 - **Steam's `store.steampowered.com/appreviews/{appid}` is deprecated, and answers every app with a
   302 to the store's home page**, whatever it is asked. Its Steamworks page names the replacement,
@@ -51,8 +48,8 @@ saved it (91 titles):
 - **Wikidata ties 61 of the 91 to an OpenCritic id with no key and no matching**: one item carries
   IGDB's slug (P5794) and OpenCritic's id (P2864) both. Of the 30 it does not, 10 were not out, 11
   came out before OpenCritic did, and 9 were later versions Wikidata files under the original if at
-  all. The plan's own recommendation, OpenCritic's search with a matcher, would have spent the 25
-  searches a day on what Wikidata answers for nothing.
+  all. OpenCritic's search with a matcher would spend the 25 searches a day on what Wikidata answers
+  for nothing.
 
 ### Finding the pages
 
@@ -98,8 +95,7 @@ written over by a condition checked in C#. So each half is one `ExecuteUpdate` w
 its `WHERE` (`FillOpenCriticAsync`, `FillSteamAsync`), and the answer reads the game again after a
 look rather than trusting what the look found. `A_look_in_flight_never_overwrites_a_pin` lands a pin
 from inside the fake Wikidata call; with the condition taken out of the statement it goes red.
-**There is no column saying a number was pinned** — the plan expected one, and the empty slot does
-the job without one.
+**There is no column saying a number was pinned**: the empty slot does the job without one.
 
 ### What each page says
 
@@ -122,10 +118,10 @@ the two pages and what each says — facts, not words:
 - **Each half stands alone, so the route is a 200 whoever is unhappy.** OpenCritic's free plan is
   200 requests a day and Steam's keyless route is shared with every keyless caller, so either can be
   unhappy on a day; the one that is takes its own verdict with it and nothing else, and its row is
-  its link alone. The plan said a Steam failure is "a 502 as IGDB's is", and for the clients it is: each
-  throws a provider exception. The route catches them per half, because a 502 for both would have
-  a spent OpenCritic allowance take Steam's verdict away too. **A failure is not kept**, since the
-  entry is written only once a provider has answered; an answer of nothing is, because it is one.
+  its link alone. Each client throws a provider exception, as IGDB's does, and the route catches
+  them per half, because a 502 for both would have a spent OpenCritic allowance take Steam's verdict
+  away too. **A failure is not kept**, since the entry is written only once a provider has answered;
+  an answer of nothing is, because it is one.
 - **No key, no question**: `openCritic` is null and OpenCritic is never asked.
 - **OpenCritic's `-1` and empty tier are absorbed by the client**, each number on its own: *Kuro no
   Kiseki* has a score from three top critics and too few reviews for a share. A -1 that reached the
@@ -195,8 +191,9 @@ The look is `docs/design.md`'s, **A game's critics and players**. What the drawe
 ### Testing it
 
 `ApiFactory` swaps all three clients for fakes (`FakeReviewClients.cs`) whatever a test names,
-defaulting to fakes of their own, so no test can reach a provider. IGDB's fake answers the new
-question from `StoreLinks`, and `FakeIgdbClient.Links` builds one the way IGDB shapes it.
+defaulting to fakes of their own, so no test can reach a provider. IGDB's fake answers the question
+about a game's pages from `StoreLinks`, and `FakeIgdbClient.Links` builds one the way IGDB shapes
+it.
 
 **Each provider has a stub in the e2e suite**, started with the others, because every game's journal
 asks the reviews route when it opens — every spec that opens one reaches all three. Each stub refuses
@@ -212,17 +209,10 @@ what its provider would:
 - **IGDB's stub** gives five fixtures Steam pages — Hollow Knight's store page beside a second app, so
   only the store page first finds the game — and adds *NieR: Automata*, with three OpenCritic ids.
 
-**Hollow Knight's stub verdicts are Armored Core VI's from the workshop's renders**, so its rows are as
-wide as the picked shots' and `reviews.spec.ts` measures the picked line counts: OpenCritic's row two
-lines in the drawer at 1440 and from 1536, one in the modal, three on a phone; Steam's one. It counts
-flex lines, as the workshop's shots did once a first count read one line as three.
-
-**The built rows differ from the picked prototype by no pixel**, in all 32 of the shots it was picked
-from — six titles, the drawer at 1440 in Shelf Light and Dark and from 1536, the modal, and a phone in
-both — with the same line counts and words. Shot by `workshop.local/opencritic-steam/compare-built.mjs`
-on the app's own Vite with nothing swapped. **In Playwright's Firefox every row's line count is the
-same in all 32**; the band at 390 is 16px narrower there, which is desktop Firefox's scrollbar inside
-the drawer, since Firefox has no mobile emulation.
+**Hollow Knight's stub verdicts are Armored Core VI's real ones**, so its rows are as wide as those
+the look was picked from, and `reviews.spec.ts` measures the picked line counts: OpenCritic's row
+two lines in the drawer at 1440 and from 1536, one in the modal, three on a phone; Steam's one. It
+counts flex lines, since counting the tops of the text reads one line as three.
 
 ### What fails quietly here
 
@@ -232,22 +222,21 @@ the drawer, since Firefox has no mobile emulation.
   words. `A_refused_key_is_the_provider_unhappy_and_not_an_unknown_game` holds the line.
 - **Steam answers an app it does not know with a 200 and an empty `response`.** No status says so;
   the missing `query_summary` does.
-- **A Steam share is rounded in the journal and floored on Steam's page.** The workshop's pick says
-  rounded, and the store page said 93% for *Armored Core VI* where the API's counts make 93.6%. Of the
-  54 verdicts with a share on the user's board, 22 read one point higher in the journal than on the
-  page the link opens. **Rounded stays**: the user confirmed it on 13 November 2026, told of the
-  difference.
+- **A Steam share is rounded in the journal and floored on Steam's page**, and **rounded stays, the
+  user's pick**, told of the difference. The store page said 93% for *Armored Core VI* where the
+  API's counts make 93.6%, and of the 54 verdicts with a share on the user's board, 22 read one
+  point higher in the journal than on the page the link opens.
 - **A Wikidata item can carry an edition's id beside the game's**, and taking the first would link a
   Game of the YoRHa Edition with a score of 91 for a game whose own is 89.
 - **The API's `IMemoryCache` outlives every e2e spec**, so a verdict asked in one spec is answered from
   the cache in the next. Harmless while the stubs' answers never change between specs; a spec that
   counted requests to a stub would be counting whatever the specs before it left.
 - **Chromium and Firefox blur a disabled box at different moments, and React sees only Firefox's.**
-  Measured on 13 November 2026 with a bare input and nothing else: Chromium 151 fires `blur` and
-  `focusout` inside the `disabled = true` assignment itself, and Firefox 153 a microtask after it.
-  React DOM switches its own event dispatch off for the length of a commit (`_enabled`, set false in
-  `commitBeforeMutationEffects` in 19.2.8), and the box is disabled by a commit, so Chromium's blur is
-  dropped and Firefox's is handed to `onBlur`. **With the guard in `ReviewRows.commit` taken out,
-  `reviews.spec.ts` stays 11 green in Chromium and goes red in Firefox on two PUTs.** The default e2e
+  Measured with a bare input and nothing else: Chromium 151 fires `blur` and `focusout` inside the
+  `disabled = true` assignment itself, and Firefox 153 a microtask after it. React DOM switches its
+  own event dispatch off for the length of a commit (`_enabled`, set false in
+  `commitBeforeMutationEffects` in 19.2.8), and the box is disabled by a commit, so Chromium's blur
+  is dropped and Firefox's is handed to `onBlur`. **With the guard in `ReviewRows.commit` taken out,
+  `reviews.spec.ts` stays green in Chromium and goes red in Firefox on two PUTs.** The default e2e
   run is Chromium's alone, so it cannot see the guard go; `--browser=firefox` can. `HltbPin` has the
   same guard for the same reason, and no spec counts its pins.

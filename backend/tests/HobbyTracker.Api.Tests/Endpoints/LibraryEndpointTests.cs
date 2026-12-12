@@ -113,7 +113,7 @@ public sealed class LibraryEndpointTests(PostgresFixture postgres) : DatabaseTes
     public async Task The_board_and_the_game_detail_agree_about_which_pass_is_current()
     {
         // Three places order a title's entries -- the board projection, the transition lookup,
-        // and game detail. CLAUDE.md already warns that the first two drifting apart means the
+        // and game detail. docs/board.md already warns that the first two drifting apart means the
         // board moves one entry and displays another; a third consumer makes that warning
         // cheap to ignore, so it is pinned here instead.
         var mediaId = await GivenGameAsync();

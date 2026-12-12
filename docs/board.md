@@ -1,8 +1,34 @@
 # The board
 
-> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — boot, layout,
-> tests, the settled decisions, and the index of what fails silently. Its map says which of
-> these files a change needs.
+> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — how to work here, the
+> boot traps, the map, and the decisions and traps that cross areas. Its map says which of these
+> files a change needs.
+
+## Settled
+
+Decided with the user. Each is a real decision with a cost that was accepted, not a default. How
+each was decided — the workshop, the dates, the build — is its feature's section of
+`docs/plans/games-board-next.md`, the archive, which this file names by number (#29 is its
+section 29).
+
+| | |
+|---|---|
+| Columns | Backlog · Playing · **On Hold** · Completed, **then Dropped last** — **and the labels are the hobby's**: a film or a show is Watching and Watched. `columnsFor` in `hobbies/` is the one list; the board draws it less anything taken off in Settings, and hands *that* list to every card's menu. **No columns a person names themselves** — `LogStatus` is one shared vocabulary, and the year rules and the transitions depend on what each value means |
+| On Hold | **After Playing, a plain column, and exempt from the year like Backlog** — Playing with the controller put down, so it takes Playing's rule for the dates and keeps where you were in a show. A fifth `LogStatus` with **no migration**, because `status` is unconstrained text |
+| Hiding a column | **Any but Backlog, per board, per browser, from a Columns group of checkboxes in Settings.** Not rendered, not fetched, not a drop target, not offered in a card's menu — and nothing written, so its titles are there when it comes back. Backlog stays because search adds to it |
+| Collapsing a column | **The journal's chevron before every column's heading, side by side only, Backlog too**: a collapsed column keeps its heading, count, hours and sort control, loses its cards and stays a drop target, **which is what makes it not hiding**. **Per board and per browser** in `board/collapsedColumns.ts`, Dropped collapsed with nothing stored and open once opened; named *Collapse Completed* / *Expand Completed*, so the board no longer says *hide* for a fold; **nothing in Settings**; a share collapses for the visit and stores nothing; the calendar folds by the same arrow. #29. `docs/design.md` |
+| A column past a page | **Its first 100, then *Load more*, the next 100 a press, on your board and on a share**: today's *Showing 100 of N* centred over Discover's button word for word, at its own width on a phone too; *Loading…* while a page comes and a failure's words over the button; **no button collapsed, its pages kept, and nothing once every page is in**. A column keeps its pages through a move, an add, a removal, the journal and the poll; a reload, a sort or a year starts at 100. **The server numbers what a drag did not send after what it did**, in the order it had, so a drag under a year puts that year above every other as a block, and **every sort ends on the newest pass first**. The keyboard to the first card a press added, and on a share to its name, the user's pick at the build. #35. `docs/design.md` |
+| Dropped | A muted well **at the far right**, after the progression, collapsed by default. It spent nine days ahead of Backlog and came back; the argument on both sides is under **Board semantics**. *Move to Dropped* in a card's menu, or a drag — **collapsed or not**; drag out to un-drop |
+| Card corner | An **`⋯` options menu on every column**: every other column the board is drawing, then *Remove from board* |
+| Adding from a tile | **+ ▶ ✓, one control in equal thirds, on every search result and Discover tile** — Backlog, Playing, Completed, and never On Hold or Dropped, less any column taken off in Settings; a title not out offers *Add to calendar* alone. **`POST /api/library/{mediaId}` names the column and the server dates the first pass by the drag's own rule**, so an add and a drag cannot disagree, and a title already on your board is a 409. **The ✓ asks when the title was finished first**, and the add names the finish it was told. **A board with a queue has quarters for thirds**, the queue's mark last, putting the title in your queue and not on the board, and a title queued says *In your queue* in the control's place; never on a title not out. A tile then names the column the title is in. What it says mid-add is still to be designed. `docs/games-igdb.md` |
+| Note on a card | The last thing you wrote about a title, **across every pass**, clamped to two lines. Every other field on a card comes from the current pass; this one deliberately does not |
+| Column hours | **A muted line under each heading, games only for now**: what the column's titles take to beat, added up over the whole column rather than the page, and on Completed your hours against that, over the games that have both. **Playing says *to beat*, not what is left.** On a phone it sits beside the sort control rather than in the switcher. #3. `docs/design.md` |
+| What a header leaves out | **On your board each count after a figure is a button in the accent, the user's pick over a dotted underline**, opening a list of the titles it counts: a cover and a name each, no heading, **under the whole header at the column's width**, one list at a time. A title in it opens its journal, **at Hours played from the list without your hours**. The lists come with the column, from the rows its sums read, in its order; **a share and the Stats page count and never name**. #20. `docs/design.md` |
+| Picking what to play | **A *Pick* button in Backlog's header, the user's pick over a sentence under the search box**, opening a dialog: four bands of the hours a card prints (an evening, a weekend, a few weeks, a long haul) and genres left out by the one a card is painted as, then *Spin*, a wheel of up to eight covers, or *Suggest three*. *Not this one* takes a game out of the draw until the panel closes. **The whole column, never a page, and the pick made before the wheel turns**, so reduced motion shows the same pick. Backlog only, games only, never on a share, nothing offered unasked and nothing recorded. **576 wide and centred from 768px with a 400 wheel, and each length's count on a line of its own.** #16, #26. `docs/design.md` |
+| Moving several cards | **A Select mode on one column at a time, entered and left on purpose, on every board**, the user's pick over the plan's games first: *Select* in the header after *Pick* and before the sort control, *Done* in its place; in it a card keeps its face, loses its corner and its way into the journal, drags nowhere, and a press anywhere on it ticks it, its box before the stripe and its edge in the accent once ticked; Shift a run, *Select all* or *Select the 100 shown*. **Moves only**: removing stays a card's. **The bar floats at the window's foot from `md`, pinned to a phone's**, with a quiet *Done* of its own and a line when a move into Backlog clears starts. **A card at a time through a drag's route, never at once**, at the foot of what is loaded in the order they had, the order written once in My order, settled once; **a refusal stops the run there**, the rest ticked. Into Completed the ✓'s year asked once, **the move route taking `completedYear` and `undated`**, a year before a pass's start refused in the journal's words; out of it *Did you finish it?* once. Ends once the lot has moved, the line under the heading and the keyboard on *Select*, and on Escape, a phone's switch, the year or the column's sort. #37. `docs/design.md` |
+| Year | **One control above the whole board**, defaulting to the latest year there is. Backlog and On Hold are exempt; the other three filter on the date each is about. It **follows that list both ways** — a replay brings a year into existence and undoing it takes one away — and holds only when the list empties entirely, which is the one case where following changes nothing but the label |
+| Ordering | `manual` is the default sort; dragging is enabled **only** in that mode |
+| Sort control | **Per column**, not board-wide. Completed reads well by rating while Backlog stays in the order you put it in |
 
 ## The board and its API
 
@@ -34,7 +60,7 @@ off the routing table; see **Sharing a board** in `docs/auth.md`.
 | `GET /api/library/years?hobby=` | years with any activity — started **or** finished — newest first |
 | `GET /api/library/upcoming?hobby=` | the release calendar: Backlog entries whose title is not out yet, each at the last day it could come out and the undated last. **Not paged.** See **What a window says, and where it sits** in `docs/games-igdb.md` |
 | `GET /api/library/export?hobby=` | everything on your board for the spreadsheet in Settings: every title in every column, the calendar's too, with every pass of yours and every note, in the board's order. **Not paged.** See `docs/export.md` |
-| `POST /api/library/{mediaId}/status` | move a title to a board column — what a drag calls. **`notFinished: true` puts a finish back**: the finished pass itself moves, without its finish. **Into Completed it can name the finish** (#37), `completedYear` or `undated: true`, as an add does, and a year before the pass's start is a 400 in the journal's words. See **Moving several cards at once** |
+| `POST /api/library/{mediaId}/status` | move a title to a board column — what a drag calls. **`notFinished: true` puts a finish back**: the finished pass itself moves, without its finish. **Into Completed it can name the finish**, `completedYear` or `undated: true`, as an add does, and a year before the pass's start is a 400 in the journal's words. See **Moving several cards at once** |
 | `POST /api/library/{mediaId}` | put a title on your board, in a column — what a tile's +, ▶ and ✓ call. **201** with the card; **409** when it is already on your board |
 | `DELETE /api/library/{mediaId}` | take a title off the board — **every pass of yours** |
 | `PUT /api/library/order` | store one column's manual ranking: the titles sent first, in the order sent, and every other title in the column after them, in the order it had. See **A column past a page** |
@@ -81,21 +107,21 @@ so the tie-break carries the whole ordering in the test suite.
 `GameCatalogService.GetAsync`, `HltbService.DetailAsync`, `EntriesFor` in the film, show and
 anime catalogues, `LogEntryService.DeleteAsync`, which picks the pass that keeps a deleted
 pass's notes, and `GameCatalogService.BoardOfAsync`, which picks the latest finish Discover's
-From your ratings seeds by. `GetAsync` used to order by `id DESC` alone, which meant the drawer
+From your ratings seeds by. `GetAsync` once ordered by `id DESC` alone, which meant the drawer
 could offer to edit one entry while the card reported another.
 `LibraryEndpointTests.The_board_and_the_game_detail_agree_about_which_pass_is_current` pins it so a
-future drift fails loudly, and `LibraryExportTests.A_titles_first_pass_is_the_one_its_card_shows`
-pins the spreadsheet's, which was the eighth, on 4 October 2026.
+future drift fails loudly; `LibraryExportTests.A_titles_first_pass_is_the_one_its_card_shows`
+pins the spreadsheet's;
 `DeletingAPassTests.The_notes_go_to_the_pass_the_board_calls_current_and_not_the_one_beside_it`
-pins the ninth, added on 9 October 2026, with passes logged in the opposite order to their ids.
-`FromYourRatingsTests.A_title_seeds_by_its_latest_finish` pins the tenth, added on 8 November
-2026 the same way; it orders only a title's finished passes, and by `id` alone it went red.
+pins the deleted pass's notes, with passes logged in the opposite order to their ids; and
+`FromYourRatingsTests.A_title_seeds_by_its_latest_finish` pins From your ratings the same way: it
+orders only a title's finished passes, and by `id` alone it went red.
 
-**This was written down as three for months, and the fourth is the one that says so** —
-`HltbService.DetailAsync`'s own comment reads *"three places decide which pass is current"* while
-being one of them. A rule that names its call sites goes stale each time one is added, and the
-miscount is invisible: a site ordering differently shows up as the drawer and the card disagreeing
-about which pass is current, with nothing failing. Count them rather than trusting this sentence —
+**A rule that names its call sites goes stale each time one is added**, and the miscount is
+invisible: a site ordering differently shows up as the drawer and the card disagreeing about which
+pass is current, with nothing failing. This was written down as three for months while
+`HltbService.DetailAsync`, one of them, said *"three places decide which pass is current"*. Count
+them rather than trusting this sentence —
 `grep -rn "OrderByDescending(entry => entry.LoggedAt)" backend/src/HobbyTracker.Api/Services/`.
 
 **`latestNotePreview` is the one field on that row that does not come from the current pass** — it is
@@ -109,7 +135,7 @@ you said the first time round. Two consequences, both load-bearing:
 - **It lives in the two terminal DTO projections and nowhere near `BoardQuery`.** A terminal subquery
   that fails to translate throws and names itself, where the same thing in `BoardQuery` empties the
   board and says nothing. `ItemAsync` needs its own copy, or a move answers with a null note.
-- **Since the share link, the column's projection takes its note from the caller.** It is
+- **The column's projection takes its note from the caller.** It is
   `CardsWith(note)`: one card for your board and a share of it, with `LatestNoteOf(ownerId)` in the
   slot for a board and `NoNote`, a constant null, for a share, so a share's SQL never names `notes`.
   A condition inside the projection would not do: it is a `CASE` around the subquery, and the
@@ -122,7 +148,7 @@ Cut to `LibraryService.NotePreviewLength` (200) on the wire — far enough out t
 cut is always the client's two-line clamp, which is what lets the cut answer to the card's width and
 the density setting as a character count cannot.
 
-**Since #18 the newest note brings its pictures too**: `latestNotePicture`, its first picture's id
+**The newest note brings its pictures too**: `latestNotePicture`, its first picture's id
 and size, and `latestNotePictures`, how many it has. The card draws the first from its thumbnail
 beside the words, and says how many to a screen reader; `docs/design.md`, **Pictures in notes**,
 has how it looks. Four things hold it together:
@@ -130,7 +156,7 @@ has how it looks. Four things hold it together:
 - **A note that is a picture alone answers empty words, never none.** Null is how a card knows its
   title has no notes, and it is what tells *Remove from board* not to warn that notes go with it.
   Leaving those notes out of the preview instead would let a title whose only notes are pictures
-  leave the board with no warning: #14's nine notes again, as pictures.
+  leave the board with no warning, and its notes with it.
   `A_card_whose_newest_note_is_a_picture_alone_still_has_a_note` and the card's *says its notes go
   with it when the only one is a picture* each go red when it is taken out.
 - **The slot is three expressions now**, `CardNote`'s preview, picture and count, each spliced in by
@@ -144,7 +170,7 @@ has how it looks. Four things hold it together:
   `A_moved_card_carries_the_same_picture_the_column_does` holds the two together. It reads the same
   rows `CardsWith` does and could take the column's card whole; that would end the copy and is not
   done here.
-- **What EF writes for the picture, measured on 30 October 2026**: the count is a correlated scalar
+- **What EF writes for the picture, measured**: the count is a correlated scalar
   subquery like the preview, and the first picture, a nested `FirstOrDefault` of an object, is a
   `ROW_NUMBER()` over `note_pictures` partitioned by note and ordered by place, joined on the newest
   note's id after the page is cut. That window ranks every row of the table, everyone's, which is
@@ -173,9 +199,9 @@ overwrite that completion — preserving it is the entire reason the schema allo
 title, and editing in place would destroy the record silently, on a gesture as casual as a drag.
 `StatusTransitionTests` covers every row above; do not "simplify" this into a plain update.
 
-**Unless the caller says the finish never happened**, since 8 October 2026 (#14). Until then
-nothing could move a finished pass, so a mistaken finish moved back left a blank pass above the real
-one, and the real one was then deleted to tidy up, notes and all. `notFinished` is that answer, and
+**Unless the caller says the finish never happened** (#14). Before that nothing could move a
+finished pass, so a mistaken finish moved back left a blank pass above the real one, and the real
+one was then deleted to tidy up, notes and all. `notFinished` is that answer, and
 it is never a default: a client sends it only when somebody has said *No* to *Did you finish it?*
 (see **Leaving Completed asks first** below). The finish is cleared before the target's own rule
 runs, because Dropped's leaves a finish alone and would keep the one being taken back, and fall
@@ -184,8 +210,8 @@ back to it for a start. It means nothing to a pass that is not finished.
 actually started it, and a pass inserted by a drag out of Completed gets a null platform and null
 hours rather than inheriting the last one's.
 
-**Every move is written down, and nothing in this table does it.** Since 1 October 2026 a drag, a
-menu move, a drop on the phone's switcher and an add each leave a row in `status_changes` — which
+**Every move is written down, and nothing in this table does it.** A drag, a menu move, a drop on
+the phone's switcher and an add each leave a row in `status_changes` — which
 column the pass left, which it reached, and when — written by `StatusHistoryRecorder` during the
 save, so `TransitionAsync` and `NewPassAsync` carry no line for it. Leaving Completed records the
 replay being made and nothing against the finished pass, which did not change. A card
@@ -209,18 +235,19 @@ start already there is kept, so resuming in September still says May, and a titl
 out of the queue is stamped today, because you cannot pause what you never began. Clearing the
 completion is what keeps that stamp from landing after one. Season and episode are left alone, as
 every arm but Backlog's leaves them — a show paused at S2 E5 is exactly when S2 E5 is worth keeping.
-It was added on 17 September 2026 as a fifth `LogStatus`, **with no migration**: `status` is
-`varchar(20)` text with no check constraint on what it holds, which `dotnet ef migrations
-has-pending-model-changes` confirmed rather than anybody assuming.
+It is a fifth `LogStatus` **with no migration**: `status` is `varchar(20)` text with no check
+constraint on what it holds, which `dotnet ef migrations has-pending-model-changes` confirmed
+rather than anybody assuming.
 
-**Since #24 a date can be kept as a year, and every arm moves the year with its instant**, because
+**A date can be kept as a year, and every arm moves the year with its instant**, because
 a pass holds a day or a year for each date and never both (`docs/data-model.md`). Backlog clears
 all four. Playing and On Hold stamp a start only when there is neither kind, so a start kept as
 2019 survives a pause, and clear the finish of both kinds. Completed stamps a finish over a year.
 **Dropped copies a finish into a missing start as the kind it is**, a year as a year: otherwise a
 Playing pass given a finish year in the journal, dragged to Dropped, would be stamped a start of
 today after a finish in 2019, and the order rule would refuse a drag with nothing wrong with it.
-And #14's *No* takes a finish year back as it takes a finish day. `StatusTransitionTests` holds
+And a *No* to *Did you finish it?* takes a finish year back as it takes a finish day.
+`StatusTransitionTests` holds
 each arm with a kept year, that Dropped case among them.
 
 **A new status needs a decision in four places, and each fails silently without one.**
@@ -230,18 +257,17 @@ And `InYear` is a switch *expression* whose `_` arm answers "either date", so a 
 it looks almost right. Stats added a third, `StatsService.CompletionAsync`, where a status in none
 of its three counts is left out of the completion rate, and the share link a fourth,
 `OpenShare.Shows`, whose default keeps a new column off every share until it has a part of its own
-to tick. `LogStatus.cs` names all four for the next one. This paragraph said two until 5 October
-2026.
+to tick. `LogStatus.cs` names all four for the next one; this paragraph once said two.
 
 **Dropped sits last, and this board has had it both ways.** `BOARD_STATUSES` in
 `frontend/src/hobbies/index.ts` is the one list the order comes from, so a hobby can rename a
-column and cannot reorder the board out from under the drag. It ran Backlog · Playing · Completed ·
-Dropped until 29 August 2026, when Dropped moved to the front on this argument: the titles in it
-*left* the progression rather than finished it, so a muted well ahead of Backlog sits off the path
-the eye takes across a board it reads left to right, which is what a column collapsed by default
-wants anyway. **That argument is still sound, and nine days of living with it settled the question
-the other way** — it moved back to the far right on 7 September 2026. Neither position is provable;
-what decided it was use, which is the only evidence either of them was ever going to get.
+column and cannot reorder the board out from under the drag. Dropped once moved to the front on
+this argument: the titles in it *left* the progression rather than finished it, so a muted well
+ahead of Backlog sits off the path the eye takes across a board it reads left to right, which is
+what a column collapsed by default wants anyway. **That argument is still sound, and nine days of
+living with it settled the question the other way**, so it went back to the far right. Neither
+position is provable; what decided it was use, which is the only evidence either of them was ever
+going to get.
 
 **Moving it is one line, and two tests are what say so.** `otherColumns` filters the same list, so
 a card's menu follows the board without a second ordering to keep in step — which is why *Move to
@@ -250,7 +276,7 @@ either time: every e2e locator names its column rather than its position. What g
 `BoardPage.test.tsx`'s exhaustive list of the `<h2>`s, in all three hobbies it checks, and
 `Card.test.tsx`'s menu-order rows.
 
-**On Hold sits straight after Playing**, decided on 17 September 2026: it is Playing with the
+**On Hold sits straight after Playing**: it is Playing with the
 controller put down, so pausing and resuming are a drag to the next column and left to right still
 reads as the life of a title. The alternative was beside Dropped, grouping the two stalled states at
 the right as MAL's list does. It is the same one line to move, and the same tests say so. **Its
@@ -267,19 +293,18 @@ a silent no-op. It is called
 **it is offered in every sort mode**, unlike the drag: a menu move writes no ranking, so there is
 none for it to promise.
 
-**The journal's heading is the third way to move a title**, after the drag and this menu, since
-7 October 2026: the current pass's column name opens a list of the same columns, from the same
+**The journal's heading is the third way to move a title**, after the drag and this menu: the
+current pass's column name opens a list of the same columns, from the same
 list `BoardPage` hands every card. It calls the same mutation through `useBoard().moveAndWait`, so
 it moves the card, refetches the columns, the years, the calendar and the strip's chips, and the
 server applies the transition table, with nothing written twice. What it adds is the drawer's, not
 the board's — a form held still while the move is on its way. See **The pass's heading moves the
-title** in `docs/journal.md`. It asked before leaving Completed from the start; since #14 the board
-asks too, below.
+title** in `docs/journal.md`. It asks before leaving Completed, and so does the board, below.
 
 ### Leaving Completed asks first
 
 **A drag or a menu move out of Completed leaves the card where it is and asks on it whether it was
-finished**, since 8 October 2026 (#14): *Did you finish it on Oct 8, 2026?*, answered *Yes — start
+finished** (#14): *Did you finish it on Oct 8, 2026?*, answered *Yes — start
 a new pass*, *No — move it to Playing* or *Cancel*. Yes is a replay, as every move out of Completed
 was; no is a finish put back (**Unless the caller says the finish never happened**, above). The
 journal asks the same question in the same words, from `lib/finishQuestion.ts`.
@@ -287,13 +312,13 @@ journal asks the same question in the same words, from `lib/finishQuestion.ts`.
 - **Decided at the pickup over an *Undo* after every move, which was the plan's recommendation.**
   An *Undo* is not a move back: undoing a replay has to delete the new pass, where a move back to
   Completed would mark the blank pass finished, and undoing a move into Backlog has to put the start
-  back, where a move to Playing stamps today. It also lasts seconds, and the mistaken finish #14
-  was found from was noticed six hours later. The cost, accepted: a replay by drag takes one more
+  back, where a move to Playing stamps today. It also lasts seconds, and the mistaken finish that
+  started this was noticed six hours later. The cost, accepted: a replay by drag takes one more
   press.
 - **The question is a row of its own under the card's contents, the card's full width**, picked
-  from the renders over the place *Remove from board*'s confirm takes, which at 1440 is the column
-  beside the cover: 111px wide, where both answers wrapped. The full-width row is 210px.
-  `CARD_CLASS` carries `flex-wrap` for it, and its comment says why nothing else can wrap.
+  from the renders over the place *Remove from board*'s confirm takes, the narrow column beside the
+  cover, where both answers wrapped. `CARD_CLASS` carries `flex-wrap` for it, and its comment says
+  why nothing else can wrap.
 - **`useBoard` holds which card is asking**, as `leaving`, because a refetch remounts cards, for
   the reason the remove confirm is held above them. `moveOrAsk` is the one place a board move turns
   into a question: `onDragEnd` and the menu's `move` both go through it, and `moveAndWait`, the
@@ -313,13 +338,13 @@ journal asks the same question in the same words, from `lib/finishQuestion.ts`.
   question is not a `Voiced` pair.
 - **A click within 50ms of a drop lands on nothing.** dnd-kit's sensor stops every click on the
   page while a drag is on and takes that listener off on a timeout after it ends
-  (`AbstractPointerSensor.detach`, 6.3.1). A person cannot click that fast and a spec can: the
-  first e2e run had seven specs red that answered the question the moment `drag()` returned. Any
-  spec that clicks straight after a drag meets it, which is why `answerFinished` in
+  (`AbstractPointerSensor.detach`, 6.3.1). A person cannot click that fast and a spec can: seven
+  specs once went red answering the question the moment `drag()` returned. Any spec that clicks
+  straight after a drag meets it, which is why `answerFinished` in
   `e2e/support/board.ts` presses until the question goes.
 
-**One item comes and goes: *How long for me?*,** under *Open journal*. Added on 2 October 2026 for
-#4, it opens the same drawer with "How long will it take me?" already asked — see
+**One item comes and goes: *How long for me?*,** under *Open journal*. It opens the same drawer
+with "How long will it take me?" already asked — see
 `docs/journal.md`. It is offered where the drawer would ask: a pass that records hours
 (`PassFields.hoursPlayed`), a card with a length to count down, and a finish still ahead (Backlog,
 Playing or On Hold). All three are the data's say rather than the hobby's name, and the first is
@@ -340,8 +365,8 @@ filters on `LogEntries.Any()` — and **the server re-reads** rather than trusti
 one read from a card rendered a moment ago can already name a pass that has stopped being current.
 **Deleting one pass is the drawer's**, through `DELETE /api/log-entries/{id}`, where the pass is
 named and its dates are on screen. It confirms inline and counts what is going, since "off your
-board" alone reads like a card is being lost rather than three records. Since #15 a title with
-one pass and a note says *and its notes* as well: the drawer counts them when its last pass goes,
+board" alone reads like a card is being lost rather than three records. A title with one pass and
+a note says *and its notes* as well: the drawer counts them when its last pass goes,
 and the card, which knows only that there is a note, says so without a number.
 
 Four things about the menu, each of which had to differ from `SettingsMenu`, the only other menu in
@@ -354,15 +379,13 @@ the app:
   which bubbling reaches from the corner and from every item. Focus goes back to the corner **by id**
   (`cardMenuId`, beside `cardTitleId`). Outside-click stays a `document` `pointerdown` listener,
   because there is no other way to hear a press elsewhere.
-- **The open card takes `relative z-10`**, which costs nothing. This said `@container` on
-  `CARD_CLASS` implies `contain: layout`, making every card a stacking context, so the panel was
-  painted under the card below it. **Measured false at #37's build on 6 December 2026**, in
-  Chromium and Firefox and against `contain: layout` itself as the control
-  (`workshop.local/moving-several-cards/probe-container.mjs`): `container-type` applies no layout
-  containment, as the CSS Containment spec has it now, so a card is neither a stacking context nor
-  the containing block of an absolutely positioned child, and the panel, z-10 from the corner's
-  `relative` wrapper, paints over the cards after it with or without the lift. Round two of #37's
-  workshop met the second half first: a box drawn over a card's cover landed against the page.
+- **The open card takes `relative z-10`**, which costs nothing. **A card is not a stacking
+  context**, though this once said `@container` on `CARD_CLASS` implied `contain: layout` and made
+  it one: measured in Chromium and Firefox, with `contain: layout` itself as the control,
+  `container-type` applies no layout containment, as the CSS Containment spec has it now. So a
+  card is neither a stacking context nor the containing block of an absolutely positioned child —
+  a box drawn over a card's cover lands against the page — and the panel, z-10 from the corner's
+  `relative` wrapper, paints over the cards after it with or without the lift.
 - **`aria-disabled` is dropped from the card.** dnd-kit stamps it when the sortable is off, which is
   true and is not what the attribute claims on a list item — both screen readers and Playwright read
   it as disabling every control *inside* the card.
@@ -405,8 +428,8 @@ green before the change, which is what said the defect was the answer rather tha
 
 ### A finger on a card
 
-**Reported 1 October 2026: on a phone, a swipe that began on a card dragged the card instead of
-scrolling the page.** Every card was `touch-none`, which hands every touch on it to the page, and
+**On a phone a swipe that began on a card once dragged the card instead of scrolling the
+page.** Every card was `touch-none`, which hands every touch on it to the page, and
 the board ran one `PointerSensor` starting at 8px. On a phone the cards are most of the board, so
 there was almost nowhere a swipe could start that the browser was allowed to scroll from.
 
@@ -522,13 +545,13 @@ under the finger by then. The approach still scrolls, which is right: it is how 
 reordered from a phone.
 
 **Every column's count comes from that column's own query.** `columnQuery` in `Column.tsx` is the
-request and key both. The switcher takes it as `requestFor`, so a share hands it
-`sharedColumnQuery` and counts from the share's own answers, never the signed-in board's. The switcher observes every drawn column's current view, so when a move
-writes the cached answers optimistically the counts change at once. Since #35 each segment
-observes its column's pages itself and reads the count off the first, because a column's answer
-is an infinite query and `useQueries` cannot hold one; see **A column past a page**. Those views also count as
-active, so a move's `removeQueries({ type: 'inactive' })` leaves them alone and drops only the
-other sorts and years of the two columns, as before.
+request and key both. The switcher takes it as `requestFor`, so a share hands it `sharedColumnQuery`
+and counts from the share's own answers, never the signed-in board's. The switcher observes every
+drawn column's current view, so when a move writes the cached answers optimistically the counts
+change at once. Each segment observes its column's pages itself and reads the count off the first,
+because a column's answer is an infinite query and `useQueries` cannot hold one; see **A column past
+a page**. Those views also count as active, so a move's `removeQueries({ type: 'inactive' })` leaves
+them alone and drops only the other sorts and years of the two columns, as before.
 
 **Checked by putting each back.** Each was run against the finished feature. The second and third
 were put back together, and each turned only its own case red:
@@ -559,7 +582,7 @@ record:
 |---|---|---|
 | Backlog | — | — |
 | Playing | now | — |
-| Completed | — | now — **no start is made up**, as a drag out of Backlog makes none. Or, since #24, the year the ✓ was told, or none |
+| Completed | — | now — **no start is made up**, as a drag out of Backlog makes none. Or the year the ✓ was told, or none |
 
 `AddingToBoardTests.An_add_leaves_exactly_what_adding_to_the_backlog_and_moving_would` states that
 as an equivalence over **all five** columns, so a rule that changes cannot leave the two behind
@@ -590,11 +613,10 @@ announcement moved out of `LogEntryService`, unchanged, into `MediaAddedAnnounce
 add paths call — so a handler that throws still cannot lose the pass, and still cannot rob the
 handlers behind it of the news.
 
-**An add to Completed names its finish, since #24.** A game finished in 2019 and added straight to
-Completed was stamped today, because today was the only finish anybody had said, which is exactly
-what a drag does. That was written here as a consequence worth knowing rather than fixing, until
-the user asked for a way to add a game they remember only by its year. Now the tile's ✓ asks when,
-and the body carries the answer beside `status`: `completedYear`, kept as the year it is;
+**An add to Completed names its finish** (#24), because the user asked for a way to add a game
+they remember only by its year: stamped today, as a drag would stamp it, a game finished in 2019
+read as finished this year. The tile's ✓ asks when, and the body carries the answer beside
+`status`: `completedYear`, kept as the year it is;
 `undated: true` for *I don't remember*, the state a finish cleared by hand already has; and
 `hoursPlayed`, if they are known. **Saying neither is today**, the drag's rule, which is what
 *Today* sends, so the request a ✓ always sent still means what it meant. Each is refused with any
@@ -604,8 +626,8 @@ held to the year boxes' rule, *A year from 1900 to 2026.*, ending at this year h
 `AddingToBoardTests` holds all of it. The tile's half, the panel that asks, is in
 `docs/games-igdb.md`.
 
-**The queue adds a selection through this route, one game after another, last first** (#32, 28
-November 2026). Its page sends `POST /api/library/{mediaId}` once a game, in turn and never at
+**The queue adds a selection through this route, one game after another, last first** (#32). Its
+page sends `POST /api/library/{mediaId}` once a game, in turn and never at
 once, with the bar's column and, for Completed, a year, *Today* or *I don't remember*: every rule
 above holds as it is, and a 409 is one game's answer rather than the whole add's, round one's pick
 over one route for the lot, one transaction and a second set of rules. **Last first**, because each
@@ -627,11 +649,10 @@ against a server that records the most requests of a kind ever in flight at once
 ### Moving several cards at once
 
 **A column's *Select* puts a box on each of its cards, and a bar at the window's foot moves what is
-ticked to one other column, a card at a time through the route a drag uses.** Built on 6 December
-2026 for #37 in `docs/plans/games-board-next.md`, which has both rounds of its workshop and every
-pick, all eighteen the recommendation; the look is `docs/design.md`'s, under **Moving several
-cards at once**. On every board at once, round one's pick over the plan's games first, because
-nothing in a move is one hobby's: no `HobbyDefinition` flag, and the words each board's own.
+ticked to one other column, a card at a time through the route a drag uses.** #37 has its
+workshop and every pick; the look is `docs/design.md`'s, under **Moving several cards at once**.
+On every board at once, the user's pick over the plan's games first, because nothing in a move is
+one hobby's: no `HobbyDefinition` flag, and the words each board's own.
 
 - **A mode, one column at a time** (`board/useSelecting.ts`), held in `BoardPage` above the cards,
   as the card asking whether it was finished is, so a refetch keeps what is ticked. In it a card is
@@ -642,7 +663,7 @@ nothing in a move is one hobby's: no `HobbyDefinition` flag, and the words each 
   as the click (see **Your queue** in `docs/design.md`). The rest of the board works as it did:
   another column's cards drag and open, and a card dropped into the column selecting lands there.
 - ***Select all*, or *Select the 100 shown*** while the column holds more than it has loaded: a
-  selection is what is on screen, the rest a Load more away (#35). A ticked card that leaves the
+  selection is what is on screen, the rest a Load more away. A ticked card that leaves the
   column another way meanwhile is simply not drawn, so it is not counted or moved: every reader
   reads the ticks against the cards the column has.
 - **The moves are `useBoard`'s `moveMany`, one after another, never at once**, each card's
@@ -654,12 +675,12 @@ nothing in a move is one hobby's: no `HobbyDefinition` flag, and the words each 
   loaded with the lot at their foot, the server numbering what was never loaded after them; and
   **everything a move refreshes is settled once for the lot**, `settleMoves` in `board/settle.ts`,
   of which `settleMove` is now the one-card case.
-- **A move that fails stops the run there**, round one's pick and the queue's rule: its card goes
+- **A move that fails stops the run there**, the user's pick and the queue's rule: its card goes
   back where it was (`restore` of the snapshot taken before it), what moved stays moved, the API's
   words go over the bar's controls, *Hades was not moved: Cannot be earlier than Started.*, the
   rest stay ticked and *Move* again is the retry, the keyboard on it. A failure of the order
   written afterwards is a drag's: the moves stand and the settle shows the order the server kept.
-- **Into Completed the bar asks #24's question once for the lot**, and the move route takes the
+- **Into Completed the bar asks the ✓'s question once for the lot**, and the move route takes the
   answer: `StatusTransitionRequest` gained the add's `CompletedYear` and `Undated`, refused for
   any other column through the one rule both requests now share, `LogEntryRules.NamedFinish`, so a
   drag and a menu move, which send neither, still stamp today. **A year before the pass's start is
@@ -667,9 +688,9 @@ nothing in a move is one hobby's: no `HobbyDefinition` flag, and the words each 
   answers `FinishBeforeStart`, writes nothing, and the controller says *Cannot be earlier than
   Started.* on `completedYear`, the journal's rule through `LogEntryRules.OutOfOrder`, the day's
   year here through `SpanOf`. A title already finished is left as it is, a finish named or not.
-- **Out of Completed it asks #14's question once for the lot**: *Yes* a replay for each, *No*
-  each pass moved itself with `notFinished`, so each finish leaves the history (#14). One card is
-  asked as #14 asks a card, in its words with its own day, decided at the build.
+- **Out of Completed it asks *Did you finish it?* once for the lot**: *Yes* a replay for each,
+  *No* each pass moved itself with `notFinished`, so each finish leaves the history. One card is
+  asked as a card is, in its words with its own day, decided at the build.
 - **Once the lot has moved the mode ends**, the line under the column's heading says so, *3 moved
   to Dropped.*, until selecting begins again anywhere, and the keyboard goes back to *Select*. **A
   column its selection emptied offers no *Select*** (it is offered while a column has cards), so
@@ -678,7 +699,7 @@ nothing in a move is one hobby's: no `HobbyDefinition` flag, and the words each 
   answer the same cards after any move, so a case there empties the column itself to see it.
 - **What else ends it**, with the keyboard left where the reader put it: a phone's switch to
   another column, so the pinned bar never acts on cards out of sight, and a change of the year or
-  of the column's sort, since the cards on screen may no longer be the ones ticked, round one's
+  of the column's sort, since the cards on screen may no longer be the ones ticked, the user's
   picks; and, decided at the build for the same reason, the column collapsed or taken off in
   Settings. The year and sort a selection began under are kept with it and compared while the board
   renders, as the board follows its list of years.
@@ -687,13 +708,11 @@ nothing in a move is one hobby's: no `HobbyDefinition` flag, and the words each 
 **A test of a run waits for the line it ends with**, because a case that returns while its moves'
 requests are on the way hands them to the next case: MSW is reset to the next case's handlers
 between cases, not the requests in flight, so the order the run writes after its moves landed in
-the next case's recorder and turned that case red with another case's order. Found by the first
-full Vitest run of #37's step 4, and true of any write a test starts and does not see finish.
+the next case's recorder and turned that case red with another case's order. True of any write a
+test starts and does not see finish.
 
-**Checked by putting each fault back**, one at a time against the finished feature, by the
-gitignored `workshop.local/moving-several-cards/faults.mjs`, which restores each file after its
-run. Sixty in all, over the six steps; the plan's three, and the ones that say something about the
-board:
+**Checked by putting each fault back**, one at a time against the finished feature, sixty in all;
+the ones that say something about the board:
 
 | Fault | What goes red |
 |---|---|
@@ -742,7 +761,7 @@ Hold, and so cannot tell you they agree.
 filter: a year you began something in and finished nothing in is a year the Playing column handles
 perfectly well, and while the list was completions alone the picker had no way to ask for it.
 
-**A date kept as a year is compared with the year asked for as the number it is** (#24). Each of
+**A date kept as a year is compared with the year asked for as the number it is.** Each of
 `InYear`'s dated arms has a second half beside its range of instants, `StartedYear == year` for
 Playing, `CompletedYear == year` for Completed and either for Dropped, and the list of years takes
 kept years through `IJournalClock.YearsOf`'s second overload, unconverted, so the places the zone
@@ -750,7 +769,7 @@ is applied stay four. A reader that forgets the
 year shows the pass under All years and nowhere else, which is the trap *as a year* was picked
 for: less than the truth, never something untrue. A card carries `lastActivityYear` and
 `completedYear` beside its two instants, each null wherever its date is a day, from both terminal
-projections, and prints a year alone, *2019*, as the calendar prints one: round three's pick.
+projections, and prints a year alone, *2019*, as the calendar prints one: the user's pick.
 
 **A move invalidates the years as well as the two columns, and that is easy to miss.** A transition
 stamps `started_at` or `completed_at`, so a drag is one of only two things that can bring a year into
@@ -779,7 +798,7 @@ first and knows things the picker does not.
 
 **The year's row also holds the way to the Stats page**, on the games board: "Stats for 2026 →" at
 its left, carrying the year the board is showing, or every year under All years. Picked from
-renders on 2 October 2026 over a link in the header and a button beside the picker. A hobby with
+renders over a link in the header and a button beside the picker. A hobby with
 no `HobbyDefinition.stats` has no link, and the row keeps the picker alone at its right. See
 `docs/stats.md`.
 
@@ -789,9 +808,9 @@ it opens on the latest year, so painting before they are known is a board showin
 presentational, because the page has to hold that query to have anything to default to.
 
 **`?year=` has no bound, and `0` or `9999` is a 500.** A year becomes its span through
-`IJournalClock.SpanOf`, and `DateTime` cannot hold year 0, or the year after 9999. Found on
-2 October 2026 when the Stats page's route was given `[Range(1, 9998)]` and its test was checked by
-taking the attribute away, which answered 500 for both. Only a hand-typed address reaches it, so it
+`IJournalClock.SpanOf`, and `DateTime` cannot hold year 0, or the year after 9999. Found when the
+Stats page's route was given `[Range(1, 9998)]` and its test was checked by taking the attribute
+away, which answered 500 for both. Only a hand-typed address reaches it, so it
 was noted rather than fixed; the fix is the same attribute on `LibraryController`'s `year`. **A
 share's column route has it**, because there the hand-typing is a stranger's, so the hole is the
 signed-in route's alone.
@@ -806,20 +825,17 @@ if it ever bothers anybody, the thing to change is Playing's year rule, not On H
 
 ### Columns taken off in Settings
 
-**Any column but Backlog can be left off a board, from a Columns group of checkboxes in Settings** —
-built on 17 September 2026, and the answer to *Hiding the Dropped column, per board*, which had sat
-in the brief's small things since the 7th with two open questions. *Per board* turned out to mean a
-preference a browser remembers, like the theme, rather than a fact about the hobby: kept per board
-because a film is seldom put on hold and a game often is, and per browser because nothing about it
-belongs on the server.
+**Any column but Backlog can be left off a board, from a Columns group of checkboxes in Settings.**
+It is a preference a browser remembers, like the theme, rather than a fact about the hobby: kept
+per board because a film is seldom put on hold and a game often is, and per browser because
+nothing about it belongs on the server.
 
 - **It is the first preference that is not CSS, so it is a store rather than an attribute.** A theme
   is stamped on the root and nothing in React hears it change. A column taken off has to leave the
   grid, stop fetching, stop being a drop target and leave every card's menu — all in the board, a
   sibling of the header the menu is in. `board/hiddenColumns.ts` is a `useSyncExternalStore` store
   both subscribe to, with no provider, so a component test still renders without a wrapper — its
-  machinery in `lib/preferenceStore.ts` since 2 October 2026, when the pace you play at needed the
-  same and it was moved rather than copied. Its
+  machinery in `lib/preferenceStore.ts`, which every preference since shares rather than copies. Its
   snapshot is the **raw stored string**, parsed after, because a fresh `Set` per read would re-render
   forever. Another tab's change arrives through the `storage` event.
 - **A hidden column is not rendered at all** — no request, no droppable, no track. `BoardPage` reads
@@ -844,8 +860,8 @@ belongs on the server.
   it passed with the map deleted, the first time — see **The things that fail quietly** in
   `docs/design.md`.
 - **The word *hide* is not used in Settings.** On the board it meant *fold*, for Dropped and for the
-  calendar, and a third meaning in the header would have been one too many. Since #29 every fold on
-  the board is an arrow named *Collapse* and *Expand*, so the board no longer says *hide* for one;
+  calendar, and a third meaning in the header would have been one too many. Every fold on the board
+  is now an arrow named *Collapse* and *Expand*, so the board no longer says *hide* for one;
   Settings still says nothing but *shown*. Ticked means shown.
 
 **Checked by reintroducing each fault.** The menu working its moves out from the hobby again fails
@@ -853,9 +869,9 @@ belongs on the server.
 the board's; Backlog made hideable fails four; the refusal map deleted fails one; and the calendar
 handed the unfiltered count fails `layout.spec.ts` by 141px.
 
-**The group is in the board's half of the Settings dialog since #27**, first, and #27 added four
-more settings the board hears, each a `lib/preferenceStore.ts` store per browser that its reader
-subscribes to, never read once at mount. The look is `docs/design.md`'s, under **Settings and the
+**The group is first in the board's half of the Settings dialog**, beside four more settings the
+board hears (#27), each a `lib/preferenceStore.ts` store per browser that its reader subscribes
+to, never read once at mount. The look is `docs/design.md`'s, under **Settings and the
 palette**.
 
 - **What a card shows** (`board/cardShows.ts`): two boxes per board, *The last note*, its words and
@@ -878,19 +894,19 @@ palette**.
 ### Collapsing a column
 
 **An arrow before every column's heading, side by side, draws the column as its header with none
-of its cards.** Built on 22 November 2026 for #29 in `docs/plans/games-board-next.md`, which has
-the workshop and every pick; the look is `docs/design.md`'s, under **Collapsing a column**. It is
+of its cards.** #29 has the workshop and every pick; the look is `docs/design.md`'s, under
+**Collapsing a column**. It is
 Dropped's fold, which was the only one, for every column: in the user's words, *"to just quickly
 collapse the column and not hide it like my option in Settings"*, because a Completed that grows
 with every finish had made the page long to scroll past.
 
 - **Not the column taken off in Settings.** That one is not drawn, not fetched and not a drop
   target. A collapsed column is all three: only its cards go. The heading and its count, the hours
-  line with #20's counts that open their lists, and the sort control stay, so the switcher's counts
+  line with the counts that open their lists, and the sort control stay, so the switcher's counts
   and the hours still come from the column's own request. The section stays `min-h-24` and keeps
   the droppable's ref collapsed or open, the fix Dropped's fold once needed (`Column.tsx` says
   why), so a card let go on a collapsed column lands last in it, and one leaving Completed for it
-  still asks *Did you finish it?* (#14).
+  still asks *Did you finish it?*.
 - **A store beside the hidden columns', `board/collapsedColumns.ts`**, per board and per browser
   under `hobbytracker.collapsed-columns.<hobby>`, through `lib/preferenceStore.ts`: collapsing
   Completed on Games leaves Watched open on Films. **Nothing stored is Dropped collapsed, and a
@@ -912,7 +928,7 @@ with every finish had made the page long to scroll past.
 - **The calendar folds by the same arrow**, `board/CollapseArrow.tsx`, in place of the word
   *Hide*, named *Collapse Coming soon* and *Expand Coming soon*: still remembered per board under
   `hobbytracker.coming-soon.<hobby>`, still at every width, and still forgotten on a share.
-- **And its view is kept beside its fold** (#33): the agenda or the month, from the switch at the
+- **And its view is kept beside its fold**: the agenda or the month, from the switch at the
   heading's end, which goes with the well, so a folded calendar draws none. Per board and per
   browser under `hobbytracker.coming-soon-view.<hobby>`, nothing stored and anything unrecognised
   the agenda. **Not read once into state as the fold is**, but through `lib/preferenceStore.ts` as
@@ -920,14 +936,13 @@ with every finish had made the page long to scroll past.
   hobby to the next, so a view read once would carry one board's into another's. The month shown
   is page state: a reload opens on the first month holding a title again. What the month draws is
   `docs/games-igdb.md`'s, under **A month at a time**.
-- **Nothing in Settings.** #27 left *Collapsed columns* to #29, which answered it: the arrow is on
-  the column it folds, where a column taken off can only come back from Settings.
-- **A collapsed column draws no *Load more*, and keeps the pages it had loaded** (#35): the
+- **Nothing in Settings**: the arrow is on the column it folds, where a column taken off can only
+  come back from Settings.
+- **A collapsed column draws no *Load more*, and keeps the pages it had loaded**: the
   column's query is the frame's, and the frame is there collapsed or open, so opening it again
   shows the cards it had and the button under them.
 
-**Checked by putting each fault back**, one at a time against the finished feature, by the
-gitignored `workshop.local/collapsing-a-column/faults.mjs`, which restores each file after its run:
+**Checked by putting each fault back**, one at a time against the finished feature:
 
 | Fault | What goes red |
 |---|---|
@@ -954,11 +969,10 @@ column by, and go red for that instead of for the drop.
 ### A column past a page
 
 **A column shows its first 100 titles and, while there are more, *Load more* under them, which
-brings the next 100**, on your board and on a share. Built on 28 November 2026 for #35 in
-`docs/plans/games-board-next.md`, which has the workshop and every pick; the look is
-`docs/design.md`'s, under **A column's Load more**. Until then a column past 100 said *Showing 100
-of N* with no way to the rest, and #32's queue, the first thing here that imports, would take
-Completed past it under All years.
+brings the next 100**, on your board and on a share. #35 has the workshop and every pick; the
+look is `docs/design.md`'s, under **A column's Load more**. Before it a column past 100 said
+*Showing 100 of N* with no way to the rest, and the queue, the first thing here that imports,
+would take Completed past it under All years.
 
 - **A column's answer is an infinite query, pages of 100 by number, under the same
   `columnKey`.** `board/columnPages.ts` holds `ColumnRequest`, whose function takes the page;
@@ -982,16 +996,16 @@ Completed past it under All years.
 - **The server numbers what a drag did not send after what it did.** `PUT /api/library/order`
   reads the whole column in My order, every year of it, and numbers it from 0: the ids sent first,
   in the order sent, then every other title, in the order it had. A board sends what it draws,
-  which is its loaded pages, or under a year that year's titles alone. Before #35 only the ids sent
-  were numbered and the rest kept their old numbers among the new ones, so 40 titles never loaded
-  rose over the hundred just dragged, and every year's drag numbered that year from 0: the user's
+  which is its loaded pages, or under a year that year's titles alone. When only the ids sent were
+  numbered, the rest kept their old numbers among the new ones, so 40 titles never loaded rose
+  over the hundred just dragged, and every year's drag numbered that year from 0: the user's
   Completed under All years alternated 2025 and 2026 card by card from the top. **A drag under a
   year now puts that year's titles above every other year's, as a block**, and a card moved in by
   its menu, a phone's segment or the column's empty space lands at the foot of what is loaded,
   with what was never loaded below it. The request is unchanged.
 - **Every sort ends on the newest pass first**, the current pass's id descending, My order's own
   tie-break and the whole of Added, so a second page cannot draw a tied card the first showed and
-  skip another. *Title*, *Rating* and *Length* stopped at values two titles share until #35. On a
+  skip another; *Title*, *Rating* and *Length* once stopped at values two titles share. On a
   fresh table Postgres gave 140 ties back in insertion order on both pages, so the theory that
   holds it went red on the order rather than on a repeat; the rule it holds is the tie-break's.
 - **The heading's count, the hours and a phone's segment are the whole column's**, read off the
@@ -1083,7 +1097,7 @@ on it is in the future and Backlog is exempt from the year anyway.
 
 **Two things stay in the column that are not out.** A title nobody has asked a provider about is the
 deploy-day clause and is the reason the predicate leads with `ReleasePrecision != null`. A title the
-provider calls a *rumour* is the second, added on 12 September 2026: it was never announced, so a
+provider calls a *rumour* is the second: it was never announced, so a
 list of what is coming is the wrong place for it, and Backlog is where an ordinary queued title
 lives. Both make the predicate answer *out* about something that is not, which is why its real
 question is "does this belong on the calendar" — `docs/games-igdb.md`, **A rumour is not an
@@ -1096,8 +1110,8 @@ column count — five, or fewer with columns taken off. `docs/design.md`, **The 
 
 ### Hours in the column headers
 
-**Every column says how long its titles take, and Completed sets your hours against that.**
-Built on 1 October 2026, on the games board only. A muted line under each heading:
+**Every column says how long its titles take, and Completed sets your hours against that**, on
+the games board only (#3). A muted line under each heading:
 
 | Column | Says |
 |---|---|
@@ -1114,7 +1128,7 @@ header about 140. Backlog's leaves out the titles on the release calendar and Co
 the year, 8pm on New Year's Eve included, because the sum runs over the query the cards come
 from rather than a second one.
 
-**On the column's response rather than a route of its own**, as the plan recommended. Every move,
+**On the column's response rather than a route of its own.** Every move,
 add, remove and drawer write already settles the column's key, so a `'totals'` key would have been
 one more thing a move had to name. The phone's switcher reads every column's answer to count
 them, so it has the hours without asking again.
@@ -1133,15 +1147,15 @@ them. **`HoursTally` is shared with the Stats page**, which adds up a year's fin
 rules and says it in the same words — `columnHoursLines` with `'Completed'` — so the two cannot
 read differently about one comparison. See `docs/stats.md`.
 
-**The sum is a fourth copy of the `LengthHours` coalesce**, after the two terminal projections
-and `Sorted`'s Length arm. The Stats page's finishes are a fifth, held to the cards the same way
-by `A_finish_carries_the_name_and_the_length_its_card_prints_for_every_hobby`. The plan offered a shared expression instead, and it would have saved
-one copy of four, because the projections cannot reuse one without an `Invoke`. So a test holds
-the copies together, as each hobby's length-sort test holds `Sorted`'s:
-`The_total_is_the_sum_of_what_the_cards_print_for_every_hobby`. **The sum rounds each title as
-the cards do.** 116 minutes is a card's 1.93 h, and a total of unrounded runtimes drifts from the
-cards above it by a fraction of a minute a title. The test's runtimes are chosen not to divide
-into hundredths for that reason.
+**The sum is a fourth copy of the `LengthHours` coalesce**, after the two terminal projections and
+`Sorted`'s Length arm. The Stats page's finishes are a fifth, held to the cards the same way by
+`A_finish_carries_the_name_and_the_length_its_card_prints_for_every_hobby`. The plan offered a
+shared expression instead, and it would have saved one copy of four, because the projections cannot
+reuse one without an `Invoke`. So a test holds the copies together, as each hobby's length-sort test
+holds `Sorted`'s: `The_total_is_the_sum_of_what_the_cards_print_for_every_hobby`. **The sum rounds
+each title as the cards do.** 116 minutes is a card's 1.93 h, and a total of unrounded runtimes
+drifts from the cards above it by a fraction of a minute a title. The test's runtimes are chosen not
+to divide into hundredths for that reason.
 
 **After a move the count changes at once and the hours follow the refetch.** The optimistic write
 could patch the total with the card's length, and does not. A card carries its length and not
@@ -1150,8 +1164,7 @@ games.
 
 **Backlog says how long the whole queue would take at your pace**, as a second line, once
 "How long will it take me?" has been told how much you play: `about 17 months at 2 h a day`, read
-aloud as *About 17 months at 2 hours a day*. Added on 2 October 2026 for #4, and picked at its
-workshop. Three things about it:
+aloud as *About 17 months at 2 hours a day*, picked at #4's workshop. Three things about it:
 
 - **It divides the line above it**, `hours.length`, the All Styles total that leaves out the titles
   on the release calendar. It does not use the play style the quiz remembers, because the server
@@ -1194,9 +1207,8 @@ a hobby whose pass records no hours never compares, whatever words it has.
 ### The titles a header's count leaves out
 
 **On your board, each count after a figure opens the titles it counts**: *1 with no estimate*, and
-Completed's *2 without your hours*. A title in the list opens its journal. Built on 4 November
-2026 for #20 in `docs/plans/games-board-next.md`, which has the picks and the workshop; the look is
-`docs/design.md`'s, under **The titles a header leaves out**.
+Completed's *2 without your hours*. A title in the list opens its journal. #20 has the picks and
+the workshop; the look is `docs/design.md`'s, under **The titles a header leaves out**.
 
 - **The lists come with the column, from the rows its sums read.** `ColumnHours.WithoutLength` and
   `WithoutPlayed`, each title a media id, the card's name and its cover. `HoursTally.Of` makes
@@ -1273,9 +1285,9 @@ Completed's *2 without your hours*. A title in the list opens its journal. Built
 ### What should I play next?
 
 **A panel over the board that picks from the Backlog column**, opened by *Pick* in Backlog's
-header. Built on 25 October 2026 for #16 in `docs/plans/games-board-next.md`, which has every
-choice and the workshop that made them. Its look is `docs/design.md`'s, under **What should I play
-next?**. What belongs here is how it reads the board and what it does to it.
+header. #16 has every choice and the workshop that made them, and #26 its widening. Its look is
+`docs/design.md`'s, under **What should I play next?**. What belongs here is how it reads the
+board and what it does to it.
 
 - **It draws from the whole column, never a page.** A column on the board loads 100 cards a press.
   `wholeColumn` in `api/library.ts` pages `listColumn` to the end, as `libraryStatuses()` pages
@@ -1292,8 +1304,8 @@ next?**. What belongs here is how it reads the board and what it does to it.
   alone, and the line under the chips counts how many a band left out, by the column header's rule.
 - **The rim's colours are `RIM` in `Wheel.tsx`**, whole class names because Tailwind reads source
   text, so a genre the games list paints and `RIM` forgets spins with no arc and no error.
-  `Wheel.test.ts` holds the two together; it named Music first when eight genres were added on 28
-  October 2026.
+  `Wheel.test.ts` holds the two together; when eight genres were added at once, it named Music
+  first.
 - **The pick is made before anything moves.** `spinFor` names the slice and the wheel is told where
   to land, so a test names the pick with a random value, and reduced motion shows the same pick
   with no spin. It is the first thing in the app to read `prefers-reduced-motion`, so
@@ -1317,12 +1329,11 @@ next?**. What belongs here is how it reads the board and what it does to it.
   holds the question, *Start playing* and the bands, because a length is the hobby's: a film's
   would be a runtime nobody counts in weekends.
 
-**One consequence worth knowing rather than fixing, which #35 narrowed:** a pick on a page the
+**One consequence worth knowing rather than fixing:** a pick on a page the
 board has not loaded has no card in the cache, so *Start playing* moves it without the optimistic
 write. A pick on any page loaded moves as a drag would. One past them still reaches Playing, and
 the order that follows sends Playing's loaded cards without it, which the server answers by
-numbering it after them: it lands at the foot of what Playing has loaded, where it used to land
-wherever its old place number put it.
+numbering it after them: it lands at the foot of what Playing has loaded.
 
 **Checked by putting each fault back**, one at a time, against the finished feature:
 
@@ -1348,8 +1359,8 @@ wherever its old place number put it.
 ### A share of the board
 
 **A share is the board, read-only, by somebody holding its link:** `/share/:token`, outside the
-session gate. Built on 5 October 2026 for #9 in `docs/plans/games-board-next.md`. What a share
-is, its routes and why the anonymous half is safe are `docs/auth.md`'s, under **Sharing a board**;
+session gate (#9). What a share is, its routes and why the anonymous half is safe are
+`docs/auth.md`'s, under **Sharing a board**;
 its look and its words are `docs/design.md`'s. What belongs here is what it does to the board.
 
 **Backlog always, and each other column only when its owner ticked it.** The columns are the
@@ -1358,13 +1369,13 @@ hobby's, in the board's order, less any that are not shown (`sharedColumns` in `
 of their own board, and what a share shows is its owner's to say, stored with the share.
 
 **A shared column is the board's frame around faces with nothing in their hands.**
-`board/Column.tsx` is split in two since then. `Column` is yours: a drop target and a stack of
+`board/Column.tsx` is split in two for it. `Column` is yours: a drop target and a stack of
 `Card`s to carry and open. `ColumnFrame` is everything a column is apart from its cards (the well,
 the arrow that collapses it, the heading and count, the hours, the sort control, the empty and
 loading states), and
 both wear it, so they cannot drift. `SharedColumn` hands it `CardFace` with no handlers, exactly as
-the drag preview draws a card, and with `latestNotePreview` set to null, and since #18 the picture
-and its count too: the server sends no note on a share, and a note or a picture that ever arrived
+the drag preview draws a card, and with `latestNotePreview` set to null, and the picture and its
+count too: the server sends no note on a share, and a note or a picture that ever arrived
 would still not be drawn. The picture route would answer a visitor 401 anyway, which would draw a
 broken picture where the note was. Nothing is registered with
 dnd-kit, so nothing can be pressed, carried or dropped onto.
@@ -1372,12 +1383,12 @@ dnd-kit, so nothing can be pressed, carried or dropped onto.
 - **Where a column's answer comes from is a `ColumnRequest`**, a key and a function. `columnQuery`
   is the board's and `sharedColumnQuery` the share's. It is a plain object rather than
   `queryOptions` because TanStack types `queryFn` against the exact key, and a result of
-  `queryOptions` will not widen to a type two sources share. Since #35 the function takes a page
-  and the type lives in `board/columnPages.ts`, whose `columnPages` makes either request the
+  `queryOptions` will not widen to a type two sources share. The function takes a page and the
+  type lives in `board/columnPages.ts`, whose `columnPages` makes either request the
   infinite query the column and the switcher read, so a share pages as your board does.
 - **The sort control stays, and the hand-made order is *Board order*** there, since it is the
   owner's and not the reader's. The visitor's sorts are page state, never written anywhere.
-- **Every column collapses side by side, as on yours, for the visit** (#29), Dropped to start, and
+- **Every column collapses side by side, as on yours, for the visit**, Dropped to start, and
   none on a phone, where choosing one in the switcher is already asking to see it. Page state, never
   stored, for the calendar's reason below.
 - **Backlog's *at your pace* line is left off**: a share's frame is handed no pace, because the
@@ -1397,7 +1408,7 @@ board until the years arrive, for the board's reason. Backlog and On Hold are ex
 fold in this browser under the board's key, and a share's fold remembered there would fold the
 visitor's own calendar too, so `ComingSoon` takes `remembers={false}` from a share.
 
-**Nor which view it shows** (#33): a share opens on the agenda whatever this browser keeps for its
+**Nor which view it shows**: a share opens on the agenda whatever this browser keeps for its
 own board, and a switch to the month there is for the visit, written nowhere, for the fold's
 reason. On the month a share's cover is a named picture, *Ananta, Jan 15, 2027*, and opens
 nothing, as a share's row is its title as text. `SharedBoardPage.test.tsx` reads the whole page
@@ -1411,7 +1422,7 @@ What a caller has to know:
 - The column key is `['library', hobby, status, { sort, year }]`. **The sort and the year belong in
   the key, not just in the request** — leaving them out serves the previous ordering from cache and
   corrects itself only on the next refetch, which is a board showing one order while claiming another.
-- **Its entry is every page of the view loaded since #35**, an infinite query's `{ pages,
+- **Its entry is every page of the view loaded**, an infinite query's `{ pages,
   pageParams }`, so anything that reads or writes it goes through `board/columnPages.ts`. Read the
   way a single page was, `.items` is undefined, and the `?? []` every reader writes makes that an
   empty column with no error: a drag that finds no card to move, a move with no optimistic write.
@@ -1442,22 +1453,22 @@ What a caller has to know:
   Left out, the strip above the board goes on naming the column a card was just dragged out of.
   `BoardPage.test.tsx` catches it.
 - `mediaKey(hobby, mediaId)` is `['media', hobby, mediaId]` — one title's journal. The drawer reads
-  it; **the board writes to it**, because a transition stamps `started_at` and can insert a whole new
-  entry. **And a move waits for it**: `onSettled` returns that one invalidation, so the mutation is
-  not over until a journal open on the title has refetched the moved pass. Since 7 October 2026 the
-  journal's heading moves the title (`moveAndWait`, a third caller of the one mutation after the
-  drag and the menu), and its form holds still until the moved pass is under it. Turn the `return`
-  back into a `void` and the hold ends with the move's answer, before the refetch: the heading
-  goes back to the column the title left, writable over the pass as it was. *Holds the pass still
-  until the journal has the moved pass under it* in `BoardPage.test.tsx` goes red. A drag or the
-  menu has no journal open, since the drawer covers the board, so nothing observes the key then
-  and the wait costs nothing. It was `gameKey(mediaId)`, keyed on the id alone: media ids are unique across hobbies, so
-  that was not wrong, but two hobbies' detail endpoints answer different shapes and sharing a cache
-  entry between them is a thing that goes wrong once and is very hard to see afterwards. **The
-  drawer is handed its hobby by the board** rather than working it out, which it needs anyway to
-  know which fields a pass of that kind has.
-- **What a move refreshes is `settleMove` in `board/settle.ts`**, since #25, when a second caller
-  needed it: `useBoard`'s move, and `useOffBoardMoves`, the Stats page's journal's, which moves a
+  it; **the board writes to it**, because a transition stamps `started_at` and can insert a whole
+  new entry. **And a move waits for it**: `onSettled` returns that one invalidation, so the mutation
+  is not over until a journal open on the title has refetched the moved pass. The journal's heading
+  moves the title (`moveAndWait`, a third caller of the one mutation after the drag and the menu),
+  and its form holds still until the moved pass is under it. Turn the `return` back into a `void`
+  and the hold ends with the move's answer, before the refetch: the heading goes back to the column
+  the title left, writable over the pass as it was. *Holds the pass still until the journal has the
+  moved pass under it* in `BoardPage.test.tsx` goes red. A drag or the menu has no journal open,
+  since the drawer covers the board, so nothing observes the key then and the wait costs nothing. It
+  was `gameKey(mediaId)`, keyed on the id alone: media ids are unique across hobbies, so that was
+  not wrong, but two hobbies' detail endpoints answer different shapes and sharing a cache entry
+  between them is a thing that goes wrong once and is very hard to see afterwards. **The drawer is
+  handed its hobby by the board** rather than working it out, which it needs anyway to know which
+  fields a pass of that kind has.
+- **What a move refreshes is `settleMove` in `board/settle.ts`**, for its two callers:
+  `useBoard`'s move, and `useOffBoardMoves`, the Stats page's journal's, which moves a
   title with no board on screen. The same route and the same refreshing, every key above, and
   then the column read whole and written with the title last, which is where a move from the
   board's own journal lands. **The Stats page's answers (`allStatsKey`) are settled by every write
@@ -1474,26 +1485,29 @@ What a caller has to know:
   cache itself, and was written when planting the fault turned nothing red. **Your own link, in
   Settings, is `['share', hobby]`**, outside `'library'` too, because nothing on the board changes
   it and it changes nothing there.
-- **`queueKey(hobby)` is `['queue', hobby]`, outside `'library'` too** (#32), as Discover's
+- **`queueKey(hobby)` is `['queue', hobby]`, outside `'library'` too**, as Discover's
   `hiddenKey` is: nothing on the board changes the queue, since a title that reaches the board some
   other way stays queued until its add from the queue answers 409. The queue's page and
   `queue/useQueued`, which the strip and the wall read to say *In your queue*, share it, and a put
   from a tile is written into it at once and asked again. What the queue's adds change on the board
   they settle under `['library', hobby]`, as a tile's add does.
 
-**Manual ranking** lives in `log_entries.position`, ordered `position ASC, id DESC`. New entries take
-`min(position) - 1` for their column (`BoardPositions.TopOfColumnAsync`) so a title just added appears
-on top and nothing gets renumbered. `PUT /api/library/order` takes the column as the board draws it,
-top first, rather than a move-and-index: idempotent, no off-by-one arithmetic, and ids that have since
-left the column are ignored rather than rejected, because a loaded board can legitimately be one drag
-out of date. **What it was not sent goes after what it was, in the order it had**, since #35: a board
-draws its loaded pages, or one year, and the rest of the column is numbered below them rather than
-left at numbers that land among them. See **A column past a page**.
+**Manual ranking** lives in `log_entries.position`, ordered `position ASC, id DESC`. New entries
+take `min(position) - 1` for their column (`BoardPositions.TopOfColumnAsync`) so a title just added
+appears on top and nothing gets renumbered. **`TopOfColumnAsync` is scoped to `(status, user)` and
+not to hobby**, and that is worth not rediscovering: a film taking `min(position) - 1` lowers a
+floor the games board shares, and moves nothing, because only the relative order inside a column is
+ever read. Its own comment says so. Do not change it. `PUT /api/library/order` takes the column as
+the board draws it, top first, rather than a move-and-index: idempotent, no off-by-one arithmetic,
+and ids that have since left the column are ignored rather than rejected, because a loaded board can
+legitimately be one drag out of date. **What it was not sent goes after what it was, in the order it
+had**: a board draws its loaded pages, or one year, and the rest of the column is numbered below
+them rather than left at numbers that land among them. See **A column past a page**.
 
 **Sorting never writes.** `sort` ∈ `manual` (default) · `added` · `title` · `rating` · `length` are
 read-only views that leave `position` untouched, which is what lets the UI enable dragging only in
 manual mode and still guarantee the ranking survives a look at the alphabetical order. **Each ends
-on the newest pass first**, so two titles that tie keep one order from page to page (#35).
+on the newest pass first**, so two titles that tie keep one order from page to page.
 
 `sort=length` is **how long the title takes**, shortest first, with titles that have no figure last —
 the same treatment an unrated title gets under `sort=rating`, rather than sorting as though nobody
@@ -1573,7 +1587,7 @@ inactive views as a move drops its two columns'. *Does not bring a removed card 
 ordering it left behind, once it is added again*, in `BoardPage.test.tsx`, reproduces it — two
 cards named Celeste on the unfixed board.
 
-**A column past a page is a fourth way to get two of one card**, closed as it was built (#35).
+**A column past a page is a fourth way to get two of one card**, closed as it was built.
 A move takes the card off whichever page of its column holds it, since one left on the second page
 would be drawn in both columns until the refetch, and a title a later page repeats is drawn once.
 *Draws a card moved out of a column with two pages loaded once* holds the first with the move's

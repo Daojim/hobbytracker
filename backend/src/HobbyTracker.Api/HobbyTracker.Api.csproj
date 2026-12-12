@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>HobbyTracker.Api</RootNamespace>
     <AssemblyName>HobbyTracker.Api</AssemblyName>
-    <!-- IGDB client id/secret are read from user-secrets in Development; see CLAUDE.md. -->
+    <!-- IGDB client id/secret are read from user-secrets in Development; see docs/setup.md. -->
     <UserSecretsId>d32050b3-664c-452e-8f85-a6d84465659a</UserSecretsId>
   </PropertyGroup>
 

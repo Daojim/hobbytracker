@@ -25,7 +25,7 @@ namespace HobbyTracker.Api.Infrastructure;
 /// </para>
 ///
 /// <para>
-/// <b>Three things a sweep had to get right before it could exist</b>, from
+/// <b>The three things the sweep had to get right before it could exist</b>, from
 /// <c>docs/games-hltb.md</c>. <c>Hltb:Enabled</c> stops it as it stops the worker, and so does a
 /// switch of its own, off in Development, so that a local run is not traffic. It is off under
 /// Testing and E2E, as the release sweep is, because a timer needs no invitation. And a restart

@@ -1,8 +1,8 @@
 # Films: TMDB, search and genres
 
-> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — boot, layout,
-> tests, the settled decisions, and the index of what fails silently. Its map says which of
-> these files a change needs.
+> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — how to work here, the
+> boot traps, the map, and the decisions and traps that cross areas. Its map says which of these
+> files a change needs.
 
 This is [`games-igdb.md`](games-igdb.md)'s sibling, and it is worth reading beside it: almost
 every difference below is a difference between the two providers rather than between two ways of
@@ -92,7 +92,7 @@ game anyway by finding no `movies` row, but it would spend a database round trip
 game from a fan game named after it. **Neither problem exists here**, so
 `MovieCatalogService.SearchAsync` keeps TMDB's own order and says so in a comment.
 
-Measured against the live API on 6 September 2026, the same way `docs/games-igdb.md`'s table was:
+Measured against the live API, the same way `docs/games-igdb.md`'s table was:
 
 | typed | first four, in TMDB's own order | total |
 |---|---|---|
@@ -116,8 +116,8 @@ Three answers, and each one closes a question the games integration had to answe
   19,808 votes against the runner-up's 552 is why. Re-ranking would be replacing a good order with
   a guess.
 
-**So the e2e stub's substring matching mirrors the real thing**, and its deliberate difference
-from the IGDB stub's whole-word matching is now a measurement rather than an assumption.
+**So the e2e stub's substring matching mirrors the real thing**, and its deliberate difference from
+the IGDB stub's whole-word matching is a measurement rather than an assumption.
 
 One difference the stub does *not* mirror, stated so nobody trusts it: **TMDB ranks by
 popularity and the stub returns catalogue order.** Nothing depends on it — no spec asserts the
@@ -147,38 +147,34 @@ decides which one a film is painted as — the first entry a film has, wins.
 whatever it is about. **Drama is last** because TMDB puts it on about half of everything, so it
 says the least about what an evening is like.
 
-Nine are left out. Family, History, Music, Mystery, TV Movie, War and Western are either too rare
-on one person's board to spend a hue on or say little about the evening; Adventure overlaps Action
-almost entirely in TMDB's tagging. **Fantasy is the one worth adding first** if ten proves too
-few — it is a genuinely different evening from Science Fiction, and it was held back only because
-eleven hues is already past what colour alone can carry, which is why a card prints the genre's
-name as well as painting it.
+Nine are left out. Family, History, Music, Mystery, TV Movie, War and Western are either too rare on
+one person's board to spend a hue on or say little about the evening; Adventure overlaps Action
+almost entirely in TMDB's tagging. **Fantasy is the one worth adding first** if ten proves too few —
+it is a genuinely different evening from Science Fiction, and it was held back only because ten hues
+is about what colour alone can carry, which is why a card prints the genre's name as well as
+painting it.
 
-**The palette was a workshop step, not a code step.** `docs/design.md` asks that a hue be
-*measured* in OKLab against its neighbours before it is added, so three whole candidate palettes
-were rendered as real 4px stripes on a real board in all eight themes, with every pair's
-separation printed, and the user picked before any value was written down.
+**A palette is picked before it is written.** A hue is *measured* in OKLab against its neighbours,
+the formula `index.css` gives above the genre colours, and whole candidate palettes are rendered as
+4px stripes on a real board in every theme for the user to pick from.
 
-The choice was **Meaning first**: each hue is what the genre feels like — blood for Horror, cyan
-for Science Fiction, violet for Thriller — and the two most generic words are the quiet,
-near-neutral ones, because Documentary names a form rather than a mood and Drama is on about half
-of TMDB's catalogue. Its floor is **Horror against Drama at 0.120**, and nothing in it is under
-0.10, which the games palette cannot say. That is not this palette being better designed; it is
-ten hues being easier to separate than eleven.
+The user's pick was **Meaning first**: each hue is what the genre feels like — blood for Horror,
+cyan for Science Fiction, violet for Thriller — and the two most generic words are the quiet,
+near-neutral ones, because Documentary names a form rather than a mood and Drama is on about half of
+TMDB's catalogue. Its floor is **Horror against Drama at 0.120**.
 
-**Films reuse the hue circle rather than working around the eleven games colours**, and that is
-sound for one stated reason: a board is one hobby, so a film's stripe is only ever read against
-the other nine films'. No screen puts two hobbies together: a year-in-review page was to be the
-one, and on 1 November 2026 it was dropped for the Stats page, which shows one hobby. Anything
-that ever does put two on one screen is where the collision would appear.
+**Films reuse the hue circle rather than working around the games colours**, and that is sound for
+one stated reason: a board is one hobby, so a film's stripe is only ever read against the other nine
+films'. No screen puts two hobbies together, and anything that ever does is where the collision
+would appear.
 
 `src/hobbies/palette.test.ts` re-measures every pair in every list, so the rule `index.css` states
-is now arithmetic the suite does rather than an instruction the next person has to remember.
+is arithmetic the suite does rather than an instruction the next person has to remember.
 
-`Genre.stripe` is `string | null`, and null was a real state rather than a stub while this was
-being chosen: the name resolves, the automatic pick works, the drawer's select is populated, and
-the stripe renders the transparent placeholder an ungenred title already gets. That is what made
-the palette a separate step rather than a blocker — though a built hobby may not ship in it, which
+`Genre.stripe` is `string | null`, and null is a real state rather than a stub, for a hobby whose
+palette is not picked yet: the name resolves, the automatic pick works, the drawer's select is
+populated, and the stripe renders the transparent placeholder an ungenred title already gets. So the
+palette is a step of its own rather than a blocker — though a built hobby may not ship in it, which
 is the first thing `palette.test.ts` checks.
 
 **Which genre stands for a film is the user's, and TMDB never overwrites it.** `ApplyDetail` does
@@ -245,8 +241,8 @@ TMDB's API terms require the line
 > This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 in an About or Credits area, and constrain use of their logo. The app has no About section, so
-**the `SettingsMenu` panel is the credits area**, under a rule below the Journal group, and the
-same sentence is in `README.md`.
+**Settings is the credits area**, the line at its foot (`SettingsMenu`), and the same sentence is in
+`README.md`.
 
 **Text rather than their mark, deliberately.** The logo has its own rules about size, placement
 and alteration, and a wordmark set as text keeps none of them by accident — a sentence cannot
@@ -267,16 +263,15 @@ refuses to boot and *every* endpoint test fails, not only the film ones — the 
 trap in `docs/auth.md` about options captured from `builder.Configuration`.
 
 **The e2e stub serves both endpoints, and enforces the bearer.** Both, because a stub that mirrors
-only today's shape cannot warn you about tomorrow's — CLAUDE.md records what that cost with
-HowLongToBeat. The bearer, because `e2e/support/tmdb-stub.mjs` is the **only** place the token
+only today's shape cannot warn you about tomorrow's — `docs/games-hltb.md` records what that cost
+with HowLongToBeat. The bearer, because `e2e/support/tmdb-stub.mjs` is the **only** place the token
 wiring is exercised end to end: remove the `Authorization` header from the typed client and a spec
 goes red instead of nothing happening.
 
 Two things in the stub are deliberate and easy to "fix" wrongly:
 
 - **It matches on a substring where the IGDB stub matches whole words.** That is the difference
-  between the two search endpoints, not an oversight — see **Ranking** above, where it is now a
-  measurement rather than an assumption.
+  between the two search endpoints, not an oversight — see **Ranking** above, where it is measured.
 - **Two non-directors sit in front of the directors in every `credits.crew` list**, so a byline
   built by taking `crew[0]` is wrong rather than right by luck. Two badly understates the real
   thing: measured on the live API, *Arrival*'s crew is **487 entries** with the director at index
@@ -290,7 +285,6 @@ makes forgetting that a loud failure rather than a card claiming a film takes no
 **`StatusTransitionTests` moves a film through the columns**, which is the cheapest and highest-
 value proof that the transition rules carry no game concept.
 
-**Two existing tests changed hobby rather than meaning.**
-`LibraryEndpointTests.A_board_row_for_something_that_is_not_a_game_*` seeded
-`GivenNonGameMediaAsync(SeedData.Hobbies.Movies, …)`; once films had a detail table that state was
-unreachable for them, so they seed `Books` now and mean exactly what they meant before.
+**A test that needs a hobby with no detail table seeds `Books`**, through `GivenNonGameMediaAsync`:
+films, shows and anime each have one, so the state is unreachable for them. The day books get a
+table, those tests need another hobby.

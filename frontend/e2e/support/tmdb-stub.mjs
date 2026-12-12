@@ -9,7 +9,7 @@
  * seeding through the API means calling one — and `Tmdb:BaseUrl` is a plain option, so pointing
  * it here makes "never reach TMDB" true with no production code involved.
  *
- * **Both endpoints, deliberately.** CLAUDE.md already records what a half-mirrored stub costs:
+ * **Both endpoints, deliberately.** docs/games-hltb.md already records what a half-mirrored stub costs:
  * HowLongToBeat's search path became two segments, a guard refused it, and the suite stayed
  * green because the stub was a single segment for as long as the site was. Search and detail
  * are genuinely different responses here — search carries no runtime and names no genre — and a

@@ -1,21 +1,31 @@
 # The journal
 
-> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — boot, layout,
-> tests, the settled decisions, and the index of what fails silently. Its map says which of
-> these files a change needs.
+> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — how to work here, the
+> boot traps, the map, and the decisions and traps that cross areas. Its map says which of these
+> files a change needs.
+
+## Settled
+
+Decided with the user. Each is a real decision with a cost that was accepted, not a default. The
+drawer's own, **the pass writes itself and there is no Save button** first, are the Settled list
+under **The journal drawer**.
+
+| | |
+|---|---|
+| How long | **A quiz behind a link under a game's estimates**, not a calculator always open: how much you play, how you will play it, then a date. Remembered per board and per browser, so the next game is one press; a card's `⋯` menu opens it as *How long for me?*. Backlog, Playing and On Hold only. **Backlog's header gains a second line at your pace.** The user's own idea, picked over the recommendation. #4. `docs/design.md` |
+| Pictures in notes | **Kept in Postgres, in two tables with the bytes apart**, on every board at once. In by a paste, a drop or a picker button, **a paste carrying words being words** (Excel puts a picture of the cells beside them), and sent with the words in one request, never ahead. **Shrunk in the browser to a 1920 edge as WebP at 85**, with a small copy for the card. Four to a note, 2 MB a picture, and **1 GB an account unless `users.role` is `admin`**, the user's choice for their own, the column's first reader. A collage under the words, a lightbox Back closes, the edit box taking pictures as the compose box does, a *Pictures* count in the spreadsheet, and pictures counted in the deletion warning. **On a card, the newest note's first picture 28px tall, the user's pick over the words *A picture***. #18. `docs/data-model.md`, `docs/design.md` |
 
 ## The journal drawer
 
 The board moves a title between columns; the drawer is where you say anything *about* it. Click a
 card's title and it slides in over the board — a rating, the two dates, a list of dated notes, and
 every earlier pass with its own notes below it, plus whatever else a pass of *that kind* records.
-A calendar row's title opens it too, and since 7 October 2026 so does the name of a search result
-that is on your board, so a title just found can be written about without going to find its card.
-Since 9 October 2026 a note that a search of your notes found opens it as well, at that note: see
-**Searching your notes**, at the end.
-Since the same day the drawer can move a title as well: the current pass's heading is a control
-that opens on the board's columns.
-**A modal in the middle of the screen until a drawer is chosen in Settings, since #27**, the user's
+A calendar row's title opens it too, and so does the name of a search result that is on your
+board, so a title just found can be written about without going to find its card. A note that a
+search of your notes found opens it as well, at that note: see **Searching your notes**, at the
+end. The drawer can move a title as well: the current pass's heading is a control that opens on
+the board's columns.
+**A modal in the middle of the screen until a drawer is chosen in Settings** (#27), the user's
 ask; it was a drawer. A browser that pressed Drawer at some point has it stored and keeps it.
 **Below 768px it is the drawer's full screen whichever is chosen**: the modal's card on a phone left
 308px for words against the drawer's 349, and ran 16px off the screen besides, because the drawer's
@@ -43,18 +53,17 @@ Settled:
   have looked away is one they will never see, and the drawer can be shut by then. Three
   consequences, each with its own bullet below: **a refused value stops the write**, **leaving a
   field deliberately does not send it**, and **closing the drawer does**.
-- **The pass's heading moves the title**, since 7 October 2026, and that reverses what this line
-  used to say: *no status control*, because dragging was the gesture and a second way in would need
+- **The pass's heading moves the title**, which reverses what this line once said: *no status
+  control*, because dragging was the gesture and a second way in would need
   its own copy of the server's rules about which pass a move touches. The card's `⋯` menu then
   became a second way in **without** a copy — it calls the drag's own mutation — and the heading is
   a third caller of the same one, handed to the drawer by the board as `onMove`. The rules still
   live in one place, the move route. `journal/ColumnControl.tsx` holds the control: the column's
-  name with a chevron (`lib/Chevron.tsx` since #29, the arrow that collapses a board column too,
-  so the app has one), opening the board's columns as a group of buttons with the current one
-  ticked. **Picked from renders** over a *Move* button beside the heading and the phone switcher's
+  name with a chevron (`lib/Chevron.tsx`, the arrow that collapses a board column too, so the app
+  has one), opening the board's columns as a group of buttons with the current one ticked.
+  **Picked from renders** (#13) over a *Move* button beside the heading and the phone switcher's
   segments in its place, because it is the only one of the three that changes nothing at rest — the
-  same `BAND_HEADING` type, the same 16px row, the same 44px down to Rating. The workshop is in
-  `docs/plans/games-board-next.md`, #13.
+  same `BAND_HEADING` type, the same 16px row, the same 44px down to Rating.
 - **Buttons, never a `<select>`.** Chrome on Windows changes a closed select on every arrow key and
   fires `change` each time: four presses of ↓ were four changes, measured in Chromium 151. Here a
   change is a move, so arrowing from Backlog to Dropped would stamp a completion on the way past.
@@ -64,26 +73,24 @@ Settled:
   Completed pass is one of two things, and only the reader knows which: a replay, which inserts a
   new pass and keeps this one under *Earlier passes*, or a mistaken finish, which moves this pass
   itself and takes its finish date away. So the drawer asks *Did you finish it on Oct 8, 2026?*,
-  answered *Yes — start a new pass* or *No — move it to Playing*. **The words were picked at the
-  #14 workshop on 8 October 2026**, over a second button on #13's sentence and over two answers
-  each with a line saying what it does, because they ask the one fact that decides it and the day
-  is the clue. With no finish date, which a finish cleared by hand leaves, it asks *Did you finish
-  it?* The words are `lib/finishQuestion.ts`'s, since a card asks the same question when a drag or
-  its menu leaves Completed; see **Leaving Completed asks first** in `docs/board.md`. **The box was
-  the user's pick at #13** over a line in the Delete confirm's shape: the one boxed thing in the
-  pass, so it cannot be read past. Not red and not a fill, because neither answer loses anything.
-  The first answer takes the keyboard when the box appears, both carry the question as their
-  description, and every answer hands the keyboard back to the heading. **Until #14 nothing
-  corrected a Completed pass's column in place**, which is the trap under *An earlier pass's
-  fields* below. **A finish kept as a year is asked about in its year** (#24): *Did you finish it
-  in 2019?*, where a day takes *on*, round three's pick.
-- **Each date is a day or a year, from a Day \| Year switch beside its label** (#24, 14 November
-  2026), for a game somebody remembers only by the year. `journal/DateField.tsx` is both dates on
-  every board and every pass, and **its switch is `lib/SmallSwitch.tsx` since #33**, lifted out
-  unchanged for the release calendar's *Agenda · Month*, as #29 lifted the chevron; this drawer's
-  and the board's cases went 293 green before the lift and after. **The switch beside the label,
-  each box on its own** was round two's pick over a link under each box and a select before it.
-  The select ran 34px past the 448px drawer whenever both boxes held a day, which is most passes.
+  answered *Yes — start a new pass* or *No — move it to Playing*. **The words were picked** (#14)
+  because they ask the one fact that decides it, and the day is the clue. With no finish date, which
+  a finish cleared by hand leaves, it asks *Did you finish it?* The words are
+  `lib/finishQuestion.ts`'s, since a card asks the same question when a drag or its menu leaves
+  Completed; see **Leaving Completed asks first** in `docs/board.md`. **The box was the user's pick
+  at #13** over a line in the Delete confirm's shape: the one boxed thing in the pass, so it cannot
+  be read past. Not red and not a fill, because neither answer loses anything. The first answer
+  takes the keyboard when the box appears, both carry the question as their description, and every
+  answer hands the keyboard back to the heading. **Until this question nothing corrected a Completed
+  pass's column in place**, which is the trap under *An earlier pass's fields* below. **A finish
+  kept as a year is asked about in its year**: *Did you finish it in 2019?*, where a day takes *on*,
+  the user's pick.
+- **Each date is a day or a year, from a Day \| Year switch beside its label** (#24), for a game
+  somebody remembers only by the year. `journal/DateField.tsx` is both dates on every board and
+  every pass, and **its switch is `lib/SmallSwitch.tsx`**, shared with the release calendar's
+  *Agenda · Month*. **The switch beside the label, each box on its own** was the user's pick over a
+  link under each box and a select before it, which ran 34px past the 448px drawer whenever both
+  boxes held a day, which is most passes.
   The switch sits beside the label rather than at the field's far end because an error widens the
   field and pushed it away. It is 18px tall at a desk and 26px under a coarse pointer, so the row
   stays the 54px it was. **The mode follows the value**: a box holding a day is in Day mode and
@@ -91,7 +98,7 @@ Settled:
   can and invents nothing**, the user's pick at the build: Day to Year keeps the day's year, Year
   to Day leaves the day empty, and switching back while the drawer is open brings back what was
   there. What the boxes show is what is saved.
-- **A year's words are round three's.** A year the box cannot take, text that is not one or a year
+- **A year's words are the user's picks.** A year the box cannot take, text that is not one or a year
   either side of the range, says *A year from 1900 to 2026.*, ending at this year here, in the order
   rule's red. The order rule says *Cannot be earlier than Started.* on every board and for a day as
   much as a year. It replaced *Completed cannot be earlier than started.*, which said *Completed*
@@ -101,8 +108,8 @@ Settled:
   shapes, and the server's `LogEntryRules` says the two rules word for word.
 - **A column taken off in Settings is offered nowhere, and still named while the pass is in it.**
   The list is the board's, as every card's menu is; a pass already in a hidden column has it
-  ticked, because that stays true whether or not the board draws it. Since #12 that is reachable: a
-  title in a hidden column has no card, and its search result opens this drawer.
+  ticked, because that stays true whether or not the board draws it. That is reachable: a title in
+  a hidden column has no card, and its search result opens this drawer.
 - **A title that is not out yet is offered every column**, like any title. The board keeps an early
   build outside Backlog on purpose (*A second thing that narrows a column* in `docs/board.md`), and
   leaving Backlog takes a title off the calendar while moving it back returns it. The heading is the
@@ -131,14 +138,14 @@ Settled:
   would undo that with a keystroke. The two exceptions are deliberate: a note is yours to fix, and a
   pass that never happened — the ×2 a mistaken drag to Completed and back leaves behind — is not a
   record worth keeping. Correcting a *field* on a finished pass is still a psql job.
-  **Which of the ×2 never happened is the trap, found on 8 October 2026.** The mistaken move edits
-  the real pass to Completed and the move back starts the blank one, so the pass under *Earlier
-  passes* is the real one, and its Delete said nothing about the notes it took. Deleting the blank
-  one instead left the real one in Completed, which nothing corrected. Nine notes went that way
-  and came back from the nightly backup. **#14 fixed the move, the same day**: *No — move it to
-  Playing* puts the real pass back, so no blank one is made. A *Yes* given by mistake still makes
-  one, and **#15 fixed the delete on 9 October 2026**: the real pass's notes go to the blank one,
-  which is current, and the confirm says so first. See the next bullet but one.
+  **Which of the ×2 never happened is the trap.** The mistaken move edits the real pass to
+  Completed and the move back starts the blank one, so the pass under *Earlier passes* is the real
+  one, and its Delete said nothing about the notes it took. Deleting the blank one instead left the
+  real one in Completed, which nothing corrected. Nine notes went that way and came back from the
+  nightly backup. **#14 fixed the move**: *No — move it to Playing* puts the real pass back, so no
+  blank one is made. A *Yes* given by mistake still makes one, and **#15 fixed the delete**: the
+  real pass's notes go to the blank one, which is current, and the confirm says so first. See the
+  next bullet but one.
 - **Deleting confirms inline**, not `window.confirm`, which cannot be worded past the browser's own
   phrasing, cannot be styled, and has to be stubbed in every test that walks past it. Each button in
   the history names the pass it would take, because they all otherwise say the same word.
@@ -152,7 +159,7 @@ Settled:
   to lose them. A pass with no notes says nothing extra. The server's half is
   `LogEntryService.DeleteAsync`, which moves them in the same save as the delete. The drawer's is
   `deleteWarning` in `EntryDrawer.tsx`, which names the same pass because the passes arrive in the
-  order the server picks it by. Decided at the #15 workshop; see `docs/plans/games-board-next.md`.
+  order the server picks it by. Decided at #15's workshop.
 - **A confirm with something to say takes a line of its own, and says it above both buttons.** An
   earlier pass's Delete sits in the row with its rating, hours and platform, and a sentence there
   ran straight on from them whenever it fitted beside them: in the modal, in the wider drawer, and
@@ -198,7 +205,7 @@ Settled:
   *Last checked Sep 11* on a game with no figures, and *Checked just now* after a press until the
   drawer closes. Both are `HltbPin`'s and both sit in the band's two tracks, the line spanning
   them. See **The arrow asks again** in `docs/games-hltb.md`.
-- **Under the pin's row, what critics and players say: OpenCritic's row and Steam's**, since #22. An
+- **Under the pin's row, what critics and players say: OpenCritic's row and Steam's.** An
   *OpenCritic ID* box on every game, with OpenCritic's verdict and *View on OpenCritic* after it, and
   a Steam row only where the game has a page of its own there. `ReviewRows` renders them into the
   band's two tracks as `HltbPin` does, after it, and off `TitleDetail.reviews` and `journal.reviews`,
@@ -310,9 +317,8 @@ Settled:
   about the game.
 - **"How long will it take me?" is a link under the four estimates, and a two-question quiz behind
   it.** It asks how much you play and how you will play this game, then answers with a day: *7
-  more days — you'd finish around Oct 9.* It was picked at the #4 workshop on 2 October 2026, the
-  user's own idea over a date under every chip, which is in `docs/plans/games-board-next.md`.
-  `journal/HowLong.tsx` holds it and `lib/pace.ts` the arithmetic. Five things it settles:
+  more days — you'd finish around Oct 9.* **The user's own idea, over a date under every chip**
+  (#4). `journal/HowLong.tsx` holds it and `lib/pace.ts` the arithmetic. Five things it settles:
   - **It costs the drawer one line until it is pressed**, on every game, even once it knows your
     answers. That was the trade for the quiz: one press per game, against nothing on screen you
     did not ask for.
@@ -320,7 +326,7 @@ Settled:
     the next game is one press to its answer. Your play style is kept with your pace, by the
     figure's field name (`HltbTier.key`) rather than its label, which may be reworded. A style
     this game has no figure for is asked again rather than swapped for another tier.
-  - **Settings says it, and clears it, since #27**: *2 h a day · Main story* under *Your pace*, in
+  - **Settings says it, and clears it**: *2 h a day · Main story* under *Your pace*, in
     the board's half where the board has HowLongToBeat's figures (`journal.setHltbId`), with
     *Clear*. `clearPace` forgets both answers, the user's pick over the pace alone, so the
     question asks both again and Backlog's line at your pace goes. Clear's button goes with the
@@ -345,11 +351,11 @@ Settled:
   or Escape, focus moved in on open. Tab is contained on purpose: `aria-modal` already tells a screen
   reader the board behind is inert, and letting the keyboard walk out onto it would make that promise
   false for anyone who reads by tabbing. **That keyboard is `lib/useModalPanel.ts`**, moved out of
-  `EntryDrawer` on 5 October 2026 when the share dialog in Settings needed the same promise kept,
-  so the two cannot drift. Planting Escape-does-nothing there turns both dialogs' tests red. **The
-  picker wears it too since #16, and gave it `active`**: a pick's name opens this drawer over the
-  picker, which stays mounted for Back and takes no keys meanwhile, or this drawer's Escape would
-  close both. **Settings wears it too since #27, and it moves the keyboard in without scrolling**:
+  `EntryDrawer` when the share dialog needed the same promise kept, so every dialog keeps it alike.
+  Planting Escape-does-nothing there turns both dialogs' tests red. **The picker wears it too, and
+  gave it `active`**: a pick's name opens this drawer over the picker, which stays mounted for Back
+  and takes no keys meanwhile, or this drawer's Escape would close both. **Settings wears it too,
+  and it moves the keyboard in without scrolling**:
   Settings is taller than a phone, and focusing it scrolled its column to the top of the screen
   instead of 16px under it.
   **A spec presses a key on the journal only once it is open.** `journal.spec.ts`'s Escape after
@@ -405,15 +411,14 @@ Settled:
   Refetches remount the card while the drawer is open, so the node captured at open time is usually
   detached. **Each door has an id of its own**: `cardTitleId` in `src/board/Card.tsx`,
   `calendarTitleId` in `src/board/ComingSoon.tsx`, `resultTitleId` in
-  `src/search/SearchResult.tsx`, since #6 `noteResultId` in `src/search/NoteResults.tsx`, by
-  the note rather than the title, because one title can have several notes found, and since #16
-  `pickTitleId` in `src/pick/PickPanel.tsx`, a pick's name, which opens the drawer over the picker. One id would not
+  `src/search/SearchResult.tsx`, `noteResultId` in `src/search/NoteResults.tsx`, by the note
+  rather than the title, because one title can have several notes found, and `pickTitleId` in
+  `src/pick/PickPanel.tsx`, a pick's name, which opens the drawer over the picker. One id would not
   do, because a title on your board is very often a card and a search result at once, and two
-  elements cannot share one. **The calendar's door lost the keyboard until 7 October 2026**: it was
-  handed back by `cardTitleId`, a title on the calendar has no card, and the keyboard was left on
-  the page.
-- **Two pages open the drawer since #25: the board, and the Stats page, from a finish's cover and
-  its row in a rating's list.** The way in and out, the history entry, the id kept and the
+  elements cannot share one. **The calendar's door once lost the keyboard**: it was handed back by
+  `cardTitleId`, a title on the calendar has no card, and the keyboard was left on the page.
+- **Two pages open the drawer: the board, and the Stats page, from a finish's cover and its row in
+  a rating's list** (#25). The way in and out, the history entry, the id kept and the
   keyboard handed back, is `useJournal` in `src/journal/useJournal.ts`, lifted out of `BoardPage`
   when the second page needed it, so both do it by one implementation. The Stats page's doors are
   `finishCoverId` in `src/stats/FinishedCovers.tsx`, by the game and which of its finishes it is,
@@ -439,8 +444,8 @@ Settled:
   takes the pass's value for each field the reader has not touched since `agreed` last moved**; a
   touched field keeps what was typed and stays owed. A refetch answering our own save changes
   nothing, because it says what `agreed` already says — which is what stops it putting the old
-  rating back over what is being typed. **It was all or nothing until 7 October 2026**, guarded on
-  nothing being owed, and that was the hole a move found: a rating the rules refused, held across a
+  rating back over what is being typed. **It was once all or nothing**, guarded on nothing being
+  owed, and that was the hole a move found: a rating the rules refused, held across a
   move, kept the form from ever taking the start the move stamped, and the corrected rating went
   with an empty Started. *Keeps the start a move stamped while a refused rating waits to be
   corrected* in `BoardPage.test.tsx` goes red under the old rule. A field left out of `valuesKey`
@@ -452,16 +457,16 @@ Settled:
   `useWheelStep` keeps the same ref for the same reason.
 - **Every write of a pass carries its column and its dates, so anything else that writes the pass
   races the autosave.** The form sends the status it was loaded with, and `UpdateAsync` writes
-  whatever status it is sent. Measured on 7 October 2026, with the heading built and the order
-  above left out: a rating typed inside the half second before a move from Backlog to Playing
-  ended one of two ways. With the move's refetch first, the save went with the old, empty Started,
-  and the server was left Playing with no start — in no year, so off the board. With the save
-  first, it went with the old column, and the server put the pass back in Backlog while the board
-  was showing it moved. Both cases are in `BoardPage.test.tsx`, run against a fake that keeps the
-  passes the way the API does, and `journal.spec.ts` runs the first against the real one. **The
-  field-by-field re-seed makes the first order safe on its own; the order is what the second
-  needs.** Planting the move without the flush left the refetch-first case green, in Vitest and in
-  a browser, and turned the save-first case red.
+  whatever status it is sent. Measured with the heading built and the order above left out: a rating
+  typed inside the half second before a move from Backlog to Playing ended one of two ways. With the
+  move's refetch first, the save went with the old, empty Started, and the server was left Playing
+  with no start — in no year, so off the board. With the save first, it went with the old column,
+  and the server put the pass back in Backlog while the board was showing it moved. Both cases are
+  in `BoardPage.test.tsx`, run against a fake that keeps the passes the way the API does, and
+  `journal.spec.ts` runs the first against the real one. **The field-by-field re-seed makes the
+  first order safe on its own; the order is what the second needs.** Planting the move without the
+  flush left the refetch-first case green, in Vitest and in a browser, and turned the save-first
+  case red.
 - **Read-only is a gate on change events, not `disabled` or `inert`.** A browser takes focus off a
   control the moment it is disabled or made inert, and the keyboard lands at the top of the page —
   `DeleteAccount` measured that first. So while a move is on its way `EntryForm` stops every
@@ -512,7 +517,7 @@ Settled:
   holds a moment; re-deriving from the day on screen would move a 21:30 start to midnight — silent
   loss on a save the user made about something else. Only an edited field is sent as a bare date
   (`dateFieldValue`).
-- **Both years are in the body too** (#24), because PUT clears whatever it is not sent, so an
+- **Both years are in the body too**, because PUT clears whatever it is not sent, so an
   autosave that left them out would clear a kept year on every save made about something else.
   `pick()` in `api/logEntries.ts` lists them. A box in Year mode sends no instant
   (`dateFieldValue` answers null for it) and `yearFieldValue` sends its number; an untouched year
@@ -522,7 +527,7 @@ Settled:
   `change`, so the form's one `onChange` never hears it, and *Saved* would go on claiming the server
   had what is on screen: the wheel's trap. `DateField` calls `onEdit`, and checks `moving` itself,
   since the capture-phase gate that holds the pass still during a move stops change events alone.
-- **A date box is found by its role and exact name in a spec**, since #24. The switch beside it is a
+- **A date box is found by its role and exact name in a spec.** The switch beside it is a
   group named *Started as*, which a bare `getByLabel('Started')` also finds, and the finish's label
   is the pass's own heading, *Completed*, which names its section as well. Four journal specs failed
   as strict-mode violations the first time the e2e suite met the switch, and the films' and shows'
@@ -553,8 +558,7 @@ Settled:
 
 ## Searching your notes
 
-Built for #6 in `docs/plans/games-board-next.md` on 9 October 2026, from a workshop the same day.
-**The bar's half** — the *Titles | Notes* switch, the results, the cache key — is in
+From #6's workshop. **The bar's half** — the *Titles | Notes* switch, the results, the cache key — is in
 `docs/games-igdb.md`, under **Search on the board**, because `frontend/src/search/` is that file's.
 What is here is the server's half, `NoteService.SearchAsync` behind `GET /api/notes/search`, and
 the journal's, which opens at the note found.
@@ -646,12 +650,11 @@ the note's as well as these.
 
 ## Pictures in notes
 
-Built for #18 in `docs/plans/games-board-next.md` on 30 October 2026, from a workshop the same
-day: a picture in a note, pasted, dropped or picked, and a note that can be a picture alone, in
-the user's words *"just paste the image of a save file and call it a day"*. On every board at
-once, because a note is the same thing on every board. **Where else it lives**: the two tables
-and the account's cap in `docs/data-model.md`, the card's thumbnail in `docs/board.md`, the
-spreadsheet's count in `docs/export.md`, the picture routes and the share in `docs/auth.md`, the
+From #18's workshop: a picture in a note, pasted, dropped or picked, and a note that can be a
+picture alone, in the user's words *"just paste the image of a save file and call it a day"*. On
+every board at once, because a note is the same thing on every board. **Where else it lives**: the
+two tables and the account's cap in `docs/data-model.md`, the card's thumbnail in `docs/board.md`,
+the spreadsheet's count in `docs/export.md`, the picture routes and the share in `docs/auth.md`, the
 look in `docs/design.md`, and the deploy's one `UPDATE` in `docs/deploy.md`.
 
 ### The box
@@ -752,6 +755,10 @@ look in `docs/design.md`, and the deploy's one `UPDATE` in `docs/deploy.md`.
 
 ### The things that fail quietly here
 
+- **A read that carries a pass's notes has to `ThenInclude` their pictures**, or every note in it
+  arrives with none and nothing fails: `NoteDto.From` maps what was loaded. Eleven reads do. A new
+  one joins them and the `ReadsThatCarryNotes` list in `NotePicturesEndpointTests`, which proves
+  each brings its pictures and never their bytes.
 - **`MultipartBodyLengthLimit` limits each part of a form, not the request, and the test server
   keeps no `[RequestSizeLimit]` at all.** A backend test of the route's limit therefore passed
   because the service refused the oversized picture too. The limit is proved in
@@ -764,8 +771,7 @@ look in `docs/design.md`, and the deploy's one `UPDATE` in `docs/deploy.md`.
 - **jsdom's `FormData`, `Blob` and `File` do not meet Node's `fetch`.** A form holding a jsdom file
   stalled for good on its way through MSW, and an MSW handler reading a form with
   `request.formData()` stalled until the global `File` was Node's, because that is what Node builds
-  the parsed files from. `src/test/setup.ts` puts Node's three in their place, measured on
-  30 October 2026.
+  the parsed files from. `src/test/setup.ts` puts Node's three in their place.
 - **Firefox gives a paste made in a script an empty clipboard**, no types and no files, where
   Chromium hands the files through. The e2e paste case is Chromium's for that reason; the shrink
   is reached through the picker in Firefox.

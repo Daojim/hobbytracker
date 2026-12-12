@@ -50,9 +50,9 @@ const tokenFor = (stripe: string) => stripe.replace(/^bg-/, 'color-');
 /**
  * OKLab, from OKLCH: (L, C·cos H, C·sin H), and the Euclidean distance between two of them.
  *
- * The formula `docs/design.md` gives, reproduced here rather than imported because there is
- * nothing in the app that does this — the palette is chosen by measurement and then written
- * down, and this is the measurement.
+ * The formula `index.css` gives above the genre palette, reproduced here rather than imported
+ * because there is nothing in the app that does this — the palette is chosen by measurement and
+ * then written down, and this is the measurement.
  */
 function separation(a: Oklch, b: Oklch): number {
   const lab = ({ l, c, h }: Oklch) => {

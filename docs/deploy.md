@@ -1,8 +1,8 @@
 # Deployment
 
-> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — boot, layout,
-> tests, the settled decisions, and the index of what fails silently. Its map says which of
-> these files a change needs.
+> Part of the HobbyTracker brief. The root is [`CLAUDE.md`](../CLAUDE.md) — how to work here, the
+> boot traps, the map, and the decisions and traps that cross areas. Its map says which of these
+> files a change needs.
 
 **This file is the source of truth for deploying.** **Redeploying**, at the end, is the runbook a
 session follows when it is asked to deploy. What it leaves out on purpose — which machine —
@@ -90,19 +90,18 @@ else in the suite is quietly running against an origin it never mentioned.
   into a 401 nobody sees until they try one. **Check the server's `.env` before deploying a change
   that adds one**, and prove the value works from the server rather than assuming the paste landed.
 - **OpenCritic's key is the bad version on purpose, so it fails quietly.** `OpenCritic__ApiKey:
-  ${OPENCRITIC_API_KEY:-}` has no `:?`, since #22, because the app has something to show without
-  it: the journal draws OpenCritic's link alone and asks OpenCritic nothing. That is the right
-  answer for a development machine and the wrong one for production, where **a server whose `.env`
-  predates #22 starts cleanly and shows no score anywhere**, with no error and no log line, because
-  nothing was asked that could fail. Required, it would refuse the whole file on such a server before
-  compose picked a service. **Set `OPENCRITIC_API_KEY` in the server's `.env` before the deploy that
-  carries #22**, and prove it by opening a game's journal on the public site: a score beside *View on
-  OpenCritic*, not the link alone. The key is the maintainer's, from their RapidAPI account.
-  **Production's went in on 13 November 2026, before #22's deploy**, placed by the session at the
-  maintainer's request rather than handed over: a script read it from the maintainer's
-  user-secrets and gave it to the server on stdin, and printed only counts, a hash of every other
-  line of `.env` before and after, and the 200 OpenCritic answered when asked from the server with
-  it. After the deploy the API container had it, checked with `test -n` so nothing printed.
+  ${OPENCRITIC_API_KEY:-}` has no `:?`, because the app has something to show without it: the
+  journal draws OpenCritic's link alone and asks OpenCritic nothing. That is the right answer for a
+  development machine and the wrong one for production, where **a server whose `.env` lacks it
+  starts cleanly and shows no score anywhere**, with no error and no log line, because nothing was
+  asked that could fail. Required, it would refuse the whole file on such a server before compose
+  picked a service. **Production's `.env` has it**; a new server needs it set, proved by opening a
+  game's journal on the public site: a score beside *View on OpenCritic*, not the link alone. The
+  key is the maintainer's, from their RapidAPI account. **Placed by a session only at the
+  maintainer's request, and then without printing it**: a script reads it from their user-secrets
+  and gives it to the server on stdin, printing only counts, a hash of every other line of `.env`
+  before and after, and what OpenCritic answers when asked from the server with it; and the API
+  container is checked with `test -n`, so nothing prints.
 - **Data Protection keys have to outlive the container.** The session cookie is self-contained and
   encrypted with them, and a container filesystem goes with the container — so without somewhere
   durable, every redeploy signs **everybody** out, and there are a lot of redeploys.
@@ -139,19 +138,19 @@ else in the suite is quietly running against an origin it never mentioned.
   under `assets`, so those files never change content; `index.html` is what names the current
   bundle, so a held copy pins a browser to the previous deployment with nothing saying so.
 - **An address under `/assets/` that is no file is a 404 that says `no-store`**, never the page.
-  Until 5 December 2026 it fell through to `try_files` and was answered with `index.html`, under
-  the year the path is given, and Cloudflare keeps a `.js` or a `.webp` at its edge by the
-  extension: one of #34's pictures, asked for before the deploy that built it, went on being the
-  page at the edge after it until the maintainer purged the address. Nothing in ordinary use asks
+  It once fell through to `try_files` and was answered with `index.html`, under the year the path
+  is given, and Cloudflare keeps a `.js` or a `.webp` at its edge by the extension: a picture asked
+  for before the deploy that built it went on being the page at the edge after it until the
+  maintainer purged the address. Nothing in ordinary use asks
   for a build's file before that build serves it, so only a probe met it, but a page left open
   across a deploy asks for chunks the new build no longer has, and is told 404 rather than handed
   the page. **`CaddyfileTests` runs the Caddyfile** in the Caddy the `Dockerfile`'s web target is
   built `FROM`, in front of a stand-in for the built SPA, and holds every kind of answer and its
   `Cache-Control`. It is in the backend suite, which needs Docker already for its Postgres.
-- **A page left open across a frontend deploy is behind it, and since #36 it says so.** The new
-  image holds the new build's files alone, so the page cannot load a part of the app it has not
-  loaded yet: measured on 5 December 2026, before #36, with three builds swapped under an open
-  page in the production image's Caddy, *Make your own…* asked for the theme panel's chunk by its
+- **A page left open across a frontend deploy is behind it, and it says so.** The new image holds
+  the new build's files alone, so the page cannot load a part of the app it has not loaded yet:
+  measured before the page could say so, with three builds swapped under an open page in the
+  production image's Caddy, *Make your own…* asked for the theme panel's chunk by its
   old name, was told 404, and **the whole app went blank** in Chromium and Firefox alike, since
   nothing caught a failed `lazy` and React unmounted the root. Cancelling Vite's
   `vite:preloadError` saved nothing. That chunk is renamed by every change to the frontend, a look
@@ -161,8 +160,8 @@ else in the suite is quietly running against an origin it never mentioned.
   it names with its own, the bundle's own name (`news/behind.ts`), and the header says *Updated*
   and *Reload*. A deploy of the API alone renames nothing and says nothing. Nothing reloads by
   itself, since a reload loses whatever is unsaved, and *Make your own…* loads its chunk before
-  drawing it and says why in the palette's list when it cannot. **Measured again with #36 built**,
-  the same night and the same way, against two builds of the branch: before the swap the page says
+  drawing it and says why in the palette's list when it cannot. **Measured again once it was
+  built**, the same way, against two builds of the branch: before the swap the page says
   nothing; after it, *Updated* and *Reload*; and *Make your own…* says why in the list, which stays
   open, with the app still there, in Chromium and Firefox alike. **A new `lazy` anywhere needs the
   same catch**; see `docs/design.md`, **What's new**. Not measured: an image rebuilt only because
@@ -170,22 +169,22 @@ else in the suite is quietly running against an origin it never mentioned.
   build's output changed.
 - **The manifest and the icons get `no-cache` along with `index.html`, and that is right for them.**
   They come from `frontend/public/` and keep their names from build to build, so a browser
-  revalidates them and picks up a changed icon the next time it asks. Measured on 2 October 2026,
-  serving a build with the production image and this Caddyfile, the types came from the image's own
+  revalidates them and picks up a changed icon the next time it asks. Measured serving a build with
+  the production image and this Caddyfile, the types came from the image's own
   `/etc/mime.types`: `application/manifest+json`, `image/png`, `image/svg+xml` and
   `image/vnd.microsoft.icon`. **A file outside `/assets/` that is not there comes back
   `200 text/html`**, by `try_files`, so a missing icon looks like success to anything that checks
   only the status.
 - **A picture in a note is the first thing the API serves that Cloudflare would keep, and
-  `private` is what stops it.** Since #18 a note's pictures are read from
+  `private` is what stops it.** A note's pictures are read from
   `GET /api/note-pictures/{id}` and `/{id}/thumbnail`. Cloudflare keeps the file types it knows at
   its edge by default and hands its copy to anyone who asks, signed in or not, so the addresses end
   in no file extension, and the answer says `private, max-age=31536000, immutable`, which keeps
   every cache but the browser's out. `nosniff` goes with it. Checked through the e2e suite's Vite
-  proxy, and at `<origin>` signed out by the deploy that carried #18, on 31 October 2026: a
-  picture's address answered 401 with `cf-cache-status: DYNAMIC`, Cloudflare's word for an address
-  nothing in the zone makes eligible for its cache. **And signed in, on 3 December 2026**: a real
-  picture's request, read in the network panel of the user's Firefox, answered
+  proxy, and at `<origin>` signed out after the deploy: a picture's address answered 401 with
+  `cf-cache-status: DYNAMIC`, Cloudflare's word for an address nothing in the zone makes eligible
+  for its cache. **And signed in**: a real picture's request, read in the network panel of the
+  user's Firefox, answered
   `cf-cache-status: DYNAMIC` as well, not `HIT`, so Cloudflare kept no copy to hand anyone else.
 - **Kestrel keeps the note form's size limit, and answers past it with a 400.** The form write
   refuses a request larger than any note can need, 8,716,288 bytes, before reading any of it. MVC
@@ -193,16 +192,16 @@ else in the suite is quietly running against an origin it never mentioned.
   than a 413. A body sent anyway is answered while it is still arriving, and the connection drops;
   through Vite's proxy that was a 502 one time in four, which is why the e2e case asks with
   `Expect: 100-continue`. Caddy in front has not been measured doing it; the app never sends one.
-- **Cloudflare turns the icons' `no-cache` into four hours.** Caddy sends `no-cache` for every
-  file outside `/assets`, and `index.html` and the manifest reach a browser that way. The PNGs,
-  `favicon.svg` and `favicon.ico` do not. Measured at `<origin>` on 3 October 2026, they arrive
-  with `Cache-Control: max-age=14400` and `cf-cache-status: REVALIDATED`, while the server's
-  loopback port still says `no-cache`. That is the zone's *Browser Cache TTL*, which overrides any
-  origin header shorter than itself, on the file types Cloudflare caches by default. The edge
-  revalidates with Caddy on every request, so a changed icon is served at once, which is what
-  #56's proof measured. **A browser that already fetched the old icon keeps it for up to four
-  hours.** The setting's other choice, *Respect Existing Headers*, would pass `no-cache` through.
-  It is in Cloudflare's dashboard, outside this repository, and has not been changed.
+- **Cloudflare turns the icons' `no-cache` into four hours.** Caddy sends `no-cache` for every file
+  outside `/assets`, and `index.html` and the manifest reach a browser that way. The PNGs,
+  `favicon.svg` and `favicon.ico` do not. Measured at `<origin>`, they arrive with
+  `Cache-Control: max-age=14400` and `cf-cache-status: REVALIDATED`, while the server's loopback
+  port still says `no-cache`. That is the zone's *Browser Cache TTL*, which overrides any origin
+  header shorter than itself, on the file types Cloudflare caches by default. The edge revalidates
+  with Caddy on every request, so a changed icon is served at once, as the journal icon's deploy
+  measured. **A browser that already fetched the old icon keeps it for up to four hours.** The
+  setting's other choice, *Respect Existing Headers*, would pass `no-cache` through. It is in
+  Cloudflare's dashboard, outside this repository, and has not been changed.
 
 ## Redeploying
 
@@ -234,32 +233,29 @@ Each check reads what `main` has gained since the commit the server is on:
   happens otherwise. **The value is the maintainer's to place**, never a session's to write. Hand
   over a command that moves it from where it already lives without printing it. **And a new
   optional one**, `${NAME:-}`, which nothing refuses without: `OPENCRITIC_API_KEY` is the first,
-  with #22, and missing it costs the scores in silence. The second bullet there says why.
-- **The admin's account, once, with the deploy that carries #18.** An account's pictures are
-  capped at 1 GB unless its `users.role` is `admin`, the user's choice for their own account, and
-  nothing in the app grants it. After the deploy, the maintainer runs the one `UPDATE`, naming
-  their own row: `update users set role = 'admin' where id = <id>;`, through the database's own
-  credentials as **Proving it** shows. Before it, that account is capped like any other, which
-  for a while costs nothing: 1 GB is over ten thousand of the user's pictures. **A session cannot
-  run it for them**: the one that deployed #18 tried, and Claude Code's auto mode refused it as a
-  permission grant.
-- **`POST /api/games/refresh`, once, after the deploy that carries #32.** It carries two
-  migrations, `AddQueuedTitles` and `AddPlatformShortNames`, and the second gives every game kept
-  before it `'{}'` for `platform_short_names`, so the queue names those games' platforms in full
-  until each is next searched or seen on Discover. The refresh asks IGDB about every title on a
-  board at once, CLAUDE.md's rule for a column a provider owns. It is behind a session, so the
-  user runs it from the browser's console while signed in, as CLAUDE.md's **Start here** shows.
-  **#32's routes prove themselves anonymously**: `GET /api/games/queue` and `GET
-  /api/games/match` answer an empty 404 before the deploy, since `{id:int}` matches neither word,
-  and 401 after. **#32 was deployed on 28 November 2026**, and the refresh went to the user once
-  the deploy was proved and both timers had run, so it would not ask IGDB beside the release sweep.
-  It answered `{ refreshed: 172 }`, and every game on a board then had short names but the one
-  IGDB lists with no platforms.
-- **A migration.** Run `git diff --stat <deployed>..main -- backend/src/HobbyTracker.Api/Data/Migrations`.
-  It applies itself when the new API starts, and nothing runs it backwards on the server, so the
-  last nightly backup is the undo. Know when that ran before deploying one that drops or renames
-  anything. **Record the newest migration production has**, with the query under **Proving it**:
-  for a change that is only a migration, that is the one before-and-after there is.
+  and missing it costs the scores in silence. The second bullet there says why.
+- **The admin's account is one `UPDATE`, the maintainer's.** An account's pictures are capped at
+  1 GB unless its `users.role` is `admin`, the user's choice for their own account, and nothing in
+  the app grants it. The maintainer runs it, naming their own row:
+  `update users set role = 'admin' where id = <id>;`, through the database's own credentials as
+  **Proving it** shows. Until then that account is capped like any other, which for a while costs
+  nothing: 1 GB is over ten thousand of the user's pictures. **A session cannot run it for them**:
+  one tried, and Claude Code's auto mode refused it as a permission grant.
+- **A migration that adds a column a provider owns needs that provider's refresh, once, after the
+  deploy**, CLAUDE.md's rule. The last was `AddPlatformShortNames`, which gave every game kept
+  before it `'{}'` for `platform_short_names`, so the queue named those games' platforms in full
+  until each was next searched or seen on Discover, and `POST /api/games/refresh` mended them all.
+  It is behind a session, so the user runs it from the browser's console while signed in, as
+  CLAUDE.md's **Start here** shows, **once the deploy is proved and the timers have run**, so it
+  does not ask the provider beside the release sweep. **A route a parameter cannot match proves
+  itself anonymously**: the queue's `GET /api/games/queue` and `GET /api/games/match` answered an
+  empty 404 before their deploy, since `{id:int}` matches neither word, and 401 after.
+- **A migration.** Run
+  `git diff --stat <deployed>..main -- backend/src/HobbyTracker.Api/Data/Migrations`. It applies
+  itself when the new API starts, and nothing runs it backwards on the server, so the last nightly
+  backup is the undo. Know when that ran before deploying one that drops or renames anything.
+  **Record the newest migration production has**, with the query under **Proving it**: for a change
+  that is only a migration, that is the one before-and-after there is.
 - **What the public site serves now**, recorded so the check afterwards proves something. That is
   the `/assets/index-*.js` and `.css` that `<origin>/` names, and how many times a string the
   change adds appears in them: zero, now. For a new API route, record what its method answers
@@ -276,11 +272,11 @@ Each check reads what `main` has gained since the commit the server is on:
   **Proving it**: a name the change adds, in the DLL that is running.
 
   **Not by asking for a file the new build adds**, a picture under `/assets/` or a chunk a local
-  build names: before the deploy its address is not a file, so the answer proves nothing. Since
-  5 December 2026 it is a 404 that says `no-store`. Before that it was the page, under the year
-  `/assets/` is given, and Cloudflare's edge kept it by the address's extension: #34's proof asked
-  for one picture early, and the edge went on handing out the page for it after the deploy until
-  the maintainer purged the address in Cloudflare's dashboard.
+  build names: before the deploy its address is not a file, so the answer proves nothing, a 404
+  that says `no-store`. It was once the page, under the year `/assets/` is given, and Cloudflare's
+  edge kept it by the address's extension: a proof that asked for one picture early saw the edge
+  go on handing out the page for it after the deploy until the maintainer purged the address in
+  Cloudflare's dashboard.
 
 ### Running it
 
@@ -295,17 +291,17 @@ ssh -o BatchMode=yes <host> 'cd <dir> && ./scripts/deploy.sh'
 - **What it prints**: the commits it moved through (`<before> -> <after>` and their one-line
   log, or `already at …` when there is nothing new), the build, then
   `waiting for the api. -- ok` and `deployed <sha>`. It exits 0.
-- **Only a container whose image changed is recreated.** On 1 October 2026 a frontend-only change
-  recreated Caddy, and the API kept the uptime it had. Later that day a backend-only one recreated
-  the API and left Caddy running.
+- **Only a container whose image changed is recreated.** A frontend-only change recreates Caddy,
+  and the API keeps the uptime it had; a backend-only one recreates the API and leaves Caddy
+  running.
 - **An image can change when nothing of its own has.** The build checks every `FROM` tag against
   its registry, so when Microsoft has published new `aspnet:10.0` and `sdk:10.0` images, the API is
-  rebuilt on them and recreated. #48 changed only the frontend on 2 October 2026, and the log
-  showed both base images downloaded and *api Recreated*. That is a .NET patch arriving
+  rebuilt on them and recreated: a frontend-only change once showed both base images downloaded
+  and *api Recreated*. That is a .NET patch arriving
   unannounced, which is usually what you want. It also means a frontend-only deploy is not
   promised to leave the API's uptime alone.
-- **A change to both recreates the API first.** `caddy` has `depends_on: [api]`, and #46's log
-  read *api Recreated, caddy Recreated, api Started, caddy Started*. So a bundle that reads
+- **A change to both recreates the API first.** `caddy` has `depends_on: [api]`, and the log reads
+  *api Recreated, caddy Recreated, api Started, caddy Started*. So a bundle that reads
   something new from the API never meets the API from before it. The only mix is the other way
   round: a page loaded before the deploy talks to the new API until it is reloaded. That is safe
   while a change only adds to a response, and not when it renames or removes something.
@@ -338,30 +334,23 @@ serves the new build, so prove that from outside:
 - **The string recorded beforehand is in them now.** Count it with `grep -F`, never a regex. An
   escaped `\:` in a class name once matched nothing, and nothing matched looks exactly like
   absent. **Choose the strings from a local build**, which shows which ones survive minification
-  whole. A local build does not predict the bundle's name, though: from the same source, #58 was
-  `index-NyjNnfbD.js` locally and `index-DHeXtV3C.js` on the server. **A chunk built from a
-  dependency alone did keep its name**: #61's lazily loaded writer was `browser-CRI6s8R1.js` in
-  both, so a new chunk can be asked for by name, and it should come back as JavaScript, not as
-  `try_files`' page. **So did the stylesheet**: #63's was `index-DKBUuydD.css` locally and on the
-  server, where its script was `index-SogCWbbF.js` locally and `index-5RGySfEW.js` served, and
-  #65's was `index-JCQtRzc9.css` in both while its script went `index-T4_-6EBh.js` and
-  `index-CG2bcehz.js`. A CSS change can be counted in the stylesheet the origin names, as #63's
-  `html{background-color:var(--sunken)}` was, 0 then 1, and #65's `padding-top:12vh`.
+  whole. **A local build does not predict the script's name**: from the same source it is named
+  one thing locally and another on the server. **A chunk built from a dependency alone keeps its
+  name**, as the spreadsheet's lazily loaded writer did, so a new chunk can be asked for by name,
+  and it should come back as JavaScript, not as `try_files`' page. **So does the stylesheet**, every
+  time it was compared, so a CSS change can be counted in the stylesheet the origin names: the
+  page's ground, `html{background-color:var(--sunken)}`, went 0 then 1.
 - **`<origin>/api/auth/me` answers 200**, with `null` when nobody is signed in.
-- **A page open across a frontend deploy says *Updated***, since #36. Leave a signed-in tab on
-  `<origin>` before the deploy; after it, look at another tab and come back, and the header says
-  *Updated* and *Reload*, or a line does on a phone. A deploy that leaves Caddy's image as it was
-  says nothing, which is right: the page is not behind. **Not on #36's own deploy**, on
-  5 December 2026: a page loaded before it runs the build from before, which can neither tell it
-  is behind nor catch *Make your own…* failing, so the first deploy a page could be told about was
-  the one after it, #131's on 6 December, **and nobody asked for a tab before it.** A session has
-  no sign-in of its own at `<origin>`, so the tab is the maintainer's: ask for one before running
-  the script. **First seen at #133's deploy**, that evening: the maintainer's tab, left open
-  before the script ran and looked away from and back to after it, said *Updated* and *Reload*.
+- **A page open across a frontend deploy says *Updated***. Leave a signed-in tab on `<origin>`
+  before the deploy; after it, look at another tab and come back, and the header says *Updated*
+  and *Reload*, or a line does on a phone. A deploy that leaves Caddy's image as it was says
+  nothing, which is right: the page is not behind. A session has no sign-in of its own at
+  `<origin>`, so **the tab is the maintainer's: ask for one before running the script**, or the
+  deploy goes unseen, as the first one it could have shown did.
 - **A change to the manifest or the icons is served as what it is.** `curl -I
   <origin>/manifest.webmanifest` says `application/manifest+json`, and `curl -I
   <origin>/icon-512.png` says `image/png`. `text/html` means the file is missing and `try_files`
-  answered with the page. **Since #31 there is a manifest per theme**, and each is asked:
+  answered with the page. **There is a manifest per theme**, and each is asked:
   `manifest-frost.webmanifest` and the six beside it, the names `manifestOf` in `theme.ts` gives.
 - **A change to the icons alone is proved by their bytes.** The bundle keeps its name, which
   proves nothing either way. Hash each icon `<origin>` serves against the committed file, before
@@ -373,16 +362,15 @@ serves the new build, so prove that from outside:
   git show <sha>:frontend/public/icon-512.png | sha256sum
   ```
 
-  Before #56 all six hashed as the previous commit's files, and after it as the new ones. Read the
-  blob with `git show` rather than the working copy, where Git on Windows may have rewritten an
-  SVG's line endings.
+  Read the blob with `git show` rather than the working copy, where Git on Windows may have
+  rewritten an SVG's line endings.
 - **A new file under `/assets/` is proved by its bytes too, and asked for only after the
   deploy.** Its fingerprinted address is in the new bundle, so read it from there and ask for it
-  by name: it should come back as what it is, `image/webp` for #34's pictures, and hash equal to
-  the committed file read with `git show`. All twenty of #34's did, once the one asked for early
-  had been purged at Cloudflare. A 404 says the build has no such file. **`text/html` with
-  `cf-cache-status: HIT`** where the server itself answers the file is an edge copy of the page
-  from before 5 December 2026, and only a purge in Cloudflare's dashboard clears it.
+  by name: it should come back as what it is, `image/webp` for the sign-in page's pictures, and
+  hash equal to the committed file read with `git show`. A 404 says the build has no such file.
+  **`text/html` with `cf-cache-status: HIT`** where the server itself answers the file is an edge
+  copy of the page from before `/assets/` answered 404, and only a purge in Cloudflare's dashboard
+  clears it.
 - **A change to the Caddyfile is proved by what it answers**, since the bundle keeps its name when
   the build has not changed. Ask Caddy itself, past Cloudflare, on the loopback debug port, before
   the deploy and after it, then `<origin>` after it, for each kind of address the change touches:
@@ -395,8 +383,8 @@ serves the new build, so prove that from outside:
   Caddy's container**: busybox's prints a 404's status line and none of its headers, so it cannot
   show the one that matters. **Ask for an address that is no file at the server alone before the
   deploy**, since through the edge the old Caddyfile's answer is the one Cloudflare would keep.
-  Afterwards, ask `<origin>` for a made-up one twice. **Measured on 5 December 2026**, by the
-  deploy that made the 404: a made-up `.webp` and `.js` each answered 404 with `no-store` and
+  Afterwards, ask `<origin>` for a made-up one twice. **Measured by the deploy that made the 404**:
+  a made-up `.webp` and `.js` each answered 404 with `no-store` and
   `cf-cache-status: BYPASS` both times, and the zone's *Browser Cache TTL*, which turns the icons'
   `no-cache` into four hours, passed `no-store` through as it was.
 - **A new route answers 401**, and a new anonymous one its controller's 404, with a body, where
@@ -409,11 +397,11 @@ serves the new build, so prove that from outside:
   ssh -o BatchMode=yes <host> 'cd <dir> && docker compose exec -T api grep -a -c set_IsPersistent /app/HobbyTracker.Api.dll'
   ```
 
-  That said 0 before #54 and 1 after it. **Count a member name, never a string literal.** A
-  method or a type is in the DLL under its own name, and a property the change sets under `set_`
-  and its name, all as UTF-8. A literal is stored as UTF-16, so `grep` counts 0 for one that is
-  there, and 0 looks exactly like absent. Measured on 3 October 2026: `set_IsPersistent` is found
-  as UTF-8 and not as UTF-16, and the literal `"hobbytracker.session"` the other way round. Read
+  That said 0 before the session cookie gained its date and 1 after it. **Count a member name,
+  never a string literal.** A method or a type is in the DLL under its own name, and a property the
+  change sets under `set_` and its name, all as UTF-8. A literal is stored as UTF-16, so `grep`
+  counts 0 for one that is there, and 0 looks exactly like absent. Measured: `set_IsPersistent` is
+  found as UTF-8 and not as UTF-16, and the literal `"hobbytracker.session"` the other way round. Read
   the number rather than the exit code, too: `grep -c` exits 1 when it counts 0.
 - **A new migration is the newest in production's history.** A backend-only deploy leaves the
   bundle names exactly as they were, which proves nothing either way, so ask the database. Use the
@@ -431,15 +419,15 @@ serves the new build, so prove that from outside:
 - **A new worker on a timer is proved by its first run in the API's log**, once its startup delay
   has passed. Nothing outside can tell it is running, and a count in the DLL says only that it was
   built. A worker that is switched off says so at startup, so no such line in the startup log is
-  the first half; the run is the second. #19's daily HowLongToBeat backfill said `Queued 33 titles
+  the first half; the run is the second. The daily HowLongToBeat backfill said `Queued 33 titles
   for HowLongToBeat.` five minutes after the API started:
   `docker compose logs api --since 15m | grep "Queued"`. **After a run that queues many titles,
   read the log for 429s and failures** before calling it done, because the worker logs and
   swallows each one.
 - **The API's log is read by its levels**, `grep -cE '^api-1  \| (warn|fail|crit):'` over
   `docker compose logs api --since 20m`, and never by a bare `grep -i crit`. The SQL the log
-  prints names `opencritic_id` since #22, so a bare one counts a critical line where there is
-  none: #24's deploy met it, and its log was 32 `info` lines and nothing else.
+  prints names `opencritic_id`, so a bare one counts a critical line where there is none: a log of
+  32 `info` lines and nothing else once read as a failure that way.
 
 ### When it fails
 
@@ -447,7 +435,7 @@ serves the new build, so prove that from outside:
 |---|---|---|
 | `app/ has local changes; refusing to deploy over them` | Somebody has been debugging on the server | Stop and ask the maintainer. Never discard the changes |
 | The `git pull --ff-only` fails | The server's clone has diverged from `main` | Stop and ask |
-| `Could not resolve host: github.com`, at that pull | The server's own DNS is failing, not its clone: `getent hosts github.com` there answers nothing | Nothing was touched. The app's containers resolve through the same resolver, so their provider lookups are failing too, and the tunnel's own lookups fail while the connections it already has keep the site up. The fix is on the host, as root, which is the maintainer's: ask. Then check that names resolve on the host and in the API's container, and run it again from the top. #33's deploy met it on 3 December 2026 |
+| `Could not resolve host: github.com`, at that pull | The server's own DNS is failing, not its clone: `getent hosts github.com` there answers nothing | Nothing was touched. The app's containers resolve through the same resolver, so their provider lookups are failing too, and the tunnel's own lookups fail while the connections it already has keep the site up. The fix is on the host, as root, which is the maintainer's: ask. Then check that names resolve on the host and in the API's container, and run it again from the top |
 | A required variable is missing a value | The `.env` check above was skipped | Nothing was touched and the site is still up. The maintainer adds the value, and it runs again |
 | An image fails to build | A broken build | Compose stops before recreating anything, so the old containers go on serving. Fix it on `main` and run again |
 | `the api never answered … deploy did NOT complete cleanly` | The new API is not answering — usually a migration that failed, or a setting it refuses at boot and names | Run `cd <dir> && docker compose logs api --tail 50` on the server. The site is down, so roll back while it is fixed |
@@ -470,18 +458,16 @@ This has not been needed yet, so it describes the mechanism rather than a rehear
 clock, which is UTC**: 00:30 Eastern in summer and 23:30 in winter. So a note written at 2 AM
 Eastern is in the next night's dump, not that morning's. It pipes a `pg_dump` through `gzip` into
 `BACKUP_DIR`, on a different physical disk from the database. Each dump is written under a partial
-name and tested before it counts, and 14 days are kept. On 1 October 2026 there were sixteen, the
-newest from 04:30 that morning. A dump is plain SQL.
+name and tested before it counts, and 14 days are kept. A dump is plain SQL.
 
-**Since #18 the dump carries every picture in every note, every night**, because they are kept in
-Postgres (see `docs/data-model.md`). A picture is already compressed, so `gzip` does little for
-it, and a plain dump writes `bytea` as hex on its row's one line, two characters a byte, which
-`gzip` then takes back down to about the picture's own size. Measured on 30 October 2026, before
-any picture: the latest dump was 171,519 bytes for everything ever logged, and the backup disk
-had 870 GB free. One screenshot is about 90 KB, so a few hundred pictures will outweigh the rest
-of the database, and fourteen days of dumps hold each picture fourteen times, which the disk will
-not notice for a long while. **A row's restore is as before**: a picture's row is one line of the
-`COPY` block, its bytes included.
+**The dump carries every picture in every note, every night**, because they are kept in Postgres
+(see `docs/data-model.md`). A picture is already compressed, so `gzip` does little for it, and a
+plain dump writes `bytea` as hex on its row's one line, two characters a byte, which `gzip` then
+takes back down to about the picture's own size. Measured before any picture: the latest dump was
+171,519 bytes for everything ever logged, and the backup disk had 870 GB free. One screenshot is
+about 90 KB, so a few hundred pictures will outweigh the rest of the database, and fourteen days of
+dumps hold each picture fourteen times, which the disk will not notice for a long while. **A row's
+restore is as before**: a picture's row is one line of the `COPY` block, its bytes included.
 
 **A restore that turns the database back reuses picture ids, and a browser keeps a picture for a
 year.** The picture routes answer `immutable`, on the ground that a new picture is a new id, and
@@ -490,9 +476,8 @@ the sequences where they are and changes nothing. A whole restore to an earlier 
 new picture take the id of one written after that night, and a browser that showed the old one
 would show it again. Clearing the site's data in that browser is the fix, if it ever happens.
 
-**The first restore was on 8 October 2026**: a pass and its nine notes, deleted together by a
-cascade (#15 in `docs/plans/games-board-next.md`), put back from that night's dump. Three things it
-found:
+**The first restore** put back a pass and its nine notes, deleted together by a cascade (#15 in
+`docs/plans/games-board-next.md`), from that night's dump. Three things it found:
 
 - **Restore the rows, not the database.** A whole restore would throw away everything written
   since the dump. The rows came out of the dump's `COPY` block unchanged, by `awk`, and went back
@@ -518,7 +503,7 @@ found:
 ### Still open
 
 **Nothing in front of the app limits who can sign up.** No Cloudflare Access allowlist is set up,
-and `Auth:AllowNewAccounts` is not built (CLAUDE.md, **Small things**). The risk is resources
+and `Auth:AllowNewAccounts` is not built (`docs/auth.md`, **Not built yet**). The risk is resources
 rather than privacy: the provider quotas, and HowLongToBeat lookups from the server's own
 address.
 
