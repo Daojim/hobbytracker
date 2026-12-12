@@ -11886,3 +11886,28 @@ every list to: an anime colour moved closer than that fails the suite.
 **There was no migration step.** The user had no anime logged on the TV board on 7 September
 2026, confirmed. The rule only has to keep anime out from here on. If that turns out to be wrong,
 the move is: re-add from MAL, re-log by hand.
+
+### From `docs/movies-tmdb.md`
+
+**The palette was a workshop step, not a code step.** `docs/design.md` asks that a hue be
+*measured* in OKLab against its neighbours before it is added, so three whole candidate palettes
+were rendered as real 4px stripes on a real board in all eight themes, with every pair's
+separation printed, and the user picked before any value was written down.
+
+The choice was **Meaning first**: each hue is what the genre feels like — blood for Horror, cyan
+for Science Fiction, violet for Thriller — and the two most generic words are the quiet,
+near-neutral ones, because Documentary names a form rather than a mood and Drama is on about half
+of TMDB's catalogue. Its floor is **Horror against Drama at 0.120**, and nothing in it is under
+0.10, which the games palette cannot say. That is not this palette being better designed; it is
+ten hues being easier to separate than eleven.
+
+**Films reuse the hue circle rather than working around the eleven games colours**, and that is
+sound for one stated reason: a board is one hobby, so a film's stripe is only ever read against
+the other nine films'. No screen puts two hobbies together: a year-in-review page was to be the
+one, and on 1 November 2026 it was dropped for the Stats page, which shows one hobby. Anything
+that ever does put two on one screen is where the collision would appear.
+
+**Two existing tests changed hobby rather than meaning.**
+`LibraryEndpointTests.A_board_row_for_something_that_is_not_a_game_*` seeded
+`GivenNonGameMediaAsync(SeedData.Hobbies.Movies, …)`; once films had a detail table that state was
+unreachable for them, so they seed `Books` now and mean exactly what they meant before.

@@ -40,6 +40,7 @@ const CEILINGS: Record<string, number> = {
   'docs/games-igdb.md': 120_000,
   'docs/games-reviews.md': 21_000,
   'docs/journal.md': 74_000,
+  'docs/movies-tmdb.md': 20_000,
   'docs/stats.md': 39_000,
 };
 
