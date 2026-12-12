@@ -41,6 +41,7 @@ clock — is the rest of this file.
 | `board_shares` | `id`, `user_id` (**cascades**), `hobby_id`, `token` (**unique, plain text**), `parts` (`text[]` of **what it shows**), `shows_name`, `created_at`. One per board: unique on `(user_id, hobby_id)` |
 | `discover_hides` | `user_id` (**cascades**) + `media_id` (**cascades**) (composite PK), `hidden_at`. A game you hid from Discover: one row per person per title, read by the lists as the title's IGDB id |
 | `queued_titles` | `user_id` (**cascades**) + `media_id` (**cascades**) (composite PK), `position`. A title waiting in your queue to go on your board: one row per person per title, a board's queue its titles of that hobby, in `position` order |
+| `sign_up_openings` | `id` (**always 1, checked**), `closes_at`. Sign-up, open for one new account: one row, or none, which is closed. Nobody's, so nothing cascades to it |
 
 ## Table-Per-Type for Media/Games
 
@@ -142,9 +143,20 @@ the column in `media` too and leaves the base table with no `id` at all.
   shown #36's once. A migration never reads the app, so the slug is written out, and
   `SeenChangeMigrationTests` holds it to the changelog's file. `varchar(100)`, and the route checks
   a slug's shape before it can be a 500. See **What's new, kept on the account** in `docs/auth.md`.
-- **`users.role` has one reader**, the account cap on pictures: an account whose role is `admin` has
-  none, the user's choice for their own account. Nothing in the app grants it; it is one `UPDATE`,
-  in `docs/deploy.md`.
+- **`users.role` has two readers**: the account cap on pictures, which an account whose role is
+  `admin` does not have, the user's choice for their own account, and `AdminOnly`, which keeps the
+  switch that opens sign-up to it. Nothing in the app grants it; it is one `UPDATE`, in
+  `docs/deploy.md`.
+- **`sign_up_openings` is a row and not a flag, because an opening has to be used once.** Closed is
+  how it stands, so no row is closed, and the save that makes a new account deletes the row with it:
+  of two people arriving at one opening, Postgres lets the first have it and the second finds
+  nothing to delete. A flag set back to off by both would have let both in. **The key is a constant,
+  held by `ck_sign_up_openings_only_one`**, so two tabs pressing *Open* at once are one opening and
+  not two people's: the second insert is a 23505, and what the first opened is what both asked for.
+- **A row whose `closes_at` has gone by is closed, and nothing comes round to delete it.** Every
+  reader asks for one still to close, and opening again writes a new time on the row there is. It has
+  no `user_id`, so it outlives the account that opened it, and the e2e suite's truncation names it,
+  since no cascade reaches it. See **Closing sign-up** in `docs/auth.md`.
 - **`log_entries.hours_played` is per pass**, `numeric(5,2)`, for every reason `platform` is.
   Same precision as `hltb_main_story_hours`, because comparing them is the point. Named "played"
   rather than "to complete" because a pass can be `InProgress` or `Dropped`.

@@ -102,6 +102,13 @@ else in the suite is quietly running against an origin it never mentioned.
   and gives it to the server on stdin, printing only counts, a hash of every other line of `.env`
   before and after, and what OpenCritic answers when asked from the server with it; and the API
   container is checked with `test -n`, so nothing prints.
+- **`ALLOW_NEW_ACCOUNTS` is the other optional one, and there missing is the safe answer.**
+  `Auth__AllowNewAccounts: ${ALLOW_NEW_ACCOUNTS:-false}`, so a server whose `.env` has never heard of
+  it closes sign-up by being deployed, and everybody with an account goes on as they were. Checked
+  with `docker compose config`: unset and empty are both `false`. `true` leaves sign-up open to
+  anybody who finds the address, for as long as it is there, and no press in the app closes it. A
+  friend needs neither: the admin opens sign-up in Settings for one person. See **Closing sign-up**
+  in `docs/auth.md`.
 - **Data Protection keys have to outlive the container.** The session cookie is self-contained and
   encrypted with them, and a container filesystem goes with the container — so without somewhere
   durable, every redeploy signs **everybody** out, and there are a lot of redeploys.
@@ -233,14 +240,17 @@ Each check reads what `main` has gained since the commit the server is on:
   happens otherwise. **The value is the maintainer's to place**, never a session's to write. Hand
   over a command that moves it from where it already lives without printing it. **And a new
   optional one**, `${NAME:-}`, which nothing refuses without: `OPENCRITIC_API_KEY` is the first,
-  and missing it costs the scores in silence. The second bullet there says why.
-- **The admin's account is one `UPDATE`, the maintainer's.** An account's pictures are capped at
-  1 GB unless its `users.role` is `admin`, the user's choice for their own account, and nothing in
-  the app grants it. The maintainer runs it, naming their own row:
+  and missing it costs the scores in silence. The second bullet there says why. `ALLOW_NEW_ACCOUNTS`
+  is the second, and missing it is how sign-up is closed.
+- **The admin's account is one `UPDATE`, the maintainer's.** `users.role` is `admin` on the account
+  the app is run for, the user's choice for their own. It lifts the 1 GB cap on that account's
+  pictures, and it puts the switch that opens sign-up in its Settings, at the next load of the page
+  and with no sign-in. Nothing in the app grants it. The maintainer runs it, naming their own row:
   `update users set role = 'admin' where id = <id>;`, through the database's own credentials as
   **Proving it** shows. Until then that account is capped like any other, which for a while costs
-  nothing: 1 GB is over ten thousand of the user's pictures. **A session cannot run it for them**:
-  one tried, and Claude Code's auto mode refused it as a permission grant.
+  nothing, 1 GB being over ten thousand of the user's pictures, and nobody can open sign-up. **A
+  session cannot run it for them**: one tried, and Claude Code's auto mode refused it as a
+  permission grant.
 - **A migration that adds a column a provider owns needs that provider's refresh, once, after the
   deploy**, CLAUDE.md's rule. The last was `AddPlatformShortNames`, which gave every game kept
   before it `'{}'` for `platform_short_names`, so the queue named those games' platforms in full
@@ -502,10 +512,10 @@ would show it again. Clearing the site's data in that browser is the fix, if it 
 
 ### Still open
 
-**Nothing in front of the app limits who can sign up.** No Cloudflare Access allowlist is set up,
-and `Auth:AllowNewAccounts` is not built (`docs/auth.md`, **Not built yet**). The risk is resources
-rather than privacy: the provider quotas, and HowLongToBeat lookups from the server's own
-address.
+**What limits who can sign up is the app, and nothing in front of it.** Sign-up is closed unless the
+admin opens it for one person (`docs/auth.md`, **Closing sign-up**), so no Cloudflare Access
+allowlist is set up and none is needed for that. The sign-in page and a share are still anybody's to
+read.
 
 **Where a deployment is not code**: moving nameservers, creating the tunnel, registering the
 production redirect URIs on both provider apps, and writing `.env`. None of those live here, and

@@ -26,6 +26,9 @@ cost.
   which is what lets one test act as two people.
 - **`ApiFactory` runs under a "Testing" environment**, so `appsettings.Development.json` and
   user-secrets do not load and real IGDB credentials cannot leak into a run.
+- **A race is put in its order, never hoped for.** `Infrastructure/BeforeFirstSave.cs` does the
+  second request inside the first one's save, after everything that save rests on has been read. Two
+  started together can miss each other, and a case that passes because they did holds nothing.
 - **No `Microsoft.NET.Test.Sdk` or `xunit.runner.visualstudio`.** Those make the project support VSTest
   as well as MTP, which is the mixed configuration the .NET 10 SDK refuses to run.
 - **Shouldly, not FluentAssertions** — v8+ of the latter is Xceed-owned and "all rights reserved".
@@ -73,6 +76,12 @@ development database holds the games you actually logged; one environment variab
 for a test run to delete your backlog. Truncation leaves `hobby_lu` and `source_lu` standing, exactly
 as Respawn does — but it does take `users` and `auth_identities`, so a run starts with nobody signed up
 and one spec cannot be satisfied by the sign-in of the one before it.
+
+**Both suites run with sign-up closed, as production does.** A spec's first account is the first
+there is and is let in, so only a spec that signs up a second calls `openSignUp` in
+`e2e/support/auth.ts`, once for each. The backend's host is closed too: a class that signs new people
+in and is about something else overrides `AllowNewAccounts`, as `AuthServiceTests` does. See
+**Closing sign-up** in `docs/auth.md`.
 
 **How long a run takes.** A full backend run is about twenty seconds, and `npm run test:e2e` took
 9.3 minutes at 314 specs, five and a half at 201 and two and a half at 100, so a longer run is the
@@ -154,6 +163,15 @@ the build copies its siblings into itself and compounds every run. `backend/Dire
 holds it; delete those two lines and one build reproduces it.
 
 ## Specs known to flake
+
+**`net::ERR_CONNECTION_REFUSED`, in any spec, is the machine and not the app.** It shows as a reload
+that fails, or a delete that says it could not: once in each of two full runs, in none of a third,
+and once in 40 repeats of one spec. `support/database.ts` reaches Postgres by `docker exec`, and
+while one runs a new local connection can stall, as Windows tries a refused one again every half
+second. Measured with none of the app in it, a page fetching from a bare Node server: alone, the
+slowest of 5,566 took 6 ms; beside `docker exec`, 17 of 33,686 stalled, the worst for 1.25 seconds.
+None was refused outright there. Run it again; if it comes to cost runs, reach Postgres on its port
+instead.
 
 **`journal.spec.ts`'s "a replay starts empty" can go red under full-suite load, and it is a flake.**
 It fails inside `writeNote` with *"element was detached from the DOM, retrying"* — a React

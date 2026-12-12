@@ -42,6 +42,7 @@ off the routing table; see **Sharing a board** in `docs/auth.md`.
 | `GET /api/auth/{provider}/start?returnUrl=` | 302 to Google or Discord. A navigation, not a fetch. A non-local `returnUrl` is a **400** |
 | `GET /api/auth/{provider}/callback` | the handler's own `CallbackPath`. There is no action behind it |
 | `GET /api/auth/me` | who is signed in, or **200 and a literal `null`**. Never 401 |
+| `GET /api/auth/sign-up` | whether somebody new can make an account, and nothing more. The switch behind it is the admin's: see **Closing sign-up** in `docs/auth.md` |
 | `POST /api/auth/logout` | ends the session. POST, so an `<img>` cannot sign you out |
 | `GET /api/games?search=&limit=` | search IGDB, upsert, return |
 | `GET /api/games/discover/{list}` | one of the Discover page's lists — `new-releases`, `popular-now`, `most-anticipated`, `most-played` — upserted as a search is. IGDB is asked once a day per list. **404** for a list that names nothing |
