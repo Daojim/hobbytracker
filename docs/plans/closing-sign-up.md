@@ -15,7 +15,7 @@ It follows `docs/plans/rules.md`.
 | 5. End to end, and each guard checked by putting its fault back | done; 71 faults, each caught |
 | 6. The docs, `docs/history.md` and the app's changelog | done |
 | 7. The suites on the finished tree | done: backend 1,315, Vitest 2,078, the typecheck and the production build clean, and e2e 331 of 331 in Chromium |
-| 8. The commit, the PR, the merge and the deploy | all four asked for on 12 December 2026 |
+| 8. The commit, the PR, the merge and the deploy | done: PR #138, deployed 12 December 2026; see **Deployed** |
 
 ## Where the build stands
 
@@ -100,16 +100,29 @@ is the next fault, planted in turn. The server's are in `docs/auth.md`.
 And end to end, the delete's warning not scrolled for the line about sign-up: `account.spec.ts`'s *and
 again when the line about sign-up comes in after them*, at 800 tall and not at 900.
 
-### Deploying it
+### Deployed
 
-By `docs/deploy.md`. There is a migration, one new table, and nothing for the server's `.env`: left
-out, the deploy closes sign-up. To prove it, `GET /api/auth/sign-up` is an empty 404 before and
-`{"open":false}` after, `GET /api/sign-up` a 404 and then a 401, and
-`<origin>/api/auth/google/callback?error=access_denied` a 500 and then a 302 to
-`/signin?unfinished`. **The admin's account has its role already**, so the switch is there in Settings
-as soon as the page is reloaded; asking the user to look is the proof of that half. **The changelog
-slug's day is the day it deploys**: move it, in `news/changelog.ts` and `docs/history.md` both, if
-that is not the day in it.
+**12 December 2026, at about 17:00 Eastern, the day its slug names** (PR #138): `cc7e807` to
+`8ef7205`, carrying the docs of PR #137, by `docs/deploy.md`. Both halves, one migration and no line
+added to the server's `.env`, so the deploy itself closed sign-up. api and caddy were both recreated,
+api first, in under 20 seconds.
+
+- **`GET /api/auth/sign-up` went from an empty 404 to `{"open":false}`**, and `GET`, `PUT` and
+  `DELETE /api/sign-up` from an empty 404 to a 401. `Auth__AllowNewAccounts` is `false` in the running
+  container.
+- **A cancelled sign-in went from a 500 of raw JSON to the sign-in page**:
+  `<origin>/api/auth/google/callback?error=access_denied`, and Discord's, each a 302 to
+  `/signin?unfinished`. Asked for with no sign-in behind it, each is a failure and not a *Cancel*, and
+  was logged as one, the only two warnings in the log.
+- **The migration** applied itself, `AddSeenChange` to `AddSignUpOpenings`, and the log names it. In the
+  running DLL `AdmitAsync`, `SignUpOpening` and `AdminOnly` each went 0 to 2.
+- **The bundle** went `index-B0uN2PkN.js` to `index-BKBCQ54o.js`, the changelog's slug and seven more
+  strings each 0 and then the local build's count. The stylesheet went to `index-CLuJonZ3.css`, the
+  local build's byte for byte.
+- **Signed out, in Chromium and Firefox alike**: the line under the buttons, the refused card, the
+  unfinished line, and a dead share with no *Make your own board*.
+- **The user's signed-in tab, open before the script ran, said *Updated***, and after *Reload* *Sign-up*
+  was under *Dates* in their Settings, the newest account named under it.
 
 ## What it is
 
