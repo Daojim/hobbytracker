@@ -11648,7 +11648,8 @@ user's choice on 1 October 2026, and asked for the other hobbies' suggestions to
 
 What the area docs held of the workshops and measurements that no numbered section above
 covers, most of it from before the plan began, moved here word for word when each doc was cut to
-what is true now and why. One section a doc, in the order the docs were cut.
+what is true now and why. One section a doc, in the order the docs were cut. What has been decided
+since, with no number to go under, follows them, oldest first.
 
 ### From `docs/games-igdb.md`
 
@@ -11975,3 +11976,62 @@ and anime is a provider nothing here had seen. Nothing in `board/`, `search/` or
 needed touching either time. What *did* change both times was `PassFields` and `TitleDetail`,
 because each hobby had an idea no other one has — which is the list working rather than the list
 being wrong. Both rows are marked below.
+
+### A beta before its release, 11 December 2026
+
+A fix, so it has no number above. The rule as it stands is `docs/games-igdb.md`'s, under **One
+expression owns "released"**.
+
+**What happened.** *Monster Hunter Wilds: Ascendance* (IGDB 404709) is due in 2027 and was on the
+user's calendar. IGDB marked it *Beta* after its open beta on 10 December 2026, and the app read
+*Alpha* and *Beta* as playable now whatever the date beside them: it dropped off the calendar into
+Backlog, and a search offered the four add buttons in place of *Add to calendar*. The nightly
+refresh asks about the calendar's titles alone, so it would never have asked about that one again.
+
+**The rule, decided by the user:**
+
+- *Alpha* or *Beta* with its release window still to come is not out.
+- *Alpha* or *Beta* whose window has passed, or with no date at all, is out, as before. *Deadlock*
+  and *Dwarf Fortress* have no date, and people are playing them.
+- *Early Access* and every other status is unchanged.
+- **Left out**: new wording on the calendar's row, and the open board not redrawing after a search.
+
+**Measured on IGDB on 11 December 2026:**
+
+| | a date still to come | no date |
+|---|---|---|
+| *Alpha* | 170 | 1,998 |
+| *Beta* | 171 | 1,674 |
+
+- **On the user's board only *Ascendance* changes**, checked against the copy of it saved on
+  29 November.
+- **On Most anticipated, *Ill*, an alpha due in 2027, joins page one at #9**, and *Squadron 42*
+  moves to page two.
+
+**Built as one expression, `ReleaseWindow.NotOutOn`.** *Alpha* and *Beta* left `NeverUpcoming` for a
+set of their own, `OutWithNoDate`, and a null `release_end` reads as not out only for the other
+statuses. No migration, and no refresh after the deploy, because the rule reads the status and the
+window each row already holds. Asked of every status against fifteen kinds of date, 135 titles in a
+throwaway Postgres, the old rule and the new differed on sixteen, all of them alphas and betas
+whose window had not closed, and the column, the calendar, the sweep and the in-memory form agreed
+on all 135.
+
+**Found on the way: an undated beta is compared with today with nothing to compare.** The old rule
+never rested on that comparison for a title with no date. SQL answers it with `NULL`, and a plain
+`NOT` of that leaves the title out of the column as well as off the calendar, with no error. EF Core
+writes the column's half as `CASE WHEN release_end > @today THEN FALSE ELSE TRUE END`, which does
+answer, and the partition test holds an undated beta to it.
+
+**Red first, five cases**: an alpha and a beta due next year on the calendar and not in Backlog; a
+search result shaped like *Ascendance*; the refresh still asking about a title once it is in beta;
+and Most anticipated keeping a dated alpha. The rest started green, so each was proved by putting
+its fault in:
+
+| Fault planted | Red |
+|---|---|
+| *Alpha* and *Beta* taken out of `NeverUpcoming` and nothing more, so no date reads as not out | *a title in alpha or beta that nobody has dated is out*, *an alpha or beta nobody has dated is not swept*, and *Deadlock*'s case on Most anticipated |
+| An alpha or beta with a date never out | *a title still marked alpha or beta once its date has passed is out*, alone |
+| The column written out by hand beside the calendar's rule, the undated beta forgotten | *a board row is on exactly one side of the release line*, and the first of the undated cases |
+
+The backend suite went 1,286 green, the 1,275 before and 11 new, Vitest 2,034, and the full e2e run
+325 of 325 in Chromium.

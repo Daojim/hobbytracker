@@ -389,4 +389,15 @@
       once, the user's pick over games first; eighteen choices in two rounds, every one the
       recommendation, and the built mode matches the picked renders to the pixel.
       In the app: `2026-12-06-moving-several-cards`
+- [x] A beta before its release. IGDB marks where a game is in its life, and the app read *Alpha*
+      and *Beta* as playable now, whatever the date beside them. So *Monster Hunter Wilds:
+      Ascendance*, due in 2027, dropped off the calendar into the backlog after its open beta, and
+      a search offered its ordinary add buttons in place of *Add to calendar*. An alpha or a beta
+      with its release still to come is now not out: it waits on the calendar, and the nightly
+      refresh, which asks about the calendar's titles alone, goes on asking for its date. One with
+      no date at all is still out, because that is *Deadlock* and *Dwarf Fortress*, which people are
+      playing, and it is most of them: counted on IGDB, 341 alphas and betas have a date to come and
+      3,672 have none. The board, the calendar, search, Discover, the queue and the refresh all ask
+      one expression what is out, so it was one change and every one of them followed.
+      In the app: `2026-12-12-beta-before-release`
 - [ ] Books and music, on hold — each would be a sibling detail table plus its source integration
