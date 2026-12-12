@@ -246,12 +246,12 @@ a delete there would reach `ICurrentUser` with nobody signed in: a 500 where it 
 `ExecuteDelete` on the `users` row, and the cascades do everything else: `users` to
 `auth_identities` and `log_entries`, `log_entries` to `notes` and `status_changes`, `notes` to
 `note_pictures` and those to `note_picture_bytes`; and `users` to `discover_hides` and to
-`queued_titles`, neither counted by the warning. Nothing is loaded into memory, and
-no list kept in the service can miss a table: the pictures needed no line in it, and
-`SchemaTests.Deleting_an_account_takes_its_pictures_and_nobody_elses` holds the chain. The catalogue stays, a
-HowLongToBeat id somebody pinned included, because it is everybody's. `ExecuteDelete` passes the
-change tracker by, and `StatusHistoryRecorder` with it, which is `docs/data-model.md`'s trap for
-*writing* a status and does not apply here: a deleted pass takes its history with it.
+`queued_titles`, neither counted by the warning. Nothing is loaded into memory, and no list kept in
+the service can miss a table: the pictures needed no line in it, and
+`SchemaTests.Deleting_an_account_takes_its_pictures_and_nobody_elses` holds the chain. The catalogue
+stays, a HowLongToBeat id somebody pinned included, because it is everybody's. `ExecuteDelete`
+passes the change tracker by, and `StatusHistoryRecorder` with it, which is `docs/data-model.md`'s
+trap for *writing* a status and does not apply here: a deleted pass takes its history with it.
 
 **A title counts once, however many passes it has had.** The warning says what you would lose as
 the board shows it, so the count is `COUNT(DISTINCT media_id)` per board rather than passes.
@@ -655,9 +655,10 @@ also matches *Finished each month*, so it asks with `exact: true`, as `stats.spe
   or a Stats page comes back to it. The page takes only a path on this site, what
   `Url.IsLocalUrl` takes on the server, which answers anything else with a 400: `//host` and
   `/\host` are another site to a browser.
-- **Signing out carries no address, on purpose.** `useSignOut` goes to `/signin` itself, as a
-  delete does, so signing in again opens the board that opens first, as `/signin` typed or
-  bookmarked does: the user's pick, since signing out is leaving rather than being turned away. It used to leave the move to the gate, which would now carry the board just left.
+- **Signing out carries no address, on purpose.** `useSignOut` goes to `/signin` itself, as a delete
+  does, so signing in again opens the board that opens first, as `/signin` typed or bookmarked does:
+  the user's pick, since signing out is leaving rather than being turned away. It used to leave the
+  move to the gate, which would now carry the board just left.
 - **Leaving forgets who was signed in only once the sign-in page is drawn.** Signing out and a
   delete each go to `/signin` saying so in the router state,
   `{ signedOut: true }` or `{ accountDeleted: true }`, and the page, reached either way, empties

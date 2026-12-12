@@ -74,16 +74,17 @@ Settled:
   new pass and keeps this one under *Earlier passes*, or a mistaken finish, which moves this pass
   itself and takes its finish date away. So the drawer asks *Did you finish it on Oct 8, 2026?*,
   answered *Yes — start a new pass* or *No — move it to Playing*. **The words were picked** (#14)
-  because they ask the one fact that decides it, and the day is the clue. With no finish date, which a finish cleared by hand leaves, it asks *Did you finish
-  it?* The words are `lib/finishQuestion.ts`'s, since a card asks the same question when a drag or
-  its menu leaves Completed; see **Leaving Completed asks first** in `docs/board.md`. **The box was
-  the user's pick at #13** over a line in the Delete confirm's shape: the one boxed thing in the
-  pass, so it cannot be read past. Not red and not a fill, because neither answer loses anything.
-  The first answer takes the keyboard when the box appears, both carry the question as their
-  description, and every answer hands the keyboard back to the heading. **Until this question
-  nothing corrected a Completed pass's column in place**, which is the trap under *An earlier
-  pass's fields* below. **A finish kept as a year is asked about in its year**: *Did you finish it
-  in 2019?*, where a day takes *on*, the user's pick.
+  because they ask the one fact that decides it, and the day is the clue. With no finish date, which
+  a finish cleared by hand leaves, it asks *Did you finish it?* The words are
+  `lib/finishQuestion.ts`'s, since a card asks the same question when a drag or its menu leaves
+  Completed; see **Leaving Completed asks first** in `docs/board.md`. **The box was the user's pick
+  at #13** over a line in the Delete confirm's shape: the one boxed thing in the pass, so it cannot
+  be read past. Not red and not a fill, because neither answer loses anything. The first answer
+  takes the keyboard when the box appears, both carry the question as their description, and every
+  answer hands the keyboard back to the heading. **Until this question nothing corrected a Completed
+  pass's column in place**, which is the trap under *An earlier pass's fields* below. **A finish
+  kept as a year is asked about in its year**: *Did you finish it in 2019?*, where a day takes *on*,
+  the user's pick.
 - **Each date is a day or a year, from a Day \| Year switch beside its label** (#24), for a game
   somebody remembers only by the year. `journal/DateField.tsx` is both dates on every board and
   every pass, and **its switch is `lib/SmallSwitch.tsx`**, shared with the release calendar's
@@ -456,15 +457,16 @@ Settled:
   `useWheelStep` keeps the same ref for the same reason.
 - **Every write of a pass carries its column and its dates, so anything else that writes the pass
   races the autosave.** The form sends the status it was loaded with, and `UpdateAsync` writes
-  whatever status it is sent. Measured with the heading built and the order above left out: a rating typed inside the half second before a move from Backlog to Playing
-  ended one of two ways. With the move's refetch first, the save went with the old, empty Started,
-  and the server was left Playing with no start — in no year, so off the board. With the save
-  first, it went with the old column, and the server put the pass back in Backlog while the board
-  was showing it moved. Both cases are in `BoardPage.test.tsx`, run against a fake that keeps the
-  passes the way the API does, and `journal.spec.ts` runs the first against the real one. **The
-  field-by-field re-seed makes the first order safe on its own; the order is what the second
-  needs.** Planting the move without the flush left the refetch-first case green, in Vitest and in
-  a browser, and turned the save-first case red.
+  whatever status it is sent. Measured with the heading built and the order above left out: a rating
+  typed inside the half second before a move from Backlog to Playing ended one of two ways. With the
+  move's refetch first, the save went with the old, empty Started, and the server was left Playing
+  with no start — in no year, so off the board. With the save first, it went with the old column,
+  and the server put the pass back in Backlog while the board was showing it moved. Both cases are
+  in `BoardPage.test.tsx`, run against a fake that keeps the passes the way the API does, and
+  `journal.spec.ts` runs the first against the real one. **The field-by-field re-seed makes the
+  first order safe on its own; the order is what the second needs.** Planting the move without the
+  flush left the refetch-first case green, in Vitest and in a browser, and turned the save-first
+  case red.
 - **Read-only is a gate on change events, not `disabled` or `inert`.** A browser takes focus off a
   control the moment it is disabled or made inert, and the keyboard lands at the top of the page —
   `DeleteAccount` measured that first. So while a move is on its way `EntryForm` stops every
@@ -648,11 +650,11 @@ the note's as well as these.
 
 ## Pictures in notes
 
-From #18's workshop: a picture in a note, pasted, dropped or picked, and a note that can be a picture alone, in
-the user's words *"just paste the image of a save file and call it a day"*. On every board at
-once, because a note is the same thing on every board. **Where else it lives**: the two tables
-and the account's cap in `docs/data-model.md`, the card's thumbnail in `docs/board.md`, the
-spreadsheet's count in `docs/export.md`, the picture routes and the share in `docs/auth.md`, the
+From #18's workshop: a picture in a note, pasted, dropped or picked, and a note that can be a
+picture alone, in the user's words *"just paste the image of a save file and call it a day"*. On
+every board at once, because a note is the same thing on every board. **Where else it lives**: the
+two tables and the account's cap in `docs/data-model.md`, the card's thumbnail in `docs/board.md`,
+the spreadsheet's count in `docs/export.md`, the picture routes and the share in `docs/auth.md`, the
 look in `docs/design.md`, and the deploy's one `UPDATE` in `docs/deploy.md`.
 
 ### The box

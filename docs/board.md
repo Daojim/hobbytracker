@@ -545,13 +545,13 @@ under the finger by then. The approach still scrolls, which is right: it is how 
 reordered from a phone.
 
 **Every column's count comes from that column's own query.** `columnQuery` in `Column.tsx` is the
-request and key both. The switcher takes it as `requestFor`, so a share hands it
-`sharedColumnQuery` and counts from the share's own answers, never the signed-in board's. The switcher observes every drawn column's current view, so when a move
-writes the cached answers optimistically the counts change at once. Each segment observes its
-column's pages itself and reads the count off the first, because a column's answer
-is an infinite query and `useQueries` cannot hold one; see **A column past a page**. Those views also count as
-active, so a move's `removeQueries({ type: 'inactive' })` leaves them alone and drops only the
-other sorts and years of the two columns, as before.
+request and key both. The switcher takes it as `requestFor`, so a share hands it `sharedColumnQuery`
+and counts from the share's own answers, never the signed-in board's. The switcher observes every
+drawn column's current view, so when a move writes the cached answers optimistically the counts
+change at once. Each segment observes its column's pages itself and reads the count off the first,
+because a column's answer is an infinite query and `useQueries` cannot hold one; see **A column past
+a page**. Those views also count as active, so a move's `removeQueries({ type: 'inactive' })` leaves
+them alone and drops only the other sorts and years of the two columns, as before.
 
 **Checked by putting each back.** Each was run against the finished feature. The second and third
 were put back together, and each turned only its own case red:
@@ -1147,15 +1147,15 @@ them. **`HoursTally` is shared with the Stats page**, which adds up a year's fin
 rules and says it in the same words — `columnHoursLines` with `'Completed'` — so the two cannot
 read differently about one comparison. See `docs/stats.md`.
 
-**The sum is a fourth copy of the `LengthHours` coalesce**, after the two terminal projections
-and `Sorted`'s Length arm. The Stats page's finishes are a fifth, held to the cards the same way
-by `A_finish_carries_the_name_and_the_length_its_card_prints_for_every_hobby`. The plan offered a shared expression instead, and it would have saved
-one copy of four, because the projections cannot reuse one without an `Invoke`. So a test holds
-the copies together, as each hobby's length-sort test holds `Sorted`'s:
-`The_total_is_the_sum_of_what_the_cards_print_for_every_hobby`. **The sum rounds each title as
-the cards do.** 116 minutes is a card's 1.93 h, and a total of unrounded runtimes drifts from the
-cards above it by a fraction of a minute a title. The test's runtimes are chosen not to divide
-into hundredths for that reason.
+**The sum is a fourth copy of the `LengthHours` coalesce**, after the two terminal projections and
+`Sorted`'s Length arm. The Stats page's finishes are a fifth, held to the cards the same way by
+`A_finish_carries_the_name_and_the_length_its_card_prints_for_every_hobby`. The plan offered a
+shared expression instead, and it would have saved one copy of four, because the projections cannot
+reuse one without an `Invoke`. So a test holds the copies together, as each hobby's length-sort test
+holds `Sorted`'s: `The_total_is_the_sum_of_what_the_cards_print_for_every_hobby`. **The sum rounds
+each title as the cards do.** 116 minutes is a card's 1.93 h, and a total of unrounded runtimes
+drifts from the cards above it by a fraction of a minute a title. The test's runtimes are chosen not
+to divide into hundredths for that reason.
 
 **After a move the count changes at once and the hours follow the refetch.** The optimistic write
 could patch the total with the card's length, and does not. A card carries its length and not
@@ -1453,20 +1453,20 @@ What a caller has to know:
   Left out, the strip above the board goes on naming the column a card was just dragged out of.
   `BoardPage.test.tsx` catches it.
 - `mediaKey(hobby, mediaId)` is `['media', hobby, mediaId]` — one title's journal. The drawer reads
-  it; **the board writes to it**, because a transition stamps `started_at` and can insert a whole new
-  entry. **And a move waits for it**: `onSettled` returns that one invalidation, so the mutation is
-  not over until a journal open on the title has refetched the moved pass. The journal's heading
+  it; **the board writes to it**, because a transition stamps `started_at` and can insert a whole
+  new entry. **And a move waits for it**: `onSettled` returns that one invalidation, so the mutation
+  is not over until a journal open on the title has refetched the moved pass. The journal's heading
   moves the title (`moveAndWait`, a third caller of the one mutation after the drag and the menu),
-  and its form holds still until the moved pass is under it. Turn the `return`
-  back into a `void` and the hold ends with the move's answer, before the refetch: the heading
-  goes back to the column the title left, writable over the pass as it was. *Holds the pass still
-  until the journal has the moved pass under it* in `BoardPage.test.tsx` goes red. A drag or the
-  menu has no journal open, since the drawer covers the board, so nothing observes the key then
-  and the wait costs nothing. It was `gameKey(mediaId)`, keyed on the id alone: media ids are unique across hobbies, so
-  that was not wrong, but two hobbies' detail endpoints answer different shapes and sharing a cache
-  entry between them is a thing that goes wrong once and is very hard to see afterwards. **The
-  drawer is handed its hobby by the board** rather than working it out, which it needs anyway to
-  know which fields a pass of that kind has.
+  and its form holds still until the moved pass is under it. Turn the `return` back into a `void`
+  and the hold ends with the move's answer, before the refetch: the heading goes back to the column
+  the title left, writable over the pass as it was. *Holds the pass still until the journal has the
+  moved pass under it* in `BoardPage.test.tsx` goes red. A drag or the menu has no journal open,
+  since the drawer covers the board, so nothing observes the key then and the wait costs nothing. It
+  was `gameKey(mediaId)`, keyed on the id alone: media ids are unique across hobbies, so that was
+  not wrong, but two hobbies' detail endpoints answer different shapes and sharing a cache entry
+  between them is a thing that goes wrong once and is very hard to see afterwards. **The drawer is
+  handed its hobby by the board** rather than working it out, which it needs anyway to know which
+  fields a pass of that kind has.
 - **What a move refreshes is `settleMove` in `board/settle.ts`**, for its two callers:
   `useBoard`'s move, and `useOffBoardMoves`, the Stats page's journal's, which moves a
   title with no board on screen. The same route and the same refreshing, every key above, and
@@ -1492,17 +1492,17 @@ What a caller has to know:
   from a tile is written into it at once and asked again. What the queue's adds change on the board
   they settle under `['library', hobby]`, as a tile's add does.
 
-**Manual ranking** lives in `log_entries.position`, ordered `position ASC, id DESC`. New entries take
-`min(position) - 1` for their column (`BoardPositions.TopOfColumnAsync`) so a title just added appears
-on top and nothing gets renumbered. **`TopOfColumnAsync` is scoped to `(status, user)` and not to
-hobby**, and that is worth not rediscovering: a film taking `min(position) - 1` lowers a floor the
-games board shares, and moves nothing, because only the relative order inside a column is ever
-read. Its own comment says so. Do not change it. `PUT /api/library/order` takes the column as the board draws it,
-top first, rather than a move-and-index: idempotent, no off-by-one arithmetic, and ids that have since
-left the column are ignored rather than rejected, because a loaded board can legitimately be one drag
-out of date. **What it was not sent goes after what it was, in the order it had**: a board
-draws its loaded pages, or one year, and the rest of the column is numbered below them rather than
-left at numbers that land among them. See **A column past a page**.
+**Manual ranking** lives in `log_entries.position`, ordered `position ASC, id DESC`. New entries
+take `min(position) - 1` for their column (`BoardPositions.TopOfColumnAsync`) so a title just added
+appears on top and nothing gets renumbered. **`TopOfColumnAsync` is scoped to `(status, user)` and
+not to hobby**, and that is worth not rediscovering: a film taking `min(position) - 1` lowers a
+floor the games board shares, and moves nothing, because only the relative order inside a column is
+ever read. Its own comment says so. Do not change it. `PUT /api/library/order` takes the column as
+the board draws it, top first, rather than a move-and-index: idempotent, no off-by-one arithmetic,
+and ids that have since left the column are ignored rather than rejected, because a loaded board can
+legitimately be one drag out of date. **What it was not sent goes after what it was, in the order it
+had**: a board draws its loaded pages, or one year, and the rest of the column is numbered below
+them rather than left at numbers that land among them. See **A column past a page**.
 
 **Sorting never writes.** `sort` ∈ `manual` (default) · `added` · `title` · `rating` · `length` are
 read-only views that leave `position` untouched, which is what lets the UI enable dragging only in

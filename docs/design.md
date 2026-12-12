@@ -630,9 +630,9 @@ What it does is `docs/stats.md`'s, under **The finishes behind a rating**.
   barely off the well.
 - **The list opens in the panel, two across from `sm`**, never over the page.
 - **A row is a cover, a name and the exact rating, the user's pick over a cover and a name**: the
-  row of a header's list, with `★ 8.5` at its end in `ratingTone`'s colour. Its cost is at 1024, the narrowest the panel
-  is beside its neighbour, where two across a long name takes two lines and a few are cut short by
-  the two-line clamp.
+  row of a header's list, with `★ 8.5` at its end in `ratingTone`'s colour. Its cost is at 1024, the
+  narrowest the panel is beside its neighbour, where two across a long name takes two lines and a
+  few are cut short by the two-line clamp.
 - **The columns meet.** Each is `flex-1` with `px-0.5` inside it rather than `gap-1` between, so a
   column's button has no gap. A share's columns are the same shapes as `div`s, with their counts
   muted.
@@ -826,11 +826,11 @@ The look:
   `bg-sunken`: drawn filled, as a chosen length is, chosen and left out looked alike. Their counts
   are the whole backlog's, and the line under them says what is in the draw.
 - **The wheel is 400px across from 768px**, where a full wheel's covers are 55px, larger than the
-  pick row's 48, **and 300 on a phone**. Slices in `fill-well` and `fill-sunken` by turns, with **a `line-soft`
-  hairline between slices**: with an odd number of slices the first and the last share a tone, and
-  three slices drawn without it read as one. The card's genre stripe is an arc six units wide on
-  the rim, from whole class names in `RIM`. The slice it lands on is outlined in the accent, red on
-  Ember and gold on Blood Red, and the pointer is `fill-fg`.
+  pick row's 48, **and 300 on a phone**. Slices in `fill-well` and `fill-sunken` by turns, with **a
+  `line-soft` hairline between slices**: with an odd number of slices the first and the last share a
+  tone, and three slices drawn without it read as one. The card's genre stripe is an arc six units
+  wide on the rim, from whole class names in `RIM`. The slice it lands on is outlined in the accent,
+  red on Ember and gold on Blood Red, and the pointer is `fill-fg`.
 - **It turns for 4 seconds on easeOutCubic**, `cubic-bezier(0.33, 1, 0.68, 1)`. A curve with a
   flatter tail looked stopped about a second before its `transitionend`, and the result arrived
   late.
@@ -1005,8 +1005,9 @@ The look:
 - **The switch is `h-5`, and `h-7` under a coarse pointer**, so the date row keeps its height. It
   is `lib/SmallSwitch.tsx`, shared with the release calendar's *Agenda · Month*.
 - **The year's group has a rule before it from `sm`**, since *Dec* and *2024* read as one label
-  without it; on a phone it is a row after December's with none. **All years' covers are `w-8` at every width**, the phone's: given a
-  stack's `sm:w-full`, a cover in a row is as wide as the panel, and the page ran to 15,764px.
+  without it; on a phone it is a row after December's with none. **All years' covers are `w-8` at
+  every width**, the phone's: given a stack's `sm:w-full`, a cover in a row is as wide as the panel,
+  and the page ran to 15,764px.
 
 ### Your queue
 

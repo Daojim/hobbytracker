@@ -192,15 +192,16 @@ else in the suite is quietly running against an origin it never mentioned.
   than a 413. A body sent anyway is answered while it is still arriving, and the connection drops;
   through Vite's proxy that was a 502 one time in four, which is why the e2e case asks with
   `Expect: 100-continue`. Caddy in front has not been measured doing it; the app never sends one.
-- **Cloudflare turns the icons' `no-cache` into four hours.** Caddy sends `no-cache` for every
-  file outside `/assets`, and `index.html` and the manifest reach a browser that way. The PNGs,
+- **Cloudflare turns the icons' `no-cache` into four hours.** Caddy sends `no-cache` for every file
+  outside `/assets`, and `index.html` and the manifest reach a browser that way. The PNGs,
   `favicon.svg` and `favicon.ico` do not. Measured at `<origin>`, they arrive with
   `Cache-Control: max-age=14400` and `cf-cache-status: REVALIDATED`, while the server's loopback
   port still says `no-cache`. That is the zone's *Browser Cache TTL*, which overrides any origin
   header shorter than itself, on the file types Cloudflare caches by default. The edge revalidates
   with Caddy on every request, so a changed icon is served at once, as the journal icon's deploy
-  measured. **A browser that already fetched the old icon keeps it for up to four hours.** The setting's other choice, *Respect Existing Headers*, would pass `no-cache` through.
-  It is in Cloudflare's dashboard, outside this repository, and has not been changed.
+  measured. **A browser that already fetched the old icon keeps it for up to four hours.** The
+  setting's other choice, *Respect Existing Headers*, would pass `no-cache` through. It is in
+  Cloudflare's dashboard, outside this repository, and has not been changed.
 
 ## Redeploying
 
@@ -249,11 +250,12 @@ Each check reads what `main` has gained since the commit the server is on:
   does not ask the provider beside the release sweep. **A route a parameter cannot match proves
   itself anonymously**: the queue's `GET /api/games/queue` and `GET /api/games/match` answered an
   empty 404 before their deploy, since `{id:int}` matches neither word, and 401 after.
-- **A migration.** Run `git diff --stat <deployed>..main -- backend/src/HobbyTracker.Api/Data/Migrations`.
-  It applies itself when the new API starts, and nothing runs it backwards on the server, so the
-  last nightly backup is the undo. Know when that ran before deploying one that drops or renames
-  anything. **Record the newest migration production has**, with the query under **Proving it**:
-  for a change that is only a migration, that is the one before-and-after there is.
+- **A migration.** Run
+  `git diff --stat <deployed>..main -- backend/src/HobbyTracker.Api/Data/Migrations`. It applies
+  itself when the new API starts, and nothing runs it backwards on the server, so the last nightly
+  backup is the undo. Know when that ran before deploying one that drops or renames anything.
+  **Record the newest migration production has**, with the query under **Proving it**: for a change
+  that is only a migration, that is the one before-and-after there is.
 - **What the public site serves now**, recorded so the check afterwards proves something. That is
   the `/assets/index-*.js` and `.css` that `<origin>/` names, and how many times a string the
   change adds appears in them: zero, now. For a new API route, record what its method answers
@@ -462,10 +464,10 @@ name and tested before it counts, and 14 days are kept. A dump is plain SQL.
 (see `docs/data-model.md`). A picture is already compressed, so `gzip` does little for it, and a
 plain dump writes `bytea` as hex on its row's one line, two characters a byte, which `gzip` then
 takes back down to about the picture's own size. Measured before any picture: the latest dump was
-171,519 bytes for everything ever logged, and the backup disk had 870 GB free. One screenshot is about 90 KB, so a few hundred pictures will outweigh the rest
-of the database, and fourteen days of dumps hold each picture fourteen times, which the disk will
-not notice for a long while. **A row's restore is as before**: a picture's row is one line of the
-`COPY` block, its bytes included.
+171,519 bytes for everything ever logged, and the backup disk had 870 GB free. One screenshot is
+about 90 KB, so a few hundred pictures will outweigh the rest of the database, and fourteen days of
+dumps hold each picture fourteen times, which the disk will not notice for a long while. **A row's
+restore is as before**: a picture's row is one line of the `COPY` block, its bytes included.
 
 **A restore that turns the database back reuses picture ids, and a browser keeps a picture for a
 year.** The picture routes answer `immutable`, on the ground that a new picture is a new id, and

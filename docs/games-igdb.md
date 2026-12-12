@@ -167,10 +167,11 @@ a column**, below.
 
 **A result on your board opens its journal from its name**, as a card's name does. It is the third
 door into the drawer, beside a card and a calendar row (#12), so that a title just found can be
-written about without going to find its card. A name not on your board stays text, because there is no pass to open. The strip
-learns that a title is on the board from the list that names its column, and only once the server
-has answered an add, so a name cannot open a journal before its pass exists. The Discover wall does
-not do this: its page has no drawer, and it was left for later the same day.
+written about without going to find its card. A name not on your board stays text, because there is
+no pass to open. The strip learns that a title is on the board from the list that names its column,
+and only once the server has answered an add, so a name cannot open a journal before its pass
+exists. The Discover wall does not do this: its page has no drawer, and it was left for later the
+same day.
 
 - **The name that opens is in the accent**, where a card's name is plain until the pointer is on
   it. The strip mixes names that open with names that do not, and the accent is what the board's
@@ -255,9 +256,9 @@ opening at the note, are **Searching your notes** in `docs/journal.md`.
   is adding titles, and a board that opened on Notes would send the next game's name to your
   notes. The page's key on the hobby starts each board there.
 - **In Notes the box is named *Search your notes***, with *Search your notes…* inside it, the same
-  on every board, so a screen reader hears the switch flip. Discover's line hides, because it
-  offers titles, and so does the queue's, *Adding a lot at once? Open your queue*. A search that finds nothing says *Nothing in your notes matched “x”.*, the strip's
-  own sentence.
+  on every board, so a screen reader hears the switch flip. Discover's line hides, because it offers
+  titles, and so does the queue's, *Adding a lot at once? Open your queue*. A search that finds
+  nothing says *Nothing in your notes matched “x”.*, the strip's own sentence.
 - **The two searches are two queries, and only the switch's is enabled**, so a search of your
   notes never reaches IGDB's quota. The strip is shown for whichever is.
 - **The results are a card per title, with its cover, in a grid**: three across at 1440, two from
@@ -372,8 +373,8 @@ answer on, and the server's half is **Adding straight to a column** in `docs/boa
   checks again. *Today* and *I don't remember* name no year, so whatever the year box holds is not
   theirs to refuse.
 - **The keyboard goes to the year box once the panel is placed, and never before.** The panel is
-  drawn hidden to be measured, and a hidden box cannot be focused, which the workshop's first
-  shots showed. Focused in the same pass as the measuring, the year box stayed unfocused in a browser and
+  drawn hidden to be measured, and a hidden box cannot be focused, which the workshop's first shots
+  showed. Focused in the same pass as the measuring, the year box stayed unfocused in a browser and
   ten specs went red, while Vitest stayed green, since jsdom has no idea of visibility.
 - **Tab goes round inside it**, the user's pick at the build: the panel is at the end of the page,
   where Tab past either end would walk the page from its bottom. `keepTabIn`, lifted out of
@@ -649,8 +650,8 @@ off a doc page.
   of `game_status`. This is the `game_type` trap a second time** — see **Game types** above, which
   records the first. A deprecated twin here stops being *populated* rather than erroring, so a
   mapping written against `category` comes back absent on every row, defaults to 0, and calls every
-  game day-precision while reading as perfectly correct. `Does_not_read_the_deprecated_release_date_category`
-  asserts the query does not mention either.
+  game day-precision while reading as perfectly correct.
+  `Does_not_read_the_deprecated_release_date_category` asserts the query does not mention either.
 - **Both replacements are reference endpoints whose integer ids are published nowhere**, so the
   string is what gets mapped. `/v4/date_formats` answers `YYYYMMDD`, `YYYYMM`, `YYYY`, `YYYYQ1`
   through `YYYYQ4`, `TBD` — note the spelling, which the deprecated enum documents as `YYYYMMMMDD`
@@ -1030,16 +1031,17 @@ for — "the two should probably agree". A tile is a `GameDto` with a media id, 
 person could have seen and never by views.
 
 **The app's first `IMemoryCache`**, because the lists change daily and every view would otherwise
-re-ask IGDB and rewrite 48 rows. Keyed on the list, the journal day and the place the page starts
-at — see **Load more** for what leaving that last one out does — and expiring after
+re-ask IGDB and rewrite 48 rows. Keyed on the list, the journal day and the place the page starts at
+— see **Load more** for what leaving that last one out does — and expiring after
 `Igdb:DiscoverCacheHours` (6). **From your ratings is the exception, and must be**: keyed that way
-it would hand one person's list to the next, so its two questions are kept under the ids each
-asked about — see its section. **What it holds is IGDB's answer and never the rows**: the upsert runs
-on every view, idempotent and almost always writing nothing. **That is the load-bearing half.** The
-e2e suite truncates `media` with `RESTART IDENTITY` between specs while the API process lives on, so
-a cached media id would name a row that is gone — or, once the sequence came round, a different
-title, and the wrong game would be added with no error. `A_cached_list_still_hands_out_media_ids_that_exist`
-truncates mid-test; caching the DTOs instead fails it and nothing else. A failed fetch is not kept.
+it would hand one person's list to the next, so its two questions are kept under the ids each asked
+about — see its section. **What it holds is IGDB's answer and never the rows**: the upsert runs on
+every view, idempotent and almost always writing nothing. **That is the load-bearing half.** The e2e
+suite truncates `media` with `RESTART IDENTITY` between specs while the API process lives on, so a
+cached media id would name a row that is gone — or, once the sequence came round, a different title,
+and the wrong game would be added with no error.
+`A_cached_list_still_hands_out_media_ids_that_exist` truncates mid-test; caching the DTOs instead
+fails it and nothing else. A failed fetch is not kept.
 
 - **No rate limiter.** Tabs load one list at a time and Load more one page at a time, so a view or
   a click costs at most two IGDB requests — which holds only because a loaded wall is never
