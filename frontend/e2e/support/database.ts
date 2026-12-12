@@ -55,7 +55,10 @@ export function resetDatabase(): void {
   // And discover_hides, which CASCADE reaches from users and from media both. Named so a run
   // plainly starts with nothing hidden from Discover. queued_titles likewise (#32): a run starts
   // with nothing queued.
+  //
+  // sign_up_openings is the one CASCADE would not reach, being nobody's child: an opening left by
+  // one spec would let in somebody the next expects to see turned away.
   psql(
-    'TRUNCATE note_picture_bytes, note_pictures, notes, status_changes, log_entries, discover_hides, queued_titles, games, movies, tv_seasons, tv_shows, anime, media, board_shares, auth_identities, users RESTART IDENTITY CASCADE;',
+    'TRUNCATE note_picture_bytes, note_pictures, notes, status_changes, log_entries, discover_hides, queued_titles, games, movies, tv_seasons, tv_shows, anime, media, board_shares, sign_up_openings, auth_identities, users RESTART IDENTITY CASCADE;',
   );
 }

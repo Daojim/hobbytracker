@@ -1,13 +1,28 @@
 import type { Page, APIRequestContext } from '@playwright/test';
 import { expect } from '@playwright/test';
+import { psql } from './database';
 
 const GOOGLE_STUB = 'http://localhost:5397';
 
-/** Who the stub will say signed in. Everything but `sub` is cosmetic. */
+/**
+ * Who the stub will say signed in. Everything but `sub` is cosmetic, and `cancels` is somebody who
+ * presses Cancel instead.
+ */
 export interface StubIdentity {
   sub?: string;
   email?: string;
   name?: string;
+  cancels?: boolean;
+}
+
+/**
+ * Opens sign-up for one person, as the admin's switch in Settings does.
+ *
+ * The suite runs with it closed, as production does, and a spec's first account is let in as the
+ * first there is. This is for a spec that signs up somebody after that, called before each.
+ */
+export function openSignUp(): void {
+  psql("insert into sign_up_openings (id, closes_at) values (1, now() + interval '1 day');");
 }
 
 /**

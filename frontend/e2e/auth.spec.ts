@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { resetDatabase, psql } from './support/database';
-import { nextSignIn, signIn, signOut, whoAmI } from './support/auth';
+import { nextSignIn, openSignUp, signIn, signOut, whoAmI } from './support/auth';
 import { column, seed } from './support/board';
 
 /**
@@ -45,6 +45,7 @@ test('signing in again is the same account, not a second one', async ({ page }) 
 test('two different google accounts are two people', async ({ page }) => {
   await signIn(page, { sub: 'google-1', email: 'first@example.com', name: 'First' });
   await signOut(page);
+  openSignUp();
   await signIn(page, { sub: 'google-2', email: 'second@example.com', name: 'Second' });
 
   expect((await whoAmI(page.request))!.displayName).toBe('Second');
@@ -155,6 +156,7 @@ test('one person’s board is not the next person’s', async ({ page }) => {
   await page.getByRole('button', { name: 'Sign out' }).click();
   await expect(page).toHaveURL(/\/signin$/);
 
+  openSignUp();
   await signIn(page, { sub: 'google-2', name: 'Second' });
 
   await expect(column(page, 'Backlog').getByRole('listitem')).toHaveCount(0);
@@ -182,6 +184,7 @@ test('the same person at two providers is two accounts until they are linked', a
   // journal. Linking is a feature that does not exist yet; the schema is ready for it.
   await signIn(page, { sub: 'same-1', email: 'jimmy@example.com', name: 'Jimmy' });
   await signOut(page);
+  openSignUp();
   await signIn(page, { sub: 'same-1', email: 'jimmy@example.com', name: 'Jimmy' }, 'discord');
 
   expect(psql('select count(*) from users;')).toBe('2');

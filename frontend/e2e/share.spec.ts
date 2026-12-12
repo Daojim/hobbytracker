@@ -68,8 +68,10 @@ test('a link made in Settings opens the board, read-only, for somebody with no a
   const visitor = await aVisitor(browser);
   await visitor.page.goto(address);
 
+  // Sign-up is closed, so the banner offers no board of the visitor's own: sign-up.spec.ts has it
+  // open.
   await expect(visitor.page.getByRole('banner')).toHaveText(
-    /A board shared from HobbyTracker\. It’s read-only\.\s*Make your own/,
+    'A board shared from HobbyTracker. It’s read-only.',
   );
   await expect(visitor.page.getByRole('heading', { level: 1, name: 'Games' })).toBeVisible();
   await expect(column(visitor.page, 'Backlog').getByText('Celeste')).toBeVisible();

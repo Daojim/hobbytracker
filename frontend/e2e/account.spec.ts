@@ -152,4 +152,35 @@ test.describe('at 1440 × 900, where the Settings panel is taller than the windo
     });
     await expect(page.getByRole('button', { name: 'Cancel' })).toBeInViewport({ ratio: 1 });
   });
+
+  test('and again when the line about sign-up comes in after them', async ({ page }) => {
+    // Two answers, each in its own time, and either can be last. This is the line that says you
+    // could not start another account, held until the counts have arrived and scrolled.
+    //
+    // 800 tall, which is nearer what a laptop's browser leaves a page. At 900 the panel fits with
+    // the line in it, and nothing here would have anything to scroll.
+    await page.setViewportSize({ width: 1440, height: 800 });
+    await signIn(page);
+    await seed(page.request, 'Celeste', 'Completed');
+    await seed(page.request, 'Arrival', 'Backlog', { hobby: 'movies' });
+    await page.reload();
+
+    let letItAnswer = () => {};
+    const held = new Promise<void>((resolve) => {
+      letItAnswer = resolve;
+    });
+    await page.route('**/api/auth/sign-up', async (route) => {
+      await held;
+      await route.continue();
+    });
+
+    await openWarning(page);
+    const warning = page.getByRole('group', { name: 'Delete my account' });
+    await expect(warning).toContainText('1 game and 1 film.');
+    await expect(warning).toBeInViewport({ ratio: 1 });
+
+    letItAnswer();
+    await expect(warning).toContainText('Sign-up is closed, so you couldn’t start another.');
+    await expect(warning).toBeInViewport({ ratio: 1 });
+  });
 });
