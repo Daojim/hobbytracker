@@ -500,8 +500,8 @@
  * names in the order that decides which genre a title is painted as — see `src/hobbies/`.
  *
  * **A board is one hobby, so a hue is only ever read against the others in its own list.** That
- * is why the films below reuse the hue circle rather than working around eleven colours already
- * spent, and it is the one claim to revisit if a year-in-review page ever puts both on a screen.
+ * is why the films below reuse the hue circle rather than working around the games' colours, and
+ * it is the one claim to revisit if a page ever puts two hobbies on a screen.
  *
  * Every lightness sits in [0.48, 0.75] — the band that stays visible against every theme's
  * surface, light or dark, which is why none of them needs a variant. **The band is necessary and
@@ -612,8 +612,7 @@
    * Three whole palettes were rendered again — on a real board in all eight themes, with every
    * pair's separation printed — and the user picked *Shared vocabulary*: seven of the ten hues
    * are the films list's above, so only the three words television owns outright are minted
-   * here. A documentary is the same evening on either board, and the year-in-review page is the
-   * one screen that will put two hobbies together, which is where a divergence would show.
+   * here. A documentary is the same evening on either board, so it wears the same colour on both.
    * Sci-Fi & Fantasy takes science-fiction's cyan and Action & Adventure takes action's orange,
    * so `hobbies/tv.ts` points at those tokens rather than adding two more.
    *
@@ -633,12 +632,11 @@
   --color-genre-war-politics: oklch(0.53 0.16 15);
 
   /*
-   * Anime, and the longest of the four blocks because anime's vocabulary is mostly its own.
+   * Anime, whose vocabulary is mostly its own.
    *
-   * Thirteen genres where games has eleven and the two TMDB lists have ten, and seven hues
+   * Thirteen genres where games has nineteen and the two TMDB lists have ten, and seven hues
    * minted here — the rest are the films list's, on television's shared-vocabulary argument
-   * exactly: a horror is the same evening on either board, and the year-in-review page is the
-   * one screen that will put two hobbies together. `hobbies/anime.ts` points Sci-Fi at
+   * exactly: a horror is the same evening on either board. `hobbies/anime.ts` points Sci-Fi at
    * science-fiction's cyan and takes Horror, Romance, Comedy, Action and Drama unchanged.
    *
    * **MAL flattens genres, themes and demographics into one array**, which is why four of the

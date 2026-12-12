@@ -364,8 +364,9 @@ export function EntryForm({
    * from the show's *total* would offer episode 19 of a season with nine in it, and a fixed
    * length would be right only by coincidence — the seasons here are 3, 9 and 10.
    *
-   * Empty while no season is chosen, which is not a gap: it is the pair the API refuses —
-   * an episode with no season — kept out of reach without a second rule to state it.
+   * Empty while no season is chosen, which is not a gap: it keeps an episode with no season, which
+   * says nothing about a show, out of reach here. `sendIfValid` says it once more, and nothing
+   * behind this form does.
    */
   const chosen = seasonOptions.find((one) => String(one.number) === season);
 

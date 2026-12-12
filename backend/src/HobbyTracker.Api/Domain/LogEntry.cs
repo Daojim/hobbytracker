@@ -73,17 +73,19 @@ public class LogEntry
     /// same argument <see cref="Platform"/> makes about IGDB's list, and it matters more here,
     /// because a show can be re-cut upstream and a season count can change under a record.
     ///
-    /// Named without a hobby in it because anime will use it unchanged.
+    /// Television's alone today: an anime's cour is its own title, so its pass has an episode and
+    /// no season.
     /// </summary>
     public int? SeasonNumber { get; set; }
 
     /// <summary>
-    /// Which episode of <see cref="SeasonNumber"/> this pass has reached.
+    /// Which episode this pass has reached: of <see cref="SeasonNumber"/> on a show, and of the
+    /// title itself on an anime.
     ///
-    /// **Only meaningful with a season**, which `ck_log_entries_episode_needs_season` enforces:
-    /// "episode 7" alone says nothing, seven of which season? The other way round is fine and
-    /// means something real — a season with no episode is knowing where you are to the season
-    /// and no further.
+    /// **Nothing in the database pairs it with a season**, because that rule is television's alone
+    /// and a check cannot ask which hobby a row is. The show's form holds it: there "episode 7"
+    /// alone says nothing, seven of which season? The other way round is fine and means something
+    /// real — a season with no episode is knowing where you are to the season and no further.
     ///
     /// There is no episode zero, so unlike a season this one starts at 1.
     /// </summary>

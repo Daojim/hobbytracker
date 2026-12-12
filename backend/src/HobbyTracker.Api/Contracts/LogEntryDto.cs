@@ -91,7 +91,7 @@ public sealed record CreateLogEntryRequest(
     DateTimeOffset? CompletedAt,
     [PlaytimeHours] decimal? HoursPlayed,
 
-    // Defaulted, and only these two are. They are meaningless for two of the three
+    // Defaulted, as the years below are and nothing else is. They are meaningless for most
     // hobbies, so a games or films caller should not have to say so - the same argument
     // PassFields makes on the client about a control a hobby does not have. It changes
     // nothing on the wire: an absent JSON field binds to null either way, which is
@@ -140,7 +140,7 @@ public sealed record UpdateLogEntryRequest(
     DateTimeOffset? CompletedAt,
     [PlaytimeHours] decimal? HoursPlayed,
 
-    // Defaulted, and only these two are. They are meaningless for two of the three
+    // Defaulted, as the years below are and nothing else is. They are meaningless for most
     // hobbies, so a games or films caller should not have to say so - the same argument
     // PassFields makes on the client about a control a hobby does not have. It changes
     // nothing on the wire: an absent JSON field binds to null either way, which is
