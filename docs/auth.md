@@ -14,7 +14,7 @@ person who wrote it.
 | Session | **An httpOnly cookie with a date on it**, self-contained and encrypted — thirty days, sliding. Not a JWT, and no sessions table |
 | Mechanism | **The framework's generic `AddOAuth`**, not the `AddGoogle` package and not hand-rolled |
 | Providers | **Google and Discord**, both required at boot |
-| Accounts | **Anyone can sign up.** Real multi-user, one board each |
+| Accounts | Real multi-user, one board each, and **sign-up is closed: the admin opens it in Settings for one person, and it closes itself**, behind them or after a day, the user's pick over an invite link, a switch left open until it is closed and a setting on the server alone. See **Closing sign-up** |
 | Scoping | **An injected `ICurrentUser`**, not an EF global query filter |
 | Existing data | **Discarded** when `user_id` became `NOT NULL`. The catalogue rows stayed |
 | Deleting | **A tinted row under *Your data* on every board, opening into a warning that asks for the word *delete***, in any case, before its filled button works. It names the sign-in, counts each board in the hobby's own word, and says the nightly backups keep a copy for about two weeks. **`DELETE /api/account` deletes one `users` row and the database cascades the rest**; `SessionValidator` checks every cookie against its account, so every other device is signed out at its next request rather than left as a user with no row. Afterwards the sign-in card reads *Account deleted*. #8. See **Deleting an account** |
@@ -54,7 +54,8 @@ Each was found by running the thing, not by reading it.
   land somewhere the app cannot read.
 - **`OnRedirectToLogin` is overridden to a 401.** Without it an unauthenticated API call gets a 302
   to a login page, fetch follows it, and the caller gets 200 and a lump of HTML, then fails parsing
-  JSON miles from the cause.
+  JSON miles from the cause. Since .NET 10 an `[ApiController]`, as every one here is, answers so by
+  itself: the 403 beside it was taken out and `/api/sign-up` still refused with one.
 - **`CorrelationCookie.SameSite` defaults to `None`**, which browsers refuse without `Secure`, so the
   flow fails on plain-http localhost naming nothing useful. `Lax` is enough — the callback is a
   top-level navigation — and the session cookie is `Lax` and **not `Strict`**, which would withhold
@@ -228,6 +229,95 @@ test that was never red proves nothing.**
 free IGDB traffic plus an unbounded write into `media`. That puts the maintenance refresh routes
 behind a session, accepted rather than worked around. `SharedController` is the deliberate
 exception, six reads and no writes: see **Sharing a board**.
+
+### Closing sign-up
+
+**Nobody new can make an account unless sign-up is open, and everybody with one signs in as
+before.** What a stranger's account could cost was resources, never privacy: rows into `media`
+without end, IGDB's and TMDB's limits, a gigabyte of pictures each in every nightly dump and, the
+real risk, HowLongToBeat lookups from the server's own address, at a site with a history of blocking
+unofficial clients. How each part was picked is `docs/plans/closing-sign-up.md`, and what the
+switch, the sign-in page and a share look like is `docs/design.md`'s.
+
+**One class decides, `SignUpService`**, for what a page says and for what a sign-in does, so the
+two cannot disagree. Three things let somebody new in:
+
+- **`Auth:AllowNewAccounts`**, the server's own setting, which leaves it open to everybody for good.
+  False unless it is set: true on a development machine, and on a server only where
+  `ALLOW_NEW_ACCOUNTS` says so (`docs/deploy.md`).
+- **An opening**, the one row `sign_up_openings` can hold, saying when it closes. **The save that
+  makes an account deletes it**, so the two happen together or not at all, and two people at one
+  opening are settled by Postgres: the slower save finds no row to delete, a
+  `DbUpdateConcurrencyException`. `AuthService` then looks for the account once more before it
+  refuses, since the quicker one may be the same person in another tab.
+- **There being no account at all.** A fresh install would otherwise lock out whoever installed it,
+  with no admin there to open anything.
+
+| Route | |
+|---|---|
+| `GET /api/auth/sign-up` | anonymous: `{ open }` and nothing else, for the sign-in page and a share |
+| `GET /api/sign-up` | the admin's: `{ open, closesAt, newest }`, `newest` the newest account that is not their own. **403** for anybody else |
+| `PUT /api/sign-up` | opens it for a day. Open already, the day starts again |
+| `DELETE /api/sign-up` | closes it. Both answer **200** and the state they leave, so a press on *Closed* that finds a friend already in shows who it was |
+
+- **The switch is the admin's by `AdminOnly`, the app's first authorization policy**, which reads
+  `users.role` on each request: in the cookie, a role would be believed for thirty days after it was
+  taken away. `SignUpController` is apart from `AuthController` for `AccountController`'s reason,
+  below, and `GET /api/auth/me` says `isAdmin`, so nobody else's Settings asks a route that would
+  refuse it.
+- **An opening belongs to nobody**, so it does not go with the account that opened it: an admin who
+  means to delete theirs and start again can open it first.
+- **Somebody with an account who presses the other provider is refused too.** They used to be given
+  a second, empty board.
+
+**A sign-in that comes to nothing lands on the sign-in page, which reads why off the address**:
+`/signin?refused=google`, or `/signin?unfinished` for a *Cancel* at the provider, a callback with no
+sign-in behind it and a provider that failed. The callback is the handler's address and no page of
+ours, so each of those was a 500 of raw JSON, shown to somebody in the middle of signing in.
+
+**What fails quietly here**, each found by running it:
+
+- **`context.Fail()` in `OnCreatingTicket` does nothing.** The generic handler never reads it, and
+  signs the browser in as nobody. So a refusal is thrown, and `OnRemoteFailure` makes it the
+  address.
+- **A sign-in that failed is logged by `ExternalSignIn` or not at all.** The handler's own line is
+  under the level the framework is logged at, and the page can only say to try again. A refusal and
+  a *Cancel* are nobody's fault, and neither is logged as one.
+- **The sign-in page asks whether sign-up is open after `useForgetSession`, never before.** That
+  empties the cache, and a question on its way goes with it, unanswered: the line would be missing
+  for exactly the people who have just signed out or deleted an account.
+- **`useSignUpOpen` answers true, false, or undefined until it is known**, because a page makes a
+  claim of it: *Make your own* waits for true and *closed* for false, and a server that cannot be
+  reached leaves both unsaid.
+- **A read of the switch can land after a press on it**, with the answer from before, so a press
+  cancels it first. And Settings asks afresh each time it opens, whatever was kept: this is the one
+  thing there that somebody else changes.
+
+**Checked by putting each fault back**, one at a time in a copy of the tree. The server's, against
+`SignUpTests` (20 cases), `SignInFailureTests` (8) and the classes they touch; *then* is the next
+fault, planted in turn:
+
+| Fault planted | Red |
+|---|---|
+| Everybody let in, opening or not | *somebody new is refused*, and eight more |
+| Sign-up asked before whether they have an account | *somebody with an account signs in while it is closed*, *a returning account leaves it open*, and the callback's own |
+| The opening left open behind them | *opened it lets the next new account in and closes behind them*, *two strangers at one opening*, and three more |
+| The race not caught, then the second look left out | *two strangers at one opening* and *one person in two tabs*, then the second alone |
+| The day never up, then open for the instant it closes, then shut an hour early | *an opening past its day*, twice, then *an opening lets somebody in until its day is up* |
+| No first account | *with no account at all*, *nobody is told it is closed before there is an account* |
+| The setting ignored by a sign-in, then by the switch, then a time promised for it | *the setting leaves it open to everybody*, each; the first takes eleven of `AuthServiceTests` with it |
+| The page never told of an opening, then told who came in last | *anybody is told whether it is open*, each |
+| Your own account named as the newest, then the oldest | *names the newest account that is not yours*, each |
+| The switch anybody's who is signed in, then the policy asking only for an account | *only the admin*, each |
+| Everybody told they are the admin | *says who the admin is to them alone* |
+| Open for a week, then opening again changing nothing | *opening lasts a day, and opening again starts it again*, each |
+| Two tabs pressing Open a 500, then a second opening allowed | *two tabs pressing open*, then `SchemaTests`' *rejects a second opening* |
+| Closing that closes nothing | *closing it shuts the door* |
+| `context.Fail()` for the exception, then a refusal told as a failure, then naming no provider, then logged as a fault | *somebody refused lands on the sign-in page*, each |
+| A failure left to the handler, then not written down | *a callback with no sign-in behind it* and *a provider that fails*, each |
+| *Cancel* treated as a failure | *cancelling at the provider*, on the log alone: it lands in the same place |
+
+The app's 39 were each caught too, and that table is in `docs/plans/closing-sign-up.md`.
 
 ### Deleting an account
 
@@ -490,9 +580,9 @@ so the name never leaves the database for a share that does not show it, and onl
 **The routing table says which routes are open to nobody.** *The only routes open to nobody are
 signing in and reading a share* reads `EndpointDataSource` rather than the controllers, so a write
 on the share's controller, or a new controller with no `[Authorize]`, changes its list:
-`GET api/auth/me`, `GET api/auth/{provider}/start`, `POST api/auth/logout`, and the share's six
-`GET`s. *A share answers reads and nothing else* sends POST, PUT, PATCH and DELETE to every one of
-them and gets 405.
+`GET api/auth/me`, `GET api/auth/sign-up`, `GET api/auth/{provider}/start`, `POST api/auth/logout`,
+and the share's six `GET`s. *A share answers reads and nothing else* sends POST, PUT, PATCH and
+DELETE to every one of those six and gets 405.
 
 **Deleting the account kills the share**, through the cascade from `users`, as it takes every pass.
 
@@ -553,9 +643,9 @@ in Settings and the dialog it opens, and the share's requests (`queries.ts`, `pa
 share's words are `lib/voice.ts`; see `docs/design.md`.
 
 - **The pages sit outside `RequireSession` and ask nothing of the session.** Every request goes to
-  the share's own routes, and none to `/api/library` or `/api/auth/me`. `test/share.ts` serves
-  neither, so a page that asked would fail on MSW's unhandled request rather than quietly drawing
-  somebody's board.
+  the share's own routes but one, `GET /api/auth/sign-up`, which says whether *Make your own* is
+  there. None goes to `/api/library` or `/api/auth/me`: `test/share.ts` serves neither, so a page
+  that asked would fail on MSW's unhandled request rather than quietly drawing somebody's board.
 - **Everything a share reads is cached under `['shared', token, …]`, never under
   `['library', …]`.** An owner who opens their own link and follows *Make your own* lands on their
   board in the same app, holding the same cache, and a share's columns leave the note out. Kept
@@ -691,10 +781,9 @@ also matches *Finished each month*, so it asks with `exact: true`, as `stats.spe
   or in `docs/history.md`.
 - **The workshop's own example cannot happen yet.** It was *Make your own* on a films share landing
   on the films board, but only the games board can be shared (`share` is `null` on every other
-  hobby's definition), so a films share made by hand against the API opens the dead link's card,
-  whose *Make your own board* goes to `/`. *Make your own* on a games share lands on the games
-  board, where it always landed for a stranger. The return address is there for the day a second
-  board can be shared, and for every session that ends somewhere other than the first board.
+  hobby's definition), and while sign-up is closed no share has the link at all. The return address
+  is there for the day a second board can be shared, and for every session that ends somewhere other
+  than the first board.
 - **The sign-in page's heading is *HobbyTracker*, as the board's header is.** A test that
   finds the sign-in screen by its heading finds the board as well, and one asserting the screen is
   absent passes for nothing; `App.test.tsx` finds it by a provider's link.
@@ -750,25 +839,12 @@ Named so they are not rediscovered.
   than a gap. **Email is informational and never a login key**, because providers reuse addresses and
   trusting one to merge accounts would let anybody who can get an address at either walk into the
   other's journal.
-- **`Auth:AllowNewAccounts` does not exist, and sign-up is wide open.** Correct while this ran on
-  localhost; on a public hostname it means anybody who finds the address gets an account. The
-  *scoping* is sound — nineteen tests, each checked red — so nobody reads anybody else's journal.
-  The exposure is resources: unbounded rows into `media`, the IGDB quota against a 4 req/s limit,
-  TMDB's against roughly 40 req/s, and unbounded HowLongToBeat lookups **from whatever address the
-  app is deployed on**, at a site with a documented history of blocking unofficial clients. That
-  last one is the real risk. **The disk is one too**: pictures are capped at 1 GB an account, which
-  bounds one account and not how many get made, and every nightly dump holds them again. Sign-up
-  was kept open when that was weighed, at #18. Until the setting exists
-  the gate belongs *in front of* the app rather than in it. Design when it is wanted: a bool on
-  `AuthOptions`, checked in `AuthService.SignInAsync` **before creating a user** so existing
-  accounts keep working while it is off, and flippable by environment variable without a rebuild.
-  One wrinkle — throwing inside `OnCreatingTicket` surfaces as a 500, and a refusal wants a real
-  error path. It is first in `docs/plans/open-items.md`.
-- **`users.role` has one reader, the cap on an account's pictures**, which `admin` does not have
-  (#18). It defaults to `"user"`, and nothing in the app grants `admin`: it is one `UPDATE`, in
-  `docs/deploy.md`. **Any signed-in account can still call the five refresh routes.** The IGDB and
-  TMDB refreshes re-fetch every title *anybody* has logged. With sign-up open, that is the same
-  exposure as `Auth:AllowNewAccounts` above. The same role checked on those routes would close it.
+- **The admin's role on the five refresh routes.** Any signed-in account can call them, and the
+  IGDB and TMDB ones re-fetch every title *anybody* has logged. With sign-up closed that is whoever
+  has an account already, and `[Authorize(Policy = AdminOnly.Policy)]` on each would close it.
+- **Anything that grants the role.** `users.role` defaults to `"user"`, and `admin` is one `UPDATE`,
+  in `docs/deploy.md`. Two things read it: `AdminOnly`, and the cap on an account's pictures, which
+  the admin's does not have (#18).
 
 ### The test harnesses
 
@@ -777,9 +853,14 @@ Named so they are not rediscovered.
 division is deliberate: they are about authorization and scoping, and the OAuth dance that decides
 *who you are* is proved end to end against the stub instead. `DatabaseTestBase` creates a user after
 the reset and signs `Client` in as them, which is why the tests that predate ownership needed no
-edit; `ClientFor(userId)` gives a second person and `AnonymousClient` none. **The one exception is
-`AccountEndpointTests.CookieHost`**, a host that reads a real session cookie, because the trap it
-covers lives in the cookie scheme's events. See **Deleting an account**.
+edit; `ClientFor(userId)` gives a second person and `AnonymousClient` none. **Two hosts
+read a real session cookie instead.** `AccountEndpointTests.CookieHost` does because the trap it
+covers lives in the cookie scheme's events; see **Deleting an account**. `SignInFailureTests` runs
+the framework's own OAuth handler too, the provider answering from memory, because where a failed
+sign-in leaves the browser is the handler's to say. **It has to keep real time**: the cookie pairing
+a callback with its sign-in is dated by the host's clock and dropped by the real one, so on the
+suite's stopped clock every case ends in *Correlation failed*, and one about *Cancel* passes without
+testing it. The case that signs somebody in by the same flow is what showed it.
 
 **`Infrastructure/SqlRecorder.cs` is a host that records every command it sends**, beside the
 interceptors production has, for a promise a response cannot keep: that a route did *not* read
@@ -794,7 +875,7 @@ passing quietly; a `code_verifier` that does not hash to it is a 400, the wrong 
 401, user-info without its bearer a 401, and a code works exactly once. It serves **Discord's shape
 at Discord's address** too, so the specs prove `ExternalSignIn` reads both rather than reading a
 shape the stub was told to produce. `POST /__identity` chooses who signs in next, which is what makes
-the two-user specs expressible.
+the two-user specs expressible, or that they press *Cancel*.
 
 **Every spec signs in in its `beforeEach`, and seeds through `page.request`.** Playwright's standalone
 `request` fixture keeps its own cookie jar, so signing the page in leaves the seeding anonymous.
@@ -803,6 +884,7 @@ the two-user specs expressible.
 `/signin` with no address, one after a session ends on the films board, and one after signing out
 of it. `nextSignIn` tells the stub who signs in next without starting the flow. Until then every
 spec went straight to the start route, past the page, so nothing pressed one of its links.
+`sign-up.spec.ts` presses one in each of its five.
 
 **A component test that signs out needs the session probe to change its answer.** The sign-in
 page empties the cache once it is drawn, and the test client keeps nothing nobody is reading, so

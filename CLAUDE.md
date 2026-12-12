@@ -41,7 +41,7 @@ tripwires; a rule whose frontmatter does not parse loads in every session instea
 | `LibraryService`, `LibraryController`, `frontend/src/board/`, `frontend/src/pick/` | `docs/board.md` |
 | `frontend/src/journal/`, `LogEntryService`, `NoteService`, `NotePicturesController`, `PictureFormat`, `lib/shrink.ts` | `docs/journal.md` |
 | `frontend/src/index.css`, `src/theme/`, `frontend/icons/`, `frontend/public/`, anything about colour, contrast or width | `docs/design.md` |
-| `AuthService`, `AuthController`, `AccountService`, `AccountController`, `SessionValidator`, `Program.cs`'s auth block, `frontend/src/shell/`, `frontend/src/account/` | `docs/auth.md` |
+| `AuthService`, `AuthController`, `ExternalSignIn`, `SignUpService`, `SignUpController`, `AdminOnly`, `AccountService`, `AccountController`, `SessionValidator`, `Program.cs`'s auth block, `frontend/src/shell/`, `frontend/src/account/` | `docs/auth.md` |
 | `StatsService`, `StatsController`, `HoursTally`, `frontend/src/stats/` | `docs/stats.md` |
 | `frontend/src/export/`, `LibraryService.ExportAsync`, `ExportTitleDto`, the *Your data* group in Settings | `docs/export.md` |
 | `frontend/src/news/`, `users.seen_change`, `PUT /api/account/seen-change`, a `lazy` import anywhere, `docs/history.md`'s *In the app* lines | `docs/design.md` — **What's new** — then `docs/deploy.md` for a page left open across a deploy and `docs/auth.md` for the marker |
@@ -235,11 +235,10 @@ by a place in an order that has changed: auth was deferred three times and HowLo
 forward, and each reorder broke every "by Phase 4".
 
 **Open, and named so it is not rediscovered**: what a tile says while an add is on its way, and
-`Season` left out of the game-type filter (`docs/games-igdb.md`); linking a second provider,
-sign-up left open without `Auth:AllowNewAccounts`, and the refresh routes any account can call
-(`docs/auth.md`, **Not built yet**); and a +1 episode button on Watching cards, noted for the
-other hobbies. **`docs/plans/open-items.md`** is the review of 10 December 2026, weighed for one
-developer: what is worth doing, and in what order.
+`Season` left out of the game-type filter (`docs/games-igdb.md`); linking a second provider, and
+the refresh routes any account can call (`docs/auth.md`, **Not built yet**); and a +1 episode
+button on Watching cards, noted for the other hobbies. **`docs/plans/open-items.md`** is the
+review of 10 December 2026, weighed for one developer: what is worth doing, and in what order.
 
 ## The plan archive
 

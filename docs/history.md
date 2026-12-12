@@ -400,4 +400,20 @@
       3,672 have none. The board, the calendar, search, Discover, the queue and the refresh all ask
       one expression what is out, so it was one change and every one of them followed.
       In the app: `2026-12-12-beta-before-release`
+- [x] Closing sign-up. The site is public, and anybody who found the address could make an account:
+      never a way into somebody else's journal, but a way to spend IGDB's limits, the server's disk
+      and its welcome at HowLongToBeat, which has blocked unofficial clients before. Nobody new can
+      now, and everybody with an account signs in as they did. When somebody you know wants to try
+      the app, a switch in Settings, drawn for the account the app is run for and nobody else, opens
+      sign-up for one person and closes itself, behind them or after a day: the user's pick over the
+      recommended invite link. An opening is a row in the database, and the save that makes an
+      account deletes it, so two people arriving at once get one place between them and the slower
+      is turned away. The sign-in page says sign-up is closed before anybody tries, a refusal says
+      which sign-in had no account, and a share offers a visitor a board of their own only while
+      they could make one. Reading the code for it turned up two things nobody had reported:
+      *Cancel* at Google or Discord ended on a page of raw JSON, and somebody with an account who
+      pressed the other provider was given a second, empty board. Both now come back to the sign-in
+      page. Six choices in two rounds, five of them the recommendation, and the built pages match
+      the picked renders to the pixel.
+      In the app: `2026-12-12-sign-up-closed`
 - [ ] Books and music, on hold — each would be a sibling detail table plus its source integration

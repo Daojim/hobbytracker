@@ -77,6 +77,12 @@ public class HobbyTrackerDbContext(DbContextOptions<HobbyTrackerDbContext> optio
     /// </summary>
     public DbSet<QueuedTitle> QueuedTitles => Set<QueuedTitle>();
 
+    /// <summary>
+    /// Sign-up, open for one person: one row, or none, which is closed. Nobody's child, so nothing
+    /// cascades to it. See SignUpService.
+    /// </summary>
+    public DbSet<SignUpOpening> SignUpOpenings => Set<SignUpOpening>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // Mapping lives in one IEntityTypeConfiguration<T> per entity under

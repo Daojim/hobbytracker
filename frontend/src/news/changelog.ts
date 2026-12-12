@@ -138,4 +138,11 @@ export const CHANGES: readonly Change[] = [
       'A game in alpha or beta with its release still to come now stays on *Coming soon*, and a search offers *Add to calendar* for it.',
     history: 'A beta before its release.',
   },
+  {
+    slug: '2026-12-12-sign-up-closed',
+    heading: 'Sign-up is closed for now',
+    sentence:
+      'Nobody new can make an account unless sign-up is opened for them, and yours works as it always has.',
+    history: 'Closing sign-up.',
+  },
 ];

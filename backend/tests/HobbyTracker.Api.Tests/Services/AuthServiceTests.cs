@@ -16,6 +16,12 @@ namespace HobbyTracker.Api.Tests.Services;
 [Collection(DatabaseCollection.Name)]
 public sealed class AuthServiceTests(PostgresFixture postgres) : DatabaseTestBase(postgres)
 {
+    /// <summary>
+    /// Open, because everything here is about who a sign-in is and not about whether they may have
+    /// an account. That is <c>SignUpTests</c>', on a host that is closed.
+    /// </summary>
+    protected override bool AllowNewAccounts => true;
+
     [Fact]
     public async Task Creates_a_user_and_an_identity_on_a_first_sign_in()
     {
@@ -137,8 +143,9 @@ public sealed class AuthServiceTests(PostgresFixture postgres) : DatabaseTestBas
         new("google", subject, email, displayName);
 
     private Task<User> SignInAsync(ExternalIdentity identity) =>
-        WithScopeAsync(services =>
-            services.GetRequiredService<IAuthService>().SignInAsync(identity, Ct));
+        WithScopeAsync(async services =>
+            (await services.GetRequiredService<IAuthService>().SignInAsync(identity, Ct))
+                .ShouldNotBeNull());
 
     private Task<User> UserAsync(int id) =>
         WithDbAsync(db => db.Users.AsNoTracking().SingleAsync(user => user.Id == id, Ct));

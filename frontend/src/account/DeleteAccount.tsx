@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { accountKey, getAccount } from '../api/account';
+import { useSignUpOpen } from '../shell/useSignUpOpen';
 import { describeDeletion } from './warning';
 import type { useDeleteAccount } from './useDeleteAccount';
 
@@ -78,6 +79,10 @@ function Warning({ deletion, onCancel }: { deletion: Deletion; onCancel: () => v
   // may have changed since. Until it arrives, or if it never does, the sentence goes without.
   const account = useQuery({ queryKey: accountKey, queryFn: getAccount, staleTime: 0, gcTime: 0 });
 
+  // Whether another account could be started afterwards. Somebody who means to clear everything
+  // and begin again has to hear that they could not before they delete, and not on the sign-in page.
+  const closed = useSignUpOpen() === false;
+
   // The keyboard goes where the next step is. Without scrolling, so the scroll is the warning's,
   // with its scroll margin under the buttons.
   useEffect(() => {
@@ -86,11 +91,12 @@ function Warning({ deletion, onCancel }: { deletion: Deletion; onCancel: () => v
 
   // The warning scrolls itself into view, because the panel is taller than most windows and the
   // row sits at its foot. Once as it opens, and again when the counts arrive: they add two lines
-  // to the sentence and pushed the buttons back off a 900px window the first time. `nearest`
-  // does nothing when it is already in view. jsdom has no scrollIntoView, hence the optional call.
+  // to the sentence and pushed the buttons back off a 900px window the first time. And again when
+  // the line about sign-up does, which is another answer in its own time. `nearest` does nothing
+  // when it is already in view. jsdom has no scrollIntoView, hence the optional call.
   useEffect(() => {
     box.current?.scrollIntoView?.({ block: 'nearest' });
-  }, [account.data]);
+  }, [account.data, closed]);
 
   const confirmed = typed.trim().toLowerCase() === 'delete';
   const busy = deletion.isPending;
@@ -110,6 +116,7 @@ function Warning({ deletion, onCancel }: { deletion: Deletion; onCancel: () => v
         <p id={`${ids}-undo`} className="font-semibold">
           It can’t be undone.
         </p>
+        {closed && <p id={`${ids}-closed`}>Sign-up is closed, so you couldn’t start another.</p>}
         <p id={`${ids}-backups`} className="text-muted">
           The nightly backups keep a copy for about two weeks, then that goes too.
         </p>
@@ -137,7 +144,7 @@ function Warning({ deletion, onCancel }: { deletion: Deletion; onCancel: () => v
               value={typed}
               onChange={(event) => setTyped(event.target.value)}
               readOnly={busy}
-              aria-describedby={`${ids}-what ${ids}-undo ${ids}-backups`}
+              aria-describedby={`${ids}-what ${ids}-undo ${closed ? `${ids}-closed ` : ''}${ids}-backups`}
               autoComplete="off"
               autoCapitalize="none"
               autoCorrect="off"

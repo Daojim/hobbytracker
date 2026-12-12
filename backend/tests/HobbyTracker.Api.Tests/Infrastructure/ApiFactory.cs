@@ -34,6 +34,7 @@ public sealed class ApiFactory(
     string timeZone = "America/New_York",
     string googleClientId = "test-google-client",
     string? publicOrigin = null,
+    bool allowNewAccounts = false,
     FakeSteamClient? steam = null,
     FakeOpenCriticClient? openCritic = null,
     FakeWikidataClient? wikidata = null)
@@ -94,6 +95,9 @@ public sealed class ApiFactory(
                 ["Auth:Discord:AuthorizationEndpoint"] = DiscordAuthorizationEndpoint,
                 ["Auth:Discord:TokenEndpoint"] = "https://stub.invalid/discord/token",
                 ["Auth:Discord:UserInfoEndpoint"] = "https://stub.invalid/discord/userinfo",
+
+                // Closed unless a test opens it, because closed is what production is.
+                ["Auth:AllowNewAccounts"] = allowNewAccounts ? "true" : "false",
 
                 // Pinned rather than inherited from appsettings.json, so the dates these tests
                 // assert on cannot be moved by an edit to a file they never mention.

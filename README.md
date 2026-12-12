@@ -209,8 +209,11 @@ cp deploy/.env.example deploy/.env     # fill it in, then chmod 600
 docker compose -f deploy/compose.yml up -d --build
 ```
 
-**Anyone who can reach it can sign up.** Nobody reads anybody else's journal, but there is no
-invite gate yet, so put an access policy in front of it or keep the address to yourself.
+**Nobody new can sign up unless you let them.** The first account is let in, so that one is yours,
+and after it sign-up is closed. Make yours the admin's, one `UPDATE` in
+[docs/deploy.md](docs/deploy.md), and its Settings has a switch that opens sign-up for one person
+and closes itself behind them, or after a day. `ALLOW_NEW_ACCOUNTS=true` in `.env` leaves it open
+to everybody instead.
 
 ## Tests
 

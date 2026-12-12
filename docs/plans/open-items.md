@@ -1,9 +1,9 @@
 # Open items
 
 **What could be improved, from a review of the whole project on 10 December 2026**, weighed for
-one developer who is also nearly the only user. The site is still public with sign-up open, which
-is why the security items stay on the list. Nothing here is planned yet. Each item gives a rough
-time, what it gains, and whether it is worth doing. `docs/auth.md`'s *Not built yet* and
+one developer who is also nearly the only user. The site is public, which is why the security
+items stay on the list. Nothing here is planned yet. Each item gives a rough time, what it gains,
+and whether it is worth doing. `docs/auth.md`'s *Not built yet* and
 CLAUDE.md's *What is next* hold the rest of what is open.
 
 The times include writing the tests first and running the suites. Every figure is from that day,
@@ -11,13 +11,7 @@ so re-measure before acting on one.
 
 ## Worth doing, in this order
 
-1. **Close sign-up: `Auth:AllowNewAccounts`.** 2–3 hours. Strangers can no longer make accounts,
-   existing ones keep working, and an environment variable switches it back without a rebuild.
-   While you are the only user it also stands in for rate limiting and for role-checking the five
-   refresh routes. Its design is already in `docs/auth.md`'s *Not built yet*, and a share link is how
-   anybody else sees a board. A feature like any other: workshop what a refused sign-in says,
-   then build and deploy.
-2. **Patch and minor updates, with `react-router`'s advisory.** 30–60 minutes and a full run.
+1. **Patch and minor updates, with `react-router`'s advisory.** 30–60 minutes and a full run.
    `npm audit` reported one high-severity advisory in `react-router`, a cross-scheme CSRF bypass in
    its Origin check (GHSA-8wpx-2pj4-ggvx). `npm audit fix` resolves it within 8.x, where 8.5.4 is
    the newest; whether it reaches an app that runs only in the browser was not checked. Also
@@ -27,19 +21,19 @@ so re-measure before acting on one.
    packages. **Major versions are held back on purpose**, each its own change with a reason:
    EF Core, Npgsql and EFCore.NamingConventions 11 (.NET 10 is the long-term release), MSW 3,
    jsdom 29, TypeScript 7 and jest-dom 8.
-3. **One `LatestFirst()` helper for a title's passes.** 30–60 minutes. `logged_at DESC, id DESC`
+2. **One `LatestFirst()` helper for a title's passes.** 30–60 minutes. `logged_at DESC, id DESC`
    is written out at ten call sites that must agree, with no helper (`docs/board.md`, *Library is not
    the catalog*). One helper ends the counting, and an eleventh copy that differs
    could no longer fail quietly.
-4. **Firefox in the e2e suite, a few specs first.** 15 minutes to add the project; fixing what it
+3. **Firefox in the e2e suite, a few specs first.** 15 minutes to add the project; fixing what it
    finds is unknown. Firefox is the browser the app is used in, and two of CLAUDE.md's traps were
    bugs only Firefox showed: a box that commits on blur, and Shift on a click from a key. A subset
    keeps the run from doubling.
-5. **ESLint, with the React Hooks rules.** 1–3 hours, depending on what it finds. Three
+4. **ESLint, with the React Hooks rules.** 1–3 hours, depending on what it finds. Three
    `eslint-disable-next-line react-hooks/exhaustive-deps` comments (`news/EveryChange.tsx`,
    `news/useNews.ts`, `pick/Wheel.tsx`) switch off a rule nothing runs, because ESLint is not
    installed. A stale dependency in a hook fails quietly, which is this project's usual trouble.
-6. **A header against framing, in `deploy/Caddyfile`.** 30–60 minutes. Neither the API nor Caddy
+5. **A header against framing, in `deploy/Caddyfile`.** 30–60 minutes. Neither the API nor Caddy
    sends `Content-Security-Policy`, `X-Frame-Options` or `Referrer-Policy`; the one header of that
    kind is `nosniff`, on a note's pictures. Cloudflare's edge was not checked. A policy of
    `frame-ancestors 'none'` alone, with `X-Frame-Options: DENY` for older browsers, stops another
@@ -47,7 +41,7 @@ so re-measure before acting on one.
    `nosniff` everywhere and a `Referrer-Policy` are cheap extras, since browsers already send only
    the origin to other sites. A full Content-Security-Policy would need testing against the fonts,
    the pictures and the pre-paint script, so leave it. `CaddyfileTests` runs the file.
-7. **The two flaky specs in `journal.spec.ts`.** 1–3 hours, cause not known. *A finished game
+6. **The two flaky specs in `journal.spec.ts`.** 1–3 hours, cause not known. *A finished game
    dragged back to the backlog stays there* fails every time its file runs alone; the likely cause
    is a reload before the move's request finishes, so wait for that request before reloading.
    *Clicking away from the drawer closes it* fails now and then, unexplained. Worth it once they
@@ -72,13 +66,17 @@ so re-measure before acting on one.
 
 ## Dropped, and why
 
-- **Rate limiting.** Closing sign-up covers it while there is one user. It comes back if sign-up
-  opens.
+- **Rate limiting.** Closed sign-up covers it while the accounts are few and known. It comes back if
+  `ALLOW_NEW_ACCOUNTS` is ever set.
 - **Splitting the JavaScript bundle.** The last build's main file was 585 KB minified, in one
   piece, but a browser keeps it after the first visit, and every file loaded on demand is another
   chance at the 404 after a deploy (CLAUDE.md, *What fails silently*).
 
 ## Done since
 
+- **Closing sign-up**, which was first on the list, with a way to open it for somebody you know: a
+  switch in the admin's Settings that lets in one person and closes itself.
+  `docs/plans/closing-sign-up.md` is its record. It also stands in for rate limiting, and leaves the
+  five refresh routes to the accounts there already are (`docs/auth.md`, **Not built yet**).
 - **Trimming CLAUDE.md and the docs, and leaving `docs/plans/games-board-next.md` as the archive.**
   Finished on 11 December 2026; `docs/plans/trimming-the-docs.md` is its record.

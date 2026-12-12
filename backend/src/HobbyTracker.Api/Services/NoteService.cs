@@ -142,9 +142,9 @@ public sealed class NoteService(
 
     /// <summary>
     /// The most an account keeps in pictures, thumbnails included: 1 GB, the user's choice at
-    /// pickup. Not the admin's, which has no cap; see <see cref="User.AdminRole"/>. Sign-up is
-    /// open, and this is the first thing a stranger's account could use to fill the server's
-    /// disk, and every nightly dump with it.
+    /// pickup. Not the admin's, which has no cap; see <see cref="User.AdminRole"/>. Sign-up was
+    /// open to anybody when it was set, and pictures are still the one thing a single account could
+    /// use to fill the server's disk, and every nightly dump with it.
     /// </summary>
     public const long AccountMaxBytes = 1L << 30;
 

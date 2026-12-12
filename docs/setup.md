@@ -54,6 +54,14 @@ then point `Auth:Google:AuthorizationEndpoint`, `TokenEndpoint` and `UserInfoEnd
 `http://localhost:5397/o/oauth2/v2/auth`, `/token` and `/v1/userinfo` in user-secrets.
 `dotnet user-secrets remove` them to go back to the real thing.
 
+## A second account, and the admin's
+
+**Sign-up is open on a development machine**, by `Auth:AllowNewAccounts` in
+`appsettings.Development.json`, because a second account is how to see somebody else's side of the
+app. Set it to `false` there to see what production shows while it is closed, and make your account
+the admin's, from a shell on the database, to be given the switch that opens it:
+`update users set role = 'admin' where id = <id>;`. See **Closing sign-up** in `docs/auth.md`.
+
 ## A shell on the database
 
 `docker compose exec db psql -U admin -d hobbytracker` for a shell. Credentials are `admin`/`password`
@@ -108,6 +116,7 @@ curl -b /tmp/jar -X POST http://localhost:5173/api/games/refresh
 │       ├── lib/voice.ts  who a page's words are to: the owner, or — on a share — nobody
 │       ├── lib/useModalPanel.ts  a modal panel's keyboard: the journal's, the share dialog's,
 │       │                 the picker's and a note picture's lightbox
+│       ├── lib/useCopy.ts  a copy to the clipboard, and *Copied* for two seconds
 │       ├── lib/shrink.ts a picture redrawn in the browser before it is sent; jsdom has no
 │       │                 canvas, so Vitest replaces it and Playwright proves it
 │       ├── hobbies/      ONE FILE PER HOBBY — every word a person reads, the genre list,
@@ -128,7 +137,8 @@ curl -b /tmp/jar -X POST http://localhost:5173/api/games/refresh
 │       ├── export/       the spreadsheet: sheets.ts builds the three sheets in the hobby's words,
 │       │                 download.ts loads the writer only when the row in Settings is pressed
 │       ├── account/      deleting your account: the tinted row and its warning, the sentence
-│       │                 (warning.ts), and the delete the Settings menu holds
+│       │                 (warning.ts), and the delete the Settings menu holds; and the admin's
+│       │                 switch for sign-up (SignUpSwitch.tsx)
 │       ├── news/         what's new: changelog.ts, the app's changelog beside docs/history.md;
 │       │                 the header's word and a phone's line (WhatsNew.tsx), Settings' list of
 │       │                 every entry, and behind.ts, whether the page is behind its deploy

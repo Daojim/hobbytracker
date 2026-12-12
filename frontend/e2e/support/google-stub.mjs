@@ -19,7 +19,8 @@
  *   - a code is good exactly once.
  *
  * There is no sign-in screen. The point is to exercise our callback, not to re-enact Google's
- * consent page, so authorize redirects straight back.
+ * consent page, so authorize redirects straight back: with a code, or, for an identity that
+ * `cancels`, with the `access_denied` a provider answers when somebody presses Cancel there.
  */
 import { createServer } from 'node:http';
 import { createHash, randomUUID } from 'node:crypto';
@@ -106,12 +107,16 @@ const server = createServer(async (request, response) => {
       return;
     }
 
-    const code = randomUUID();
-    codes.set(code, { challenge, identity: { ...identity } });
-
     const back = new URL(redirectUri);
-    back.searchParams.set('code', code);
     back.searchParams.set('state', state);
+
+    if (identity.cancels === true) {
+      back.searchParams.set('error', 'access_denied');
+    } else {
+      const code = randomUUID();
+      codes.set(code, { challenge, identity: { ...identity } });
+      back.searchParams.set('code', code);
+    }
 
     response.writeHead(302, { Location: back.toString() }).end();
     return;

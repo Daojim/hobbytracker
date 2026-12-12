@@ -15,8 +15,15 @@ namespace HobbyTracker.Api.Contracts;
 /// route of its own because every load asks this already, so the header knows what is new with
 /// no request more.
 /// </para>
+///
+/// <para>
+/// <b><paramref name="IsAdmin"/> is whether this is the account the app is run for</b>, which is what
+/// Settings draws the sign-up switch by. Told here so that nobody else's Settings asks a route that
+/// would refuse it. It opens nothing by itself: the routes behind the switch ask the account.
+/// </para>
 /// </summary>
-public sealed record MeDto(int Id, string DisplayName, string? SeenChange)
+public sealed record MeDto(int Id, string DisplayName, string? SeenChange, bool IsAdmin)
 {
-    public static MeDto From(User user) => new(user.Id, user.DisplayName, user.SeenChange);
+    public static MeDto From(User user) =>
+        new(user.Id, user.DisplayName, user.SeenChange, user.Role == User.AdminRole);
 }

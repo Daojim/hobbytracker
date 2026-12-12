@@ -32,7 +32,7 @@ two densities in Settings beside it.
 | Journal | **Drawer or modal**, a setting; one dialog either way. **A modal by default**, and **below 768px the drawer's full screen whichever is chosen**. See **Settings and the palette** |
 | Theme | **A palette in the header, opening the list** of names and hints in a dropdown of its own, out of Settings: **the user's own answer**. Your own is a tenth choice in it |
 | A theme of your own | **Three colours, the ground, the card and the accent, made from one of the eight, and the other seventeen worked out as that theme works them out**: a colour between two others stays as far between them, and one there to be read keeps its hue and has its lightness solved until it reads on the new card as it did on the old. **A tinted warning under the colour a failing pair answers to, and the theme can still be kept**, because it is your own screen: *Hard to read* against text's 4.5:1, *Hard to see* against a mark's and a stripe's floors, from **one list of seventeen pairs that `index.css.test.ts` reads too**. **One, per browser, never on a share**; *Your own · From Shelf Dark* a tenth choice in the palette's list, *Make your own…* or *Edit…* under it in the accent; **a panel beside the board with no scrim**, the board repainting as you pick and a press on it doing nothing, a sheet over half a phone's screen; the browser's swatch and a box for a typed colour; *Made from* keeping your three. **Kept as the twenty values worked out, so the pre-paint script only copies**, and `THEMES` stays the eight and System. See **A theme of your own** |
-| Settings | **A dialog behind a gear beside the palette, the user's addition: 768 wide from 768px, the user's pick over 672**, *Every board* beside this board's settings and *Your data* across the foot, the user's pick, each choice one line. **Seven settings, each a store per browser that its reader subscribes to**: your pace with *Clear*, which forgets both answers; what a card shows, which a share ignores; which board `/` opens on; which boards the header names, never the one you're on; dates day first, the time of day as it was; skipping the wheel's spin; and the games hidden from Discover. A board's setting only where the board has it. See **Settings and the palette** |
+| Settings | **A dialog behind a gear beside the palette, the user's addition: 768 wide from 768px, the user's pick over 672**, *Every board* beside this board's settings and *Your data* across the foot, the user's pick, each choice one line. **Seven settings, each a store per browser that its reader subscribes to**: your pace with *Clear*, which forgets both answers; what a card shows, which a share ignores; which board `/` opens on; which boards the header names, never the one you're on; dates day first, the time of day as it was; skipping the wheel's spin; and the games hidden from Discover. **And *Sign-up*, the admin's alone**, the one line there about the app rather than this browser. A board's setting only where the board has it. See **Settings and the palette** |
 | Width | The board stops widening at 2000px and puts the pixels into the cards. **16px of gutter on a phone**, 24 from 768px |
 | Columns | **One at a time on a phone, two across from 768px, every column from 1280px** — five, or fewer with some taken off in Settings. Four at 768 left each one 168px; five at 1280 is 234px, chosen from screenshots |
 | On a phone | **One column at a time below Tailwind's `md`, chosen from a segmented switcher pinned to the top of the screen**: every column's name over its count, the current one raised, and it takes a dropped card. A finger holds still for a quarter of a second to drag, so a swipe scrolls; a mouse still drags from 8px. **A column not shown is not mounted**, because a hidden one is still a drop target. See **On a phone** |
@@ -43,10 +43,10 @@ two densities in Settings beside it.
 | Coming soon | **Two of the board's tracks wide**, laid out on the board's own grid, so its right edge lands on a grid line however many columns there are, **and a month at a time too**, from *Agenda · Month* at its heading's end: covers alone on the same two tracks, and on a phone a mark per title. See **The calendar's month** |
 | Settings toggles | **Real checkboxes, tinted with the accent.** Squares drawn to match the dots of the other choices were rendered first and lost: at 8px a square barely differs from a dot, and an unticked one all but vanished on the dark themes |
 | Sharing | **A Sharing group holding one row that opens a dialog**, in the board's half of the Settings dialog: the address and Copy, the columns beside the rest, and *Stop sharing*, which asks first in the delete tint. See **Sharing a board** |
-| A share | **A banner across the top, the user's pick over the recommended heading, then the board under the owner's name** when they ticked it, which is never in the banner. **A share addresses nobody**: twelve phrases written to the owner have a second form. See **Sharing a board** |
+| A share | **A banner across the top, the user's pick over the recommended heading, then the board under the owner's name** when they ticked it, which is never in the banner. **A share addresses nobody**: twelve phrases written to the owner have a second form. ***Make your own →* only while somebody new could make one**, the user's pick over leaving it there. See **Sharing a board** |
 | Your data | **Across the foot of the Settings dialog, the user's pick**: *Download a spreadsheet*, a download glyph and what the file holds under it, where the board has one, then *Delete my account…*. See **Your data** |
 | Deleting your account | **A tinted row, on every board, that opens into the warning**: what it takes in each hobby's words, a word to type, and a filled button. Afterwards the sign-in card reads *Account deleted*. See **Deleting your account** |
-| The sign-in page | **The card says *HobbyTracker* and the README's first line**, its nouns the built boards' `titleNoun(2)`, so a fifth board joins by being built; **no credits line, the user's pick**. **The README's hero beside the card from `lg`, and the journal and Stats side by side under them with their tops at the first screen's foot: three pictures, the user's pick over the hero alone**; one column below `lg`, the card first, so both providers are on a phone's first screen. **Every picture on the README's soft backdrop made from the theme's own ground and accent**, and **light or dark by the root's computed `color-scheme`, never the device's**, which a `<picture>` would follow. Copies made for the page at the widths it draws them, in `srcset`, fingerprinted by Vite; never the GIF. **After a delete the card alone, and a share's two cards as they are.** **Signing in comes back to the address the gate turned away; signing out carries none**, so it opens the board that opens first. See **The sign-in page**, and `docs/auth.md` |
+| The sign-in page | **The card says *HobbyTracker* and the README's first line**, its nouns the built boards' `titleNoun(2)`, so a fifth board joins by being built; **no credits line, the user's pick**. **The README's hero beside the card from `lg`, and the journal and Stats side by side under them with their tops at the first screen's foot: three pictures, the user's pick over the hero alone**; one column below `lg`, the card first, so both providers are on a phone's first screen. **Every picture on the README's soft backdrop made from the theme's own ground and accent**, and **light or dark by the root's computed `color-scheme`, never the device's**, which a `<picture>` would follow. Copies made for the page at the widths it draws them, in `srcset`, fingerprinted by Vite; never the GIF. **After a delete the card alone, and a share's two cards as they are.** **While sign-up is closed a line under the buttons says so, and a sign-in refused for it is the card alone, headed *Sign-up is closed***, the user's picks over saying nothing until somebody is refused and over the whole page with a notice. **Signing in comes back to the address the gate turned away; signing out carries none**, so it opens the board that opens first. See **The sign-in page**, and `docs/auth.md` |
 | What's new | **A changelog beside `docs/history.md`, `frontend/src/news/changelog.ts`, in the app's own words, oldest first, each entry a slug of the day it deployed and a name, kept for good once shipped**, and a test holding every `history.md` entry from #23's to its app entries. **Seen per account, `users.seen_change`, and when opened**: the word *What's new* first in the header's top right from 768px, in the accent in *Sign out*'s frame, opening a panel 416 wide under its right edge; below 768px a line under the nav, *New*, the newest's heading and *and more*. A heading and a sentence an entry, never a count, gone once opened; nothing offered to a new account; every account there when it shipped shown its first entry once; and the month before it written up too, the user's pick. **A page learns it is behind by the bundle's own name** when it comes back into view, after every frontend deploy, and says *Updated* and *Reload* in the word's place; *Make your own…* on one says why in the palette's list. **Nothing reloads by itself.** Settings' *What's new* last in *Every board*, every entry newest first in a dialog, and reading it counts as seeing them. Never on a share or the sign-in page. See **What's new**, `docs/deploy.md` and `docs/auth.md` |
 | Searching your notes | **A *Titles \| Notes* switch beside the search box**, a card per title with its cover for the notes found, **the accent at 25% behind each word found, the user's pick over bold**, and a bar of the accent beside the note the journal opens at. See **Searching your notes** |
 | What should I play next? | **A dialog opened by a die and *Pick* in Backlog's header, the user's pick over a sentence under the search box**: two rows of chips, a line saying what is in the draw, then a wheel of up to eight covers or three suggestions as rows. **576 wide and centred from 768px, with a 400 wheel and each length's count on a line of its own**, since the user found the first one squished. See **What should I play next?** |
@@ -661,6 +661,9 @@ share is and why it is safe are `docs/auth.md`'s.
 
 - **The top of a share is a banner, the user's pick over the recommended heading**: *A board shared
   from HobbyTracker. It's read-only.* and *Make your own →*.
+- ***Make your own →* and the dead link's *Make your own board* are there only while somebody new
+  could make one**, since with sign-up closed each leads to a page that turns them away. Nor until
+  that is known: a link that comes is better than one taken back. The sentence stands alone then.
 - **The owner's name heads the board under the banner, once**: *Jimmy Dao's games* with it ticked,
   *Games* without. In the banner too, it read twice.
 - **One row in a Sharing group, *Share this board…*, opening a dialog.** Kept open in the panel,
@@ -767,14 +770,24 @@ The look:
 - **A number never wraps away from its word.** Each number and its word are joined by a
   non-breaking space, written ` ` in `account/warning.ts` rather than as the character itself,
   which nobody reading the source can see.
-- **It scrolls itself into view, twice.** Opening the warning scrolls its nearest edge into view,
-  with `scroll-mb-4` leaving 16px under the buttons. **It scrolls again when the counts arrive**,
-  because they add two lines to the sentence after the first scroll has happened, which put the
-  buttons back under the fold. The first version of the test missed it: its account was empty, and
-  an empty account's sentence is about as long as the one without numbers. `account.spec.ts` seeds
-  two boards and holds both buttons wholly on screen once the counts are in.
+- **It says *Sign-up is closed, so you couldn't start another.* while that is so**, over the line
+  about the backups and read out with the rest of the warning, for somebody who means to clear
+  everything and begin again. Nothing while it is open or not yet known.
+- **It scrolls itself into view, three times.** Opening the warning scrolls its nearest edge into
+  view, with `scroll-mb-4` leaving 16px under the buttons. **It scrolls again when the counts
+  arrive**, because they add two lines to the sentence after the first scroll has happened, which put
+  the buttons back under the fold. The first version of the test missed it: its account was empty,
+  and an empty account's sentence is about as long as the one without numbers. `account.spec.ts`
+  seeds two boards and holds both buttons wholly on screen once the counts are in. **And again when
+  the line about sign-up does**, an answer in its own time. That one shows only in a window near 800
+  tall, since at 900 the panel fits with the line in it, so its case is at 800 and asks for the whole
+  warning on screen rather than one button.
 - **The sign-in card's heading takes the keyboard**, so it is `focus:outline-none`: the page puts
   focus there, and a ring round a heading nobody tabbed to reads as a fault.
+- **Its sentence promises a new account only while one could be made**: *Signing in again starts a
+  new, empty account*, or *Sign-up is closed for now, so signing in again won't start a new
+  account*, and neither until it is known. Both providers stay under it either way, since the account
+  deleted may be the one at the other.
 
 ### Searching your notes
 
@@ -1162,6 +1175,21 @@ The look:
   `share`, the spreadsheet where `export`.
 - **The Journal switch is not drawn below 768px**, where the journal fills the screen whichever is
   stored, through `SIDE_BY_SIDE`, the board's own breakpoint.
+- **Sign-up is a choice like the others, *Closed* \| *Open*, under *Dates***, the user's pick over a
+  group of its own with the address in a box. It is drawn for the admin alone. **Closed, the line
+  under it names the newest account**, *Newest account: Dana Reyes, Dec 12, 2026.*, the user's pick
+  over leaving it out: that is how you see that the person you opened it for is the one who came in.
+  It is the newest that is not your own, so alone there is nobody to name. Then *Open, it closes
+  itself after one new account, or a day.* **Open, it says when**, *Open until tomorrow at 3:41 PM,
+  or the next new account.*, with *Copy the address* after it, since the installed app has no bar to
+  copy it from; where the browser will not copy, the address is shown beside the button to be copied
+  by hand.
+- **It shows the answer pressed while that is on its way and takes no second press, and a press on
+  the answer it already has does nothing.** It draws nothing until the first answer is in, where a
+  guess would flip a moment later. A failure is the share dialog's line, *Couldn't open sign-up. Try
+  again.* **Where the server's own setting holds sign-up open** it says *Open to everyone* with no
+  switch, since no press could close it, and that the setting is why; that form was not rendered for
+  the user.
 - **`useModalPanel` moves the keyboard in without scrolling.** With all seven settings in, the
   dialog is taller than a phone, and focusing it scrolled its column to show as much as it could,
   which put it at the top of the screen instead of 16px under it. Every panel opens at its top, so
@@ -1253,6 +1281,17 @@ of the fourteen picks were the recommendation; where signing in lands is `docs/a
 - **The sentence is the README's first line**, its nouns the built boards' own (`shell/whatItIs.ts`),
   so a fifth joins by being built.
 - **After a delete, the card alone, as it was.**
+- **While sign-up is closed, a line under the buttons**: *Sign-up is closed for now. If you already
+  have an account, sign in as usual.* Under them, where it is in nobody's way who has one, so a
+  stranger is told before being sent to Google to find out.
+- **A refused sign-in is the card alone, *Sign-up is closed* its heading**, as a delete's is, since
+  what just happened is the question. Its words are for the two people who meet it, somebody new and
+  somebody who pressed the other provider: *There's no account here for that Google sign-in. If you
+  have an account, sign in the way you did before.* and *If somebody sent you here, ask them to open
+  sign-up, then try again.* The provider's name is this page's own list's, never the address's word.
+- **A sign-in that did not finish is a line in the danger colour over that one**, *That sign-in
+  didn't finish. Try again.*, whether it was cancelled, left too long or failed at the provider: the
+  address cannot say which, and trying again is what there is to do.
 - **No credits, the user's pick over the recommendation**: the pictures are of the app, as the
   README's are.
 - **Three pictures, the board, the journal and Stats, the user's pick over the hero alone.**

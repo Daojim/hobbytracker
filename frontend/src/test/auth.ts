@@ -4,12 +4,21 @@ import { server } from './server';
 import { sessionKey } from '../api/auth';
 import type { Me } from '../api/types';
 import { CHANGES } from '../news/changelog';
+import { signUpOpenServer } from './signUp';
 
 /**
  * Somebody signed in, who has seen every entry of the changelog (#36): so the header has nothing
  * new to offer, and asks to write nothing, unless a test says otherwise.
  */
-export const someone: Me = { id: 1, displayName: 'Jimmy Dao', seenChange: CHANGES.at(-1)!.slug };
+export const someone: Me = {
+  id: 1,
+  displayName: 'Jimmy Dao',
+  seenChange: CHANGES.at(-1)!.slug,
+  isAdmin: false,
+};
+
+/** The account the app is run for, which is the one Settings shows its sign-up switch to. */
+export const theAdmin: Me = { ...someone, isAdmin: true };
 
 /**
  * Somebody signed in who has seen the changelog up to `slug`, or nothing at all, for null: an
@@ -47,9 +56,13 @@ export function seenServer(): string[] {
  * Null is the signed-out answer, and it is a 200 rather than a 401: the API answers this
  * question without a session on purpose, or the very query that asks it would trip the handler
  * that redirects on a 401.
+ *
+ * Whether sign-up is open goes with it, closed, because the page the gate sends somebody signed
+ * out to asks that, and so does the warning before an account is deleted.
  */
 export function authServer(me: Me | null = someone) {
   server.use(http.get('/api/auth/me', () => HttpResponse.json(me)));
+  signUpOpenServer();
 }
 
 /**
@@ -68,6 +81,7 @@ export function signOutServer(me: Me = someone) {
       return new HttpResponse(null, { status: 204 });
     }),
   );
+  signUpOpenServer();
 }
 
 /**

@@ -23,9 +23,10 @@ public sealed record ExternalIdentity(
 public interface IAuthService
 {
     /// <summary>
-    /// Finds the user this external identity belongs to, creating both on a first sign-in.
+    /// Finds the user this external identity belongs to, creating both on a first sign-in. Null
+    /// when there is no such user and sign-up is closed, so nobody new may have one.
     /// </summary>
-    Task<User> SignInAsync(ExternalIdentity identity, CancellationToken cancellationToken);
+    Task<User?> SignInAsync(ExternalIdentity identity, CancellationToken cancellationToken);
 
     /// <summary>
     /// The signed-in user, or null when the session names one that no longer exists — which is
@@ -41,13 +42,14 @@ public interface IAuthService
 /// </summary>
 public sealed class AuthService(
     HobbyTrackerDbContext db,
+    ISignUpService signUp,
     IJournalClock clock,
     ILogger<AuthService> logger) : IAuthService
 {
     /// <summary>Matches <c>display_name varchar(100)</c>. A longer name is a 500, not a warning.</summary>
     private const int DisplayNameLimit = 100;
 
-    public async Task<User> SignInAsync(ExternalIdentity identity, CancellationToken cancellationToken)
+    public async Task<User?> SignInAsync(ExternalIdentity identity, CancellationToken cancellationToken)
     {
         // Normalised here rather than trusted from the caller. "Google" and "google" reaching the
         // column as different providers would let one person sign in twice and collect two boards.
@@ -57,6 +59,14 @@ public sealed class AuthService(
         if (existing is not null)
         {
             return await ReturningAsync(existing, normalised, cancellationToken);
+        }
+
+        // Somebody new, or somebody with an account at the other provider, which is the same thing
+        // until the two can be linked. Asked only now, so closing sign-up never touches anybody
+        // who has one.
+        if (!await signUp.AdmitAsync(cancellationToken))
+        {
+            return Refused(normalised);
         }
 
         var user = new User
@@ -82,6 +92,20 @@ public sealed class AuthService(
         {
             await db.SaveChangesAsync(cancellationToken);
             return user;
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            // The opening they came through went between being read and this save, which deletes it
+            // beside the account it lets in: somebody else used it, or it was closed. Nothing was
+            // written. The somebody else can be this same person in another tab, who is not to be
+            // told they have no account, so look once more before saying so.
+            db.ChangeTracker.Clear();
+
+            var theirs = await FindAsync(normalised, cancellationToken);
+
+            return theirs is null
+                ? Refused(normalised)
+                : await ReturningAsync(theirs, normalised, cancellationToken);
         }
         catch (DbUpdateException exception) when (IsUniqueViolation(exception))
         {
@@ -114,6 +138,17 @@ public sealed class AuthService(
     }
 
     // ------------------------------------------------------------------ internals
+
+    /// <summary>
+    /// Nobody, written down as what it is: the app doing as it was told, and no fault of anybody's.
+    /// </summary>
+    private User? Refused(ExternalIdentity identity)
+    {
+        logger.LogInformation(
+            "Refused a new account through {Provider}: sign-up is closed.", identity.Provider);
+
+        return null;
+    }
 
     private Task<AuthIdentity?> FindAsync(
         ExternalIdentity identity, CancellationToken cancellationToken) => db.AuthIdentities

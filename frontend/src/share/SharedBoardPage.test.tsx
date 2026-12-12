@@ -14,6 +14,7 @@ import { windowOfWidth } from '../test/media';
 import { renderWithProviders } from '../test/render';
 import { server } from '../test/server';
 import { SHOWN, TOKEN, deadShareServer, sharedServer } from '../test/share';
+import { signUpOpenServer, signUpUnknownServer } from '../test/signUp';
 import type { ColumnHours } from '../api/types';
 
 /**
@@ -63,15 +64,36 @@ describe('SharedBoardPage', () => {
   describe('the top of the page', () => {
     it('says in a banner that the board is shared and read-only, and offers one of your own', async () => {
       sharedServer({ years: [2026] });
+      signUpOpenServer(true);
       renderShare();
 
       const banner = await screen.findByRole('banner');
 
       expect(banner).toHaveTextContent('A board shared from HobbyTracker. It’s read-only.');
-      expect(within(banner).getByRole('link', { name: 'Make your own' })).toHaveAttribute(
+      expect(await within(banner).findByRole('link', { name: 'Make your own' })).toHaveAttribute(
         'href',
         '/board/games',
       );
+    });
+
+    it('offers none of your own while sign-up is closed, since nobody new could make one', async () => {
+      sharedServer({ years: [2026] });
+      const { queryClient } = renderShare();
+
+      const banner = await screen.findByRole('banner');
+      await waitFor(() => expect(queryClient.isFetching()).toBe(0));
+
+      expect(banner).toHaveTextContent(/^A board shared from HobbyTracker\. It’s read-only\.$/);
+      expect(within(banner).queryByRole('link')).not.toBeInTheDocument();
+    });
+
+    it('offers none until it knows, rather than one it may have to take back', async () => {
+      sharedServer({ years: [2026] });
+      signUpUnknownServer();
+      renderShare();
+
+      const banner = await screen.findByRole('banner');
+      expect(within(banner).queryByRole('link')).not.toBeInTheDocument();
     });
 
     it('heads the board with the owner’s name when they ticked it, and only there', async () => {
@@ -538,8 +560,23 @@ describe('SharedBoardPage', () => {
         'Whoever shared it may have stopped sharing, or part of the address may be missing.',
       ),
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Make your own board' })).toHaveAttribute('href', '/');
     expect(screen.queryByRole('banner')).not.toBeInTheDocument();
+  });
+
+  it('offers a board of your own on a dead link, only while sign-up is open', async () => {
+    deadShareServer();
+    const { queryClient, unmount } = renderShare();
+    await screen.findByRole('heading', { level: 1, name: 'This link doesn’t open a board' });
+    await waitFor(() => expect(queryClient.isFetching()).toBe(0));
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    unmount();
+
+    signUpOpenServer(true);
+    renderShare();
+    expect(await screen.findByRole('link', { name: 'Make your own board' })).toHaveAttribute(
+      'href',
+      '/',
+    );
   });
 
   it('says a board that could not be reached is not a dead link, and asks again on Try again', async () => {
