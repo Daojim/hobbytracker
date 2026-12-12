@@ -19,6 +19,16 @@ public sealed class AuthOptions
     public AuthProviderOptions Discord { get; set; } = new();
 
     /// <summary>
+    /// Whether sign-up is open to everybody, for good. Off unless it is set, and then nobody new
+    /// can make an account except through the admin's switch in Settings, which opens it for one
+    /// person: see <c>SignUpService</c>. On a development machine it is on.
+    ///
+    /// An environment variable turns it without a rebuild, and everybody already here signs in
+    /// either way.
+    /// </summary>
+    public bool AllowNewAccounts { get; set; }
+
+    /// <summary>
     /// How long a session lasts, and so how long the browser keeps the cookie. Sliding, renewed
     /// once more than half of it has gone: at thirty days, under two weeks between visits never
     /// signs you out and a month away always does.

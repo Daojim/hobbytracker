@@ -20,8 +20,9 @@ public class User
     public const string AdminRole = "admin";
 
     /// <summary>
-    /// Coarse authorization role, <see cref="UserRole"/> or <see cref="AdminRole"/>. Its one
-    /// reader is the cap on an account's pictures, which the admin's account does not have.
+    /// Coarse authorization role, <see cref="UserRole"/> or <see cref="AdminRole"/>. Two things
+    /// read it: the cap on an account's pictures, which the admin's does not have, and
+    /// <c>AdminOnly</c>, which keeps the switch that opens sign-up to the admin.
     /// </summary>
     public string Role { get; set; } = UserRole;
 

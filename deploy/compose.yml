@@ -98,6 +98,12 @@ services:
       Auth__Discord__ClientId: ${DISCORD_CLIENT_ID:?set DISCORD_CLIENT_ID in .env}
       Auth__Discord__ClientSecret: ${DISCORD_CLIENT_SECRET:?set DISCORD_CLIENT_SECRET in .env}
 
+      # Whether anybody may make an account, and deliberately without :? like OpenCritic's key.
+      # Unset is closed, which is the safe answer, so a server whose .env predates this one closes
+      # sign-up by being deployed. The switch in the admin's Settings lets one person in at a time
+      # and needs nothing here. See docs/deploy.md.
+      Auth__AllowNewAccounts: ${ALLOW_NEW_ACCOUNTS:-false}
+
     volumes:
       - ${DATA_ROOT:-.}/dpkeys:/keys
 

@@ -84,7 +84,15 @@ public abstract class DatabaseTestBase(PostgresFixture postgres) : IAsyncLifetim
 
     protected ApiFactory Factory => _factory ??= new ApiFactory(
         Postgres, Igdb, Tmdb, Mal, Hltb, HltbQueue, Clock,
+        allowNewAccounts: AllowNewAccounts,
         steam: Steam, openCritic: OpenCritic, wikidata: Wikidata);
+
+    /// <summary>
+    /// Whether the host lets anybody make an account. Closed, as production is, so a class about
+    /// something else that signs new people in has to say that it does.
+    /// </summary>
+    protected virtual bool AllowNewAccounts => false;
+
     /// <summary>
     /// Whose journal this is. Created fresh per test, because Respawn truncates users between
     /// them; every fixture below and every request through <see cref="Client"/> belongs to it.

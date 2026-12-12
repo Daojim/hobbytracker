@@ -193,8 +193,8 @@ public sealed class ReleaseRefreshTests(PostgresFixture postgres) : DatabaseTest
     public async Task Does_nothing_at_all_when_it_is_switched_off()
     {
         // The kill switch, on HltbOptions.Enabled's reasoning: IGDB's quota is 4 requests a
-        // second against an app anybody can sign up to, and turning the nightly traffic off
-        // should not need a release.
+        // second for everybody here at once, and turning the nightly traffic off should not
+        // need a release.
         await GivenGameWithWindowAsync("Coming Soon", "300", new DateOnly(2027, 4, 1), ReleasePrecision.Day);
 
         using var worker = new ReleaseRefreshWorker(

@@ -513,6 +513,25 @@ namespace HobbyTracker.Api.Data.Migrations
                     b.ToTable("queued_titles", (string)null);
                 });
 
+            modelBuilder.Entity("HobbyTracker.Api.Domain.SignUpOpening", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("ClosesAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("closes_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_sign_up_openings");
+
+                    b.ToTable("sign_up_openings", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_sign_up_openings_only_one", "id = 1");
+                        });
+                });
+
             modelBuilder.Entity("HobbyTracker.Api.Domain.Source", b =>
                 {
                     b.Property<int>("Id")

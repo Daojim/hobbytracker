@@ -13,6 +13,7 @@ using HobbyTracker.Api.Integrations.Wikidata;
 using HobbyTracker.Api.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OAuth;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -319,6 +320,10 @@ builder.Services.AddOptions<AuthOptions>()
 builder.Services.AddSingleton<IValidateOptions<AuthOptions>, ValidateAuthOptions>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 
+// Who may make an account: nobody new, unless the server's own setting or the admin's switch says
+// so. See SignUpService.
+builder.Services.AddScoped<ISignUpService, SignUpService>();
+
 // Whose rows a request is about. See CurrentUser for why this is injected into the services
 // rather than applied as an EF global query filter.
 builder.Services.AddHttpContextAccessor();
@@ -364,7 +369,8 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 
         // Without these, an unauthenticated API call is answered with a 302 to a login page;
         // fetch follows it and the caller gets 200 and a lump of HTML, then fails while parsing
-        // JSON, miles from the cause. This is an API, so it says so instead.
+        // JSON, miles from the cause. This is an API, so it says so instead. Since .NET 10 the
+        // framework says it too, for an [ApiController] alone; these are for anything else.
         options.Events.OnRedirectToLogin = context =>
         {
             context.Response.StatusCode = StatusCodes.Status401Unauthorized;
@@ -405,6 +411,11 @@ static void Provider(OAuthOptions options, string scheme, IEnumerable<string> sc
     // The one part of the dance that is ours. See ExternalSignIn, which reads both providers'
     // user-info shapes -- Google says `sub` and `name`, Discord says `id` and `global_name`.
     options.Events.OnCreatingTicket = ExternalSignIn.CompleteAsync;
+
+    // And where the browser goes when there is no session to be had: cancelled at the provider,
+    // refused because sign-up is closed, or failed. Left to the handler, each is a 500.
+    options.Events.OnAccessDenied = ExternalSignIn.CancelledAsync;
+    options.Events.OnRemoteFailure = ExternalSignIn.FailedAsync;
 }
 
 // Everything above is a constant; everything below comes from configuration, and it is resolved
@@ -432,7 +443,11 @@ static void Credentials(OAuthOptions options, AuthProviderOptions provider)
     options.UserInformationEndpoint = provider.UserInfoEndpoint;
 }
 
-builder.Services.AddAuthorization();
+// Signed in is [Authorize] alone, as on nearly every controller. The policy is for the one account
+// the app is run for, and is asked of the database on each request that names it: see AdminOnly.
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy(AdminOnly.Policy, policy => policy.AddRequirements(new AdminOnly()));
+builder.Services.AddScoped<IAuthorizationHandler, AdminOnly.Handler>();
 
 // ------------------------------------------- the keys that encrypt the session
 // The session cookie is self-contained and encrypted, so the key ring decides whether a session

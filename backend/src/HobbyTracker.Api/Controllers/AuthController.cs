@@ -20,6 +20,7 @@ namespace HobbyTracker.Api.Controllers;
 [AllowAnonymous]
 public sealed class AuthController(
     IAuthService users,
+    ISignUpService signUp,
     IAuthenticationSchemeProvider schemes) : ControllerBase
 {
     /// <summary>
@@ -82,6 +83,18 @@ public sealed class AuthController(
         // way from the cause. JsonResult writes the literal null, which is what was meant.
         return new JsonResult(me);
     }
+
+    /// <summary>
+    /// Whether somebody new can make an account, for the two pages read with nobody signed in: the
+    /// sign-in page says when they cannot, and a share leaves out <em>Make your own</em>.
+    ///
+    /// Open or closed and nothing more. Opening it, and who came in last, are the admin's, on
+    /// <see cref="SignUpController"/>.
+    /// </summary>
+    [HttpGet("sign-up")]
+    [ProducesResponseType<SignUpOpenDto>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<SignUpOpenDto>> SignUp(CancellationToken cancellationToken) =>
+        Ok(new SignUpOpenDto(await signUp.IsOpenAsync(cancellationToken)));
 
     /// <summary>
     /// Ends the session. POST rather than GET so that an image tag on someone else's page

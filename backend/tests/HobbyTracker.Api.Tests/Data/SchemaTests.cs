@@ -1245,6 +1245,23 @@ public sealed class SchemaTests(PostgresFixture postgres) : DatabaseTestBase(pos
         stored.ShouldBe("Quarter");
     }
 
+    // ------------------------------------------------------- sign-up, while it is open
+
+    [Fact]
+    public async Task Rejects_a_second_opening_of_sign_up()
+    {
+        // An opening is let in by deleting its row, so two rows would let in two people. The key
+        // is the one value there is, and anything else is refused.
+        var exception = await Should.ThrowAsync<DbUpdateException>(WithDbAsync(async db =>
+        {
+            db.SignUpOpenings.Add(new SignUpOpening { ClosesAt = Eastern(2026, 9, 16) });
+            db.SignUpOpenings.Add(new SignUpOpening { Id = 2, ClosesAt = Eastern(2026, 9, 16) });
+            await db.SaveChangesAsync(Ct);
+        }));
+
+        ShouldBeCheckViolation(exception, "ck_sign_up_openings_only_one");
+    }
+
     // ------------------------------------------------------- a pass's history
 
     [Fact]

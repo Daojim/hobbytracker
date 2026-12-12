@@ -16,8 +16,8 @@ public sealed class ReleaseRefreshOptions
     /// <summary>
     /// The kill switch, and the reason this is configuration rather than a constant.
     ///
-    /// IGDB allows four requests a second against an app anybody can sign up to, and this is the
-    /// only traffic the app generates that nobody asked for. Turning it off should not need a
+    /// IGDB allows four requests a second for everybody here at once, and this is the only
+    /// traffic the app generates that nobody asked for. Turning it off should not need a
     /// release. It is also how the end-to-end run keeps a timer from rewriting rows mid-spec —
     /// see <c>ReleaseRefresh__Enabled</c> in <c>playwright.config.ts</c>.
     /// </summary>

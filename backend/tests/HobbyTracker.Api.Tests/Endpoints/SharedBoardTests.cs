@@ -523,6 +523,7 @@ public sealed class SharedBoardTests(PostgresFixture postgres) : DatabaseTestBas
         open.ShouldBe(
         [
             "GET api/auth/me",
+            "GET api/auth/sign-up",
             "GET api/auth/{provider}/start",
             "GET api/shared/{token}",
             "GET api/shared/{token}/library",
