@@ -3,8 +3,8 @@
 **What could be improved, from a review of the whole project on 10 December 2026**, weighed for
 one developer who is also nearly the only user. The site is still public with sign-up open, which
 is why the security items stay on the list. Nothing here is planned yet. Each item gives a rough
-time, what it gains, and whether it is worth doing. `docs/auth.md`'s *Not built yet* and the
-last paragraph but one of CLAUDE.md hold the rest of what is open.
+time, what it gains, and whether it is worth doing. `docs/auth.md`'s *Not built yet* and
+CLAUDE.md's *What is next* hold the rest of what is open.
 
 The times include writing the tests first and running the suites. Every figure is from that day,
 so re-measure before acting on one.
@@ -78,7 +78,7 @@ so re-measure before acting on one.
   piece, but a browser keeps it after the first visit, and every file loaded on demand is another
   chance at the 404 after a deploy (CLAUDE.md, *What fails silently*).
 
-## Covered elsewhere
+## Done since
 
 - **Trimming CLAUDE.md and the docs, and leaving `docs/plans/games-board-next.md` as the archive.**
-  A session of its own, planned in `docs/plans/trimming-the-docs.md` once it starts.
+  Finished on 11 December 2026; `docs/plans/trimming-the-docs.md` is its record.

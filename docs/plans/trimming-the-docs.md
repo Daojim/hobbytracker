@@ -19,59 +19,67 @@ reason.** Docs only, over more than one session: no deploy and no changelog entr
 | 8. `docs/games-igdb.md` | done: 112,413 → 108,194 characters, ceiling 120,000. What the archive lacked went there word for word: #11's and #17's to their sections, and the add control's and the Discover page's render tables and the genre palette's workshop, which no numbered section holds, to a new last section, *Outside the numbered features* |
 | 9. `docs/journal.md` | done: 68,092 → 67,106 characters, ceiling 74,000. Rules and traps already; only the dates and *since #N* went, and nothing the archive lacked |
 | 10. `docs/auth.md` | done: 63,748 → 63,023 characters, ceiling 70,000. The dates and PR numbers, which the archive's table has; nothing it lacked |
-| 11. The rest, largest first: deploy, data-model, stats, games-hltb, anime-mal, export, games-reviews, movies-tmdb, tv-tmdb | done. deploy: 40,684 → 38,944 characters, ceiling 43,000; one-off records of past deploys to the archive's *Outside* section, every instruction kept. data-model done: 43,273 → 42,660, ceiling 47,000; dates and *since #N*, and two lines the code had outgrown. stats done: 38,680 → 34,783, ceiling 39,000; what the plan got wrong, and three rows about a pile a year no longer makes, to #5's section. games-hltb done: 37,796 → 35,765, ceiling 40,000; how the thirteen-day outage was dated, to the archive's *Outside* section. anime-mal done: 27,444 → 26,688, ceiling 30,000; its dates and the two notes about its swept plan, to *Outside*. export done: 20,105 → 18,042, ceiling 20,000; what the plan got wrong, to #7's section, and the years' picks, to #24's. games-reviews done: 19,629 → 18,570, ceiling 21,000; #22's section had all of its record already. movies-tmdb done: 18,271 → 17,706, ceiling 20,000; its palette's workshop, to *Outside*. tv-tmdb done: 18,082 → 17,605, ceiling 20,000; the same, and a database rule that had gone |
+| 11. The rest, largest first: deploy, data-model, stats, games-hltb, anime-mal, export, games-reviews, movies-tmdb, tv-tmdb | done, sizes in **Where it stands** |
 | 11b. The three docs step 2b made from CLAUDE.md, `testing.md`, `setup.md` and `adding-a-hobby.md`, which step 11 left out | done: a light pass, ceilings 14,000, 13,000 and 6,000, and a test that every area doc has one |
 | 12. The plan file's note at its top, and `docs/plans/rules.md` | done |
-| 13. Vitest, typecheck, the backend built for the `.cs` comments; the PR | |
+| 13. Vitest, typecheck, the backend built for the `.cs` comments; the PR | done: 92 files and 2,034 tests green, the typecheck clean, the backend built with no warning |
 
 ## Where it stands
 
-**Second session, 10–11 December 2026: design, board, games-igdb, journal, auth and deploy done**,
-a commit each with its ceiling. The method, for the rest: cut the dates, *since #N*, PR numbers,
-render tables and build-against-prototype measurements, keeping every rule, reason, trap, fault
-table and *the user's pick*; then check by script that every link, number, date and code span of
-the old doc, and every paragraph and table row, is in the new doc, the archive or the code; move
-what is not, word for word from `git show HEAD:<doc>`, to its feature's section of the archive
-under *As `<doc>` told it until 10 December 2026*, or to *Outside the numbered features* at the
-archive's end. Most of these docs were rules already, so most trims are small. A ceiling over a
-doc already under it is shown red by planting growth past it. Step 13 is still to run.
+**Finished on 11 December 2026, over three sessions**, on branch `trimming-the-docs` from
+`origin/main` at #134's merge. A session loads 22,046 characters of CLAUDE.md where it loaded
+136,178, and reads an area's doc when a rule or the map sends it there.
 
-Branch `trimming-the-docs`, from `origin/main` at #134's merge, **not pushed**. Steps 1 to 5 and
-12 are done, a commit per file; Vitest (92 files, 2,016 tests) and the typecheck were green at
-the end of the first session, and the backend built clean after the `.cs` comments changed.
+| File | On `origin/main` | Now | Ceiling |
+|---|---|---|---|
+| `CLAUDE.md` | 136,178 | 22,046 | 25,000 |
+| `docs/design.md` | 178,431 | 127,381 | 141,000 |
+| `docs/board.md` | 127,558 | 133,219 | 147,000 |
+| `docs/games-igdb.md` | 106,267 | 108,194 | 120,000 |
+| `docs/journal.md` | 66,193 | 67,110 | 74,000 |
+| `docs/auth.md` | 60,165 | 63,025 | 70,000 |
+| `docs/data-model.md` | 37,636 | 42,660 | 47,000 |
+| `docs/deploy.md` | 40,671 | 38,948 | 43,000 |
+| `docs/games-hltb.md` | 36,624 | 35,765 | 40,000 |
+| `docs/stats.md` | 37,443 | 34,783 | 39,000 |
+| `docs/anime-mal.md` | 25,928 | 26,686 | 30,000 |
+| `docs/games-reviews.md` | 19,023 | 18,570 | 21,000 |
+| `docs/export.md` | 19,861 | 18,042 | 20,000 |
+| `docs/movies-tmdb.md` | 18,253 | 17,706 | 20,000 |
+| `docs/tv-tmdb.md` | 18,075 | 17,605 | 20,000 |
+| `docs/testing.md`, `setup.md`, `adding-a-hobby.md` | in CLAUDE.md | 12,394 · 11,658 · 5,196 | 14,000 · 13,000 · 6,000 |
 
-**CLAUDE.md is 22,072 characters**, under the ceiling of 25,000. Every destination was given what
-CLAUDE.md held before it was cut, and checked by script: 43 traps told in full in their docs but
-the plans sweep, which CLAUDE.md keeps; 47 facts of *What exists*, of the four phases
-`docs/history.md` lacks and of the anime plan. Two things no doc had went into one:
-`docs/journal.md` now tells the `ThenInclude` trap, and `docs/games-hltb.md` and
-`docs/anime-mal.md` keep their swept plans' corrections. The phase list CLAUDE.md kept is
-`git show 99f022c:CLAUDE.md`.
+**`design.md` alone held much workshop record.** The others were rules, reasons and traps already,
+so their trims are small, and six stand larger than they did because CLAUDE.md's Settled rows and
+the schema went into them. What came out of every doc went word for word to the archive where the
+archive lacked it.
 
-**`frontend/src/docs.test.ts`**: CLAUDE.md's ceiling and a `CEILINGS` map for the docs to join;
-every doc CLAUDE.md names exists; every section cited in bold, four Markdown forms and the C#
-`<b>`/`<c>` one, names a heading or bold lead-in (the archive is not scanned; an example of a
-form writes `docs/….md`, which no scan reads as a file); and the rules' paths parse as a quoted
-list, match tracked files, and name docs there are. Faults put back, each red alone: CLAUDE.md past
-25,000; either old broken citation; a cited heading renamed; the map naming a doc there is not; the
-scan's commonest form unread; a glob matching nothing; paths as one string; a rule's doc there is
-not; and no rules at all.
+**What the trimming found.** Each claim was checked against the code before it was restated, and
+some were no longer true: five sources are seeded, not two; there are four HowLongToBeat columns;
+the database stopped refusing an episode with no season when anime came, which `tv-tmdb.md` and two
+comments still said it did; three rows of Stats' fault table named a test that was gone; the
+credits moved to the foot of Settings; and Playwright starts eight stubs.
+
+**The method**, for the next trim: cut the dates, *since #N*, PR numbers, render tables and
+build-against-prototype measurements, keeping every rule, reason, trap, fault table and *the user's
+pick*; then check by script that every link, number, date and code span of the old doc, and every
+paragraph and table row, is in the new doc, the archive or the code; and move what is not, word for
+word from `git show HEAD:<doc>`, to its feature's section of the archive, or to *Outside the
+numbered features* at the archive's end. A ceiling over a doc already under it is shown red by
+planting growth past it. After the last doc the same check was run from `origin/main`, over
+CLAUDE.md and all fourteen at once.
+
+**`frontend/src/docs.test.ts`** holds every ceiling, and that every area doc has one; every doc
+CLAUDE.md names exists; every section cited in bold, four Markdown forms and the C# `<b>`/`<c>`
+one, names a heading or bold lead-in (the archive is not scanned; an example of a form writes
+`docs/….md`, which no scan reads as a file); and the rules' paths parse as a quoted list, match
+tracked files, and name docs there are. Faults put back, each red alone: CLAUDE.md past 25,000;
+each doc past its own; a ceiling taken out; either old broken citation; a cited heading renamed; the
+map naming a doc there is not; the scan's commonest form unread; a glob matching nothing; paths as
+one string; a rule's doc there is not; and no rules at all.
 
 **The rules work.** Claude Code loaded `.claude/rules/testing.md` alone, mid-session, the moment
 `docs.test.ts` was read: the CRLF frontmatter parses and the scope holds.
-
-**Next, steps 6 to 11: the area docs**, largest and most read first — design, board, games-igdb,
-journal, auth, then deploy, data-model, stats, games-hltb, anime-mal, export, games-reviews,
-movies-tmdb, tv-tmdb. For each: what is true now and why stays, with the traps, the tests that
-hold them, the Settled table at its top and every *the user's pick*; the workshop record (renders,
-picks, dates, PR numbers, measurements as taken) goes, once grepped for in the feature's section
-of the archive, and is added there if it is missing, since the archive is added to but never
-trimmed. A measurement that is a reason stays, as its number. A heading something cites stays,
-or every citation is updated, which `docs.test.ts` catches. **One commit per doc, adding its
-ceiling to `CEILINGS` at its trimmed size plus 10%, rounded up to the thousand.** `design.md`'s
-icon section, which opens with a quarter of workshop record before its rules, is the example the
-user gave. Then step 13: Vitest, typecheck, the backend built if a `.cs` comment changed, and the
-PR, docs only: no deploy and no changelog entry.
 
 ## The three tiers
 
