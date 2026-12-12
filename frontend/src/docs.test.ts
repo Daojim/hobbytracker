@@ -42,6 +42,7 @@ const CEILINGS: Record<string, number> = {
   'docs/journal.md': 74_000,
   'docs/movies-tmdb.md': 20_000,
   'docs/stats.md': 39_000,
+  'docs/tv-tmdb.md': 20_000,
 };
 
 describe('the docs a session reads', () => {

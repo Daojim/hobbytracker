@@ -11911,3 +11911,24 @@ that ever does put two on one screen is where the collision would appear.
 `LibraryEndpointTests.A_board_row_for_something_that_is_not_a_game_*` seeded
 `GivenNonGameMediaAsync(SeedData.Hobbies.Movies, …)`; once films had a detail table that state was
 unreachable for them, so they seed `Books` now and mean exactly what they meant before.
+
+### From `docs/tv-tmdb.md`
+
+**Seven of the ten hues are the films palette's, deliberately.** A documentary is the same evening
+on either board, so it wears the same colour on both. This once also pointed at a year-in-review
+page, the one screen that would have put two hobbies together; it was dropped on 1 November 2026,
+the Stats page taking its role one hobby at a time. Only `reality`, `mystery` and `war-politics` are new tokens;
+Sci-Fi & Fantasy points at `bg-genre-science-fiction` and Action & Adventure at `bg-genre-action`.
+`mystery` deliberately carries the same values as `thriller`: a board is one hobby, so the two are
+never read against each other.
+
+**The finding worth keeping from the workshop.** The first pass of *all three* candidate palettes
+failed, on the same pair. War & Politics reads naturally as olive, which puts a **third**
+near-neutral between Documentary and Drama — and ten hues have room for two, not three. TMDB's
+television genres have no Horror, so the deep-red corner was unclaimed; War & Politics took it and
+every option then cleared the floor. The chosen one measures 0.1144; the two that measure better
+are in the plan archive with what they cost in meaning.
+
+- **The schema landed as one commit rather than two.** The EF model snapshot is cumulative, so
+  splitting `tv_shows` from the `log_entries` columns would have left an intermediate commit whose
+  snapshot disagreed with its own migrations.
