@@ -801,6 +801,30 @@ export interface Me {
    * what is new to this account.
    */
   seenChange: string | null;
+
+  /**
+   * Whether this is the account the app is run for, which is the one Settings shows its sign-up
+   * switch to. It opens nothing by itself: the routes behind the switch ask the account.
+   */
+  isAdmin: boolean;
+}
+
+/**
+ * Sign-up, as the admin's switch in Settings shows it: `GET /api/sign-up`, and what each press on
+ * it answers.
+ */
+export interface SignUp {
+  /** Whether somebody new can make an account now. */
+  open: boolean;
+
+  /**
+   * When it closes by itself, unless the next new account closes it first. Null while it is
+   * closed, and null too while the server's own setting holds it open, which no press can change.
+   */
+  closesAt: string | null;
+
+  /** The newest account that is not yours, or null when there is no other. */
+  newest: { displayName: string; createdAt: string } | null;
 }
 
 /**

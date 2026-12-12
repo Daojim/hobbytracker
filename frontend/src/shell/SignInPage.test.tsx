@@ -1,11 +1,18 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { screen } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import { SignInPage } from './SignInPage';
 import { HOBBIES } from './hobbies';
 import { whatItIs } from './whatItIs';
 import { hobbyDefinition } from '../hobbies';
 import { windowOfWidth } from '../test/media';
 import { renderWithProviders } from '../test/render';
+import { signUpOpenServer, signUpUnknownServer } from '../test/signUp';
+
+// The page asks one thing of the server: whether somebody new can make an account. Closed, as
+// production is, unless a case says otherwise.
+beforeEach(() => signUpOpenServer());
+
+const CLOSED_LINE = 'Sign-up is closed for now. If you already have an account, sign in as usual.';
 
 describe('SignInPage', () => {
   beforeEach(() => {
@@ -157,8 +164,112 @@ describe('SignInPage, reached from a page that needs a session', () => {
   });
 });
 
+describe('SignInPage, while sign-up is closed', () => {
+  it('says so under the buttons, before anybody tries', async () => {
+    renderWithProviders(<SignInPage />, { route: '/signin' });
+
+    const line = await screen.findByText(CLOSED_LINE);
+
+    // Under both, so it never comes between somebody with an account and their way in.
+    const discord = screen.getByRole('link', { name: 'Continue with Discord' });
+    expect(discord.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('says nothing of it while sign-up is open', async () => {
+    signUpOpenServer(true);
+    const { queryClient } = renderWithProviders(<SignInPage />, { route: '/signin' });
+
+    // Once the answer is in, or the line's absence would only be its not having come yet.
+    await waitFor(() => expect(queryClient.isFetching()).toBe(0));
+    expect(screen.queryByText(/sign-up/i)).not.toBeInTheDocument();
+  });
+
+  it('says nothing it does not know, until the answer is in', () => {
+    signUpUnknownServer();
+    renderWithProviders(<SignInPage />, { route: '/signin' });
+
+    expect(screen.getByRole('link', { name: 'Continue with Google' })).toBeInTheDocument();
+    expect(screen.queryByText(/sign-up/i)).not.toBeInTheDocument();
+  });
+
+  it('says so to somebody who has just signed out', async () => {
+    // Leaving empties the cache once this page is drawn, and a question already on its way to the
+    // server would go with it, unanswered: the line has to be asked for after, not before.
+    renderWithProviders(<SignInPage />, { route: '/signin', routeState: { signedOut: true } });
+
+    expect(await screen.findByText(CLOSED_LINE)).toBeInTheDocument();
+  });
+});
+
+describe('SignInPage, after a sign-in that was refused', () => {
+  // The server sends the browser back here, having found no account and sign-up closed. It names
+  // the provider, because the person may have an account at the other one.
+  it('says sign-up is closed, as the heading of the card alone', () => {
+    renderWithProviders(<SignInPage />, { route: '/signin?refused=google' });
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Sign-up is closed' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'HobbyTracker' })).not.toBeInTheDocument();
+    expect(document.querySelectorAll('img')).toHaveLength(0);
+  });
+
+  it.each([
+    ['google', 'There’s no account here for that Google sign-in.'],
+    ['discord', 'There’s no account here for that Discord sign-in.'],
+    // A provider this page has no name for: one the server gained, or an address typed by hand.
+    ['myspace', 'There’s no account here for that sign-in.'],
+    ['', 'There’s no account here for that sign-in.'],
+  ])('says which sign-in had no account: %s', (provider, sentence) => {
+    renderWithProviders(<SignInPage />, { route: `/signin?refused=${provider}` });
+
+    expect(
+      screen.getByText(`${sentence} If you have an account, sign in the way you did before.`),
+    ).toBeInTheDocument();
+  });
+
+  it('tells somebody who was sent here what to ask for', () => {
+    renderWithProviders(<SignInPage />, { route: '/signin?refused=google' });
+
+    expect(
+      screen.getByText('If somebody sent you here, ask them to open sign-up, then try again.'),
+    ).toBeInTheDocument();
+  });
+
+  it('still offers both providers, for the one they signed up with and for trying again', () => {
+    renderWithProviders(<SignInPage />, { route: '/signin?refused=google' });
+
+    expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual([
+      'Continue with Google',
+      'Continue with Discord',
+    ]);
+  });
+});
+
+describe('SignInPage, after a sign-in that did not finish', () => {
+  const UNFINISHED = 'That sign-in didn’t finish. Try again.';
+
+  it('says so on the ordinary page, whichever way it failed to', async () => {
+    // Cancelled at the provider, a tab left open too long, or a provider that failed: the address
+    // cannot say which, and trying again is what there is to do about any of them.
+    renderWithProviders(<SignInPage />, { route: '/signin?unfinished' });
+
+    expect(screen.getByRole('alert')).toHaveTextContent(UNFINISHED);
+    expect(screen.getByRole('heading', { level: 1, name: 'HobbyTracker' })).toBeInTheDocument();
+    expect(document.querySelectorAll('img')).not.toHaveLength(0);
+
+    // And the line about sign-up beside it, since the two are about different things.
+    expect(await screen.findByText(CLOSED_LINE)).toBeInTheDocument();
+  });
+
+  it('says nothing of the kind on an ordinary visit', () => {
+    renderWithProviders(<SignInPage />, { route: '/signin' });
+
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+});
+
 describe('SignInPage, after an account is deleted', () => {
   beforeEach(() => {
+    signUpOpenServer(true);
     renderWithProviders(<SignInPage />, { route: '/signin', routeState: { accountDeleted: true } });
   });
 
@@ -169,9 +280,9 @@ describe('SignInPage, after an account is deleted', () => {
     expect(screen.queryByRole('heading', { name: 'HobbyTracker' })).not.toBeInTheDocument();
   });
 
-  it('says what signing in again does now', () => {
+  it('says what signing in again does now', async () => {
     expect(
-      screen.getByText(
+      await screen.findByText(
         'Everything on your boards went with it. Signing in again starts a new, empty account.',
       ),
     ).toBeInTheDocument();
@@ -194,5 +305,37 @@ describe('SignInPage, after an account is deleted', () => {
     // Picked at #34's workshop: straight after a delete the question is whether it worked, and
     // the pictures are for somebody who has not signed up yet.
     expect(document.querySelectorAll('img')).toHaveLength(0);
+  });
+});
+
+describe('SignInPage, after an account is deleted while sign-up is closed', () => {
+  const deleted = () =>
+    renderWithProviders(<SignInPage />, { route: '/signin', routeState: { accountDeleted: true } });
+
+  it('does not promise a new account', async () => {
+    deleted();
+
+    expect(
+      await screen.findByText(
+        'Everything on your boards went with it. Sign-up is closed for now, so signing in again '
+          + 'won’t start a new account.',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/starts a new, empty account/)).not.toBeInTheDocument();
+  });
+
+  it('promises nothing either way until it knows', async () => {
+    signUpUnknownServer();
+    deleted();
+    await act(async () => {});
+
+    expect(screen.getByText('Everything on your boards went with it.')).toBeInTheDocument();
+  });
+
+  it('keeps both ways in, since the account left may be the one at the other provider', async () => {
+    deleted();
+    await screen.findByText(/won’t start a new account/);
+
+    expect(screen.getAllByRole('link')).toHaveLength(2);
   });
 });

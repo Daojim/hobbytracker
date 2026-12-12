@@ -5,6 +5,7 @@ import {
   dateOrder,
   formatJournalDate,
   formatJournalDateTime,
+  formatJournalTime,
   setDateOrder,
   useDateOrder,
   journalDateInput,
@@ -40,6 +41,11 @@ describe('journal time', () => {
 
   it('keeps the time of day, which is the point of storing one', () => {
     expect(formatJournalDateTime(thursdayEvening)).toBe('Aug 20, 2026, 9:30 PM');
+  });
+
+  it('gives the time of day alone, for a sentence that says the day itself', () => {
+    // 1:30 in the morning in UTC, and half past nine the evening before here.
+    expect(formatJournalTime(thursdayEvening)).toBe('9:30 PM');
   });
 
   it('follows daylight saving rather than a fixed offset', () => {

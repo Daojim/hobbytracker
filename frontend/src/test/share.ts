@@ -1,6 +1,7 @@
 import { http, HttpResponse } from 'msw';
 import { server } from './server';
 import { NO_HOURS, libraryPage } from './library';
+import { signUpOpenServer } from './signUp';
 import { stats as emptyStats } from './stats';
 import type {
   ColumnHours,
@@ -42,6 +43,9 @@ export const SHOWN: SharePart[] = ['InProgress', 'OnHold', 'Completed', 'Upcomin
  * reading the wrong thing, and MSW's unhandled-request error is what says so. A part the share
  * does not show answers 404, as the API's does, so a page that asked for it anyway fails rather
  * than rendering what it should never have had.
+ *
+ * One question beside the share's own: whether sign-up is open, which decides *Make your own*.
+ * Closed unless a test calls `signUpOpenServer` after this.
  */
 export function sharedServer({
   token = TOKEN,
@@ -61,6 +65,7 @@ export function sharedServer({
   const asked: URL[] = [];
   const base = `/api/shared/${token}`;
 
+  signUpOpenServer();
   server.use(
     http.get(base, () => HttpResponse.json(shown)),
 
@@ -126,6 +131,7 @@ export function sharedServer({
 
 /** A link nobody holds, or one that was stopped: every route is the same 404. */
 export function deadShareServer(token = TOKEN) {
+  signUpOpenServer();
   server.use(
     http.get(`/api/shared/${token}`, () => new HttpResponse(null, { status: 404 })),
     http.get(`/api/shared/${token}/*`, () => new HttpResponse(null, { status: 404 })),

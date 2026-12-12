@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError } from '../api/client';
 import { changeShare, makeShare, stopShare, type ShareRequest } from '../api/share';
@@ -6,6 +6,7 @@ import type { Share, SharePart } from '../api/types';
 import { canHide, useHiddenColumns } from '../board/hiddenColumns';
 import { shareKey } from '../board/keys';
 import { columnsFor, hobbyDefinition } from '../hobbies';
+import { useCopy } from '../lib/useCopy';
 import { useModalPanel } from '../lib/useModalPanel';
 import { useSession } from '../shell/useSession';
 import { sharedPath } from './paths';
@@ -28,9 +29,6 @@ const asRequest = (share: Share): ShareRequest => ({
   parts: share.parts,
   showsName: share.showsName,
 });
-
-/** How long Copy says it copied, before it offers to again. */
-const COPIED_FOR_MS = 2000;
 
 type Failure = 'make' | 'change' | 'stop';
 
@@ -101,7 +99,7 @@ export function ShareDialog({ hobby, onClose }: ShareDialogProps) {
   }));
 
   const [confirming, setConfirming] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopy();
   const [failure, setFailure] = useState<Failure | null>(null);
 
   const settle = (next: Share | null) => queryClient.setQueryData(shareKey(hobby), next);
@@ -192,25 +190,13 @@ export function ShareDialog({ hobby, onClose }: ShareDialogProps) {
 
   const url = share ? `${window.location.origin}${sharedPath(share.token)}` : null;
 
-  async function copy(link: string) {
-    try {
-      await navigator.clipboard.writeText(link);
-      setCopied(true);
-    } catch {
-      // No clipboard to write to — an insecure page, or a refusal. The address is selected
-      // instead, so the keyboard's own copy takes it.
+  async function copyLink(link: string) {
+    // No clipboard to write to — an insecure page, or a refusal. The address is selected
+    // instead, so the keyboard's own copy takes it.
+    if (!(await copy(link))) {
       address.current?.select();
     }
   }
-
-  useEffect(() => {
-    if (!copied) {
-      return;
-    }
-
-    const timer = setTimeout(() => setCopied(false), COPIED_FOR_MS);
-    return () => clearTimeout(timer);
-  }, [copied]);
 
   return (
     <>
@@ -257,7 +243,7 @@ export function ShareDialog({ hobby, onClose }: ShareDialogProps) {
                     />
                     <button
                       type="button"
-                      onClick={() => void copy(url)}
+                      onClick={() => void copyLink(url)}
                       className="shrink-0 rounded border border-line px-3 py-1.5 text-sm font-medium hover:bg-hover"
                     >
                       {copied ? (

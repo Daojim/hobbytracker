@@ -112,6 +112,12 @@ const dateTimeFormat = new Intl.DateTimeFormat('en-US', {
   minute: '2-digit',
 });
 
+const timeFormat = new Intl.DateTimeFormat('en-US', {
+  timeZone: JOURNAL_TIME_ZONE,
+  hour: 'numeric',
+  minute: '2-digit',
+});
+
 const inputDateFormat = new Intl.DateTimeFormat('en-CA', {
   timeZone: JOURNAL_TIME_ZONE,
   year: 'numeric',
@@ -127,6 +133,14 @@ export function formatJournalDate(instant: string | null): string | null {
 /** The day and time an instant falls on here. */
 export function formatJournalDateTime(instant: string | null): string | null {
   return instant === null ? null : inOrder(dateTimeFormat, instant);
+}
+
+/**
+ * The time of day alone that an instant falls at here, *3:41 PM*, for a sentence that says the day
+ * in words of its own: *tomorrow at 3:41 PM*.
+ */
+export function formatJournalTime(instant: string): string {
+  return timeFormat.format(new Date(instant));
 }
 
 /**

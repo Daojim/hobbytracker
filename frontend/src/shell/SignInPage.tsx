@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode, type Ref } from 'react';
 import { useLocation } from 'react-router';
 import { wasDeleted } from '../account/useDeleteAccount';
 import { signInUrl } from '../api/auth';
@@ -9,6 +9,7 @@ import { PROVIDERS } from './providers';
 import { returnAddress } from './returnAddress';
 import { PICTURES, srcSetOf, type PictureName, type Scheme } from './signInPictures';
 import { useForgetSession } from './useSession';
+import { useSignUpOpen } from './useSignUpOpen';
 import { wasSignedOut } from './useSignOut';
 import { whatItIs } from './whatItIs';
 
@@ -50,13 +51,18 @@ const BUILT = HOBBIES.filter((hobby) => hobby.ready).map((hobby) => hobbyDefinit
  * README's soft backdrop made from the theme's own ground and accent, and is the theme's light
  * or dark copy. Every value is the workshop's picked prototype's, `SignInProto.tsx` at
  * `?three=below`, and the built page was compared with it pixel for pixel; see `docs/design.md`.
+ *
+ * **It is also where a sign-in that came to nothing comes back to**, said on the address because the
+ * server sends the browser here and has no router state to send it with: `?refused=google` when
+ * there is no account for it and sign-up is closed, and `?unfinished` when it was cancelled or
+ * failed. While sign-up is closed the page says so before anybody tries.
  */
 export function SignInPage() {
   // Straight after an account is deleted the card says so, in the heading, because whether it
   // worked is the question on your mind. Picked from renders on 4 October 2026 over a line in
   // place of the intro and over a notice above it. Only the navigation from a delete carries
   // this; signing out lands on the ordinary card.
-  const { state } = useLocation();
+  const { state, search } = useLocation();
   const deleted = wasDeleted(state);
   const heading = useRef<HTMLHeadingElement>(null);
 
@@ -64,6 +70,13 @@ export function SignInPage() {
   // drawn and never sooner: see `useForgetSession`. Reached any other way it forgets nothing, so
   // a visitor the gate turned away from a share's *Make your own* still has the share to go back to.
   useForgetSession(deleted || wasSignedOut(state));
+
+  // Whether somebody new could make an account, undefined until it is known. After the line above
+  // and not before it: see `useSignUpOpen`.
+  const signUpOpen = useSignUpOpen();
+
+  const cameBack = new URLSearchParams(search);
+  const refused = cameBack.get('refused');
 
   // Where signing in comes back to: the address the gate turned you away from, or, after signing
   // out, a delete, or /signin typed, nowhere, which opens the board that opens first (#34).
@@ -83,22 +96,39 @@ export function SignInPage() {
 
   // After a delete, the card alone, as it was before #34: the question then is whether it worked,
   // and the pictures are for somebody who has not signed up yet. The workshop's pick.
+  //
+  // What signing in again does depends on whether sign-up is open, and nothing is promised either
+  // way until that is known. Both ways in stay whichever it is, because the account deleted may be
+  // the second one, and the first is at the other provider.
   if (deleted) {
     return (
-      <main className="flex min-h-dvh items-center justify-center bg-sunken p-6 text-fg">
-        <Card>
-          <div className="space-y-2">
-            <h1 ref={heading} tabIndex={-1} className="text-2xl font-semibold focus:outline-none">
-              Account deleted
-            </h1>
-            <p className="text-sm text-muted">
-              Everything on your boards went with it. Signing in again starts a new, empty
-              account.
-            </p>
-          </div>
-          <Providers back={back} />
-        </Card>
-      </main>
+      <Alone heading="Account deleted" headingRef={heading} back={back}>
+        <p className="text-sm text-muted">
+          Everything on your boards went with it.
+          {signUpOpen === true && ' Signing in again starts a new, empty account.'}
+          {signUpOpen === false &&
+            ' Sign-up is closed for now, so signing in again won’t start a new account.'}
+        </p>
+      </Alone>
+    );
+  }
+
+  // Refused, which is two people: somebody new, and somebody with an account who pressed the other
+  // provider, who used to be given a second, empty board. The words are for both, and the last of
+  // them for a friend whose opening ran out. The card alone and its heading, picked from renders
+  // on 12 December 2026 over the whole page with a notice, for the delete's reason.
+  if (refused !== null) {
+    const provider = PROVIDERS.find((each) => each.id === refused);
+
+    return (
+      <Alone heading="Sign-up is closed" back={back}>
+        <p className="text-sm text-muted">
+          {`There’s no account here for that ${provider === undefined ? '' : `${provider.name} `}sign-in. If you have an account, sign in the way you did before.`}
+        </p>
+        <p className="text-sm text-muted">
+          If somebody sent you here, ask them to open sign-up, then try again.
+        </p>
+      </Alone>
     );
   }
 
@@ -115,7 +145,23 @@ export function SignInPage() {
             <h1 className="text-2xl font-semibold">HobbyTracker</h1>
             <p className="text-sm text-muted">{whatItIs(BUILT)}</p>
           </div>
-          <Providers back={back} />
+          <div className="flex flex-col gap-3">
+            <Providers back={back} />
+            {/* Cancelled at the provider, a tab left open too long, or a provider that failed:
+                the address cannot say which, and trying again is what there is to do. */}
+            {cameBack.has('unfinished') && (
+              <p role="alert" className="text-xs text-danger">
+                That sign-in didn’t finish. Try again.
+              </p>
+            )}
+            {/* Said before anybody tries, so a stranger is not sent to Google to find out. Under
+                the buttons, where it is in nobody's way who has an account. */}
+            {signUpOpen === false && (
+              <p className="text-xs text-muted">
+                Sign-up is closed for now. If you already have an account, sign in as usual.
+              </p>
+            )}
+          </div>
         </Card>
 
         <div className="w-full max-w-sm lg:max-w-none lg:min-w-0 lg:flex-1">
@@ -155,6 +201,37 @@ function Card({ children, className = '' }: { children: ReactNode; className?: s
     >
       {children}
     </div>
+  );
+}
+
+/**
+ * The card with nothing else on the page, for when what just happened is the question: after a
+ * delete, and after a sign-in that was refused. Its heading is the answer.
+ */
+function Alone({
+  heading,
+  headingRef,
+  back,
+  children,
+}: {
+  heading: string;
+  /** For a page that has to put the keyboard on the heading. */
+  headingRef?: Ref<HTMLHeadingElement>;
+  back: string | undefined;
+  children: ReactNode;
+}) {
+  return (
+    <main className="flex min-h-dvh items-center justify-center bg-sunken p-6 text-fg">
+      <Card>
+        <div className="space-y-2">
+          <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold focus:outline-none">
+            {heading}
+          </h1>
+          {children}
+        </div>
+        <Providers back={back} />
+      </Card>
+    </main>
   );
 }
 

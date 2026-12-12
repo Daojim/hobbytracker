@@ -1,6 +1,7 @@
 import { type ReactNode, type RefObject, useId, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { DeleteAccount } from '../account/DeleteAccount';
+import { SignUpSwitch } from '../account/SignUpSwitch';
 import { useDeleteAccount } from '../account/useDeleteAccount';
 import { setCardShows, useCardShows } from '../board/cardShows';
 import { hiddenKey } from '../board/keys';
@@ -22,6 +23,8 @@ import { SharingRow } from '../share/SharingRow';
 import { HOBBIES, type Hobby } from '../shell/hobbies';
 import { setHeaderBoard, useHeaderBoards } from '../shell/headerBoards';
 import { setOpeningBoard, useOpeningBoard } from '../shell/openingBoard';
+import { useSession } from '../shell/useSession';
+import { Choice, LINE } from './Choice';
 import { DENSITIES, JOURNAL_VIEWS } from './theme';
 import { HEADER_ICON_BUTTON } from './ThemeMenu';
 import { useTheme } from './useTheme';
@@ -173,9 +176,6 @@ const HALF = 'px-2 pb-1 text-sm font-semibold';
 /** A row that does something: Share this board…, Download a spreadsheet. */
 const ROW = 'flex w-full items-center gap-2 rounded px-2 py-1 text-left text-sm hover:bg-hover';
 
-/** The line under a row or a group, saying what it holds. */
-const LINE = 'px-2 pt-0.5 pb-1 text-xs text-muted';
-
 function SettingsDialog({
   hobby,
   spreadsheet,
@@ -186,6 +186,7 @@ function SettingsDialog({
   onNews,
 }: SettingsDialogProps) {
   const { density, journalView, setDensity, setJournalView } = useTheme();
+  const { me } = useSession();
   const definition = hobbyDefinition(hobby);
   const hidden = useHiddenColumns(hobby);
   const shows = useCardShows(hobby);
@@ -260,6 +261,10 @@ function SettingsDialog({
                   {/* Each answer written as it would show a day, which says the choice better
                       than *Month first* would. */}
                   <Choice name="Dates" value={dates} options={DATE_ORDERS} onChange={setDateOrder} />
+
+                  {/* Sign-up, the admin's alone, and the one line here that is not about how
+                      the app looks on this browser: it is the app that opens. */}
+                  {me?.isAdmin === true && <SignUpSwitch />}
 
                   {/* Which boards the nav names: any but the one you are on, Books and Music
                       among them. The one you are on is left out of the list rather than offered
@@ -557,52 +562,6 @@ function HiddenList({ hobby, onClose }: { hobby: Hobby; onClose: () => void }) {
       error={show.error}
       onClose={onClose}
     />
-  );
-}
-
-interface ChoiceProps<T extends string> {
-  name: string;
-  value: T;
-  options: readonly { value: T; label: string }[];
-  onChange: (value: T) => void;
-}
-
-/**
- * One setting with a few answers, on one line: its name, then the answers as a switch, #24's
- * Day | Year switch made larger. Every name on a 5rem column, so the switches start together.
- *
- * Radios, as the panel's rows were: a closed set where exactly one is current, which a screen
- * reader says as "Compact, selected, 2 of 2" in the group the name labels.
- */
-function Choice<T extends string>({ name, value, options, onChange }: ChoiceProps<T>) {
-  const id = useId();
-
-  return (
-    <div className="grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-x-3 px-2 py-1">
-      <span id={id} className="text-sm">
-        {name}
-      </span>
-      <span
-        role="radiogroup"
-        aria-labelledby={id}
-        className="inline-flex justify-self-start rounded border border-line p-0.5"
-      >
-        {options.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            role="radio"
-            aria-checked={value === option.value}
-            onClick={() => onChange(option.value)}
-            className={`h-6 rounded-sm px-1.5 text-xs whitespace-nowrap ${
-              value === option.value ? 'bg-hover font-medium text-fg' : 'text-muted hover:text-fg'
-            }`}
-          >
-            {option.label}
-          </button>
-        ))}
-      </span>
-    </div>
   );
 }
 

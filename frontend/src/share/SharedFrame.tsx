@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { hobbyDefinition } from '../hobbies';
 import { boardPath, type Hobby } from '../shell/hobbies';
+import { useSignUpOpen } from '../shell/useSignUpOpen';
 
 export interface SharedFrameProps {
   hobby: Hobby;
@@ -16,8 +17,9 @@ export interface SharedFrameProps {
  *
  * **The banner, picked at the #9 workshop over the recommended heading.** It says once, in words,
  * that the board is shared and read-only, and offers one of the visitor's own where Settings sits
- * on your board. It never carries the owner's name, which heads the board once, under it: with the
- * name in both, the renders read it twice.
+ * on your board, **while somebody new can make one**: with sign-up closed the link would lead to a
+ * page that turns them away, so it is not there. It never carries the owner's name, which heads
+ * the board once, under it: with the name in both, the renders read it twice.
  *
  * **No app header**: a share has no search, no hobby nav, no session and no Settings, so the top
  * of the page is the banner's. The visitor's own theme dresses it, from the stamp the page wore
@@ -25,6 +27,7 @@ export interface SharedFrameProps {
  */
 export function SharedFrame({ hobby, name, children }: SharedFrameProps) {
   const words = hobbyDefinition(hobby).share!;
+  const signUpOpen = useSignUpOpen();
 
   return (
     <>
@@ -37,13 +40,15 @@ export function SharedFrame({ hobby, name, children }: SharedFrameProps) {
 
           {/* A board of the visitor's own: the board's address, which a visitor with no session
               is sent to sign in from, and one with a session lands on. */}
-          <Link
-            to={boardPath(hobby)}
-            className="ml-auto text-sm font-medium text-accent hover:underline"
-          >
-            Make your own
-            <span aria-hidden="true"> →</span>
-          </Link>
+          {signUpOpen === true && (
+            <Link
+              to={boardPath(hobby)}
+              className="ml-auto text-sm font-medium text-accent hover:underline"
+            >
+              Make your own
+              <span aria-hidden="true"> →</span>
+            </Link>
+          )}
         </div>
       </header>
 

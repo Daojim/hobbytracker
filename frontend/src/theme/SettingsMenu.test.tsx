@@ -15,7 +15,8 @@ import { paceKey, parsePace } from '../lib/pace';
 import { wheelSpinKey } from '../pick/wheelSpin';
 import { DATE_ORDER_KEY, todayHere } from '../lib/time';
 import { sessionKey } from '../api/auth';
-import { seenServer, someoneWhoSaw, watchForgetting } from '../test/auth';
+import { authServer, seenServer, someone, someoneWhoSaw, theAdmin, watchForgetting } from '../test/auth';
+import { CLOSED, signUpOpenServer, signUpServer, signUpUnknownServer } from '../test/signUp';
 import { CHANGES } from '../news/changelog';
 import type { Account, ExportTitle } from '../api/types';
 import { SignInPage } from '../shell/SignInPage';
@@ -40,6 +41,9 @@ describe('SettingsMenu', () => {
     shareServer();
     // And after the games hidden from Discover, for its Discover row's count. None unless said.
     hiddenServer();
+    // And who is signed in, for the sign-up switch, which is the admin's. Nobody here is, unless
+    // a test says otherwise.
+    authServer();
   });
 
   afterEach(() => {
@@ -479,6 +483,7 @@ describe('SettingsMenu', () => {
 
     it('keeps the newest as seen, since it is the first thing the dialog shows', async () => {
       const written = seenServer();
+      authServer(someoneWhoSaw(CHANGES.at(-3)!.slug));
       // The session is the header's to ask, and nothing here would keep it in the cache without this.
       const { queryClient } = renderWithProviders(<SettingsMenu hobby="games" />, { keepsCache: true });
       queryClient.setQueryData(sessionKey, someoneWhoSaw(CHANGES.at(-3)!.slug));
@@ -500,6 +505,37 @@ describe('SettingsMenu', () => {
       await screen.findByRole('dialog', { name: 'What’s new' });
 
       expect(written).toEqual([]);
+    });
+  });
+
+  describe('the switch for sign-up', () => {
+    it('is the admin’s, one more choice in Every board, under Dates', async () => {
+      authServer(theAdmin);
+      signUpServer(CLOSED);
+      renderWithProviders(<SettingsMenu hobby="movies" />);
+      await open();
+
+      const every = screen.getByRole('group', { name: 'Every board' });
+      const signUp = await within(every).findByRole('radiogroup', { name: 'Sign-up' });
+
+      const dates = within(every).getByRole('radiogroup', { name: 'Dates' });
+      const boards = within(every).getByRole('group', { name: 'Boards in the header' });
+      expect(dates.compareDocumentPosition(signUp) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(signUp.compareDocumentPosition(boards) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('is drawn for nobody else, whose Settings never asks about it', async () => {
+      // The route would refuse them with a 403, so asking it would be an error in the console of
+      // everybody who opened Settings. The session says who the admin is instead.
+      authServer(someone);
+      const { asked } = signUpServer(CLOSED);
+      const { queryClient } = renderWithProviders(<SettingsMenu hobby="games" />, { keepsCache: true });
+      await open();
+      await waitFor(() => expect(queryClient.getQueryData(sessionKey)).toEqual(someone));
+      await waitFor(() => expect(queryClient.isFetching()).toBe(0));
+
+      expect(screen.queryByRole('radiogroup', { name: 'Sign-up' })).not.toBeInTheDocument();
+      expect(asked).toEqual([]);
     });
   });
 
@@ -858,6 +894,41 @@ describe('SettingsMenu', () => {
       expect(field()).toHaveAccessibleDescription(
         /^This deletes the account you signed in to with Google, .* It can’t be undone\./,
       );
+    });
+
+    it('says you could not start another account, while sign-up is closed', async () => {
+      // Somebody who means to clear everything and begin again is told here, rather than by the
+      // sign-in page once it is too late.
+      counts();
+      renderWithProviders(<SettingsMenu hobby="games" />);
+      await openWarning();
+
+      expect(
+        await within(warning()).findByText('Sign-up is closed, so you couldn’t start another.'),
+      ).toBeInTheDocument();
+      // Read out with the rest of the warning, when the keyboard lands in the field.
+      expect(field()).toHaveAccessibleDescription(/so you couldn’t start another\./);
+    });
+
+    it('says nothing of it until it knows', async () => {
+      signUpUnknownServer();
+      counts();
+      renderWithProviders(<SettingsMenu hobby="games" />);
+      await openWarning();
+      await within(warning()).findByText(WARNING);
+
+      expect(within(warning()).queryByText(/sign-up/i)).not.toBeInTheDocument();
+    });
+
+    it('says nothing of it while sign-up is open', async () => {
+      signUpOpenServer(true);
+      counts();
+      const { queryClient } = renderWithProviders(<SettingsMenu hobby="games" />);
+      await openWarning();
+      await within(warning()).findByText(WARNING);
+      await waitFor(() => expect(queryClient.isFetching()).toBe(0));
+
+      expect(within(warning()).queryByText(/sign-up/i)).not.toBeInTheDocument();
     });
 
     it('does nothing until the field says delete', async () => {
