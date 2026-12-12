@@ -25,7 +25,7 @@ changes, or a trap no file path catches earns a line in **What fails silently**.
 from code or a doc to a heading that is still there. The number is there because a rule alone did
 not hold it: cut to 124,573 characters once, this file stood at 160,858 eight days later, since it
 was the one place to append, and at 136,178 when the test went in. **A ceiling is raised on purpose
-or not at all**, and each area doc gets its own in the same test once it has been trimmed.
+or not at all**, and each area doc has its own in the same test.
 
 ## The map
 

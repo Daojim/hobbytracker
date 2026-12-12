@@ -79,28 +79,28 @@ curl -b /tmp/jar -X POST http://localhost:5173/api/games/refresh
 ├── Dockerfile            two targets: the API, and Caddy serving the built SPA
 ├── .dockerignore         keeps a Windows bin/ and node_modules out of the build context
 ├── docker-compose.yml    local Postgres 17
-├── deploy/               compose.yml, Caddyfile, .env.example, scripts/backup.sh
+├── deploy/               compose.yml, Caddyfile, .env.example, scripts/deploy.sh and backup.sh
 ├── global.json           opts dotnet test into Microsoft.Testing.Platform
 ├── .claude/rules/        a rule per area, loaded when a file it names is read or edited
 ├── frontend/
 │   ├── index.html        stamps the chosen theme, and the bar's colour, before the bundle loads
 │   ├── vite.config.ts    /api proxy to :5201, and the Vitest config
-│   ├── playwright.config.ts  starts three stubs, the API and Vite itself
-│   ├── e2e/              specs, plus the IGDB, HowLongToBeat and OAuth stubs
+│   ├── playwright.config.ts  starts eight stubs, the API and Vite itself
+│   ├── e2e/              specs, and in support/ a stub for each provider and for sign-in
 │   ├── icons/            the icon's drawings; `npm run icons` renders public/'s PNGs from them
-│   ├── public/           the manifest and the icons, copied into dist as they are
+│   ├── public/           a manifest per theme and the icons, copied into dist as they are
 │   └── src/
 │       ├── api/          one module per resource, mirroring Contracts/
 │       ├── lib/time.ts   instants → Eastern, pinned. Never new Date().getFullYear()
 │       ├── lib/release.ts  release DAYS, which are not instants — a publisher's calendar
 │       │                 day belongs to no zone. Never new Date('2026-09-26')
-│       ├── lib/passDate.ts  a pass's date: a day, or since #24 a year kept as the year it
-│       │                 is, which never goes through lib/time. Hand it both halves
+│       ├── lib/passDate.ts  a pass's date: a day, or a year kept as the year it is, which
+│       │                 never goes through lib/time. Hand it both halves
 │       ├── lib/hours.ts  formatHours and formatMinutes — display, so board/ need not reach
 │       │                 into journal/
 │       ├── lib/useWheelStep.ts  a non-passive wheel listener; React's onWheel cannot cancel
 │       ├── lib/useSelection.ts  ticks by id with Shift for a run, Shift read from the key: the
-│       │                 queue's, and since #37 the board's Select mode's
+│       │                 queue's, and the board's Select mode's
 │       ├── lib/useOverlayHistory.ts  the drawer's openness as a history entry, so Back closes it
 │       ├── lib/storage.ts  localStorage that may refuse, read and written without throwing
 │       ├── lib/preferenceStore.ts  a stored preference two components share, with no provider

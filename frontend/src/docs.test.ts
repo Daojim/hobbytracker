@@ -29,6 +29,7 @@ const tracked = execFileSync('git', ['ls-files'], { cwd: REPO, encoding: 'utf8' 
  */
 const CEILINGS: Record<string, number> = {
   'CLAUDE.md': 25_000,
+  'docs/adding-a-hobby.md': 6_000,
   'docs/anime-mal.md': 30_000,
   'docs/auth.md': 70_000,
   'docs/board.md': 147_000,
@@ -41,13 +42,24 @@ const CEILINGS: Record<string, number> = {
   'docs/games-reviews.md': 21_000,
   'docs/journal.md': 74_000,
   'docs/movies-tmdb.md': 20_000,
+  'docs/setup.md': 13_000,
   'docs/stats.md': 39_000,
+  'docs/testing.md': 14_000,
   'docs/tv-tmdb.md': 20_000,
 };
+
+/** Written for a reader of the repository rather than for a session, so left to their own length. */
+const FOR_A_READER = ['docs/api.md', 'docs/design-notes.md', 'docs/history.md'];
 
 describe('the docs a session reads', () => {
   it.each(Object.entries(CEILINGS))('keeps %s under %i characters', (file, ceiling) => {
     expect(read(file).length).toBeLessThanOrEqual(ceiling);
+  });
+
+  it('has a ceiling for every area doc, so a new one arrives with its own', () => {
+    const areaDocs = tracked.filter((file) => /^docs\/[^/]+\.md$/.test(file) && !FOR_A_READER.includes(file));
+
+    expect(areaDocs.filter((file) => !(file in CEILINGS))).toEqual([]);
   });
 
   it('names only docs there are, in CLAUDE.md', () => {

@@ -35,18 +35,17 @@ cost.
 Vitest over **MSW**, with no handlers registered by default and `onUnhandledRequest: 'error'` — a
 request the test did not state is refused with an error printed, not passed through. **That fails
 the request, not the test**: the suite stays green unless something waits on the answer, so a
-request that must not be made needs a case that says so. Measured on 9 October 2026, when a search
-bar asking for your notes while it searched titles passed every case in its file but the one
-written for it. `src/test/library.ts` stubs a whole board in one call, because a component test
-would otherwise have to state four column requests and the year list before it could assert
-anything.
+request that must not be made needs a case that says so: a search bar asking for your notes while it
+searched titles once passed every case in its file but the one written for it. `src/test/library.ts`
+stubs a whole board in one call, because a component test would otherwise have to state four column
+requests and the year list before it could assert anything.
 
 **`renderWithProviders` sets `gcTime: 0`, and that default hides a whole class of bug.** A query is
 collected the instant its last observer goes, so a board can never be handed a cache entry it left
 behind — which is exactly how a card ends up rendered in two columns at once. Pass
-`keepsCache: true` for a test about what the cache is left holding; two tests ask for it, both
-about that card, and everything else is better off without a query outliving its test. See **A card
-mounted twice** in `docs/board.md`.
+`keepsCache: true` for a test about what the cache is left holding, as that card's is and the Stats
+page's saved numbers are; everything else is better off without a query outliving its test. See **A
+card mounted twice** in `docs/board.md`.
 
 ## The end-to-end suite
 
@@ -75,9 +74,9 @@ for a test run to delete your backlog. Truncation leaves `hobby_lu` and `source_
 as Respawn does — but it does take `users` and `auth_identities`, so a run starts with nobody signed up
 and one spec cannot be satisfied by the sign-in of the one before it.
 
-**How long a run takes.** A full backend run is about twenty seconds, and `npm run test:e2e` about
-five and a half minutes end to end at 201 specs, measured on 9 October 2026. It took two and a half
-at 100, so a longer run is the suite growing rather than the build slowing; count `bin/` if in doubt.
+**How long a run takes.** A full backend run is about twenty seconds, and `npm run test:e2e` took
+9.3 minutes at 314 specs, five and a half at 201 and two and a half at 100, so a longer run is the
+suite growing rather than the build slowing; count `bin/` if in doubt.
 
 ## A dev server blocks a build
 
@@ -108,8 +107,8 @@ not put this in a config file. The command is in CLAUDE.md's **Tests**.
 
 ## A build that gets slower every time you run it
 
-**Fixed on 6 September 2026 by `backend/Directory.Build.props`. Kept because the symptom was
-misdiagnosed twice, and the second misdiagnosis is in CLAUDE.md's own history.**
+**`backend/Directory.Build.props` fixed it, and the story is kept because the symptom was
+misdiagnosed twice.**
 
 For weeks the e2e suite's API `webServer` would blow through its ten-minute timeout. It was
 blamed on the machine and on a live virus scanner. **It was neither.** The build was slow because
@@ -168,18 +167,16 @@ seconds. **Measured rather than assumed**, on a machine busy with something else
 failures over thirteen runs of that spec alone; **1 failure in 3 with the `/board/:hobby` work
 reverted**, so it is not that change's doing; and **0 failures in 8** when the same test body is
 copied verbatim into a file of its own. That last number is the useful one — it says the cause is
-not the click, the timing or the history entry, all of which a probe showed behaving correctly.
-Do not "fix" it by adding a wait before the click: a copy with no wait passed 4 of 4. **It did not
-recur across four full-suite runs on 6 September**, including two while a build was running, so it
-is genuinely intermittent rather than steadily worsening — but the measurements above stand and
-this note stays until something explains them.
+not the click, the timing or the history entry, all of which a probe showed behaving correctly. Do
+not "fix" it by adding a wait before the click: a copy with no wait passed 4 of 4. It has gone four
+full-suite runs without recurring, two of them while a build was running, so it is genuinely
+intermittent rather than steadily worsening, and this note stays until something explains it.
 
 **Run `journal.spec.ts` on its own and "a finished game dragged back to the backlog stays there"
-fails, every time so far.** Measured on 2 October 2026: it failed all four runs of the file
-alone, two on `main` and two on the #4 branch, and passed in both full-suite runs that day. After
-the reload the card is back in Completed, so the move did not persist. The likely cause, not yet
-proved, is that the spec reloads as soon as the optimistic move shows, which can abort the move's
-request. "Clicking away from the drawer" failed in one of those two full-suite runs, in two of
-the four lone runs of the file (one on each branch), and in none of ten runs of it alone. Neither
-is a reason to doubt a change that passes the full suite; both are reasons to read a lone run of
-that file with care.
+fails, every time so far**: in four runs of the file alone, two of them on `main`, where both
+full-suite runs beside them passed. After the reload the card is back in Completed, so the move did
+not persist. The likely cause, not yet proved, is that the spec reloads as soon as the optimistic
+move shows, which can abort the move's request. "Clicking away from the drawer" failed in one of
+those two full-suite runs and in two of the four lone runs of the file, and in none of ten runs of
+it alone. Neither is a reason to doubt a change that passes the full suite; both are reasons to read
+a lone run of that file with care.

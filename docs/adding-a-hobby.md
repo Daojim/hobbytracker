@@ -4,27 +4,24 @@
 > boot traps, the map, and the decisions and traps that cross areas. Its map says which of these
 > files a change needs.
 
-Books are on hold and whether music is built at all is undecided, so neither is picked up until
-the user says (decided 1 November 2026). Either would be a sibling detail table deriving from
-`Media`, plus its source integration: the `source_lu` row with the client, and a file in
-`frontend/src/hobbies/`. This is the checklist. **Every word a hobby owns lives in its one file in
-`frontend/src/hobbies/`, and nothing ever branches on the slug** — CLAUDE.md's **Settled**.
+Books are on hold and whether music is built at all is undecided, so neither is picked up until the
+user says. Either would be a sibling detail table deriving from `Media`, plus its source
+integration: the `source_lu` row with the client, and a file in `frontend/src/hobbies/`. This is the
+checklist. **Every word a hobby owns lives in its one file in `frontend/src/hobbies/`, and nothing
+ever branches on the slug** — CLAUDE.md's **Settled**.
 
 ## What a fifth hobby has to do
 
-**Television went through this list on 7 September 2026 and it held. Anime went through it the
-same day and it held again**, which is the more useful of the two runs: television is TMDB twice
-and anime is a provider nothing here had seen. Nothing in `board/`, `search/` or the platform
-needed touching either time. What *did* change both times was `PassFields` and `TitleDetail`,
-because each hobby had an idea no other one has — which is the list working rather than the list
-being wrong. Both rows are marked below.
+**Television went through this list and it held. Anime went through it and it held again**, which is
+the more useful of the two runs: television is TMDB twice and anime is a provider nothing here had
+seen. Nothing in `board/`, `search/` or the platform needed touching either time. What *did* change
+both times was `PassFields` and `TitleDetail`, because each hobby had an idea no other one has —
+which is the list working rather than the list being wrong. Both rows are marked below.
 
-**Anime found three things this list did not say, and they are now in it:**
+**Anime found three things worth knowing before the list:**
 
 - **A provider may need no enrichment at all.** MAL's search and detail endpoints answer the same
   node, so there is no `IMediaAdded` handler and a card is complete the moment it is *found*.
-  The Enrichment row already said "if the provider needs a second call"; it is worth knowing that
-  one of four does not.
 - **A hobby may need a field on the *board row*.** `LibraryItemDto.Subtitle` was the first
   addition there since television's progress pair, and it goes in through the same downcast in
   both projections.

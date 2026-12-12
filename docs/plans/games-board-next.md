@@ -11932,3 +11932,46 @@ are in the plan archive with what they cost in meaning.
 - **The schema landed as one commit rather than two.** The EF model snapshot is cumulative, so
   splitting `tv_shows` from the `log_entries` columns would have left an intermediate commit whose
   snapshot disagreed with its own migrations.
+
+### From `docs/testing.md`
+
+**How long a run takes.** A full backend run is about twenty seconds, and `npm run test:e2e` about
+five and a half minutes end to end at 201 specs, measured on 9 October 2026. It took two and a half
+at 100, so a longer run is the suite growing rather than the build slowing; count `bin/` if in doubt.
+
+**Fixed on 6 September 2026 by `backend/Directory.Build.props`. Kept because the symptom was
+misdiagnosed twice, and the second misdiagnosis is in CLAUDE.md's own history.**
+
+**`journal.spec.ts`'s "clicking away from the drawer closes it" is a second one, and it is worse.**
+The backdrop click does not close the drawer, and the assertion sits there watching it for ten
+seconds. **Measured rather than assumed**, on a machine busy with something else: 6 passes to 7
+failures over thirteen runs of that spec alone; **1 failure in 3 with the `/board/:hobby` work
+reverted**, so it is not that change's doing; and **0 failures in 8** when the same test body is
+copied verbatim into a file of its own. That last number is the useful one — it says the cause is
+not the click, the timing or the history entry, all of which a probe showed behaving correctly.
+Do not "fix" it by adding a wait before the click: a copy with no wait passed 4 of 4. **It did not
+recur across four full-suite runs on 6 September**, including two while a build was running, so it
+is genuinely intermittent rather than steadily worsening — but the measurements above stand and
+this note stays until something explains them.
+
+**Run `journal.spec.ts` on its own and "a finished game dragged back to the backlog stays there"
+fails, every time so far.** Measured on 2 October 2026: it failed all four runs of the file
+alone, two on `main` and two on the #4 branch, and passed in both full-suite runs that day. After
+the reload the card is back in Completed, so the move did not persist. The likely cause, not yet
+proved, is that the spec reloads as soon as the optimistic move shows, which can abort the move's
+request. "Clicking away from the drawer" failed in one of those two full-suite runs, in two of
+the four lone runs of the file (one on each branch), and in none of ten runs of it alone. Neither
+is a reason to doubt a change that passes the full suite; both are reasons to read a lone run of
+that file with care.
+
+### From `docs/adding-a-hobby.md`
+
+Books are on hold and whether music is built at all is undecided, so neither is picked up until
+the user says (decided 1 November 2026). Either would be a sibling detail table deriving from
+
+**Television went through this list on 7 September 2026 and it held. Anime went through it the
+same day and it held again**, which is the more useful of the two runs: television is TMDB twice
+and anime is a provider nothing here had seen. Nothing in `board/`, `search/` or the platform
+needed touching either time. What *did* change both times was `PassFields` and `TitleDetail`,
+because each hobby had an idea no other one has — which is the list working rather than the list
+being wrong. Both rows are marked below.
