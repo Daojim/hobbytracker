@@ -22,13 +22,13 @@ reason.** Docs only, over more than one session: no deploy and no changelog entr
 | 11. The rest, largest first: deploy, data-model, stats, games-hltb, anime-mal, export, games-reviews, movies-tmdb, tv-tmdb | done, sizes in **Where it stands** |
 | 11b. The three docs step 2b made from CLAUDE.md, `testing.md`, `setup.md` and `adding-a-hobby.md`, which step 11 left out | done: a light pass, ceilings 14,000, 13,000 and 6,000, and a test that every area doc has one |
 | 12. The plan file's note at its top, and `docs/plans/rules.md` | done |
-| 13. Vitest, typecheck, the backend built for the `.cs` comments; the PR | done: 92 files and 2,034 tests green, the typecheck clean, the backend built with no warning |
+| 13. Vitest, typecheck, the backend built for the `.cs` comments; the PR | done: 92 files and 2,034 tests green, the typecheck clean, the backend built with no warning; PR #135 |
 
 ## Where it stands
 
 **Finished on 11 December 2026, over three sessions**, on branch `trimming-the-docs` from
-`origin/main` at #134's merge. A session loads 22,046 characters of CLAUDE.md where it loaded
-136,178, and reads an area's doc when a rule or the map sends it there.
+`origin/main` at #134's merge, and opened as PR #135. A session loads 22,046 characters of CLAUDE.md
+where it loaded 136,178, and reads an area's doc when a rule or the map sends it there.
 
 | File | On `origin/main` | Now | Ceiling |
 |---|---|---|---|
