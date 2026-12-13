@@ -112,22 +112,30 @@ public sealed class LibraryEndpointTests(PostgresFixture postgres) : DatabaseTes
     [Fact]
     public async Task The_board_and_the_game_detail_agree_about_which_pass_is_current()
     {
-        // Three places order a title's entries -- the board projection, the transition lookup,
-        // and game detail. docs/board.md already warns that the first two drifting apart means the
-        // board moves one entry and displays another; a third consumer makes that warning
-        // cheap to ignore, so it is pinned here instead.
+        // The card shows a title's first pass and the drawer offers to edit it, and each read
+        // finds that pass for itself. The detail once ordered by id alone, so the drawer could
+        // offer one pass while the card reported another.
+        //
+        // Logged out of order, the newest pass the older row, because that is what tells the two
+        // orders apart: passes sharing an instant come out the same by id alone.
         var mediaId = await GivenGameAsync();
 
-        await GivenLogEntryAsync(mediaId, LogStatus.Completed,
+        Clock.UtcNow = Eastern(2026, 9, 15);
+        var current = await GivenLogEntryAsync(mediaId, LogStatus.InProgress,
+            startedAt: Eastern(2026, 9, 15));
+
+        Clock.UtcNow = Eastern(2024, 3, 2);
+        var finished = await GivenLogEntryAsync(mediaId, LogStatus.Completed,
             startedAt: Eastern(2024, 1, 10), completedAt: Eastern(2024, 3, 2));
-        await GivenLogEntryAsync(mediaId, LogStatus.Backlog);
 
         var item = (await GetPageAsync("/api/library")).Items.ShouldHaveSingleItem();
         var detail = await ReadAsync<GameDetailDto>(
             await Client.GetAsync($"/api/games/{mediaId}", Ct));
 
-        detail.LogEntries.Count.ShouldBe(2);
-        detail.LogEntries[0].Status.ShouldBe(item.CurrentStatus);
+        // Each held to the pass itself and not only to the other: they share one sort, so a
+        // fault in it would leave them agreeing about the wrong pass.
+        item.CurrentStatus.ShouldBe(LogStatus.InProgress);
+        detail.LogEntries.Select(pass => pass.Id).ShouldBe([current, finished]);
     }
 
     [Fact]

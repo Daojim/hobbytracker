@@ -150,9 +150,8 @@ public sealed class HltbService(
     {
         var outcome = await UpdateAsync(mediaId, cancellationToken);
 
-        // The detail is read here rather than by the controller from the catalogue service,
-        // which has one of its own: a title's passes are ordered at nine call sites that must
-        // agree and share no helper, and this one is already among them.
+        // The detail is read here, by the read a pin already answers with, rather than by the
+        // controller from the catalogue service, which has one of its own.
         return outcome == HltbLookupOutcome.NoSuchGame
             ? (outcome, null)
             : (outcome, await DetailAsync(mediaId, cancellationToken));
@@ -286,8 +285,8 @@ public sealed class HltbService(
 
         var userId = user.Id;
 
-        // Same ordering as the board and the game detail endpoint. Three places decide which
-        // pass is current and all three have to agree.
+        // LatestFirst, the sort the board and the game detail endpoint use, so the first entry
+        // here is the pass the board is showing.
         var entries = await db.LogEntries
             .AsNoTracking()
             .Include(entry => entry.Media)
@@ -295,8 +294,7 @@ public sealed class HltbService(
             // The game above is shared catalogue; these are yours. This is the one query in
             // the codebase that spans both, and the split is the whole rule in miniature.
             .Where(entry => entry.MediaId == mediaId && entry.UserId == userId)
-            .OrderByDescending(entry => entry.LoggedAt)
-            .ThenByDescending(entry => entry.Id)
+            .LatestFirst()
             .ToListAsync(cancellationToken);
 
         return GameDetailDto.From(game, entries, clock.Today);

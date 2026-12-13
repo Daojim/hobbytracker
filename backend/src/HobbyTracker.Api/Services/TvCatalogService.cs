@@ -204,9 +204,8 @@ public sealed class TvCatalogService(
     }
 
     /// <summary>
-    /// A title's passes, newest first. The same order the board decides which pass is current
-    /// by, and one of the places that all have to agree — see <b>Library is not the catalog</b>
-    /// in <c>docs/board.md</c>. Count them rather than trusting a number written down anywhere.
+    /// A title's passes by <see cref="PassOrder.LatestFirst"/>, the sort the board decides which
+    /// pass is current by, so the first is the pass its card shows.
     /// </summary>
     private IQueryable<LogEntry> EntriesFor(int mediaId)
     {
@@ -216,8 +215,7 @@ public sealed class TvCatalogService(
             .Include(entry => entry.Media)
             .Include(entry => entry.Notes).ThenInclude(note => note.Pictures)
             .Where(entry => entry.MediaId == mediaId && entry.UserId == userId)
-            .OrderByDescending(entry => entry.LoggedAt)
-            .ThenByDescending(entry => entry.Id);
+            .LatestFirst();
     }
 
     private async Task<Dictionary<string, TvShow>> UpsertAsync(

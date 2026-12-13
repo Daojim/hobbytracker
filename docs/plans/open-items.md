@@ -11,11 +11,7 @@ so re-measure before acting on one.
 
 ## Worth doing, in this order
 
-1. **One `LatestFirst()` helper for a title's passes.** 30–60 minutes. `logged_at DESC, id DESC`
-   is written out at ten call sites that must agree, with no helper (`docs/board.md`, *Library is not
-   the catalog*). One helper ends the counting, and an eleventh copy that differs
-   could no longer fail quietly.
-2. **Firefox in the e2e suite, a few specs first.** 15 minutes to add the project, and little to
+1. **Firefox in the e2e suite, a few specs first.** 15 minutes to add the project, and little to
    fix. Firefox is the browser the app is used in, and two of CLAUDE.md's traps were bugs only
    Firefox showed: a box that commits on blur, and Shift on a click from a key. A subset keeps the
    run from doubling: whole, on 12 December 2026 in Firefox 162, it took 28 minutes to Chromium's
@@ -24,11 +20,11 @@ so re-measure before acting on one.
    `channel` (`install.spec.ts`) or the clipboard's permission (`share.spec.ts`). `icons.spec.ts`
    copies an SVG to a canvas, which Firefox draws differently. One was out of memory, and passed ten
    times of ten after. The last is the drag in the flaky specs below.
-3. **ESLint, with the React Hooks rules.** 1–3 hours, depending on what it finds. Three
+2. **ESLint, with the React Hooks rules.** 1–3 hours, depending on what it finds. Three
    `eslint-disable-next-line react-hooks/exhaustive-deps` comments (`news/EveryChange.tsx`,
    `news/useNews.ts`, `pick/Wheel.tsx`) switch off a rule nothing runs, because ESLint is not
    installed. A stale dependency in a hook fails quietly, which is this project's usual trouble.
-4. **A header against framing, in `deploy/Caddyfile`.** 30–60 minutes. Neither the API nor Caddy
+3. **A header against framing, in `deploy/Caddyfile`.** 30–60 minutes. Neither the API nor Caddy
    sends `Content-Security-Policy`, `X-Frame-Options` or `Referrer-Policy`; the one header of that
    kind is `nosniff`, on a note's pictures. Cloudflare's edge was not checked. A policy of
    `frame-ancestors 'none'` alone, with `X-Frame-Options: DENY` for older browsers, stops another
@@ -36,7 +32,7 @@ so re-measure before acting on one.
    `nosniff` everywhere and a `Referrer-Policy` are cheap extras, since browsers already send only
    the origin to other sites. A full Content-Security-Policy would need testing against the fonts,
    the pictures and the pre-paint script, so leave it. `CaddyfileTests` runs the file.
-5. **The two flaky specs in `journal.spec.ts`.** 1–3 hours, cause not known. *A finished game
+4. **The two flaky specs in `journal.spec.ts`.** 1–3 hours, cause not known. *A finished game
    dragged back to the backlog stays there* fails every time its file runs alone; the likely cause
    is a reload before the move's request finishes, so wait for that request before reloading.
    *Clicking away from the drawer closes it* fails now and then, unexplained. Worth it once they
@@ -83,6 +79,13 @@ so re-measure before acting on one.
 
 ## Done since
 
+- **One `LatestFirst()` sort for a title's passes**, on 13 December 2026. The ten copies are ten
+  calls to `Services/PassOrder.cs`, and `PassOrderTests` fails on one written by hand
+  (`docs/board.md`, *Library is not the catalog*). Nothing in the app changed: 188 requests over
+  passes logged out of order answered the same byte for byte before and after, and the SQL differed
+  only in the order of its `WHERE` conditions. The test said to hold the drawer to the card could
+  not, since its passes shared one instant, and can now. Five of the ten reads still have no test
+  that would notice a sort by `id` alone, as before.
 - **Patch and minor updates**, on 12 December 2026. By then `npm audit` named six packages rather
   than the one, and it names none now. **Of `react-router`'s six advisories one reached this app**,
   and not the CSRF one this list led with: matching an address with a long run of slashes, 2.6

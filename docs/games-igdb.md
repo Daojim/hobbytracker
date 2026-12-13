@@ -1211,8 +1211,8 @@ you finished and rated 8 or more, less what is on your board, each tile saying w
 `GameCatalogService.FromYourRatingsAsync` does the reading, the asking and the storing.
 
 - **Seeds** are the titles whose **latest finished pass is rated 8 or more**: finished meaning in
-  Completed, as the Stats page counts a finish, and latest by `logged_at DESC, id DESC` — one more
-  of the orderings `docs/board.md` counts. A title finished twice seeds by its latest finish, so an
+  Completed, as the Stats page counts a finish, and latest by `LatestFirst()`, the sort the board
+  calls a pass current by (`docs/board.md`). A title finished twice seeds by its latest finish, so an
   8 replayed as a 6 seeds nothing. 38 of the user's 63 rated titles.
 - **A seed that is a version names its original's ten**, from the `parent_game` nested in the same
   answer; one that is nobody's version names its own.

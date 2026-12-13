@@ -2,6 +2,7 @@
 paths:
   - "backend/src/HobbyTracker.Api/Services/LibraryService.cs"
   - "backend/src/HobbyTracker.Api/Services/BoardPositions.cs"
+  - "backend/src/HobbyTracker.Api/Services/PassOrder.cs"
   - "backend/src/HobbyTracker.Api/Controllers/LibraryController.cs"
   - "frontend/src/board/**"
   - "frontend/src/pick/**"

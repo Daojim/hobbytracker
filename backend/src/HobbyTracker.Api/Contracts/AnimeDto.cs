@@ -113,9 +113,8 @@ public sealed record AnimeDetailDto(
 
     /// <summary>
     /// Newest first, ordered <c>logged_at DESC, id DESC</c> — the same rule the board decides
-    /// which pass is current by, so <c>logEntries[0]</c> is the pass the card is showing. This
-    /// is the sixth place that ordering is stated and all of them must agree; see
-    /// <b>Library is not the catalog</b> in docs/board.md.
+    /// which pass is current by, so <c>logEntries[0]</c> is the pass the card is showing. Both
+    /// take it from <c>PassOrder.LatestFirst</c>.
     /// </summary>
     IReadOnlyList<LogEntryDto> LogEntries)
 {
