@@ -89,7 +89,11 @@ so re-measure before acting on one.
   seconds for 80,000 of them and 8 ms now, in the browser of whoever opened the link. The other five
   need server rendering or a data router, and the app has neither. The backend's share was larger
   than this list said: EF Core and ASP.NET Core 10.0.16 and Npgsql's 10.0.4 were hidden behind 11
-  (`docs/setup.md`, **Updating the packages**).
+  (`docs/setup.md`, **Updating the packages**). **Deployed the same day** (PR #140), at about 23:10
+  Eastern, `8ef7205` to `5e2d9fc`: both halves in 20 seconds, with no migration, variable or route.
+  The served bundle's React went from 19.2.8 to 19.3.1 and the stylesheet is the local build's byte
+  for byte. The running API's `HobbyTracker.Api.deps.json` names EF Core 10.0.16 where it named
+  10.0.11, which is how a package update is proved inside the container.
 - **Closing sign-up**, which was first on the list, with a way to open it for somebody you know: a
   switch in the admin's Settings that lets in one person and closes itself.
   `docs/plans/closing-sign-up.md` is its record. It also stands in for rate limiting, and leaves the
