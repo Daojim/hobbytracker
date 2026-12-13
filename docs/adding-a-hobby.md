@@ -44,4 +44,4 @@ row. See `docs/tv-tmdb.md`.
 
 **Two things about the platform are worth not rediscovering**, and they are in `docs/board.md`:
 `BoardPositions.TopOfColumnAsync` is scoped to `(status, user)` and not to hobby, and a title's
-entries are ordered `logged_at DESC, id DESC` at ten call sites with no shared helper.
+entries are put in order by `LatestFirst()` and never by hand, a new hobby's detail read included.

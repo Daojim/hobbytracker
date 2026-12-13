@@ -94,8 +94,9 @@ one row per title regardless of replays. **Do not "fix" it to list all of `media
 **`currentStatus` is the most recent entry's status**, ordered `logged_at DESC, id DESC`: a pass is
 current because it was recorded most recently, not because it happens to carry a date. `?status=`
 filters on that, not on "has ever been" — a game completed in 2024 and being replayed now appears
-under `InProgress` and must not also appear under `Completed`. EF turns the nested `First()` into a
-LATERAL join, not N queries.
+under `InProgress` and must not also appear under `Completed`. The nested `First()` is one statement,
+not N queries: EF writes each field read off it as a correlated subquery, and a `ROW_NUMBER()` join
+where the whole entry is read, as a reorder reads it.
 
 **It used to read `started_at DESC NULLS LAST`, and that was a bug on the ordinary path**: leaving
 Completed for Backlog or Dropped writes an entry with no dates by rule, so it could never outrank the
@@ -103,27 +104,33 @@ completion it replaced — the card sprang back to Completed and every retry add
 entry. `id` breaks ties, which is not a footnote: fixtures on a stopped clock share one `logged_at`,
 so the tie-break carries the whole ordering in the test suite.
 
-**Every place that orders a title's entries must agree, and there are ten**:
-`LibraryService.BoardQuery`, `LibraryService.LatestEntryFor`, `LibraryService.ExportAsync`,
-`GameCatalogService.GetAsync`, `HltbService.DetailAsync`, `EntriesFor` in the film, show and
-anime catalogues, `LogEntryService.DeleteAsync`, which picks the pass that keeps a deleted
-pass's notes, and `GameCatalogService.BoardOfAsync`, which picks the latest finish Discover's
-From your ratings seeds by. `GetAsync` once ordered by `id DESC` alone, which meant the drawer
-could offer to edit one entry while the card reported another.
-`LibraryEndpointTests.The_board_and_the_game_detail_agree_about_which_pass_is_current` pins it so a
-future drift fails loudly; `LibraryExportTests.A_titles_first_pass_is_the_one_its_card_shows`
-pins the spreadsheet's;
-`DeletingAPassTests.The_notes_go_to_the_pass_the_board_calls_current_and_not_the_one_beside_it`
-pins the deleted pass's notes, with passes logged in the opposite order to their ids; and
-`FromYourRatingsTests.A_title_seeds_by_its_latest_finish` pins From your ratings the same way: it
-orders only a title's finished passes, and by `id` alone it went red.
+**Every read that picks one of a title's entries sorts them with `LatestFirst()`**, in
+`Services/PassOrder.cs`, and none writes the sort out. They have to agree: the game detail once
+ordered by `id DESC` alone, which meant the drawer could offer to edit one entry while the card
+reported another. Until 13 December 2026 the sort was written out at ten call sites, kept in step
+by a list of them in this section. **A rule that names its call sites goes stale each time one is
+added**, and the miscount is invisible: the list said three for months, and a site ordering
+differently fails nothing.
 
-**A rule that names its call sites goes stale each time one is added**, and the miscount is
-invisible: a site ordering differently shows up as the drawer and the card disagreeing about which
-pass is current, with nothing failing. This was written down as three for months while
-`HltbService.DetailAsync`, one of them, said *"three places decide which pass is current"*. Count
-them rather than trusting this sentence —
-`grep -rn "OrderByDescending(entry => entry.LoggedAt)" backend/src/HobbyTracker.Api/Services/`.
+- **`PassOrderTests` reads the API's source and fails on a sort by `LoggedAt` anywhere else**,
+  naming its file and line. It excepts one, the Stats page's backlog, which puts titles in the order
+  they have waited, by `InBacklogSince ?? LoggedAt`.
+- **It cannot see a sort by something else, that `id` alone included.** Four tests can, by logging
+  passes in the opposite order to their ids:
+  `LibraryEndpointTests.The_board_and_the_game_detail_agree_about_which_pass_is_current`,
+  `LibraryExportTests.A_titles_first_pass_is_the_one_its_card_shows`,
+  `DeletingAPassTests.The_notes_go_to_the_pass_the_board_calls_current_and_not_the_one_beside_it`
+  and `FromYourRatingsTests.A_title_seeds_by_its_latest_finish`. Passes sharing one instant, as
+  fixtures on a stopped clock do, come out the same either way, and the first of the four passed
+  with the bug it was written for put back, until it logged its own out of order.
+- **Five reads have no such test**, and by `id` alone they fail nothing: the pass a move finds
+  (`LibraryService.LatestEntryFor`), HowLongToBeat's answer (`HltbService.DetailAsync`), and the
+  film, show and anime details.
+- **EF throws on a call to it inside a projection**, which it cannot translate. A query that picks
+  an entry a title makes the sorted query first and uses that inside, as `BoardQuery`'s `Latest` and
+  the latest finish From your ratings seeds by both do.
+- **`GET /api/log-entries` is not one of them**: it sorts by `id` alone on purpose, last written
+  down first.
 
 **`latestNotePreview` is the one field on that row that does not come from the current pass** — it is
 the most recent note across *every* pass of yours, so a replay begun this morning still shows what

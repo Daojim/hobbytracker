@@ -34,13 +34,12 @@ the row looks like.
   `Sorted`'s Manual arm ranks a column in, the arm the board itself uses. Which column comes first
   is the client's to say (`BOARD_STATUSES`), so a position here is a place within one column, and
   the client puts the columns back together.
-- **The passes are one query**: every one of yours against those titles, with their notes,
-  `logged_at DESC, id DESC`. **It carries its own `UserId` predicate**, because the titles are
+- **The passes are one query**: every one of yours against those titles, with their notes, sorted
+  by `LatestFirst()`. **It carries its own `UserId` predicate**, because the titles are
   shared and a query keyed on their ids alone reaches a stranger's replays — and puts one first
-  when it is the newest. The order is the rule the board calls a pass current by, so a title's
-  first pass is the one its card shows. That makes it one more site that orders a title's passes
-  and has to agree with the rest; `A_titles_first_pass_is_the_one_its_card_shows` holds it to the
-  board with two passes logged in one instant.
+  when it is the newest. That sort is the one the board calls a pass current by, so a title's
+  first pass is the one its card shows; `A_titles_first_pass_is_the_one_its_card_shows` holds it
+  to the board with passes logged out of order, two of them in one instant.
 - **A pass is `LogEntryDto`**, the journal's own shape, which also puts each pass's notes newest
   first: the one place that order is written down.
 - **The catalogue's half is a card's where a card has one**: the name it leads with, and its
