@@ -171,7 +171,7 @@ every board's (`docs/auth.md`, **Deleting an account**). The look is `docs/desig
   that refuses read the same, and the row works again when pressed again.
 - **The writer is loaded when the row is pressed**: `import('write-excel-file/browser')` in
   `export/download.ts`, beside the request rather than after it. The build puts it in a chunk of
-  its own, `browser-*.js`, at 19.70 kB gzipped, and nothing of it in the main bundle. Its zipper,
+  its own, `browser-*.js`, at 19.85 kB gzipped, and nothing of it in the main bundle. Its zipper,
   fflate, deflates any part of the file over 160,000 bytes in a worker started from a `blob:`
   address, and anything smaller in place. The app sets no Content Security Policy to refuse that;
   one that did would need `worker-src blob:`.
