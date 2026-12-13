@@ -465,15 +465,20 @@ public sealed class GameCatalogService(
     /// </para>
     ///
     /// <para>
-    /// <b>The latest finish is one more <c>logged_at DESC, id DESC</c></b>, the order every place
-    /// that picks one of a title's passes agrees on — see <b>Library is not the catalog</b> in
-    /// docs/board.md for the others and the grep that counts them. Finished means in Completed, as
-    /// the Stats page counts a finish: a dropped pass can carry a completion date and is not one.
+    /// <b>The latest finish is the first by <see cref="PassOrder.LatestFirst"/></b>, the sort every
+    /// read of a title's passes shares. Finished means in Completed, as the Stats page counts a
+    /// finish: a dropped pass can carry a completion date and is not one.
     /// </para>
     /// </summary>
     private async Task<IReadOnlyList<BoardTitle>> BoardOfAsync(
         int ownerId, CancellationToken cancellationToken)
     {
+        // Sorted before the projection that reads it, because EF cannot translate a call to
+        // LatestFirst inside one.
+        var finishes = db.LogEntries
+            .Where(entry => entry.UserId == ownerId && entry.Status == LogStatus.Completed)
+            .LatestFirst();
+
         var rows = await db.Games
             .AsNoTracking()
             .Where(game => game.SourceId == SeedData.Sources.Igdb
@@ -483,10 +488,8 @@ public sealed class GameCatalogService(
             {
                 game.ExternalId,
                 game.Title,
-                LatestFinish = game.LogEntries
-                    .Where(entry => entry.UserId == ownerId && entry.Status == LogStatus.Completed)
-                    .OrderByDescending(entry => entry.LoggedAt)
-                    .ThenByDescending(entry => entry.Id)
+                LatestFinish = finishes
+                    .Where(entry => entry.MediaId == game.Id)
                     .Select(entry => entry.Rating)
                     .FirstOrDefault(),
             })
@@ -591,9 +594,9 @@ public sealed class GameCatalogService(
 
         var userId = user.Id;
 
-        // logged_at DESC, id DESC — the same order the board decides "current" by, so the
-        // first entry here *is* the pass the board is showing. A detail view that ordered by
-        // anything else would offer to edit one entry while the card reported another.
+        // LatestFirst, the sort the board decides "current" by, so the first entry here *is* the
+        // pass the board is showing. A detail view that ordered by anything else would offer to
+        // edit one entry while the card reported another.
         var entries = await db.LogEntries
             .AsNoTracking()
             .Include(entry => entry.Media)
@@ -601,8 +604,7 @@ public sealed class GameCatalogService(
             // The game above is shared catalogue; these are yours. This is the one query in the
             // codebase that spans both, and the split is the whole rule in miniature.
             .Where(entry => entry.MediaId == mediaId && entry.UserId == userId)
-            .OrderByDescending(entry => entry.LoggedAt)
-            .ThenByDescending(entry => entry.Id)
+            .LatestFirst()
             .ToListAsync(cancellationToken);
 
         return GameDetailDto.From(game, entries, clock.Today);

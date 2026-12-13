@@ -381,8 +381,7 @@ public class GamesController(
                 return ValidationProblem(ModelState);
 
             default:
-                // The journal's own read, rather than one more copy of it: a title's passes are
-                // ordered at ten call sites that must agree, and this adds none.
+                // The journal's own read, rather than one more copy of it.
                 return Ok(await catalog.GetAsync(mediaId, cancellationToken));
         }
     }

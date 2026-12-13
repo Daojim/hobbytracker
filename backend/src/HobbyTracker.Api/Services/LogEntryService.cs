@@ -203,10 +203,9 @@ public sealed class LogEntryService(
         }
 
         // The pass that keeps them: the one the board shows, of the passes that stay. Yours, of
-        // this title, ordered as every place that picks a title's current pass orders it — see
-        // "Library is not the catalog" in docs/board.md — so the notes land on the pass the drawer
-        // shows first. Deleting the current pass itself hands them to the next one, which is about
-        // to become current.
+        // this title, the first by the sort the board decides "current" by, so the notes land on
+        // the pass the drawer shows first. Deleting the current pass itself hands them to the next
+        // one, which is about to become current.
         //
         // Both halves of the scope matter. Without the user, somebody else's pass of the same game
         // could be the one that stays, and your notes would be written into their journal; without
@@ -214,8 +213,7 @@ public sealed class LogEntryService(
         var heir = await db.LogEntries
             .Where(entry =>
                 entry.UserId == userId && entry.MediaId == pass.MediaId && entry.Id != pass.Id)
-            .OrderByDescending(entry => entry.LoggedAt)
-            .ThenByDescending(entry => entry.Id)
+            .LatestFirst()
             .Select(entry => (int?)entry.Id)
             .FirstOrDefaultAsync(cancellationToken);
 

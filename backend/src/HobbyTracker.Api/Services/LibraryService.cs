@@ -368,17 +368,15 @@ public sealed class LibraryService(
         // titles are shared, so a pass query keyed on the media ids alone reaches a stranger's
         // replays of the same game — and puts one first when it is the newest.
         //
-        // logged_at DESC, id DESC, the rule BoardQuery's Latest decides "current" by, so a
-        // title's first pass is the one its card shows and the sheet's row for it agrees with the
-        // board. One more site that orders a title's passes and has to agree with the others;
-        // A_titles_first_pass_is_the_one_its_card_shows is what says this one does.
+        // LatestFirst, the sort BoardQuery's Latest decides "current" by, so a title's first pass
+        // is the one its card shows and the sheet's row for it agrees with the board, which
+        // A_titles_first_pass_is_the_one_its_card_shows holds it to.
         var passes = await db.LogEntries
             .AsNoTracking()
             .Include(entry => entry.Media)
             .Include(entry => entry.Notes).ThenInclude(note => note.Pictures)
             .Where(entry => entry.UserId == userId && onBoard.Contains(entry.MediaId))
-            .OrderByDescending(entry => entry.LoggedAt)
-            .ThenByDescending(entry => entry.Id)
+            .LatestFirst()
             .ToListAsync(cancellationToken);
 
         // A lookup keeps each title's passes in the order they were read in.
@@ -1052,10 +1050,16 @@ public sealed class LibraryService(
     /// </summary>
     private IQueryable<BoardRow> BoardQuery(int ownerId)
     {
-        // All three reaches into log_entries below carry the predicate, and all three have to.
-        // Scoping only the first would leave EntryCount counting strangers' replays and Latest
-        // able to pick a stranger's entry — and Latest is what decides the column, so the
-        // symptom would be your own Backlog title sitting under Completed.
+        // What Latest takes each title's first of. Made before the projection and used inside it,
+        // because EF cannot translate a call to LatestFirst in there.
+        var latestFirst = db.LogEntries
+            .Where(entry => entry.UserId == ownerId)
+            .LatestFirst();
+
+        // All three reaches into log_entries carry the predicate, the one above and the two below,
+        // and all three have to. Scoping only Any would leave EntryCount counting strangers'
+        // replays and Latest able to pick a stranger's entry — and Latest is what decides the
+        // column, so the symptom would be your own Backlog title sitting under Completed.
         return db.Media
             // One row per title however many times it has been logged. A plain join to
             // log_entries would return a replayed game once per playthrough.
@@ -1067,36 +1071,19 @@ public sealed class LibraryService(
                 EntryCount = media.LogEntries.Count(entry => entry.UserId == ownerId),
 
                 // "Current" state comes from the most recent entry: a replay under way beats an
-                // old completion. Ordering is logged_at DESC, id DESC: a pass is current because
-                // it was recorded most recently, not because it happens to carry a date.
+                // old completion. LatestFirst says what most recent means, and why.
                 //
-                // This used to prefer a dated entry over an undated one, which read well and was
-                // wrong. Leaving Completed for Backlog or Dropped writes an entry with no dates
-                // by rule, so it could never outrank the completion it replaced — the card
-                // sprang back to Completed and every retry added another orphan entry.
-                //
-                // logged_at is server-stamped on every insert and NOT NULL with a now() default,
-                // so it is always there to order by. The id breaks ties, which is not a detail:
-                // several entries written in the same instant is exactly what a test fixture on
-                // a stopped clock produces.
-                //
-                // EF turns this nested First() into a LATERAL join rather than N queries.
-                //
-                // Kept in step with LatestEntryFor below and with GameCatalogService.GetAsync:
-                // if they disagree, the board moves one entry and then displays a different one.
-                // That now includes agreeing about whose entries are in scope.
-                Latest = media.LogEntries
-                    .Where(entry => entry.UserId == ownerId)
-                    .OrderByDescending(entry => entry.LoggedAt)
-                    .ThenByDescending(entry => entry.Id)
-                    .First(),
+                // One statement rather than N queries: EF writes each field read off this as a
+                // correlated subquery, and a ROW_NUMBER() join where the whole entry is read, as
+                // ReorderAsync reads it.
+                Latest = latestFirst.First(entry => entry.MediaId == media.Id),
             });
     }
 
     /// <summary>
-    /// The entry the board considers current, as a tracked entity. Must order identically to
-    /// the projection in <see cref="BoardQuery"/> and to the entry list in
-    /// <c>GameCatalogService.GetAsync</c>, and must agree with them about whose entries count.
+    /// The entry the board considers current, as a tracked entity. It shares the sort behind
+    /// <see cref="BoardQuery"/>'s Latest and has to agree with it about whose entries count, or
+    /// the board moves one entry and then displays a different one.
     ///
     /// This one feeds two mutating paths addressed by media id alone — a transition and a close
     /// — so leaving it unscoped would not be a leak but an edit to somebody else's board.
@@ -1107,8 +1094,7 @@ public sealed class LibraryService(
 
         return db.LogEntries
             .Where(entry => entry.MediaId == mediaId && entry.UserId == userId)
-            .OrderByDescending(entry => entry.LoggedAt)
-            .ThenByDescending(entry => entry.Id);
+            .LatestFirst();
     }
 
     /// <summary>
