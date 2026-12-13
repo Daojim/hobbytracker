@@ -80,6 +80,15 @@ curl -c /tmp/jar -L "http://localhost:5173/api/auth/google/start?returnUrl=/boar
 curl -b /tmp/jar -X POST http://localhost:5173/api/games/refresh
 ```
 
+## Updating the packages
+
+`npm outdated` and `npm audit` in `frontend/`, and `dotnet list backend/HobbyTracker.slnx package
+--outdated --highest-minor`: without the last flag it names 11 alone and hides 10's patches. A new
+EF Core takes the `dotnet-ef` tool with it, and the pins in CLAUDE.md and the README; a new
+Playwright needs `npx playwright install`. Then the suites, and `docker build --target web .`, which
+installs the lockfile on Linux as production does. What is held back, and why, is in
+`docs/plans/open-items.md`.
+
 ## The layout
 
 ```

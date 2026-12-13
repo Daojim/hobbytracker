@@ -185,7 +185,7 @@ dotnet user-secrets set "Auth:Discord:ClientId"     "..." --project backend/src/
 dotnet user-secrets set "Auth:Discord:ClientSecret" "..." --project backend/src/HobbyTracker.Api
 dotnet user-secrets set "OpenCritic:ApiKey"         "..." --project backend/src/HobbyTracker.Api  # optional
 
-dotnet tool install --global dotnet-ef --version 10.0.11
+dotnet tool install --global dotnet-ef --version 10.0.16
 dotnet ef database update --project backend/src/HobbyTracker.Api --startup-project backend/src/HobbyTracker.Api
 
 dotnet run --project backend/src/HobbyTracker.Api    # http://localhost:5201
