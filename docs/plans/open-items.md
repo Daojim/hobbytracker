@@ -85,7 +85,9 @@ so re-measure before acting on one.
   passes logged out of order answered the same byte for byte before and after, and the SQL differed
   only in the order of its `WHERE` conditions. The test said to hold the drawer to the card could
   not, since its passes shared one instant, and can now. Five of the ten reads still have no test
-  that would notice a sort by `id` alone, as before.
+  that would notice a sort by `id` alone, as before. **Deployed the same day** (PR #142), at about
+  02:55 Eastern, `5e2d9fc` to `4cb2811`: the API alone, in 12 seconds, with no migration, variable
+  or route. `LatestFirst` and `PassOrder` count 1 each in the running DLL, where they counted 0.
 - **Patch and minor updates**, on 12 December 2026. By then `npm audit` named six packages rather
   than the one, and it names none now. **Of `react-router`'s six advisories one reached this app**,
   and not the CSRF one this list led with: matching an address with a long run of slashes, 2.6
