@@ -11,29 +11,24 @@ so re-measure before acting on one.
 
 ## Worth doing, in this order
 
-1. **Patch and minor updates, with `react-router`'s advisory.** 30–60 minutes and a full run.
-   `npm audit` reported one high-severity advisory in `react-router`, a cross-scheme CSRF bypass in
-   its Origin check (GHSA-8wpx-2pj4-ggvx). `npm audit fix` resolves it within 8.x, where 8.5.4 is
-   the newest; whether it reaches an app that runs only in the browser was not checked. Also
-   waiting: React 19.3.1, TanStack Query 5.108.7, Vite 8.4.2, Playwright 1.66.0, Tailwind 4.3.5,
-   write-excel-file 4.1.12 and the rest of `npm outdated`; on the backend, Testcontainers.PostgreSql
-   4.17.0 and xunit.v3 4.0.4, in `backend/Directory.Packages.props`. NuGet reports no vulnerable
-   packages. **Major versions are held back on purpose**, each its own change with a reason:
-   EF Core, Npgsql and EFCore.NamingConventions 11 (.NET 10 is the long-term release), MSW 3,
-   jsdom 29, TypeScript 7 and jest-dom 8.
-2. **One `LatestFirst()` helper for a title's passes.** 30–60 minutes. `logged_at DESC, id DESC`
+1. **One `LatestFirst()` helper for a title's passes.** 30–60 minutes. `logged_at DESC, id DESC`
    is written out at ten call sites that must agree, with no helper (`docs/board.md`, *Library is not
    the catalog*). One helper ends the counting, and an eleventh copy that differs
    could no longer fail quietly.
-3. **Firefox in the e2e suite, a few specs first.** 15 minutes to add the project; fixing what it
-   finds is unknown. Firefox is the browser the app is used in, and two of CLAUDE.md's traps were
-   bugs only Firefox showed: a box that commits on blur, and Shift on a click from a key. A subset
-   keeps the run from doubling.
-4. **ESLint, with the React Hooks rules.** 1–3 hours, depending on what it finds. Three
+2. **Firefox in the e2e suite, a few specs first.** 15 minutes to add the project, and little to
+   fix. Firefox is the browser the app is used in, and two of CLAUDE.md's traps were bugs only
+   Firefox showed: a box that commits on blur, and Shift on a click from a key. A subset keeps the
+   run from doubling: whole, on 12 December 2026 in Firefox 162, it took 28 minutes to Chromium's
+   12. **309 passed, 8 skipped themselves and 14 failed, none a fault in the app.** Eleven want what
+   only Chromium has: a CDP session (the phone cases in `board.spec.ts` and `share.spec.ts`), its
+   `channel` (`install.spec.ts`) or the clipboard's permission (`share.spec.ts`). `icons.spec.ts`
+   copies an SVG to a canvas, which Firefox draws differently. One was out of memory, and passed ten
+   times of ten after. The last is the drag in the flaky specs below.
+3. **ESLint, with the React Hooks rules.** 1–3 hours, depending on what it finds. Three
    `eslint-disable-next-line react-hooks/exhaustive-deps` comments (`news/EveryChange.tsx`,
    `news/useNews.ts`, `pick/Wheel.tsx`) switch off a rule nothing runs, because ESLint is not
    installed. A stale dependency in a hook fails quietly, which is this project's usual trouble.
-5. **A header against framing, in `deploy/Caddyfile`.** 30–60 minutes. Neither the API nor Caddy
+4. **A header against framing, in `deploy/Caddyfile`.** 30–60 minutes. Neither the API nor Caddy
    sends `Content-Security-Policy`, `X-Frame-Options` or `Referrer-Policy`; the one header of that
    kind is `nosniff`, on a note's pictures. Cloudflare's edge was not checked. A policy of
    `frame-ancestors 'none'` alone, with `X-Frame-Options: DENY` for older browsers, stops another
@@ -41,11 +36,13 @@ so re-measure before acting on one.
    `nosniff` everywhere and a `Referrer-Policy` are cheap extras, since browsers already send only
    the origin to other sites. A full Content-Security-Policy would need testing against the fonts,
    the pictures and the pre-paint script, so leave it. `CaddyfileTests` runs the file.
-6. **The two flaky specs in `journal.spec.ts`.** 1–3 hours, cause not known. *A finished game
+5. **The two flaky specs in `journal.spec.ts`.** 1–3 hours, cause not known. *A finished game
    dragged back to the backlog stays there* fails every time its file runs alone; the likely cause
    is a reload before the move's request finishes, so wait for that request before reloading.
    *Clicking away from the drawer closes it* fails now and then, unexplained. Worth it once they
-   cost a run. `docs/testing.md` has the measurements.
+   cost a run. `docs/testing.md` has the measurements. **In Firefox a third has the first one's
+   shape**: `board.spec.ts`'s *a drag with 100 of 140 loaded* was back where it began after its
+   reload in 1 run of 10, on the packages from before the update.
 
 ## Only worth it for the portfolio
 
@@ -64,16 +61,35 @@ so re-measure before acting on one.
   `docs/plans/games-board-next.md`). How it looks is a visual choice, and it should show only on a
   desktop, since a phone has no `/` key.
 
+## Packages held back, and why
+
+- **Major versions, on purpose**, each its own change with a reason: EF Core, Npgsql and
+  EFCore.NamingConventions 11 (.NET 10 is the long-term release), MSW 3, jsdom 29, TypeScript 7 and
+  jest-dom 8.
+- **`write-excel-file` at 4.1.1**, though `npm outdated` offers 4.1.13. Every version from 4.1.2
+  brings `archiver-node` 8, which streams a file in Node, where the app never writes one, and which
+  brings a `minimatch` with two advisories. 4.1.13 wrote a workbook shaped like the app's the same
+  but for two fixes, a cell that says only `constructor` or `toString` and text like `_x0041_`. Move
+  once it takes `archiver-node` 9, which has no advisory.
+
 ## Dropped, and why
 
 - **Rate limiting.** Closed sign-up covers it while the accounts are few and known. It comes back if
   `ALLOW_NEW_ACCOUNTS` is ever set.
-- **Splitting the JavaScript bundle.** The last build's main file was 585 KB minified, in one
-  piece, but a browser keeps it after the first visit, and every file loaded on demand is another
-  chance at the 404 after a deploy (CLAUDE.md, *What fails silently*).
+- **Splitting the JavaScript bundle.** The last build's main file was 622 KB minified, in one
+  piece, 28 of them new in React DOM 19.3, but a browser keeps it after the first visit, and every
+  file loaded on demand is another chance at the 404 after a deploy (CLAUDE.md, *What fails
+  silently*).
 
 ## Done since
 
+- **Patch and minor updates**, on 12 December 2026. By then `npm audit` named six packages rather
+  than the one, and it names none now. **Of `react-router`'s six advisories one reached this app**,
+  and not the CSRF one this list led with: matching an address with a long run of slashes, 2.6
+  seconds for 80,000 of them and 8 ms now, in the browser of whoever opened the link. The other five
+  need server rendering or a data router, and the app has neither. The backend's share was larger
+  than this list said: EF Core and ASP.NET Core 10.0.16 and Npgsql's 10.0.4 were hidden behind 11
+  (`docs/setup.md`, **Updating the packages**).
 - **Closing sign-up**, which was first on the list, with a way to open it for somebody you know: a
   switch in the admin's Settings that lets in one person and closes itself.
   `docs/plans/closing-sign-up.md` is its record. It also stands in for rate limiting, and leaves the
