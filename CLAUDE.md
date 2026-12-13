@@ -125,13 +125,13 @@ dotnet ef migrations add <Name> \
 | Frontend | React 19 + TypeScript, Vite 8, Tailwind v4, TanStack Query, dnd-kit, and write-excel-file for the spreadsheet, loaded only when one is asked for |
 | External data | IGDB v4 (games) through Twitch; HowLongToBeat by scrape; TMDB v3 (**films and shows**, two source rows) on a static bearer; MAL v2 (anime) on a client id alone; and for a game's reviews, OpenCritic through RapidAPI (**an optional key**), Steam's review summary and Wikidata's query service, both keyless |
 
-Pinned: `Npgsql.EntityFrameworkCore.PostgreSQL` 10.0.3, `Microsoft.EntityFrameworkCore.Design`
-10.0.11, `EFCore.NamingConventions` 10.0.1. The `dotnet-ef` CLI must match EF Core (10.0.11).
+Pinned: `Npgsql.EntityFrameworkCore.PostgreSQL` 10.0.4, `Microsoft.EntityFrameworkCore.Design`
+10.0.16, `EFCore.NamingConventions` 10.0.1. The `dotnet-ef` CLI must match EF Core (10.0.16).
 
 **All package versions live in `backend/Directory.Packages.props`** — add a `PackageVersion` there
 and a bare `PackageReference` (no `Version`) in the csproj. `CentralPackageTransitivePinningEnabled`
-is on deliberately: without it the test project resolves EF Core 10.0.4 (Npgsql's declared
-minimum) while the API resolves 10.0.11 via the Design package, which does not flow across a
+is on deliberately: without it the test project resolves EF Core 10.0.15 (Npgsql's declared
+minimum) while the API resolves 10.0.16 via the Design package, which does not flow across a
 `ProjectReference`.
 
 ## Layout and conventions
